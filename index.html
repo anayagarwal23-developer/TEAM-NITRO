@@ -172,6 +172,10 @@ a{color:inherit;text-decoration:none}
   background:var(--olo);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
 .nav a:hover,.nav a.on{color:var(--olo)}
 .nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.nav{align-items:center}
+.nav a.nav-learn{padding:9px 16px;border-radius:999px;background:var(--olo);color:#000;font-weight:700;box-shadow:0 0 22px rgb(0 255 204 / .4)}
+.nav a.nav-learn::after{display:none}
+.nav a.nav-learn:hover{background:var(--vanilla);color:#000}
 .hdr-cta{font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
   padding:11px 20px;border-radius:999px;border:1px solid rgb(240 79 106 / .55);
   color:var(--ink);background:rgb(240 79 106 / .1);white-space:nowrap;
@@ -202,8 +206,8 @@ a{color:inherit;text-decoration:none}
   color:var(--olo);opacity:1;transform:none}
 .menu-foot{margin-top:38px;padding-top:22px;border-top:1px solid var(--line-2);
   font-family:var(--fm);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-@media(max-width:1180px){.nav{display:none}.burger{display:flex}.hdr-cta{margin-left:auto}}
-@media(min-width:1181px){.menu{display:none}}
+@media(max-width:1020px){.nav{display:none}.burger{display:flex}.hdr-cta{margin-left:auto}}
+@media(min-width:1021px){.menu{display:none}}
 
 /* progress hairline */
 .prog{position:fixed;top:0;left:0;height:2px;width:100%;z-index:61;transform:scaleX(0);
@@ -296,6 +300,23 @@ p{margin:0}
   animation:cue 2.2s var(--ease-io) infinite}
 @keyframes cue{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
 @media(max-width:1100px){.scroll-cue{display:none}}
+.hero-award{display:none}
+@media(min-width:1180px){
+  .hero-award{position:absolute;right:calc(var(--gut) + 56px);top:calc(50% - 150px);display:flex;flex-direction:column;gap:12px;width:300px;
+    padding:28px;border:1px solid rgb(0 255 204 / .35);border-radius:24px;background:rgb(4 10 14 / .72);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 60px -20px rgb(0 255 204 / .45);
+    transition:border-color .35s,box-shadow .35s}
+  .hero-award:hover{border-color:var(--olo);box-shadow:0 0 80px -16px rgb(0 255 204 / .6)}
+  .hero-award::before{content:"";position:absolute;inset:-46px;border:1px solid rgb(0 255 204 / .12);border-radius:50%;pointer-events:none}
+  .ha-k{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--olo)}
+  .ha-t{font-size:40px;font-weight:900;line-height:.95;letter-spacing:-.045em;color:var(--ink)}
+  .ha-s{font-size:14.5px;line-height:1.5;color:var(--mut)}
+  .ha-go{margin-top:6px;font-family:var(--fm);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--olo)}
+}
+@media(max-width:760px){
+  .hero-tag .ht-x{display:none}
+  .ticker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+}
 
 /* ============================================================
    BAND — single scrolling ticker
@@ -726,15 +747,12 @@ html{-webkit-tap-highlight-color:transparent}
   <a class="brand" href="#top" data-cur><img src="/logo-team-nitro.webp" srcset="/logo-team-nitro-sm.webp 240w, /logo-team-nitro.webp 480w" sizes="103px" alt="Team N!TRO" width="480" height="159" decoding="async"></a>
   <nav class="nav" id="nav">
     <a href="#about" data-cur>About</a>
-    <a href="#engineering" data-cur>Engineering</a>
-    <a href="#process" data-cur>Process</a>
+    <a href="#engineering" data-cur>The car</a>
     <a href="#team" data-cur>Team</a>
     <a href="#results" data-cur>Results</a>
-    <a href="#timeline" data-cur>Timeline</a>
-    <a href="#identity" data-cur>Identity</a>
     <a href="#sponsors" data-cur>Sponsors</a>
-    <a href="#catalyst" data-cur>Catalyst</a>
-    <a href="#next" data-cur>G-ORB!T</a>
+    <a href="/catalyst" data-cur>Catalyst</a>
+    <a class="nav-learn" href="/learn" data-cur>Learn <span aria-hidden="true">→</span></a>
   </nav>
   <a class="hdr-cta" href="mailto:aryeh.vij@icloud.com" data-cur>Connect</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -751,9 +769,10 @@ html{-webkit-tap-highlight-color:transparent}
   <a href="#timeline"   style="--d:285ms">Timeline</a>
   <a href="#identity"   style="--d:330ms">Identity</a>
   <a href="#sponsors"   style="--d:375ms">Sponsors</a>
-  <a href="#catalyst"   style="--d:420ms">Catalyst</a>
+  <a href="/catalyst"   style="--d:420ms">Catalyst</a>
   <a href="#next"       style="--d:465ms">G-ORB!T</a>
-  <a href="/sponsor" class="menu-cta" style="--d:510ms">Sponsor us →</a>
+  <a href="/learn"      style="--d:490ms">Learn</a>
+  <a href="/sponsor" class="menu-cta" style="--d:530ms">Sponsor us →</a>
   <p class="menu-foot">aryeh.vij@icloud.com<br><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram @teamnitro_tbs</a></p>
 </nav>
 
@@ -772,7 +791,7 @@ html{-webkit-tap-highlight-color:transparent}
 <section class="hero wrap" id="top">
   <canvas id="speed" aria-hidden="true"></canvas>
   <div class="hero-tag rise">
-    <b>STEM Racing</b><i></i>The British School, New Delhi<i></i>N!TRO × Energise × Radeon
+    <b>STEM Racing</b><i></i>The British School, New Delhi<i class="ht-x"></i><span class="ht-x">N!TRO × Energise × Radeon</span>
   </div>
   <h1 class="h-xl">
     <span class="line" style="--d:0ms"><span>Together</span></span>
@@ -794,6 +813,12 @@ html{-webkit-tap-highlight-color:transparent}
     <div class="tick"><div class="tick-n"><span class="count" data-to="10">0</span><em>th</em></div><div class="tick-l">National finals</div></div>
   </div>
   <div class="scroll-cue" aria-hidden="true">Scroll <span></span></div>
+  <a class="hero-award rise" style="--d:560ms" href="#results" data-cur>
+    <span class="ha-k">Winner · National Finals 2026</span>
+    <span class="ha-t">Team Identity Award</span>
+    <span class="ha-s">The strongest team identity in the country, in our first season.</span>
+    <span class="ha-go">All results →</span>
+  </a>
 </section>
 
 <div class="band" aria-hidden="true">
@@ -818,7 +843,7 @@ html{-webkit-tap-highlight-color:transparent}
       <p class="body rise" style="--d:240ms">
         The work runs wider than the car: research, CAD, CFD, manufacture, testing, branding, enterprise and a
         presentation that has to hold up to questioning. In August 2026, N!TRO, Energise and Radeon merged —
-        three rosters reduced to five specialists, under one rule:
+        three rosters became one team of six specialists, under one rule:
         <span class="accent">every detail must have a reason.</span>
       </p>
     </div>
@@ -1123,6 +1148,8 @@ html{-webkit-tap-highlight-color:transparent}
   <nav class="ftr-links" aria-label="Footer">
     <a class="ftr-ig" href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener" data-cur>Instagram @teamnitro_tbs</a>
     <a class="ftr-ig" href="/sponsor" data-cur>Sponsor us</a>
+    <a class="ftr-ig" href="/catalyst" data-cur>Catalyst</a>
+    <a class="ftr-ig" href="/learn" data-cur>Learn</a>
     <button class="ftr-ig ftr-btn" type="button" id="shareBtn" data-cur>Share site</button>
     <button class="ftr-ig ftr-btn" type="button" id="dlBtn" data-cur>Download app</button>
     <a class="ftr-ig" href="#top" data-cur>Back to top ↑</a>
