@@ -176,6 +176,7 @@ footer a{color:var(--olo);text-decoration:none;padding-block:10px}
   .sectionhead p{max-width:100%}
 }
 @media(max-width:480px){nav a.hide-xs{display:none}}
+@media(max-width:400px){nav{gap:14px!important}}
 @media(max-width:380px){.brand small{display:none}.brand img{height:30px}}
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
@@ -250,21 +251,37 @@ details p{margin:10px 0 0}
 .nitro{margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgb(0 0 0 / .25)}
 .nitro .mono{color:var(--olo)}
 .nitro p{margin:8px 0 0;color:var(--mut)}
+
+/* shared site header links and footer (same on every page) */
+nav a.is-here{color:var(--olo)}
+nav a.nav-learn{padding:10px 16px;border-radius:999px;background:var(--olo);color:#000;font-weight:700;box-shadow:0 0 22px rgb(0 255 204 / .45)}
+nav a.nav-learn:hover{color:#000;background:var(--vanilla)}
+nav a.nav-learn.is-here{color:#000}
+footer.sf{max-width:var(--maxw,1180px);margin:clamp(40px,6vw,80px) auto 0;padding:34px var(--gut) 44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;
+  border-top:1px solid rgb(255 255 225 / .1);font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+footer.sf .sf-brand img{display:block;height:30px;width:auto}
+footer.sf .sf-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer.sf .sf-links a{padding-block:10px;color:var(--olo);text-decoration:none;font-size:inherit;letter-spacing:inherit}
+footer.sf .sf-links a:hover{color:var(--vanilla)}
+footer.sf p{margin:0}
+@media(max-width:640px){footer.sf{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){header .brand small{display:none}}
+@media(max-width:430px){nav a.hide-xxs{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="nav">
-    <a class="brand" href="/catalyst" aria-label="N!TRO Catalyst home">
+    <a class="brand" href="/" aria-label="Team N!TRO home">
       <img src="/logo-team-nitro.webp" srcset="/logo-team-nitro-sm.webp 240w, /logo-team-nitro.webp 480w" sizes="103px" alt="Team N!TRO" width="480" height="159" decoding="async">
       <small>LEARN</small>
     </a>
     <nav aria-label="Main navigation">
-      <a class="hide-sm" href="#bench">Race bench</a>
-      <a class="hide-xs" href="#topics">Topics</a>
-      <a class="hide-xs" href="/catalyst">Catalyst</a>
-      <a class="home" href="/">teamnitro.org ↗</a>
+      <a class="hide-xxs" href="/">Home</a>
+      <a href="/catalyst">Catalyst</a>
+      <a class="hide-xs" href="/sponsor">Sponsor</a>
+      <a class="nav-learn is-here" href="/learn" aria-current="page">Learn <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>
@@ -272,7 +289,7 @@ details p{margin:10px 0 0}
   <section class="hero-l">
     <div class="eyebrow">N!TRO Catalyst · Learn</div>
     <h1>The physics of<br><em>twenty metres.</em></h1>
-    <p class="lead">Everything that decides a STEM Racing run, explained for teams: the push from the cartridge, the drag that grows with speed, the friction in the wheels and the numbers behind them. Try the race bench, then work through the seven topics.</p>
+    <p class="lead">What decides a STEM Racing run, with real numbers. Try the race bench, then the seven topics.</p>
     <div class="facts"><span>Free for any team</span><span>Race simulator</span><span>Worked examples</span><span>Real numbers</span></div>
     <div class="jump"><a href="#t1">Bearings &amp; friction</a><a href="#t2">Newton’s third law</a><a href="#t3">Drag maths</a><a href="#t4">Substitution</a><a href="#t5">Launch energy</a><a href="#t6">The CO₂ cartridge</a><a href="#t7">Race data</a></div>
   </section>
@@ -415,7 +432,11 @@ details p{margin:10px 0 0}
     <p class="rules">These are learning numbers and simplified models. Always check your own event’s current rules for cartridge, mass, dimensions and safety, and test changes with repeated runs.</p>
   </section>
 </main>
-<footer><span><b>N!TRO</b>Catalyst · Learn</span><span class="ft-links"><a href="/catalyst">Catalyst</a> · <a href="/">teamnitro.org</a></span></footer>
+<footer class="sf">
+  <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
+  <nav class="sf-links" aria-label="Footer"><a href="/">Home</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a><a href="/sponsor">Sponsor</a><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+  <p>© 2026 Team N!TRO · Together we are N!TRO</p>
+</footer>
 <script>
 /* race bench: a simple 1D model of a STEM Racing run, written for this page */
 (function(){

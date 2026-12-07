@@ -176,6 +176,7 @@ footer a{color:var(--olo);text-decoration:none;padding-block:10px}
   .sectionhead p{max-width:100%}
 }
 @media(max-width:480px){nav a.hide-xs{display:none}}
+@media(max-width:400px){nav{gap:14px!important}}
 @media(max-width:380px){.brand small{display:none}.brand img{height:30px}}
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
@@ -191,21 +192,37 @@ nav a.nav-learn:hover{color:#000;background:var(--vanilla)}
 .learn-btn{background:var(--vanilla);border-color:var(--vanilla);color:#000;font-weight:700}
 .learn-btn:hover{background:#fff;box-shadow:0 0 36px rgb(255 255 225 / .45)}
 @media(max-width:480px){nav a.home{display:none}}
+
+/* shared site header links and footer (same on every page) */
+nav a.is-here{color:var(--olo)}
+nav a.nav-learn{padding:10px 16px;border-radius:999px;background:var(--olo);color:#000;font-weight:700;box-shadow:0 0 22px rgb(0 255 204 / .45)}
+nav a.nav-learn:hover{color:#000;background:var(--vanilla)}
+nav a.nav-learn.is-here{color:#000}
+footer.sf{max-width:var(--maxw,1180px);margin:clamp(40px,6vw,80px) auto 0;padding:34px var(--gut) 44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;
+  border-top:1px solid rgb(255 255 225 / .1);font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+footer.sf .sf-brand img{display:block;height:30px;width:auto}
+footer.sf .sf-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer.sf .sf-links a{padding-block:10px;color:var(--olo);text-decoration:none;font-size:inherit;letter-spacing:inherit}
+footer.sf .sf-links a:hover{color:var(--vanilla)}
+footer.sf p{margin:0}
+@media(max-width:640px){footer.sf{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){header .brand small{display:none}}
+@media(max-width:430px){nav a.hide-xxs{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="nav">
-    <a class="brand" href="/catalyst" aria-label="N!TRO Catalyst home">
+    <a class="brand" href="/" aria-label="Team N!TRO home">
       <img src="/logo-team-nitro.webp" srcset="/logo-team-nitro-sm.webp 240w, /logo-team-nitro.webp 480w" sizes="103px" alt="Team N!TRO" width="480" height="159" decoding="async">
       <small>CATALYST</small>
     </a>
     <nav aria-label="Main navigation">
+      <a class="hide-xxs" href="/">Home</a>
+      <a class="is-here" href="/catalyst" aria-current="page">Catalyst</a>
+      <a class="hide-xs" href="/sponsor">Sponsor</a>
       <a class="nav-learn" href="/learn">Learn <span aria-hidden="true">→</span></a>
-      <a class="hide-sm" href="#mentorship">The initiative</a>
-      <a class="hide-xs" href="#contact">Get in touch</a>
-      <a class="home" href="/">teamnitro.org ↗</a>
     </nav>
   </div>
 </header>
@@ -215,8 +232,7 @@ nav a.nav-learn:hover{color:#000;background:var(--vanilla)}
     <div>
       <div class="eyebrow">A mentorship initiative by Team N!TRO</div>
       <h1>Good ideas.<br>Great people.<br><em>More momentum.</em></h1>
-      <p class="lead">Meet the people who can help move your next idea forward. A space for STEM Racing students,
-        mentors and Team N!TRO to connect, share and build together.</p>
+      <p class="lead">Mentors, teams and free lessons for STEM Racing students.</p>
       <div class="actions">
         <a class="button primary" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Join the mentorship community <span aria-hidden="true">↗</span></a>
         <a class="button" href="#contact">Talk to N!TRO <span aria-hidden="true">↓</span></a>
@@ -348,9 +364,10 @@ nav a.nav-learn:hover{color:#000;background:var(--vanilla)}
   </section>
 </main>
 
-<footer>
-  <span><b>N!TRO</b>Catalyst · Together we are N!TRO</span>
-  <a href="/">← Back to teamnitro.org</a>
+<footer class="sf">
+  <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
+  <nav class="sf-links" aria-label="Footer"><a href="/">Home</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a><a href="/sponsor">Sponsor</a><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+  <p>© 2026 Team N!TRO · Together we are N!TRO</p>
 </footer>
 
 <script>
