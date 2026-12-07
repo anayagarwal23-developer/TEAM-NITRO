@@ -778,10 +778,17 @@ html{-webkit-tap-highlight-color:transparent}
 @media(max-width:1000px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.crew{grid-template-columns:1fr}}
 /* ---------- colour so sections don't all look the same ---------- */
-#results{background:radial-gradient(70% 60% at 85% 20%,rgb(240 79 106 / .12),transparent 70%)}
-#process{background:radial-gradient(60% 70% at 10% 80%,rgb(34 52 116 / .5),transparent 70%)}
-#catalyst{background:radial-gradient(70% 70% at 90% 90%,rgb(0 255 204 / .07),transparent 70%)}
-#about{background:radial-gradient(60% 60% at 95% 10%,rgb(34 52 116 / .45),transparent 70%)}
+#process::before,#results::before,#catalyst::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+#process::before{background:radial-gradient(55% 60% at 22% 62%,rgb(34 52 116 / .55),transparent 72%),radial-gradient(40% 45% at 85% 30%,rgb(34 52 116 / .25),transparent 75%)}
+#results::before{background:radial-gradient(45% 55% at 85% 25%,rgb(240 79 106 / .1),transparent 72%)}
+#catalyst::before{background:radial-gradient(50% 55% at 88% 80%,rgb(0 255 204 / .06),transparent 72%)}
+.bp-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.bp-notes article{padding:clamp(20px,2.2vw,26px);border:1px solid var(--line);border-radius:18px;background:var(--glass)}
+.bp-notes b{font-family:var(--fm);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--pink)}
+.bp-notes p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mut)}
+@media(max-width:1000px){.bp-notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bp-notes{grid-template-columns:1fr}}
 </style>
 <noscript><style>
   .pre,.cur,.cur-r,.rail,.tele,#reaction{display:none}
@@ -819,6 +826,7 @@ html{-webkit-tap-highlight-color:transparent}
     <a href="#engineering" data-cur>The car</a>
     <a href="#team" data-cur>Team</a>
     <a href="#results" data-cur>Results</a>
+    <a href="#timeline" data-cur>Timeline</a>
     <a href="#sponsors" data-cur>Sponsors</a>
     <a href="/catalyst" data-cur>Catalyst</a>
     <a class="nav-learn" href="/learn" data-cur>Learn <span aria-hidden="true">→</span></a>
@@ -902,17 +910,21 @@ html{-webkit-tap-highlight-color:transparent}
     <span class="line accent" style="--d:90ms"><span>one standard.</span></span>
   </h2>
   <p class="lede rise" style="--d:160ms">
-    <b>The British School, New Delhi</b> in STEM Racing. A block of foam, a CO₂ cartridge, twenty metres.
+    <b>Team N!TRO</b> represents The British School, New Delhi in STEM Racing — the competition most people
+    still know as F1 in Schools. Each season starts with a block of foam and a CO₂ cartridge, and ends with
+    the fastest car we can defend in front of judges.
   </p>
-  <div class="merge rise" style="--d:220ms" aria-label="N!TRO, Energise and Radeon merged into one team of six">
-    <span class="mg">N!TRO</span><i>+</i><span class="mg">Energise</span><i>+</i><span class="mg">Radeon</span>
-    <b class="mg-arrow" aria-hidden="true"></b>
-    <span class="mg mg-one">One team of six</span>
+  <div class="split">
+    <div></div>
+    <div>
+      <p class="body rise" style="--d:240ms">
+        The work runs wider than the car: research, CAD, CFD, manufacture, testing, branding, enterprise and a
+        presentation that has to hold up to questioning. In August 2026, N!TRO, Energise and Radeon merged —
+        three rosters became one team of six specialists, under one rule:
+        <span class="accent">every detail must have a reason.</span>
+      </p>
+    </div>
   </div>
-  <ul class="disc rise" style="--d:280ms" aria-label="What we do">
-    <li>Research</li><li>CAD</li><li>CFD</li><li>Manufacture</li><li>Testing</li><li>Enterprise</li><li>Brand</li>
-  </ul>
-  <p class="motto rise" style="--d:320ms">Every detail must have a reason.</p>
 </section>
 
 <!-- ============ ENGINEERING ============ -->
@@ -926,7 +938,8 @@ html{-webkit-tap-highlight-color:transparent}
       <span class="line accent" style="--d:90ms"><span>DNA.</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      The car that took a first-season team to 10th in the country.
+      The car that took us from a first-season unknown to 10th in the country. Here is what it was made of —
+      and what carries forward into the next one.
     </p>
   </div>
 
@@ -956,14 +969,16 @@ html{-webkit-tap-highlight-color:transparent}
     <span class="bp-l" style="--x:24%;--y:91%"><b>Wheels</b>7-spoke SLS nylon</span>
     <span class="bp-l" style="--x:78%;--y:91%"><b>Bearings</b>BOCA hybrid ceramic</span>
   </figure>
-  <ul class="bp-list">
-    <li><b>Body</b>Polyurethane foam, CNC machined</li><li><b>Printed parts</b>MJF PA12</li>
-    <li><b>Wheels</b>7-spoke SLS nylon</li><li><b>Bearings</b>BOCA hybrid ceramic</li>
-  </ul>
+  <div class="bp-notes">
+    <article class="rise" style="--d:0ms"><b>Body</b><p>Machined from polyurethane foam on a CNC router, then sanded and finished. Light, stiff, and quick to remake when the design moves on.</p></article>
+    <article class="rise" style="--d:70ms"><b>Printed parts</b><p>Made in PA12 nylon by MJF printing: strong, precise and the same from one part to the next.</p></article>
+    <article class="rise" style="--d:140ms"><b>Wheels</b><p>Seven spokes printed in SLS nylon, cutting weight where the wheel doesn't need it.</p></article>
+    <article class="rise" style="--d:210ms"><b>Bearings</b><p>BOCA hybrids: ceramic balls in steel races, harder, rounder and lighter than steel on steel.</p></article>
+  </div>
   <div class="bp-stats rise" style="--d:120ms">
     <div><b><span class="count" data-to="51">0</span><em>g</em></b><span>Final mass</span></div>
     <div><b><span class="count" data-to="1.088" data-dec="3">0</span><em>s</em></b><span>Predicted time</span></div>
-    <div class="bp-quote"><b>The race is won in the bearings.</b><span>Ceramic balls in steel races: less friction, every heat.</span></div>
+    <div class="bp-quote"><b>The race is won in the bearings.</b><span>Less friction to lose as heat. The gain on any single run is small; across a full round of heats, it is the difference between a fast car and a consistent one.</span></div>
   </div>
 </section>
 </div>
@@ -977,14 +992,15 @@ html{-webkit-tap-highlight-color:transparent}
       <span class="line accent" style="--d:90ms"><span>to car.</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      Four stages, run as a loop. The track always gets the last word.
+      Four stages, run as a loop. Nothing moves forward until the stage before it survives
+      being questioned — and what the track teaches us goes straight back into design.
     </p>
   </div>
   <div class="steps">
-    <article class="step" style="--d:0ms"><div class="step-n">01</div><h3>Research</h3><p>Rules set the limits. Race data sets the targets.</p></article>
-    <article class="step" style="--d:120ms"><div class="step-n">02</div><h3>Design</h3><p>Parametric CAD, checked in CFD.</p></article>
-    <article class="step" style="--d:240ms"><div class="step-n">03</div><h3>Manufacture</h3><p>CNC foam and MJF-printed parts.</p></article>
-    <article class="step" style="--d:360ms"><div class="step-n">04 <span class="step-loop">↺ 02</span></div><h3>Test</h3><p>Smoke tests, then track runs. Then round again.</p></article>
+    <article class="step" style="--d:0ms"><div class="step-n">01</div><h3>Research</h3><p>The rulebook sets the boundaries. Last season's race data sets the targets.</p></article>
+    <article class="step" style="--d:120ms"><div class="step-n">02</div><h3>Design</h3><p>Parametric CAD checked in CFD, so nothing is drawn twice. Change one constraint, the whole body follows.</p></article>
+    <article class="step" style="--d:240ms"><div class="step-n">03</div><h3>Manufacture</h3><p>CNC-machined foam and MJF-printed PA12 — where tolerances stop being theoretical.</p></article>
+    <article class="step" style="--d:360ms"><div class="step-n">04 <span class="step-loop">↺ 02</span></div><h3>Test</h3><p>Smoke testing, then track runs. The model stays a hypothesis until the track agrees — then the loop starts again.</p></article>
   </div>
 </section>
 
@@ -997,17 +1013,18 @@ html{-webkit-tap-highlight-color:transparent}
       <span class="line accent" style="--d:90ms"><span>no passengers.</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      Two or three roles each. Nowhere to hide.
+      Every person here holds two or three roles. On a team this size there is nowhere to hide,
+      and nothing gets done twice.
     </p>
   </div>
 
-  <div class="crew">
-    <article class="cm cm-0 rise" style="--d:0ms"><span class="cm-n">01</span><h3>Aariv</h3><ul><li>Marketing</li><li>Sponsorship</li><li>Digital presence</li></ul></article>
-    <article class="cm cm-1 rise" style="--d:60ms"><span class="cm-n">02</span><h3>Aryeh</h3><ul><li>Manufacturing</li><li>Co-design</li><li>Technical lead</li></ul></article>
-    <article class="cm cm-2 rise" style="--d:120ms"><span class="cm-n">03</span><h3>Rehnuma</h3><ul><li>Design engineer</li><li>Co-manufacturing</li></ul></article>
-    <article class="cm cm-3 rise" style="--d:180ms"><span class="cm-n">04</span><h3>Vivaan</h3><ul><li>Aerodynamics</li><li>Non-technical lead</li><li>Resources</li></ul></article>
-    <article class="cm cm-0 rise" style="--d:240ms"><span class="cm-n">05</span><h3>Aarna</h3><ul><li>Project manager</li><li>Graphic design</li><li>Portfolio head</li></ul></article>
-    <article class="cm cm-1 rise" style="--d:300ms"><span class="cm-n">06</span><h3>Rudrav</h3><ul><li>Team member</li></ul></article>
+  <div class="roster">
+    <article class="mem rise" style="--d:0ms"><div class="mem-i">01</div><div class="mem-n">Aariv</div><div class="mem-r">Marketing Manager · Sponsorship Manager · Digital Presence Lead</div></article>
+    <article class="mem rise" style="--d:60ms"><div class="mem-i">02</div><div class="mem-n">Aryeh</div><div class="mem-r">Manufacturing Engineer · Co-Design Engineer · Technical Lead</div></article>
+    <article class="mem rise" style="--d:120ms"><div class="mem-i">03</div><div class="mem-n">Rehnuma</div><div class="mem-r">Design Engineer · Co-Manufacturing Engineer</div></article>
+    <article class="mem rise" style="--d:180ms"><div class="mem-i">04</div><div class="mem-n">Vivaan</div><div class="mem-r">Aerodynamics Specialist · Non-Technical Lead · Resource Manager</div></article>
+    <article class="mem rise" style="--d:240ms"><div class="mem-i">05</div><div class="mem-n">Aarna</div><div class="mem-r">Project Manager · Graphic Designer · Portfolio Head</div></article>
+    <article class="mem rise" style="--d:300ms"><div class="mem-i">06</div><div class="mem-n">Rudrav</div><div class="mem-r">Team member</div></article>
   </div>
 
   <aside class="advisor rise" style="--d:120ms">
