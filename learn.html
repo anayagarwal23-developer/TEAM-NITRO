@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://teamnitro.org/learn">
 <meta property="og:image" content="https://teamnitro.org/og-image.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://teamnitro.org/learn">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -224,8 +225,8 @@ main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 canvas{display:block;width:100%;height:auto;margin-top:16px;border-radius:12px;background:rgb(0 0 0 / .3)}
 .note{margin-top:14px;font-size:13px;color:var(--mut)}
 /* topics */
-.topics{display:grid;gap:16px}
-.topic{padding:30px;border:1px solid var(--line-olo);border-radius:20px;background:var(--card);scroll-margin-top:100px}
+.topics{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.topic{min-width:0;padding:30px;border:1px solid var(--line-olo);border-radius:20px;background:var(--card);scroll-margin-top:100px}
 .topic header{position:static;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .topic .code{font-family:var(--fm);font-size:11px;letter-spacing:.18em;color:var(--olo)}
 .topic .tag{font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
@@ -234,6 +235,7 @@ canvas{display:block;width:100%;height:auto;margin-top:16px;border-radius:12px;b
 .topic ul{padding-left:20px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
 @media(max-width:800px){.cols{grid-template-columns:1fr}}
+@media(max-width:480px){.topic{padding:22px 18px}}
 .box{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgb(0 0 0 / .25)}
 .box h4{margin:0 0 8px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);font-weight:400}
 .eq{display:block;margin:10px 0;padding:10px 14px;border-left:2px solid var(--olo);border-radius:8px;background:rgb(0 255 204 / .06);font-family:var(--fm);font-size:15px;color:var(--ink);overflow-x:auto}
@@ -261,7 +263,8 @@ details p{margin:10px 0 0}
     <nav aria-label="Main navigation">
       <a class="hide-sm" href="#bench">Race bench</a>
       <a class="hide-xs" href="#topics">Topics</a>
-      <a class="home" href="/catalyst">← Catalyst</a>
+      <a class="hide-xs" href="/catalyst">Catalyst</a>
+      <a class="home" href="/">teamnitro.org ↗</a>
     </nav>
   </div>
 </header>
@@ -412,7 +415,7 @@ details p{margin:10px 0 0}
     <p class="rules">These are learning numbers and simplified models. Always check your own event’s current rules for cartridge, mass, dimensions and safety, and test changes with repeated runs.</p>
   </section>
 </main>
-<footer><span><b>N!TRO</b>Catalyst · Learn</span><a href="/catalyst">← Back to Catalyst</a></footer>
+<footer><span><b>N!TRO</b>Catalyst · Learn</span><span class="ft-links"><a href="/catalyst">Catalyst</a> · <a href="/">teamnitro.org</a></span></footer>
 <script>
 /* race bench: a simple 1D model of a STEM Racing run, written for this page */
 (function(){
