@@ -30,7 +30,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font-family:var(--fd);line-height:1.55;-webkit-font-smoothing:antialiased;
+body{margin:0;overflow-x:clip;color:var(--ink);font-family:var(--fd);line-height:1.55;-webkit-font-smoothing:antialiased;
   background:radial-gradient(60rem 40rem at 8% -6%, rgb(34 52 116 / .5), transparent 70%),
              radial-gradient(52rem 40rem at 96% 30%, rgb(0 255 204 / .06), transparent 70%),#000}
 a{color:inherit;text-decoration:none}
@@ -186,6 +186,73 @@ footer.sf{padding-inline:0}
 }
 @keyframes decal{50%{opacity:.75}}
 @media(prefers-reduced-motion:reduce){.hc-decal{animation:none}}
+
+/* sticky glass header, same feel as Catalyst and Learn */
+header.top{position:sticky;top:0;z-index:10;padding-block:12px;background:rgb(0 0 0 / .72);
+  box-shadow:0 0 0 100vmax rgb(0 0 0 / .72),0 1px 0 100vmax rgb(0 255 204 / .14);clip-path:inset(0 -100vmax -1px);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+html{scroll-padding-top:96px}
+/* where we finished in the field */
+.rank{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;margin-top:18px}
+.rank i{height:18px;border-radius:2px;background:rgb(255 255 225 / .1)}
+.rank i.ahead{background:rgb(255 255 225 / .32)}
+.rank i.us{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+/* hero car on smaller screens too, under the buttons */
+@media(max-width:1099px){
+  .hero-car{display:block;max-width:520px;margin:40px 0 0}
+  .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
+  .hc-ground{stroke:rgb(255 255 225 / .2);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
+  .hc-line path{fill:none;stroke:var(--olo);stroke-width:2.4;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgb(0 255 204 / .5))}
+  .hc-decal rect{fill:var(--pink)}
+  .hc-decal text{font-family:var(--fm);font-size:17px;letter-spacing:.18em;fill:#fff;font-weight:700}
+  .hc-decal{animation:decal 3s ease-in-out infinite}
+  .hero-car figcaption{margin-top:10px;font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .hero{display:flex;flex-direction:column}
+  .hero-car{order:9}
+}
+/* hero: a soft glow behind the headline */
+.hero::before{content:"";position:absolute;z-index:-1;left:-10%;top:10%;width:70%;height:70%;background:radial-gradient(closest-side,rgb(0 255 204 / .1),transparent);pointer-events:none}
+/* how partnering works */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:how}
+.how-s{position:relative;padding:clamp(24px,2.6vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--glass);overflow:hidden;transition:border-color .35s,transform .45s var(--ease)}
+.how-s:hover{border-color:rgb(0 255 204 / .5);transform:translateY(-4px)}
+.how-s em{position:absolute;right:20px;top:14px;font-style:normal;font-size:64px;font-weight:900;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:1px rgb(0 255 204 / .3)}
+.how-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid rgb(0 255 204 / .35);background:rgb(0 255 204 / .06)}
+.how-ic svg{width:22px;height:22px;fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.how-s b{display:block;margin-top:36px;font-size:clamp(22px,2vw,28px);font-weight:900;letter-spacing:-.035em}
+.how-s p{margin-top:10px;font-size:15.5px;color:var(--mut)}
+.how-s:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;display:none}
+@media(max-width:860px){.how{grid-template-columns:1fr}}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* big shared footer (matches the home page) */
+footer.sf{display:block!important;max-width:none!important;margin:clamp(40px,6vw,80px) calc(50% - 50vw) 0!important;padding:clamp(56px,8vw,96px) var(--gut) 0!important;overflow:hidden;
+  border-top:1px solid rgb(255 255 225 / .1);background:radial-gradient(50rem 26rem at 50% 115%,rgb(34 52 116 / .55),transparent 70%);
+  font-family:var(--fd)!important;letter-spacing:0!important;text-transform:none!important;font-size:16px!important}
+footer.sf .sf-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:48px;max-width:1320px;margin-inline:auto}
+footer.sf .sf-brand img{height:44px}
+footer.sf .sf-say{max-width:24em;margin:22px 0 26px;font-size:16px;line-height:1.55;color:rgb(255 255 225 / .62)}
+footer.sf .sf-cta{display:inline-flex;padding:15px 26px;border-radius:999px;background:var(--olo);color:#000;text-decoration:none;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .3s}
+footer.sf .sf-cta:hover{box-shadow:0 0 40px rgb(0 255 204 / .5)}
+footer.sf .sf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+footer.sf .sf-cols > div{display:flex;flex-direction:column;align-items:flex-start}
+footer.sf .sf-h{margin:0 0 10px;font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--olo)}
+footer.sf .sf-cols a{font-family:var(--fd);letter-spacing:0;text-transform:none;white-space:normal;padding:7px 0;font-size:16px;color:var(--vanilla);opacity:.78;text-decoration:none;transition:opacity .25s,color .25s,transform .35s}
+footer.sf .sf-cols a:hover{opacity:1;color:var(--olo);transform:translateX(4px)}
+footer.sf .sf-word{margin:clamp(40px,6vw,80px) 0 0;text-align:center;font-size:clamp(90px,24vw,360px);font-weight:900;line-height:.74;letter-spacing:-.06em;
+  font-variation-settings:"wdth" 112;color:transparent;-webkit-text-stroke:1.5px rgb(0 255 204 / .35);
+  background:linear-gradient(180deg,rgb(0 255 204 / .14),transparent 85%);-webkit-background-clip:text;background-clip:text;user-select:none}
+footer.sf .sf-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;max-width:1320px;margin:0 auto;padding:22px 0 30px;border-top:1px solid rgb(255 255 225 / .1);
+  font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgb(255 255 225 / .62)}
+footer.sf .sf-bot a{padding-block:10px;color:var(--olo);text-decoration:none}
+@media(max-width:900px){footer.sf .sf-top{grid-template-columns:1fr}}
+@media(max-width:520px){footer.sf .sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;
+  background:#05070f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300ffcc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center}
+input:hover,select:hover,textarea:hover{border-color:rgb(255 255 225 / .34)}
 </style>
 </head>
 <body>
@@ -221,7 +288,7 @@ footer.sf{padding-inline:0}
       <h1>Back the<br><span>next car.</span></h1>
       <p class="lede">
         First season: <b>top ten in the country</b> and the <b>Team Identity Award</b>.
-        Now we're building <b>G-ORB!T</b>, and looking for partners.
+        Now we’re building <b>G-ORB!T</b>, and looking for partners.
       </p>
       <div class="actions">
         <a class="btn" href="#contact">Get in touch ↓</a>
@@ -233,8 +300,8 @@ footer.sf{padding-inline:0}
       <div class="eyebrow">Achievements</div>
       <h2>First season.<br><span>On the podium.</span></h2>
       <div class="stats">
-        <div class="stat"><b>3<small>rd</small></b><span>Regional Finals</span><em>Out of 57 teams · 2026</em></div>
-        <div class="stat"><b>10<small>th</small></b><span>National Finals</span><em>Out of 93 teams · 2026</em></div>
+        <div class="stat"><b>3<small>rd</small></b><div class="rank" data-n="57" data-r="3" aria-hidden="true"></div><span>Regional Finals</span><em>Out of 57 teams · 2026</em></div>
+        <div class="stat"><b>10<small>th</small></b><div class="rank" data-n="93" data-r="10" aria-hidden="true"></div><span>National Finals</span><em>Out of 93 teams · 2026</em></div>
         <div class="stat win"><b>01</b><span>Team Identity Award</span><em>Winner · National Finals 2026</em></div>
         <div class="stat nom"><b>NOM</b><span>Best Pit Display</span><em>Nominee · National Finals 2026</em></div>
       </div>
@@ -258,12 +325,22 @@ footer.sf{padding-inline:0}
   </div>
     </section>
 
+    <section id="how">
+      <div class="eyebrow">How partnering works</div>
+      <h2>Three steps<br><span>to the grid.</span></h2>
+      <div class="how">
+        <article class="how-s"><span class="how-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg></span><em>01</em><b>Say hello</b><p>Send a message or an email. Tell us a little about you and what you’d like from the partnership.</p></article>
+        <article class="how-s"><span class="how-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><em>02</em><b>Shape it together</b><p>We talk through what fits: funding, materials, machine time or expertise, and how your brand is shown.</p></article>
+        <article class="how-s"><span class="how-ic"><svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M5 17l2-5h9l3 5"/><circle cx="8" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><em>03</em><b>Race with us</b><p>Follow G-ORB!T from design to race day, with updates from the team along the way.</p></article>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="contact">
         <div>
           <div class="eyebrow">Your next step starts here</div>
-          <h2>Let's get<br><span>something moving.</span></h2>
-          <p>Sponsoring, helping in kind, or just curious? Send a message and we'll reply.</p>
+          <h2>Let’s get<br><span>something moving.</span></h2>
+          <p>Sponsoring, helping in kind, or just curious? Send a message and we’ll reply.</p>
           <a class="email" href="mailto:aryeh.vij@icloud.com?subject=Sponsoring%20Team%20N!TRO"><small>Email Team N!TRO</small>aryeh.vij@icloud.com ↗</a>
           <a class="email" href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener"><small>Follow the build</small>@teamnitro_tbs ↗</a>
           <p class="mono" style="color:var(--mut);margin-top:30px">Your support goes into</p>
@@ -275,12 +352,12 @@ footer.sf{padding-inline:0}
           <h3>A little introduction goes a long way.</h3>
           <p class="micro" data-direct>Tell us who you are and what you have in mind — your message comes straight to the team.</p>
           <div class="row">
-            <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="How should we address you?" required></div>
+            <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your full name" required></div>
             <div><label for="org">Organisation <small>(optional)</small></label><input id="org" name="organisation" autocomplete="organization" maxlength="120" placeholder="Company or school"></div>
           </div>
           <label for="email">Your email</label>
           <input id="email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="So we can reply" required>
-          <label for="interest">I'm interested in…</label>
+          <label for="interest">I’m interested in…</label>
           <select id="interest" name="interest">
             <option>Sponsoring the team</option>
             <option>Supporting in kind (materials, machine time)</option>
@@ -298,9 +375,20 @@ footer.sf{padding-inline:0}
   </main>
 
 <footer class="sf">
-  <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
-  <nav class="sf-links" aria-label="Footer"><a href="/">Home</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a><a href="/sponsor">Sponsor</a><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a></nav>
-  <p>© 2026 Team N!TRO · Together we are N!TRO</p>
+  <div class="sf-top">
+    <div class="sf-lead">
+      <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
+      <p class="sf-say">STEM Racing from The British School, New Delhi. Building G-ORB!T for 2026–27.</p>
+      <a class="sf-cta" href="/sponsor#contact">Sponsor the next car →</a>
+    </div>
+    <nav class="sf-cols" aria-label="Footer">
+      <div><p class="sf-h">The team</p><a href="/#about">About</a><a href="/#engineering">The car</a><a href="/#team">Team</a><a href="/#results">Results</a><a href="/#timeline">Timeline</a></div>
+      <div><p class="sf-h">Get involved</p><a href="/sponsor">Sponsor us</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a></div>
+      <div><p class="sf-h">Follow</p><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:aryeh.vij@icloud.com">Email us</a></div>
+    </nav>
+  </div>
+  <p class="sf-word" aria-hidden="true">N!TRO</p>
+  <div class="sf-bot"><p>© 2026 Team N!TRO · Together we are N!TRO</p><a href="#main">Back to top ↑</a></div>
 </footer>
 </div>
 
@@ -347,6 +435,23 @@ footer.sf{padding-inline:0}
       say("We couldn't send that directly, so we've opened an email draft with your message. If nothing happened, email " + to + ".", true);
     });
   });
+})();
+</script>
+<script>
+/* field bars, plus a gentle reveal that never leaves anything hidden */
+document.querySelectorAll(".rank[data-n]").forEach(function(f){
+  var n=+f.dataset.n, r=+f.dataset.r, h="";
+  for(var k=1;k<=n;k++) h+='<i class="'+(k<r?"ahead":k===r?"us":"")+'"></i>';
+  f.innerHTML=h; if(n>60) f.style.gap="1px";
+});
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var els=[].slice.call(document.querySelectorAll(".stat,.hl,.board,.how-s,.contact > div,#sponsorForm"));
+  els.forEach(function(e,i){ if(e.getBoundingClientRect().top > innerHeight){ e.classList.add("rv"); e.style.transitionDelay=(i%4)*70+"ms"; } });
+  var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }); },{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(function(e){ if(e.classList.contains("rv")) io.observe(e); });
+  function sweep(){ els.forEach(function(e){ if(e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); }); }
+  addEventListener("scroll", function(){ requestAnimationFrame(sweep); }, {passive:true}); addEventListener("hashchange", sweep);
 })();
 </script>
 <script>window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };</script>
