@@ -48,6 +48,8 @@ button,input,select,textarea{font:inherit}
 .top nav{display:flex;align-items:center;gap:22px}
 .top nav a{padding-block:10px;white-space:nowrap}
 .top nav a.dim{color:var(--mut)}
+@media(max-width:480px){.top nav a.hide-xs{display:none}}
+.top nav a{color:var(--mut)}
 .top nav a:hover{color:var(--olo)}
 .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--fm);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--olo)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
@@ -150,6 +152,40 @@ form .btn{width:100%;margin-top:22px}
 html{-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.96);transition-duration:.1s}
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgb(0 255 204 / .12)}
+
+/* shared site header links and footer (same on every page) */
+nav a.is-here{color:var(--olo)}
+nav a.nav-learn{padding:10px 16px;border-radius:999px;background:var(--olo);color:#000;font-weight:700;box-shadow:0 0 22px rgb(0 255 204 / .45)}
+nav a.nav-learn:hover{color:#000;background:var(--vanilla)}
+nav a.nav-learn.is-here{color:#000}
+footer.sf{max-width:var(--maxw,1180px);margin:clamp(40px,6vw,80px) auto 0;padding:34px var(--gut) 44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;
+  border-top:1px solid rgb(255 255 225 / .1);font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+footer.sf .sf-brand img{display:block;height:30px;width:auto}
+footer.sf .sf-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer.sf .sf-links a{padding-block:10px;color:var(--olo);text-decoration:none;font-size:inherit;letter-spacing:inherit}
+footer.sf .sf-links a:hover{color:var(--vanilla)}
+footer.sf p{margin:0}
+@media(max-width:640px){footer.sf{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){header .brand small{display:none}}
+@media(max-width:430px){nav a.hide-xxs{display:none}}
+footer.sf{padding-inline:0}
+@media(max-width:480px){.top nav a.hide-xs{display:none}}
+
+.hero{position:relative}
+.hero-car{display:none}
+@media(min-width:1100px){
+  .hero-car{position:absolute;right:0;top:clamp(90px,14vh,150px);display:block;width:min(430px,32vw);margin:0}
+  .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
+  .hc-ground{stroke:rgb(255 255 225 / .2);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
+  .hc-line path{fill:none;stroke:var(--olo);stroke-width:2.4;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgb(0 255 204 / .5))}
+  .hc-decal rect{fill:var(--pink);filter:drop-shadow(0 0 18px rgb(240 79 106 / .55))}
+  .hc-decal text{font-family:var(--fm);font-size:17px;letter-spacing:.18em;fill:#fff;font-weight:700}
+  .hc-decal{animation:decal 3s ease-in-out infinite}
+  .hero-car figcaption{margin-top:10px;text-align:right;font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .hero .lede{max-width:30em}
+}
+@keyframes decal{50%{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.hc-decal{animation:none}}
 </style>
 </head>
 <body>
@@ -157,20 +193,35 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgb(0 255 204 / .12
 <div class="wrap">
   <header class="top">
     <a class="brand" href="/"><img src="/logo-team-nitro.webp" srcset="/logo-team-nitro-sm.webp 240w, /logo-team-nitro.webp 480w" sizes="103px" alt="Team N!TRO" width="480" height="159" decoding="async"></a>
-    <nav class="mono" aria-label="Sponsor page">
-      <a href="#contact">Get in touch</a>
-      <a class="dim" href="/">← Main site</a>
+    <nav class="mono" aria-label="Main navigation">
+      <a class="hide-xxs" href="/">Home</a>
+      <a href="/catalyst">Catalyst</a>
+      <a class="hide-xs is-here" href="/sponsor" aria-current="page">Sponsor</a>
+      <a class="nav-learn" href="/learn">Learn <span aria-hidden="true">→</span></a>
     </nav>
   </header>
 
   <main id="main">
     <div class="hero">
+      <figure class="hero-car" aria-hidden="true">
+        <svg viewBox="0 0 1000 320">
+          <path class="hc-ground" d="M0 282H1000"/>
+          <g class="hc-line">
+            <path d="M60 238Q64 214 140 206L520 184Q700 166 850 140L930 134Q948 134 948 152L948 226Q948 238 934 238Z"/>
+            <path d="M30 250L190 244L192 254L30 260Z"/>
+            <path d="M850 96L975 86L975 100L850 108ZM890 106L895 138M940 100L940 134"/>
+            <path d="M936 186a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
+            <path d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0"/>
+          </g>
+          <g class="hc-decal" transform="rotate(-4 560 205)"><rect x="440" y="186" width="240" height="40" rx="10"/><text x="560" y="213" text-anchor="middle">YOUR LOGO HERE</text></g>
+        </svg>
+        <figcaption>G-ORB!T · 2026–27</figcaption>
+      </figure>
       <div class="eyebrow">Partner with Team N!TRO · 2026–27 season</div>
       <h1>Back the<br><span>next car.</span></h1>
       <p class="lede">
-        <b>Team N!TRO</b> represents The British School, New Delhi in STEM Racing (formerly F1 in Schools).
-        In our <b>first season</b> we reached the National Finals, finished in the top ten in the country and won the
-        <b>Team Identity Award</b>. We're now looking for partners to help build our next car, <b>G-ORB!T</b>.
+        First season: <b>top ten in the country</b> and the <b>Team Identity Award</b>.
+        Now we're building <b>G-ORB!T</b>, and looking for partners.
       </p>
       <div class="actions">
         <a class="btn" href="#contact">Get in touch ↓</a>
@@ -188,10 +239,10 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgb(0 255 204 / .12
         <div class="stat nom"><b>NOM</b><span>Best Pit Display</span><em>Nominee · National Finals 2026</em></div>
       </div>
       <div class="highlights">
-        <div class="hl"><i></i><div><b>Results in our very first season</b><p>Every result above came in our first year of competing, against teams with far more experience.</p></div></div>
-        <div class="hl"><i></i><div><b>Three teams, one standard</b><p>In August 2026, N!TRO, Energise and Radeon merged — three teams' worth of engineering behind one car.</p></div></div>
-        <div class="hl"><i></i><div><b>N!TRO Catalyst</b><p>We started a mentorship community connecting STEM Racing students and mentors. <a class="mono" href="/catalyst">Learn more →</a></p></div></div>
-        <div class="hl"><i></i><div><b>An award-winning identity</b><p>Our team identity won the Team Identity Award at Nationals — see it in action on Instagram <a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">@teamnitro_tbs</a>.</p></div></div>
+        <div class="hl"><i></i><div><b>Results in our very first season</b><p>All in our first year, against far more experienced teams.</p></div></div>
+        <div class="hl"><i></i><div><b>Three teams, one standard</b><p>N!TRO, Energise and Radeon merged in August 2026.</p></div></div>
+        <div class="hl"><i></i><div><b>N!TRO Catalyst</b><p>Our mentorship community and free lessons. <a class="mono" href="/catalyst">See it →</a></p></div></div>
+        <div class="hl"><i></i><div><b>An award-winning identity</b><p>Team Identity Award winners. See it on Instagram <a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">@teamnitro_tbs</a>.</p></div></div>
       </div>
       <p class="mono" style="color:var(--mut);margin-top:40px">Backed by</p>
       <div class="board">
@@ -212,8 +263,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgb(0 255 204 / .12
         <div>
           <div class="eyebrow">Your next step starts here</div>
           <h2>Let's get<br><span>something moving.</span></h2>
-          <p>Interested in sponsoring Team N!TRO, supporting us in kind, or just want to know more?
-            Send us a message and the team will get back to you.</p>
+          <p>Sponsoring, helping in kind, or just curious? Send a message and we'll reply.</p>
           <a class="email" href="mailto:aryeh.vij@icloud.com?subject=Sponsoring%20Team%20N!TRO"><small>Email Team N!TRO</small>aryeh.vij@icloud.com ↗</a>
           <a class="email" href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener"><small>Follow the build</small>@teamnitro_tbs ↗</a>
           <p class="mono" style="color:var(--mut);margin-top:30px">Your support goes into</p>
@@ -247,10 +297,11 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgb(0 255 204 / .12
     </section>
   </main>
 
-  <footer class="foot mono" style="color:var(--mut)">
-    <span>© 2026 Team N!TRO · Together we are N!TRO</span>
-    <a href="/">teamnitro.org</a>
-  </footer>
+<footer class="sf">
+  <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
+  <nav class="sf-links" aria-label="Footer"><a href="/">Home</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a><a href="/sponsor">Sponsor</a><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+  <p>© 2026 Team N!TRO · Together we are N!TRO</p>
+</footer>
 </div>
 
 <script>
