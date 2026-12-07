@@ -789,6 +789,98 @@ html{-webkit-tap-highlight-color:transparent}
 .bp-notes p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mut)}
 @media(max-width:1000px){.bp-notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bp-notes{grid-template-columns:1fr}}
+
+/* ===== results: where we finished in the field ===== */
+.rank{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;max-width:100%;margin-bottom:18px}
+.rank i{height:22px;border-radius:2px;background:rgb(255 255 225 / .1);transform:scaleY(.3);transform-origin:bottom;
+  transition:transform .5s var(--ease) calc(var(--k,0) * 9ms),background .5s}
+.rank i.ahead{background:rgb(255 255 225 / .32)}
+.rank i.us{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.in .rank i{transform:none}
+.rank-nom{display:flex;gap:4px}.rank-nom i{width:26px;border:1px dashed rgb(240 79 106 / .6);background:none}
+.rank-nom i:first-child{background:rgb(240 79 106 / .35);border-style:solid}
+/* ===== award medal ===== */
+.award{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.award .mono{grid-column:1 / 3}
+.medal{grid-column:3;grid-row:1 / span 2;align-self:center;position:relative;width:clamp(170px,17vw,230px);aspect-ratio:1}
+.medal-ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite;overflow:visible}
+.medal-ring text{font-family:var(--fm);font-size:11.5px;letter-spacing:.2em;fill:var(--olo)}
+.medal-core{position:absolute;inset:22%;display:grid;place-content:center;text-align:center;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgb(0 255 204 / .28),rgb(0 255 204 / .06) 60%,transparent 72%);
+  border:1px solid rgb(0 255 204 / .55);box-shadow:0 0 60px rgb(0 255 204 / .25),inset 0 0 30px rgb(0 255 204 / .15)}
+.medal-core b{font-size:clamp(44px,4.6vw,64px);font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--olo);text-shadow:0 0 30px rgb(0 255 204 / .6)}
+.medal-core span{margin-top:6px;font-family:var(--fm);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.award{grid-template-columns:1fr}.award .mono{grid-column:auto}
+  .medal{grid-column:auto;grid-row:auto;justify-self:start;width:170px;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.medal-ring{animation:none}}
+/* ===== catalyst cards as links ===== */
+.nx-link{position:relative;min-height:260px;overflow:hidden}
+.nx-link::before{content:"";position:absolute;inset:0;background:radial-gradient(24rem 14rem at 0% 0%,rgb(0 255 204 / .12),transparent 70%);opacity:0;transition:opacity .45s}
+.nx-link:hover::before{opacity:1}
+.nx-link > *{position:relative}
+.nx-top{display:flex;align-items:center;justify-content:space-between}
+.nx-top .mono{color:var(--mut)}
+.nx-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid rgb(0 255 204 / .35);background:rgb(0 255 204 / .06)}
+.nx-ic svg{width:22px;height:22px;fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nx-go{margin-top:22px;font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);
+  opacity:.65;transition:opacity .3s,transform .4s var(--ease)}
+.nx-link:hover .nx-go{opacity:1;transform:translateX(6px)}
+/* ===== footer ===== */
+.ftr{display:block;overflow:hidden;padding:clamp(56px,8vw,96px) var(--gut) 0;max-width:none;
+  background:radial-gradient(50rem 26rem at 50% 115%,rgb(34 52 116 / .55),transparent 70%)}
+.ftr-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:48px;max-width:var(--maxw,1320px);margin-inline:auto}
+.ftr-lead .brand img{height:44px}
+.ftr .ftr-say{font-family:var(--fd);text-transform:none;letter-spacing:0;max-width:24em;margin:22px 0 26px;font-size:16px;line-height:1.55;color:var(--mut)}
+.ftr-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ftr-cols > div{display:flex;flex-direction:column;align-items:flex-start}
+.ftr .ftr-h{margin:0 0 10px;font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--olo)}
+.ftr-cols a,.ftr-cols .ftr-btn{padding:7px 0;font-size:16px;color:var(--ink);opacity:.78;transition:opacity .25s,color .25s,transform .35s var(--ease);
+  font-family:inherit;text-align:left}
+.ftr-cols a:hover,.ftr-cols .ftr-btn:hover{opacity:1;color:var(--olo);transform:translateX(4px)}
+.ftr .ftr-word{font-family:var(--fd);text-transform:none;margin:clamp(40px,6vw,80px) 0 0;text-align:center;font-size:clamp(90px,24vw,360px);font-weight:900;line-height:.74;letter-spacing:-.06em;
+  font-variation-settings:"wdth" 112;color:transparent;-webkit-text-stroke:1.5px rgb(0 255 204 / .35);
+  background:linear-gradient(180deg,rgb(0 255 204 / .14),transparent 85%);-webkit-background-clip:text;background-clip:text;user-select:none}
+.ftr-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;max-width:var(--maxw,1320px);margin:0 auto;
+  padding:22px 0 30px;border-top:1px solid var(--line-2)}
+.ftr-bot a{padding-block:10px}
+@media(min-width:1101px){.ftr{padding-bottom:0}.ftr-bot{padding-bottom:84px}}
+@media(max-width:900px){.ftr-top{grid-template-columns:1fr}}
+@media(max-width:520px){.ftr-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== timeline: key moments and what's next ===== */
+.lap-b{display:inline-block;margin:0 6px 10px 0;padding:4px 10px;border-radius:999px;border:1px solid rgb(240 79 106 / .55);
+  background:rgb(240 79 106 / .1);font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.lap-b-olo{border-color:rgb(0 255 204 / .5);background:rgb(0 255 204 / .08);color:var(--olo)}
+.lap.key h3{font-size:clamp(24px,2.9vw,34px)}
+.lap.key.lit::before{background:var(--pink);border-color:var(--pink);box-shadow:0 0 0 5px rgb(240 79 106 / .18),0 0 22px var(--pink);width:13px;height:13px}
+body:not(.tl-h) .lap.key.lit::before{right:-7px;top:31px}
+body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
+@media(max-width:700px){.lap.key.lit::before{margin:-2px 0 0 -2px}}
+.lap-next::before{border-style:dashed!important;background:#000!important;box-shadow:none!important;border-color:var(--olo)!important}
+.lap-next h3{color:var(--olo)}
+.lap{transition:opacity .6s}
+.js-tl .lap:not(.lit){opacity:.42}
+/* ===== G-ORB!T concept drawing ===== */
+.next-head .line > span{white-space:nowrap}
+.next-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.concept{margin:0;position:relative}
+.concept svg{display:block;width:100%;height:auto;overflow:visible}
+.cc-grid path{stroke:rgb(0 255 204 / .07);stroke-width:1;fill:none}
+.cc-ground{stroke:rgb(255 255 225 / .2);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
+.cc-line path{fill:none;stroke:var(--olo);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:9 7;filter:drop-shadow(0 0 8px rgb(0 255 204 / .45));
+  animation:ccdash 18s linear infinite}
+.cc-decal rect{fill:var(--pink);filter:drop-shadow(0 0 18px rgb(240 79 106 / .55))}
+.cc-decal text{font-family:var(--fm);font-size:17px;letter-spacing:.18em;fill:#fff;font-weight:700}
+.cc-decal{animation:ccpulse 3s ease-in-out infinite}
+.concept figcaption{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:14px;font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.cc-dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:ccpulse 1.6s ease-in-out infinite}
+@keyframes ccdash{to{stroke-dashoffset:-320}}
+@keyframes ccpulse{50%{opacity:.55}}
+@media(max-width:1180px){.next-head{grid-template-columns:1fr}.concept{max-width:620px}}
+@media(prefers-reduced-motion:reduce){.cc-line path,.cc-decal,.cc-dot{animation:none}}
+.nx-plain{min-height:240px}
+.nx-plain .nx-top{margin-bottom:auto;padding-bottom:28px}
 </style>
 <noscript><style>
   .pre,.cur,.cur-r,.rail,.tele,#reaction{display:none}
@@ -1052,14 +1144,19 @@ html{-webkit-tap-highlight-color:transparent}
     </p>
   </div>
   <div class="results">
-    <article class="res rise" style="--d:0ms"><div class="res-n">3<span style="font-size:.45em">rd</span></div><div><div class="res-t">Regional Finals</div><div class="res-s">Out of 57 teams</div></div></article>
-    <article class="res rise" style="--d:80ms"><div class="res-n">10<span style="font-size:.45em">th</span></div><div><div class="res-t">National Finals</div><div class="res-s">Out of 93 teams</div></div></article>
-    <article class="res res-nom rise" style="--d:160ms"><div class="res-n">NOM</div><div><div class="res-t">Best Pit Display</div><div class="res-s">Nominated · National Finals 2026</div></div></article>
+    <article class="res rise" style="--d:0ms"><div class="res-n">3<span style="font-size:.45em">rd</span></div><div><div class="rank" data-n="57" data-r="3" aria-hidden="true"></div><div class="res-t">Regional Finals</div><div class="res-s">Out of 57 teams · top 6%</div></div></article>
+    <article class="res rise" style="--d:80ms"><div class="res-n">10<span style="font-size:.45em">th</span></div><div><div class="rank" data-n="93" data-r="10" aria-hidden="true"></div><div class="res-t">National Finals</div><div class="res-s">Out of 93 teams · top 11%</div></div></article>
+    <article class="res res-nom rise" style="--d:160ms"><div class="res-n">NOM</div><div><div class="rank rank-nom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="res-t">Best Pit Display</div><div class="res-s">Nominated · National Finals 2026</div></div></article>
   </div>
   <article class="award rise" style="--d:120ms">
     <p class="mono">Winner · National Finals 2026</p>
     <h3 class="award-t">Team Identity<br>Award.</h3>
     <p class="body">The palette, the mark and the voice you're reading now.</p>
+    <div class="medal" aria-hidden="true">
+      <svg class="medal-ring" viewBox="0 0 200 200"><defs><path id="mring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+        <text><textPath href="#mring" textLength="486">TEAM IDENTITY AWARD · NATIONAL FINALS 2026 · WINNER · </textPath></text></svg>
+      <div class="medal-core"><b>01</b><span>Winner</span></div>
+    </div>
   </article>
 </section>
 
@@ -1081,11 +1178,11 @@ html{-webkit-tap-highlight-color:transparent}
     <article class="lap"><time>SEP 2025</time><div><h3>Team N!TRO forms</h3><p>Five people, a rulebook and a deadline. Roles assigned in the first week.</p></div></article>
     <article class="lap"><time>OCT 2025</time><div><h3>Identity goes live</h3><p>Name, palette, logo and website — the identity that would later win an award at Nationals.</p></div></article>
     <article class="lap"><time>DEC 2025</time><div><h3>ORB!TUS begins</h3><p>Research closes and the first parametric model opens. The car stops being an idea.</p></div></article>
-    <article class="lap"><time>10 MAY 2026</time><div><h3>Regional Finals</h3><p>3rd of 57, first time out. Enough to reach the National Finals.</p></div></article>
+    <article class="lap key"><time>10 MAY 2026</time><div><span class="lap-b">P3 · of 57</span><h3>Regional Finals</h3><p>3rd of 57, first time out. Enough to reach the National Finals.</p></div></article>
     <article class="lap"><time>MAY–JUL 2026</time><div><h3>Nationals development</h3><p>Everything rebuilt for a bigger stage: car, portfolios, pit display, presentation.</p></div></article>
-    <article class="lap"><time>31 JUL–2 AUG 2026</time><div><h3>National Finals</h3><p>10th of 93. Team Identity Award won, nominated for Best Pit Display.</p></div></article>
+    <article class="lap key"><time>31 JUL–2 AUG 2026</time><div><span class="lap-b">P10 · of 93</span><span class="lap-b lap-b-olo">Award winner</span><h3>National Finals</h3><p>10th of 93. Team Identity Award won, nominated for Best Pit Display.</p></div></article>
     <article class="lap"><time>AUG 2026</time><div><h3>Three become one</h3><p>N!TRO, Energise and Radeon become one team.</p></div></article>
-    <article class="lap"><time>NEXT</time><div><h3>G-ORB!T</h3><p>A new car, a merged team, and a result of our own to beat.</p></div></article>
+    <article class="lap lap-next"><time>NEXT</time><div><span class="lap-b lap-b-olo">In design</span><h3>G-ORB!T</h3><p>A new car, a merged team, and a result of our own to beat.</p></div></article>
   </div>
   </div></div>
 </section>
@@ -1146,9 +1243,9 @@ html{-webkit-tap-highlight-color:transparent}
       <b style="color:var(--ink);font-weight:500">N!TRO Catalyst</b>: our mentorship community for STEM Racing teams, plus free lessons on the physics of the car.
   </p>
   <div class="next">
-    <article class="nx rise" style="--d:0ms"><p class="mono">01</p><b>Seek guidance</b><p>Bring one specific question.</p></article>
-    <article class="nx rise" style="--d:90ms"><p class="mono">02</p><b>Share experience</b><p>Mentors give feedback and a second pair of eyes.</p></article>
-    <article class="nx rise" style="--d:180ms"><p class="mono">03</p><b>Learn the physics</b><p>A race simulator and seven worked topics.</p></article>
+    <a class="nx nx-link rise" style="--d:0ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg></span><span class="mono">01</span></span><b>Seek guidance</b><p>Bring one specific question about your car, portfolio or team.</p><span class="nx-go">Join the community →</span></a>
+    <a class="nx nx-link rise" style="--d:90ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10.5 9.5l4 4M3 20c0-3 2-5 5-5"/></svg></span><span class="mono">02</span></span><b>Share experience</b><p>Mentors give feedback and a second pair of eyes.</p><span class="nx-go">Become a mentor →</span></a>
+    <a class="nx nx-link rise" style="--d:180ms" href="/learn" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18c2-8 5-12 7-12s5 4 7 12"/><circle cx="12" cy="6" r="1.5"/></svg></span><span class="mono">03</span></span><b>Learn the physics</b><p>A race simulator and seven worked topics, free for every team.</p><span class="nx-go">Open Learn →</span></a>
   </div>
   <div class="contact rise" style="--d:120ms">
     <a class="btn" href="/catalyst" data-cur>Explore Catalyst →</a>
@@ -1159,6 +1256,8 @@ html{-webkit-tap-highlight-color:transparent}
 <!-- ============ CLOSER ============ -->
 <section class="sec wrap closer" id="next">
   <p class="eyebrow rise">10 — What's next</p>
+  <div class="next-head">
+  <div>
   <h2 class="h-xl">
     <span class="line" style="--d:0ms"><span>G-ORB!T</span></span>
     <span class="line accent" style="--d:90ms"><span>is next.</span></span>
@@ -1166,6 +1265,23 @@ html{-webkit-tap-highlight-color:transparent}
   <p class="body rise" style="--d:200ms;max-width:56ch">
     ORB!TUS set the floor. G-ORB!T has to clear it.
   </p>
+  </div>
+  <figure class="concept rise" style="--d:160ms" aria-hidden="true">
+    <svg viewBox="0 0 1000 320">
+      <g class="cc-grid"><path d="M0 80H1000M0 160H1000M0 240H1000M200 0V320M400 0V320M600 0V320M800 0V320"/></g>
+      <path class="cc-ground" d="M20 282H980"/>
+      <g class="cc-line">
+        <path d="M60 238Q64 210 150 202L520 182Q700 162 850 136L930 130Q948 130 948 148L948 226Q948 238 934 238Z"/>
+        <path d="M30 250L190 244L192 254L30 260Z"/>
+        <path d="M850 92L975 82L975 96L850 104ZM890 102L895 134M940 96L940 130"/>
+        <path d="M936 184a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
+        <path d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0"/>
+      </g>
+      <g class="cc-decal" transform="rotate(-4 560 205)"><rect x="440" y="184" width="240" height="40" rx="10"/><text x="560" y="211" text-anchor="middle">YOUR LOGO HERE</text></g>
+    </svg>
+    <figcaption><span class="cc-dot"></span>Concept · in design</figcaption>
+  </figure>
+  </div>
   <!-- G-ORB!T progress: move data-now to the stage the car is in (1 Design, 2 Manufacture, 3 Testing, 4 Race) -->
   <div class="gtrack rise" style="--d:120ms" data-now="1" role="group" aria-label="G-ORB!T progress">
     <p class="mono gtrack-h">Where G-ORB!T is now</p>
@@ -1177,9 +1293,9 @@ html{-webkit-tap-highlight-color:transparent}
     </ol>
   </div>
   <div class="next">
-    <article class="nx rise" style="--d:0ms"><p class="mono">01</p><b>New aero language</b><p>Cleaner airflow between body and floor.</p></article>
-    <article class="nx rise" style="--d:90ms"><p class="mono">02</p><b>Smarter manufacture</b><p>Each feature made the way that holds it best.</p></article>
-    <article class="nx rise" style="--d:180ms"><p class="mono">03</p><b>One design loop</b><p>Three teams' methods, one loop.</p></article>
+    <article class="nx nx-plain rise" style="--d:0ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span><span class="mono">01</span></span><b>New aero language</b><p>Cleaner airflow between body and floor.</p></article>
+    <article class="nx nx-plain rise" style="--d:90ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg></span><span class="mono">02</span></span><b>Smarter manufacture</b><p>Each feature made the way that holds it best.</p></article>
+    <article class="nx nx-plain rise" style="--d:180ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span><span class="mono">03</span></span><b>One design loop</b><p>Three teams' methods, one loop.</p></article>
   </div>
   <aside class="sponsor-call rise" style="--d:120ms" aria-labelledby="sponsorCallTitle">
     <div>
@@ -1227,20 +1343,32 @@ html{-webkit-tap-highlight-color:transparent}
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
 <footer class="ftr">
-  <a class="brand" href="#top" data-cur><img src="/logo-team-nitro.webp" srcset="/logo-team-nitro-sm.webp 240w, /logo-team-nitro.webp 480w" sizes="103px" alt="Team N!TRO" width="480" height="159" decoding="async"></a>
-  <p>Together we are N!TRO</p>
-  <nav class="ftr-links" aria-label="Footer">
-    <a class="ftr-ig" href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener" data-cur>Instagram @teamnitro_tbs</a>
-    <a class="ftr-ig" href="/sponsor" data-cur>Sponsor us</a>
-    <a class="ftr-ig" href="/catalyst" data-cur>Catalyst</a>
-    <a class="ftr-ig" href="/learn" data-cur>Learn</a>
-    <button class="ftr-ig ftr-btn" type="button" id="shareBtn" data-cur>Share site</button>
-    <button class="ftr-ig ftr-btn" type="button" id="dlBtn" data-cur>Download app</button>
-    <a class="ftr-ig" href="#top" data-cur>Back to top ↑</a>
-  </nav>
-  <p>© 2026 Team N!TRO</p>
+  <div class="ftr-top">
+    <div class="ftr-lead">
+      <a class="brand" href="#top" data-cur><img src="/logo-team-nitro.webp" srcset="/logo-team-nitro-sm.webp 240w, /logo-team-nitro.webp 480w" sizes="103px" alt="Team N!TRO" width="480" height="159" decoding="async"></a>
+      <p class="ftr-say">STEM Racing from The British School, New Delhi. Building G-ORB!T for 2026–27.</p>
+      <a class="btn" href="/sponsor" data-cur>Sponsor the next car →</a>
+    </div>
+    <nav class="ftr-cols" aria-label="Footer">
+      <div><p class="ftr-h">This page</p><a href="#about" data-cur>About</a><a href="#engineering" data-cur>The car</a><a href="#team" data-cur>Team</a><a href="#results" data-cur>Results</a><a href="#timeline" data-cur>Timeline</a></div>
+      <div><p class="ftr-h">Get involved</p><a href="/sponsor" data-cur>Sponsor us</a><a href="/catalyst" data-cur>Catalyst</a><a href="/learn" data-cur>Learn</a><a href="#reaction" data-cur>Reaction game</a></div>
+      <div><p class="ftr-h">Follow</p><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener" data-cur>Instagram ↗</a><button class="ftr-btn" type="button" id="shareBtn" data-cur>Share site</button><button class="ftr-btn" type="button" id="dlBtn" data-cur>Download app</button></div>
+    </nav>
+  </div>
+  <p class="ftr-word" aria-hidden="true">N!TRO</p>
+  <div class="ftr-bot"><p>© 2026 Team N!TRO · Together we are N!TRO</p><a class="ftr-ig" href="#top" data-cur>Back to top ↑</a></div>
 </footer>
 
+
+<script>
+/* results: draw the field, one bar per team, ours in pink */
+document.body.classList.add("js-tl");
+document.querySelectorAll(".rank[data-n]").forEach(function(f){
+  var n=+f.dataset.n, r=+f.dataset.r, h="";
+  for(var k=1;k<=n;k++) h+='<i class="'+(k<r?"ahead":k===r?"us":"")+'" style="--k:'+k+'"></i>';
+  f.innerHTML=h;
+});
+</script>
 <script src="js/lenis-1.3.4.min.js"></script>
 <script>
 (function(){
