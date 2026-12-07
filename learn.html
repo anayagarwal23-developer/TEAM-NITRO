@@ -267,6 +267,56 @@ footer.sf p{margin:0}
 @media(max-width:640px){footer.sf{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){header .brand small{display:none}}
 @media(max-width:430px){nav a.hide-xxs{display:none}}
+
+/* sticky topic bar with the current topic lit */
+.tnav{position:sticky;top:var(--hdr,76px);z-index:5;margin:0 calc(-1 * var(--gut)) 22px;padding:10px var(--gut);
+  background:rgb(0 0 0 / .78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.tnav-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tnav-in::-webkit-scrollbar{display:none}
+.tnav a{font-family:var(--fd);letter-spacing:0;text-transform:none;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--mut);transition:color .25s,border-color .25s,background .25s}
+.tnav a em{font-style:normal;font-family:var(--fm);font-size:10.5px;color:var(--olo);opacity:.7}
+.tnav a:hover{color:var(--ink);border-color:rgb(0 255 204 / .5)}
+.tnav a.on{color:#000;background:var(--olo);border-color:var(--olo);font-weight:700}
+.tnav a.on em{color:#000;opacity:.6}
+.tnav-bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--olo),var(--pink));box-shadow:0 0 10px rgb(0 255 204 / .5)}
+.topic{scroll-margin-top:calc(var(--hdr,76px) + 80px)}
+/* topics: a glow on the one you're reading */
+.topic{transition:border-color .4s,box-shadow .4s}
+.topic.on{border-color:rgb(0 255 204 / .45);box-shadow:0 30px 80px -50px rgb(0 255 204 / .45)}
+.topic h3{font-size:clamp(26px,3vw,40px)}
+/* hero: bigger and with a glow */
+.hero-l{position:relative}
+.hero-l::before{content:"";position:absolute;z-index:-1;right:-6%;top:-10%;width:55%;height:120%;background:radial-gradient(closest-side,rgb(0 255 204 / .1),transparent);pointer-events:none}
+.facts span{background:rgb(0 255 204 / .05)}
+/* bench: a live readout feel */
+.out b{color:var(--olo);text-shadow:0 0 18px rgb(0 255 204 / .35)}
+#run{box-shadow:0 0 30px rgb(0 255 204 / .35)}
+
+/* big shared footer (matches the home page) */
+footer.sf{display:block!important;max-width:none!important;margin:clamp(40px,6vw,80px) calc(50% - 50vw) 0!important;padding:clamp(56px,8vw,96px) var(--gut) 0!important;overflow:hidden;
+  border-top:1px solid rgb(255 255 225 / .1);background:radial-gradient(50rem 26rem at 50% 115%,rgb(34 52 116 / .55),transparent 70%);
+  font-family:var(--fd)!important;letter-spacing:0!important;text-transform:none!important;font-size:16px!important}
+footer.sf .sf-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:48px;max-width:1320px;margin-inline:auto}
+footer.sf .sf-brand img{height:44px}
+footer.sf .sf-say{max-width:24em;margin:22px 0 26px;font-size:16px;line-height:1.55;color:rgb(255 255 225 / .62)}
+footer.sf .sf-cta{display:inline-flex;padding:15px 26px;border-radius:999px;background:var(--olo);color:#000;text-decoration:none;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .3s}
+footer.sf .sf-cta:hover{box-shadow:0 0 40px rgb(0 255 204 / .5)}
+footer.sf .sf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+footer.sf .sf-cols > div{display:flex;flex-direction:column;align-items:flex-start}
+footer.sf .sf-h{margin:0 0 10px;font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--olo)}
+footer.sf .sf-cols a{font-family:var(--fd);letter-spacing:0;text-transform:none;white-space:normal;padding:7px 0;font-size:16px;color:var(--vanilla);opacity:.78;text-decoration:none;transition:opacity .25s,color .25s,transform .35s}
+footer.sf .sf-cols a:hover{opacity:1;color:var(--olo);transform:translateX(4px)}
+footer.sf .sf-word{margin:clamp(40px,6vw,80px) 0 0;text-align:center;font-size:clamp(90px,24vw,360px);font-weight:900;line-height:.74;letter-spacing:-.06em;
+  font-variation-settings:"wdth" 112;color:transparent;-webkit-text-stroke:1.5px rgb(0 255 204 / .35);
+  background:linear-gradient(180deg,rgb(0 255 204 / .14),transparent 85%);-webkit-background-clip:text;background-clip:text;user-select:none}
+footer.sf .sf-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;max-width:1320px;margin:0 auto;padding:22px 0 30px;border-top:1px solid rgb(255 255 225 / .1);
+  font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgb(255 255 225 / .62)}
+footer.sf .sf-bot a{padding-block:10px;color:var(--olo);text-decoration:none}
+@media(max-width:900px){footer.sf .sf-top{grid-template-columns:1fr}}
+@media(max-width:520px){footer.sf .sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nowrap{white-space:nowrap}
+@media(max-width:520px){.hero-l h1{font-size:clamp(40px,11.5vw,56px)}.hero-l{padding-top:56px}}
+@media(max-width:420px){.seg button{font-size:13px;padding:0 8px}}
 </style>
 </head>
 <body>
@@ -288,7 +338,7 @@ footer.sf p{margin:0}
 <main id="main">
   <section class="hero-l">
     <div class="eyebrow">N!TRO Catalyst · Learn</div>
-    <h1>The physics of<br><em>twenty metres.</em></h1>
+    <h1>The physics <span class="nowrap">of</span><br><em>twenty metres.</em></h1>
     <p class="lead">What decides a STEM Racing run, with real numbers. Try the race bench, then the seven topics.</p>
     <div class="facts"><span>Free for any team</span><span>Race simulator</span><span>Worked examples</span><span>Real numbers</span></div>
     <div class="jump"><a href="#t1">Bearings &amp; friction</a><a href="#t2">Newton’s third law</a><a href="#t3">Drag maths</a><a href="#t4">Substitution</a><a href="#t5">Launch energy</a><a href="#t6">The CO₂ cartridge</a><a href="#t7">Race data</a></div>
@@ -341,6 +391,7 @@ footer.sf p{margin:0}
       </div>
       <p>Each topic explains one idea with real numbers, then shows it on our own car.</p>
     </div>
+    <nav class="tnav" id="tnav" aria-label="Topics"><div class="tnav-in"><a href="#t1"><em>01</em>Bearings &amp; friction</a><a href="#t2"><em>02</em>Newton’s third law</a><a href="#t3"><em>03</em>Drag maths</a><a href="#t4"><em>04</em>Substitution</a><a href="#t5"><em>05</em>Launch energy</a><a href="#t6"><em>06</em>The CO₂ cartridge</a><a href="#t7"><em>07</em>Race data</a></div><i class="tnav-bar" id="tnavBar"></i></nav>
     <div class="topics">
 
       <article class="topic" id="t1">
@@ -433,9 +484,20 @@ footer.sf p{margin:0}
   </section>
 </main>
 <footer class="sf">
-  <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
-  <nav class="sf-links" aria-label="Footer"><a href="/">Home</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a><a href="/sponsor">Sponsor</a><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a></nav>
-  <p>© 2026 Team N!TRO · Together we are N!TRO</p>
+  <div class="sf-top">
+    <div class="sf-lead">
+      <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
+      <p class="sf-say">STEM Racing from The British School, New Delhi. Building G-ORB!T for 2026–27.</p>
+      <a class="sf-cta" href="/sponsor#contact">Sponsor the next car →</a>
+    </div>
+    <nav class="sf-cols" aria-label="Footer">
+      <div><p class="sf-h">The team</p><a href="/#about">About</a><a href="/#engineering">The car</a><a href="/#team">Team</a><a href="/#results">Results</a><a href="/#timeline">Timeline</a></div>
+      <div><p class="sf-h">Get involved</p><a href="/sponsor">Sponsor us</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a></div>
+      <div><p class="sf-h">Follow</p><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:aryeh.vij@icloud.com">Email us</a></div>
+    </nav>
+  </div>
+  <p class="sf-word" aria-hidden="true">N!TRO</p>
+  <div class="sf-bot"><p>© 2026 Team N!TRO · Together we are N!TRO</p><a href="#main">Back to top ↑</a></div>
 </footer>
 <script>
 /* race bench: a simple 1D model of a STEM Racing run, written for this page */
@@ -507,5 +569,32 @@ footer.sf p{margin:0}
   last = simulate(); show(last);
 })();
 </script>
+<script>
+/* topic bar: follow the header height, light the topic being read, fill a progress line */
+(function(){
+  var nav=document.getElementById("tnav"); if(!nav) return;
+  var hdr=document.querySelector("body > header"), bar=document.getElementById("tnavBar");
+  var links=[].slice.call(nav.querySelectorAll("a")), tops=links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  var wrap=document.querySelector(".topics"), cur=-1;
+  function setH(){ if(hdr) document.documentElement.style.setProperty("--hdr", hdr.offsetHeight+"px"); }
+  function tick(){
+    var line=(hdr?hdr.offsetHeight:0)+nav.offsetHeight+40, k=-1;
+    tops.forEach(function(t,i){ if(t.getBoundingClientRect().top<=Math.max(line+120,innerHeight*0.38)) k=i; });
+    if(k!==cur){
+      cur=k;
+      links.forEach(function(a,i){ a.classList.toggle("on",i===k); if(i===k) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+      tops.forEach(function(t,i){ t.classList.toggle("on",i===k); });
+      if(k>=0){ var a=links[k], box=a.parentNode; box.scrollTo({left:a.offsetLeft-box.clientWidth/2+a.offsetWidth/2,behavior:"smooth"}); }
+    }
+    var r=wrap.getBoundingClientRect(), p=Math.max(0,Math.min(1,(line-r.top)/(r.height-innerHeight*0.5)));
+    bar.style.width=(p*100)+"%";
+  }
+  setH(); tick();
+  addEventListener("resize",function(){ setH(); tick(); });
+  addEventListener("scroll",function(){ requestAnimationFrame(tick); },{passive:true});
+})();
+</script>
+<script>window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

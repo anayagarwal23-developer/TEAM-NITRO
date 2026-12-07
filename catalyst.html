@@ -208,6 +208,56 @@ footer.sf p{margin:0}
 @media(max-width:640px){footer.sf{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){header .brand small{display:none}}
 @media(max-width:430px){nav a.hide-xxs{display:none}}
+
+/* mentor contact cards */
+.contact > div{min-width:0}
+.mentors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px;margin-top:20px}
+.mentor{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;
+  transition:border-color .3s,transform .4s var(--ease),background .3s}
+.mentor:hover{border-color:rgb(0 255 204 / .5);background:rgb(0 255 204 / .05);transform:translateY(-3px)}
+.mentor-av{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--olo),#00b894);color:#000;font-weight:900;font-size:14px;letter-spacing:-.02em}
+.mentor:nth-child(even) .mentor-av{background:linear-gradient(135deg,var(--pink),#c8324d);color:#fff}
+.mentor-tx{display:flex;flex-direction:column;min-width:0}
+.mentor-tx b{font-size:15px;letter-spacing:-.01em}
+.mentor-tx small{font-family:var(--fm);font-size:11px;color:var(--mut);white-space:nowrap}
+.mentor-go{margin-left:auto;color:var(--olo)}
+/* steps: bigger numbers with a glow */
+.step .num{display:inline-block;font-size:clamp(34px,3.4vw,48px);font-weight:900;font-family:var(--fd);letter-spacing:-.05em;line-height:1;
+  color:transparent;-webkit-text-stroke:1.2px var(--olo);margin-bottom:6px}
+/* path cards: glow on hover */
+.path{position:relative;overflow:hidden}
+.path::after{content:"";position:absolute;inset:0;background:radial-gradient(26rem 16rem at 0% 0%,rgb(0 255 204 / .1),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.path:hover::after{opacity:1}
+
+/* big shared footer (matches the home page) */
+footer.sf{display:block!important;max-width:none!important;margin:clamp(40px,6vw,80px) calc(50% - 50vw) 0!important;padding:clamp(56px,8vw,96px) var(--gut) 0!important;overflow:hidden;
+  border-top:1px solid rgb(255 255 225 / .1);background:radial-gradient(50rem 26rem at 50% 115%,rgb(34 52 116 / .55),transparent 70%);
+  font-family:var(--fd)!important;letter-spacing:0!important;text-transform:none!important;font-size:16px!important}
+footer.sf .sf-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:48px;max-width:1320px;margin-inline:auto}
+footer.sf .sf-brand img{height:44px}
+footer.sf .sf-say{max-width:24em;margin:22px 0 26px;font-size:16px;line-height:1.55;color:rgb(255 255 225 / .62)}
+footer.sf .sf-cta{display:inline-flex;padding:15px 26px;border-radius:999px;background:var(--olo);color:#000;text-decoration:none;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .3s}
+footer.sf .sf-cta:hover{box-shadow:0 0 40px rgb(0 255 204 / .5)}
+footer.sf .sf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+footer.sf .sf-cols > div{display:flex;flex-direction:column;align-items:flex-start}
+footer.sf .sf-h{margin:0 0 10px;font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--olo)}
+footer.sf .sf-cols a{font-family:var(--fd);letter-spacing:0;text-transform:none;white-space:normal;padding:7px 0;font-size:16px;color:var(--vanilla);opacity:.78;text-decoration:none;transition:opacity .25s,color .25s,transform .35s}
+footer.sf .sf-cols a:hover{opacity:1;color:var(--olo);transform:translateX(4px)}
+footer.sf .sf-word{margin:clamp(40px,6vw,80px) 0 0;text-align:center;font-size:clamp(90px,24vw,360px);font-weight:900;line-height:.74;letter-spacing:-.06em;
+  font-variation-settings:"wdth" 112;color:transparent;-webkit-text-stroke:1.5px rgb(0 255 204 / .35);
+  background:linear-gradient(180deg,rgb(0 255 204 / .14),transparent 85%);-webkit-background-clip:text;background-clip:text;user-select:none}
+footer.sf .sf-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;max-width:1320px;margin:0 auto;padding:22px 0 30px;border-top:1px solid rgb(255 255 225 / .1);
+  font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgb(255 255 225 / .62)}
+footer.sf .sf-bot a{padding-block:10px;color:var(--olo);text-decoration:none}
+@media(max-width:900px){footer.sf .sf-top{grid-template-columns:1fr}}
+@media(max-width:520px){footer.sf .sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;
+  background:#05070f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300ffcc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center}
+input:hover,select:hover,textarea:hover{border-color:rgb(255 255 225 / .34)}
+@media(max-width:760px){
+  .n2{right:2%}
+  .strip{flex-direction:column;align-items:flex-start;gap:8px}
+}
 </style>
 </head>
 <body>
@@ -331,12 +381,13 @@ footer.sf p{margin:0}
         <p class="micro">WhatsApp opens externally. Check its group privacy settings before sharing personal information.</p>
         <div class="eyebrow" style="margin-top:38px">Talk to a human</div>
         <p>Mentor contacts supplied by N!TRO. Introduce yourself, explain your question, and arrange a suitable time before calling. Availability is not guaranteed. Younger students: involve a parent or teacher.</p>
-        <a class="email" href="https://wa.me/919899629300" target="_blank" rel="noopener noreferrer"><small>Aryeh Vij · Message on WhatsApp</small>+91 98996 29300 ↗</a>
-        <a class="email" href="https://wa.me/917827280072" target="_blank" rel="noopener noreferrer"><small>Reyansh Gupta · Message on WhatsApp</small>+91 78272 80072 ↗</a>
-        <a class="email" href="https://wa.me/917042950311" target="_blank" rel="noopener noreferrer"><small>Vivaan Puri · Message on WhatsApp</small>+91 70429 50311 ↗</a>
-        <a class="email" href="https://wa.me/919711629101" target="_blank" rel="noopener noreferrer"><small>Rudrav Khaitan · Message on WhatsApp</small>+91 97116 29101 ↗</a>
-        <a class="email" href="https://wa.me/919811294878" target="_blank" rel="noopener noreferrer"><small>Shubham Taneja · Message on WhatsApp</small>+91 98112 94878 ↗</a>
-        <div class="seal" aria-hidden="true"><img src="/logo-512.png" alt="" width="110" height="110" loading="lazy" decoding="async"></div>
+        <div class="mentors">
+          <a class="mentor" href="https://wa.me/919899629300" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">AV</span><span class="mentor-tx"><b>Aryeh Vij</b><small>+91 98996 29300</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
+          <a class="mentor" href="https://wa.me/917827280072" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">RG</span><span class="mentor-tx"><b>Reyansh Gupta</b><small>+91 78272 80072</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
+          <a class="mentor" href="https://wa.me/917042950311" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">VP</span><span class="mentor-tx"><b>Vivaan Puri</b><small>+91 70429 50311</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
+          <a class="mentor" href="https://wa.me/919711629101" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">RK</span><span class="mentor-tx"><b>Rudrav Khaitan</b><small>+91 97116 29101</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
+          <a class="mentor" href="https://wa.me/919811294878" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">ST</span><span class="mentor-tx"><b>Shubham Taneja</b><small>+91 98112 94878</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <!-- sent through FormSubmit to the recipient field; opens an email draft if that ever fails -->
       <form id="intro" novalidate>
@@ -365,9 +416,20 @@ footer.sf p{margin:0}
 </main>
 
 <footer class="sf">
-  <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
-  <nav class="sf-links" aria-label="Footer"><a href="/">Home</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a><a href="/sponsor">Sponsor</a><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a></nav>
-  <p>© 2026 Team N!TRO · Together we are N!TRO</p>
+  <div class="sf-top">
+    <div class="sf-lead">
+      <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
+      <p class="sf-say">STEM Racing from The British School, New Delhi. Building G-ORB!T for 2026–27.</p>
+      <a class="sf-cta" href="/sponsor#contact">Sponsor the next car →</a>
+    </div>
+    <nav class="sf-cols" aria-label="Footer">
+      <div><p class="sf-h">The team</p><a href="/#about">About</a><a href="/#engineering">The car</a><a href="/#team">Team</a><a href="/#results">Results</a><a href="/#timeline">Timeline</a></div>
+      <div><p class="sf-h">Get involved</p><a href="/sponsor">Sponsor us</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a></div>
+      <div><p class="sf-h">Follow</p><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:aryeh.vij@icloud.com">Email us</a></div>
+    </nav>
+  </div>
+  <p class="sf-word" aria-hidden="true">N!TRO</p>
+  <div class="sf-bot"><p>© 2026 Team N!TRO · Together we are N!TRO</p><a href="#main">Back to top ↑</a></div>
 </footer>
 
 <script>
@@ -420,8 +482,11 @@ footer.sf p{margin:0}
       entries.forEach(function(entry){
         if(entry.isIntersecting){ entry.target.classList.add("in"); io.unobserve(entry.target); }
       });
-    }, {threshold:.15});
+    }, {threshold:0, rootMargin:"0px 0px -8% 0px"});
     targets.forEach(function(el){ io.observe(el); });
+    /* never leave anything hidden if the reader jumps or scrolls fast */
+    function sweep(){ targets.forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight){ el.classList.add("in"); io.unobserve(el); } }); }
+    addEventListener("scroll", function(){ requestAnimationFrame(sweep); }, {passive:true}); addEventListener("hashchange", sweep);
   }
   if(motionOK && matchMedia("(hover: hover) and (pointer: fine)").matches){
     var visual = document.querySelector(".visual"), scene = document.querySelector(".scene");

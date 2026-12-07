@@ -881,6 +881,21 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
 @media(prefers-reduced-motion:reduce){.cc-line path,.cc-decal,.cc-dot{animation:none}}
 .nx-plain{min-height:240px}
 .nx-plain .nx-top{margin-bottom:auto;padding-bottom:28px}
+
+/* ===== detail polish ===== */
+@media(max-width:900px){.nx-link,.nx-plain{min-height:0}.nx-plain .nx-top{padding-bottom:0}.nx b{margin-top:26px}}
+@media(max-width:1000px) and (min-width:701px){.results{grid-template-columns:1fr 1fr}.res-nom{grid-column:1 / -1}}
+.rank.dense{gap:1px}
+@media(max-width:700px){
+  .nx-link,.nx-plain{min-height:0}
+  .nx-plain .nx-top{padding-bottom:0}
+  .nx b{margin-top:26px}
+  .sw-m{flex-direction:column;align-items:flex-start;gap:4px}
+  .ftr-cols a,.ftr-cols .ftr-btn{padding:10px 0}
+  .medal{justify-self:center}
+}
+.sw-m b{white-space:nowrap}
+.ftr-cols .ftr-btn{white-space:nowrap}
 </style>
 <noscript><style>
   .pre,.cur,.cur-r,.rail,.tele,#reaction{display:none}
@@ -920,7 +935,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
     <a href="#results" data-cur>Results</a>
     <a href="#timeline" data-cur>Timeline</a>
     <a href="#sponsors" data-cur>Sponsors</a>
-    <a href="/catalyst" data-cur>Catalyst</a>
+    <a href="#catalyst" data-cur>Catalyst</a>
     <a class="nav-learn" href="/learn" data-cur>Learn <span aria-hidden="true">→</span></a>
   </nav>
   <a class="hdr-cta" href="mailto:aryeh.vij@icloud.com" data-cur>Connect</a>
@@ -938,7 +953,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
   <a href="#timeline"   style="--d:285ms">Timeline</a>
   <a href="#identity"   style="--d:330ms">Identity</a>
   <a href="#sponsors"   style="--d:375ms">Sponsors</a>
-  <a href="/catalyst"   style="--d:420ms">Catalyst</a>
+  <a href="#catalyst"   style="--d:420ms">Catalyst</a>
   <a href="#next"       style="--d:465ms">G-ORB!T</a>
   <a href="/learn"      style="--d:490ms">Learn</a>
   <a href="/sponsor" class="menu-cta" style="--d:530ms">Sponsor us →</a>
@@ -1064,7 +1079,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
   <div class="bp-notes">
     <article class="rise" style="--d:0ms"><b>Body</b><p>Machined from polyurethane foam on a CNC router, then sanded and finished. Light, stiff, and quick to remake when the design moves on.</p></article>
     <article class="rise" style="--d:70ms"><b>Printed parts</b><p>Made in PA12 nylon by MJF printing: strong, precise and the same from one part to the next.</p></article>
-    <article class="rise" style="--d:140ms"><b>Wheels</b><p>Seven spokes printed in SLS nylon, cutting weight where the wheel doesn't need it.</p></article>
+    <article class="rise" style="--d:140ms"><b>Wheels</b><p>Seven spokes printed in SLS nylon, cutting weight where the wheel doesn’t need it.</p></article>
     <article class="rise" style="--d:210ms"><b>Bearings</b><p>BOCA hybrids: ceramic balls in steel races, harder, rounder and lighter than steel on steel.</p></article>
   </div>
   <div class="bp-stats rise" style="--d:120ms">
@@ -1089,7 +1104,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
     </p>
   </div>
   <div class="steps">
-    <article class="step" style="--d:0ms"><div class="step-n">01</div><h3>Research</h3><p>The rulebook sets the boundaries. Last season's race data sets the targets.</p></article>
+    <article class="step" style="--d:0ms"><div class="step-n">01</div><h3>Research</h3><p>The rulebook sets the boundaries. Last season’s race data sets the targets.</p></article>
     <article class="step" style="--d:120ms"><div class="step-n">02</div><h3>Design</h3><p>Parametric CAD checked in CFD, so nothing is drawn twice. Change one constraint, the whole body follows.</p></article>
     <article class="step" style="--d:240ms"><div class="step-n">03</div><h3>Manufacture</h3><p>CNC-machined foam and MJF-printed PA12 — where tolerances stop being theoretical.</p></article>
     <article class="step" style="--d:360ms"><div class="step-n">04 <span class="step-loop">↺ 02</span></div><h3>Test</h3><p>Smoke testing, then track runs. The model stays a hypothesis until the track agrees — then the loop starts again.</p></article>
@@ -1151,7 +1166,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
   <article class="award rise" style="--d:120ms">
     <p class="mono">Winner · National Finals 2026</p>
     <h3 class="award-t">Team Identity<br>Award.</h3>
-    <p class="body">The palette, the mark and the voice you're reading now.</p>
+    <p class="body">The palette, the mark and the voice you’re reading now.</p>
     <div class="medal" aria-hidden="true">
       <svg class="medal-ring" viewBox="0 0 200 200"><defs><path id="mring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
         <text><textPath href="#mring" textLength="486">TEAM IDENTITY AWARD · NATIONAL FINALS 2026 · WINNER · </textPath></text></svg>
@@ -1255,7 +1270,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
 
 <!-- ============ CLOSER ============ -->
 <section class="sec wrap closer" id="next">
-  <p class="eyebrow rise">10 — What's next</p>
+  <p class="eyebrow rise">10 — What’s next</p>
   <div class="next-head">
   <div>
   <h2 class="h-xl">
@@ -1301,7 +1316,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
     <div>
       <p class="mono">For sponsors &amp; partners</p>
       <h3 class="sponsor-call-t" id="sponsorCallTitle">Want your brand on <span class="nowrap">G-ORB!T?</span></h3>
-      <p class="body">Now finding partners for 2026–27. Send a message and we'll get back to you.</p>
+      <p class="body">Now finding partners for 2026–27. Send a message and we’ll get back to you.</p>
     </div>
     <div class="sponsor-call-actions">
       <a class="btn" href="/sponsor#contact" data-cur>Message the team →</a>
@@ -1320,7 +1335,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
       <span class="line accent" style="--d:90ms"><span>are you?</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      Five red lights. When they go out, hit the pad — or press Space. Go early and it's a jump start.
+      Five red lights. When they go out, hit the pad — or press Space. Go early and it’s a jump start.
       F1 drivers are typically around 200&nbsp;ms.
     </p>
   </div>
@@ -1366,7 +1381,7 @@ document.body.classList.add("js-tl");
 document.querySelectorAll(".rank[data-n]").forEach(function(f){
   var n=+f.dataset.n, r=+f.dataset.r, h="";
   for(var k=1;k<=n;k++) h+='<i class="'+(k<r?"ahead":k===r?"us":"")+'" style="--k:'+k+'"></i>';
-  f.innerHTML=h;
+  f.innerHTML=h; if(n>60) f.classList.add("dense");
 });
 </script>
 <script src="js/lenis-1.3.4.min.js"></script>
