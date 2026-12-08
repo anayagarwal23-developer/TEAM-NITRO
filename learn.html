@@ -349,6 +349,22 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .dd-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--olo),var(--pink));transition:width .15s}
 .topic .dd-out{margin:12px 0 0;font-size:15px}
 .dd-out b{font-family:var(--fm);color:var(--olo)}
+
+/* quick-check progress */
+.qprog{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:-10px 0 22px;font-size:14px;color:var(--mut)}
+.qprog b{font-family:var(--fm);color:var(--olo)}
+.qprog-bar{flex:1;min-width:140px;max-width:320px;height:6px;border-radius:4px;background:rgb(255 255 225 / .08);overflow:hidden}
+.qprog-bar i{display:block;height:100%;width:0;background:var(--olo);box-shadow:0 0 10px var(--olo);transition:width .6s var(--ease)}
+.qprog button{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mut);font-size:12px;cursor:pointer}
+.qprog button:hover{color:var(--ink);border-color:rgb(0 255 204 / .5)}
+.qprog.all .qprog-n{color:var(--olo)}
+.tnav a.done::after{content:"✓";margin-left:2px;color:var(--olo);font-weight:700}
+.tnav a.on.done::after{color:#000}
+/* bench presets */
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px}
+.presets span{margin-right:4px;font-size:13px;color:var(--mut)}
+.presets button{min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13.5px;cursor:pointer;transition:border-color .2s,background .2s}
+.presets button:hover{border-color:rgb(0 255 204 / .5);background:rgb(0 255 204 / .06)}
 </style>
 </head>
 <body>
@@ -395,6 +411,8 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
             <button type="button" data-mu="0.012" aria-pressed="false">Steel · cleaned</button>
             <button type="button" data-mu="0.006" aria-pressed="true">Ceramic · cleaned</button>
           </div></div>
+        <div class="presets" role="group" aria-label="Try a change"><span>Try a change:</span>
+          <button type="button" data-p="base">ORB!TUS start</button><button type="button" data-p="heavy">Heavier car</button><button type="button" data-p="blunt">Blunt shape</button><button type="button" data-p="dusty">Dusty bearings</button></div>
         <div class="run-row">
           <button class="button primary" type="button" id="run">Run the lane →</button>
           <button class="button" type="button" id="pin" disabled>Pin as baseline</button>
@@ -423,6 +441,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
       </div>
       <p>Each topic explains one idea with real numbers, then shows it on our own car.</p>
     </div>
+    <div class="qprog" id="qprog"><span class="qprog-n"><b id="qpN">0</b> of 7 quick checks right</span><span class="qprog-bar"><i id="qpBar"></i></span><button type="button" id="qpReset" hidden>Reset</button></div>
     <nav class="tnav" id="tnav" aria-label="Topics"><div class="tnav-in"><a href="#t1"><em>01</em>Bearings &amp; friction</a><a href="#t2"><em>02</em>Newton’s third law</a><a href="#t3"><em>03</em>Drag maths</a><a href="#t4"><em>04</em>Substitution</a><a href="#t5"><em>05</em>Launch energy</a><a href="#t6"><em>06</em>The CO₂ cartridge</a><a href="#t7"><em>07</em>Race data</a></div><i class="tnav-bar" id="tnavBar"></i></nav>
     <div class="topics">
 
@@ -531,7 +550,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     <div class="sf-lead">
       <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
       <p class="sf-say">STEM Racing from The British School, New Delhi. Building G-ORB!T for 2026–27.</p>
-      <a class="sf-cta" href="/sponsor#contact">Sponsor the next car →</a>
+      <a class="sf-cta" href="/sponsor">Sponsor the next car →</a>
     </div>
     <nav class="sf-cols" aria-label="Footer">
       <div><p class="sf-h">The team</p><a href="/#about">About</a><a href="/#engineering">The car</a><a href="/#team">Team</a><a href="/#results">Results</a><a href="/#timeline">Timeline</a></div>
@@ -662,6 +681,36 @@ document.querySelectorAll(".quiz").forEach(function(q){
     document.getElementById("ddCmp").textContent = v>0 ? "At half the speed ("+h+" m/s) it would be "+Fh.toFixed(3)+" N, a quarter as much." : "";
   }
   r.addEventListener("input",upd); upd();
+})();
+</script>
+<script>
+/* quick-check progress, remembered on this device */
+(function(){
+  var KEY="nitroLearnChecks", done={};
+  try{ done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(_){}
+  var qp=document.getElementById("qprog"), n=document.getElementById("qpN"), bar=document.getElementById("qpBar"), reset=document.getElementById("qpReset");
+  function show(){
+    var c=Object.keys(done).length;
+    n.textContent=c; bar.style.width=(c/7*100)+"%"; reset.hidden=!c; qp.classList.toggle("all",c===7);
+    document.querySelectorAll(".tnav a").forEach(function(a){ a.classList.toggle("done",!!done[a.getAttribute("href").slice(1)]); });
+  }
+  document.querySelectorAll(".topic").forEach(function(t){
+    t.querySelectorAll(".quiz-o button").forEach(function(b){ b.addEventListener("click",function(){
+      if(b.dataset.ok==="1"){ done[t.id]=1; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(_){} show(); }
+    }); });
+  });
+  reset.addEventListener("click",function(){ done={}; try{ localStorage.removeItem(KEY); }catch(_){} show(); });
+  show();
+})();
+/* race bench presets: set the sliders, then run */
+(function(){
+  var P={base:{m:51,cd:.6,a:13,mu:"0.006"},heavy:{m:70,cd:.6,a:13,mu:"0.006"},blunt:{m:51,cd:1.0,a:18,mu:"0.006"},dusty:{m:51,cd:.6,a:13,mu:"0.022"}};
+  document.querySelectorAll(".presets button").forEach(function(b){ b.addEventListener("click",function(){
+    var p=P[b.dataset.p];
+    [["m",p.m],["cd",p.cd],["a",p.a]].forEach(function(x){ var el=document.getElementById(x[0]); el.value=x[1]; el.dispatchEvent(new Event("input")); });
+    var seg=document.querySelector('#brg button[data-mu="'+p.mu+'"]'); if(seg) seg.click();
+    document.getElementById("run").click();
+  }); });
 })();
 </script>
 </body>
