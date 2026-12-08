@@ -9,8 +9,9 @@
 <meta property="og:description" content="Our achievements so far, and how to get in touch about sponsoring the next car.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://teamnitro.org/sponsor">
-<meta property="og:image" content="https://teamnitro.org/og-image.png?v=3">
+<meta property="og:image" content="https://teamnitro.org/og-sponsor.png?v=1">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://teamnitro.org/og-sponsor.png?v=1">
 <link rel="canonical" href="https://teamnitro.org/sponsor">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -263,6 +264,13 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 ::-webkit-scrollbar-thumb{background:rgb(0 255 204 / .35);border-radius:10px;border:2px solid #000}
 ::-webkit-scrollbar-thumb:hover{background:rgb(0 255 204 / .6)}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* floating "become a sponsor" button on phones */
+.fab{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:15;display:none;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;
+  background:var(--olo);color:#000;font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 14px 40px rgb(0 0 0 / .6),0 0 30px rgb(0 255 204 / .4);transform:translate(-50%,140%);transition:transform .45s var(--ease)}
+.fab.show{transform:translate(-50%,0)}
+@media(max-width:760px){.fab{display:inline-flex}}
 </style>
 </head>
 <body>
@@ -384,6 +392,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     </section>
   </main>
 
+<a class="fab" id="fab" href="#contact" aria-hidden="true" tabindex="-1">Become a sponsor <span>→</span></a>
 <footer class="sf">
   <div class="sf-top">
     <div class="sf-lead">
@@ -475,6 +484,17 @@ document.querySelectorAll(".cell img").forEach(function(i){
 </script>
 <script>
 if("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
+</script>
+<script>
+(function(){
+  var fab=document.getElementById("fab"), hero=document.querySelector(".hero"), contact=document.getElementById("contact"), foot=document.querySelector("footer.sf");
+  if(!fab) return;
+  function upd(){
+    var past=hero.getBoundingClientRect().bottom<0, near=contact.getBoundingClientRect().top<innerHeight*0.9 && foot.getBoundingClientRect().top>0 || foot.getBoundingClientRect().top<innerHeight;
+    var on=past && !near; fab.classList.toggle("show",on); fab.setAttribute("aria-hidden",on?"false":"true"); fab.tabIndex=on?0:-1;
+  }
+  addEventListener("scroll",function(){ requestAnimationFrame(upd); },{passive:true}); upd();
+})();
 </script>
 </body>
 </html>
