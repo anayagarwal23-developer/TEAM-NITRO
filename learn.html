@@ -317,6 +317,16 @@ footer.sf .sf-bot a{padding-block:10px;color:var(--olo);text-decoration:none}
 .nowrap{white-space:nowrap}
 @media(max-width:520px){.hero-l h1{font-size:clamp(40px,11.5vw,56px)}.hero-l{padding-top:56px}}
 @media(max-width:420px){.seg button{font-size:13px;padding:0 8px}}
+
+/* smooth fade between pages, and scrollbars in team colours */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:rgb(0 255 204 / .35);border-radius:10px;border:2px solid #000}
+::-webkit-scrollbar-thumb:hover{background:rgb(0 255 204 / .6)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style>
 </head>
 <body>

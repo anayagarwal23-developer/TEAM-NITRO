@@ -258,6 +258,16 @@ input:hover,select:hover,textarea:hover{border-color:rgb(255 255 225 / .34)}
   .n2{right:2%}
   .strip{flex-direction:column;align-items:flex-start;gap:8px}
 }
+
+/* smooth fade between pages, and scrollbars in team colours */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:rgb(0 255 204 / .35);border-radius:10px;border:2px solid #000}
+::-webkit-scrollbar-thumb:hover{background:rgb(0 255 204 / .6)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style>
 </head>
 <body>
