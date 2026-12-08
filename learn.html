@@ -486,7 +486,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C_d 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p></div>
         </div>
               <div class="dragdemo"><p class="quiz-h"><span>Try it</span></p>
-          <label for="dv">Speed <b id="dvv">20 m/s</b></label><input id="dv" type="range" min="0" max="25" step="0.5" value="20">
+          <label for="dragV">Speed <b id="dvv">20 m/s</b></label><input id="dragV" type="range" min="0" max="25" step="0.5" value="20">
           <div class="dd-bar"><i id="ddFill"></i></div>
           <p class="dd-out"><b id="ddF">0.187 N</b> of drag with C_d 0.6 and 13 cm². <span id="ddCmp"></span></p></div>
         <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">If the car goes three times as fast, the drag force becomes…</p><div class="quiz-o"><button type="button" data-ok="0" data-why="Drag grows with the square of speed, not in step with it.">3 times bigger</button><button type="button" data-ok="0" data-why="Not quite: square the 3, don’t double it.">6 times bigger</button><button type="button" data-ok="1" data-why="Right: drag ∝ v², and 3² = 9.">9 times bigger</button></div><p class="quiz-f" aria-live="polite"></p></div>
@@ -672,7 +672,7 @@ document.querySelectorAll(".quiz").forEach(function(q){
 });
 /* drag demo: F = ½·ρ·v²·Cd·A with the example shape */
 (function(){
-  var r=document.getElementById("dv"); if(!r) return;
+  var r=document.getElementById("dragV"); if(!r) return;
   function upd(){
     var v=+r.value, F=0.5*1.2*v*v*0.6*0.0013, max=0.5*1.2*625*0.6*0.0013;
     document.getElementById("dvv").textContent=v+" m/s";
