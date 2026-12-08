@@ -225,6 +225,16 @@ main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 .fb-dir{font-family:var(--fm);font-size:16px;letter-spacing:.24em;fill:var(--mut)}
 @media(max-width:1000px){.hero-row{grid-template-columns:1fr}.fbd{margin-top:8px}}
 @media(max-width:560px){.fb-f text{font-size:26px}.fb-f .fb-eq{display:none}.fb-dir{font-size:22px}.fbd{padding:12px 10px 10px}.fbd figcaption{font-size:9.5px;letter-spacing:.14em}}
+.fbd-keys{display:none}
+@media(max-width:560px){
+  .fb-f text,.fb-dir{display:none}
+  .fbd-keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .fbd-keys a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:11px 12px;min-height:44px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--k)}
+  .fbd-keys i{grid-row:span 2;font-style:normal;font-size:18px;line-height:1}
+  .fbd-keys small{grid-column:2;font-family:var(--fd);font-weight:400;font-size:12px;letter-spacing:0;line-height:1.3;text-transform:none;color:var(--mut);margin-top:3px}
+  .fbd-keys a:active{border-color:var(--k)}
+  .k-thrust{--k:var(--olo)}.k-drag,.k-fric{--k:var(--pink)}.k-weight{--k:var(--vanilla)}
+}
 @media(prefers-reduced-motion:reduce){.fb-arrow{animation:none;stroke-dashoffset:0}.fb-gas path{animation:none}}
 /* simulator */
 .bench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
@@ -444,6 +454,12 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <a href="#t2" class="fb-f fb-weight"><path class="fb-arrow" d="M680 150V300" marker-end="url(#ahV)"/><text x="700" y="160">WEIGHT · m · g</text></a>
         <text class="fb-dir" x="40" y="40">← DIRECTION OF TRAVEL</text>
       </svg>
+      <div class="fbd-keys">
+        <a href="#t2" class="k-thrust"><i aria-hidden="true">←</i>Thrust<small>pushes it forward</small></a>
+        <a href="#t3" class="k-drag"><i aria-hidden="true">→</i>Drag<small>grows with speed²</small></a>
+        <a href="#t1" class="k-fric"><i aria-hidden="true">→</i>Friction<small>at the wheels</small></a>
+        <a href="#t2" class="k-weight"><i aria-hidden="true">↓</i>Weight<small>Earth pulls down</small></a>
+      </div>
       <figcaption>Tap a force to jump to its topic.</figcaption>
     </figure>
     </div>
