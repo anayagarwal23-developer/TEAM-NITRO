@@ -271,6 +271,13 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
   box-shadow:0 14px 40px rgb(0 0 0 / .6),0 0 30px rgb(0 255 204 / .4);transform:translate(-50%,140%);transition:transform .45s var(--ease)}
 .fab.show{transform:translate(-50%,0)}
 @media(max-width:760px){.fab{display:inline-flex}}
+
+/* sponsor board: name tag on hover */
+.cell[title]::after{content:attr(title);position:absolute;left:50%;top:10px;transform:translate(-50%,-6px);padding:5px 11px;border-radius:999px;
+  background:#000;color:var(--vanilla);font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.cell[title]:hover::after{opacity:1;transform:translate(-50%,0)}
+@media(hover:none){.cell[title]::after{display:none}}
 </style>
 </head>
 <body>
@@ -398,7 +405,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     <div class="sf-lead">
       <a class="sf-brand" href="/"><img src="/logo-team-nitro-sm.webp" alt="Team N!TRO" width="240" height="80" decoding="async"></a>
       <p class="sf-say">STEM Racing from The British School, New Delhi. Building G-ORB!T for 2026–27.</p>
-      <a class="sf-cta" href="/sponsor#contact">Sponsor the next car →</a>
+      <a class="sf-cta" href="#main">Sponsor the next car →</a>
     </div>
     <nav class="sf-cols" aria-label="Footer">
       <div><p class="sf-h">The team</p><a href="/#about">About</a><a href="/#engineering">The car</a><a href="/#team">Team</a><a href="/#results">Results</a><a href="/#timeline">Timeline</a></div>
