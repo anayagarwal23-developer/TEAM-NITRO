@@ -612,14 +612,37 @@ html{-webkit-tap-highlight-color:transparent}
 .sp-strip + .board{margin-top:clamp(22px,3vw,32px)}
 /* logos pop in one after another, then a light sweep crosses the board */
 .board{position:relative}
-.board .cell{opacity:0;transform:scale(.94);transition:opacity .7s var(--ease) calc(var(--i,0) * 70ms),transform .9s var(--ease) calc(var(--i,0) * 70ms),background .4s}
+.board .cell:not(.cell-cta){opacity:0;transform:scale(.94);transition:opacity .7s var(--ease) calc(var(--i,0) * 70ms),transform .9s var(--ease) calc(var(--i,0) * 70ms),background .4s}
 .board.in .cell{opacity:1;transform:none}
 .board::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
   background:linear-gradient(105deg,transparent 35%,rgb(255 255 255 / .55) 50%,transparent 65%);transform:translateX(-110%)}
 .board.in::after{animation:spSweep 1.6s var(--ease-io) .7s 1 both}
 @keyframes spSweep{to{transform:translateX(110%)}}
 /* hovering one logo quietly steps the others back */
-@media(hover:hover){.board:has(.cell:hover) .cell:not(:hover) img{opacity:.45}}
+@media(hover:hover){.board:has(.cell:not(.cell-cta):hover) .cell:not(.cell-cta):not(:hover) img{opacity:.45}}
+/* the invitation: a full-width panel with the car and its open logo spot */
+.cell-cta{grid-column:1 / -1;aspect-ratio:auto;background:var(--olo);color:#000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:10px clamp(20px,3vw,48px);
+  padding:clamp(26px,3.4vw,46px) clamp(22px,3vw,44px);min-height:0;overflow:hidden}
+.cell-cta:hover{background:var(--olo)}
+.cta-txt{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.cta-txt > span{font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.cta-txt > b{font-size:clamp(30px,3.9vw,56px);font-weight:900;letter-spacing:-.045em;line-height:.98}
+.cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.cta-btns a{font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:14px 20px;border-radius:999px;transition:background .25s,color .25s,transform .25s var(--ease)}
+.cta-go{background:#000;color:var(--olo)}
+.cta-go i{display:inline-block;font-style:normal;transition:transform .3s var(--ease)}
+.cta-go:hover{background:var(--pink);color:#000}
+.cta-go:hover i{transform:translateX(4px)}
+.cta-more{border:1.5px solid rgb(0 0 0 / .55);color:#000}
+.cta-more:hover{background:#000;color:var(--olo)}
+.cta-car{width:100%;height:auto;overflow:visible}
+.cta-ground{stroke:rgb(0 0 0 / .35);stroke-width:2;stroke-dasharray:6 8;fill:none}
+.cta-line path{fill:none;stroke:#000;stroke-width:3;stroke-linejoin:round;stroke-dasharray:10 7;animation:ccdash 18s linear infinite}
+.cta-decal rect{fill:var(--pink)}
+.cta-decal text{font-family:var(--fm);font-size:19px;letter-spacing:.2em;fill:#fff;font-weight:700}
+.cta-ping{fill:none;stroke:var(--pink);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:spPing 2.2s ease-out infinite}
+@keyframes spPing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35,1.9);opacity:0}}
+@media(max-width:900px){.cell-cta{grid-template-columns:1fr}.cta-car{max-width:560px;margin-top:6px}}
 @media(max-width:600px){
   .sp-strip{display:block;padding:20px 0 6px}
   .sp-strip > p{max-width:none;margin-bottom:8px}
@@ -628,9 +651,15 @@ html{-webkit-tap-highlight-color:transparent}
   .sp-nums div:first-child{border-top:0}
   .sp-nums b{font-size:46px;min-width:1.1ch}
   .sp-nums div > span{font-size:11px;line-height:1.5}
-  .board .cell{aspect-ratio:5/4}
+  .board .cell:not(.cell-cta){aspect-ratio:5/4}
+  .cell-cta{padding:26px 22px 28px;gap:4px}
+  .cta-car{order:-1;max-width:none;width:112%;margin:-6px -6% 8px}
+  .cta-txt{gap:12px}
+  .cta-txt > b{font-size:clamp(32px,9.4vw,40px)}
+  .cta-btns{flex-direction:column;align-self:stretch;gap:10px;margin-top:8px}
+  .cta-btns a{text-align:center;padding:16px 20px}
 }
-@media(prefers-reduced-motion:reduce){.board .cell{opacity:1!important;transform:none!important}.board::after{display:none}}
+@media(prefers-reduced-motion:reduce){.board .cell{opacity:1!important;transform:none!important}.board::after,.cta-ping{display:none}.cta-line path{animation:none}}
 
 /* ============================================================
    CLOSER
@@ -1387,6 +1416,23 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     <div class="cell" style="--i:6;--w:42%;--h:56%" title="Bomba Pizzeria &amp; Taqueria"><img src="sponsors/bomba.svg?v=2" alt="Bomba Pizzeria &amp; Taqueria" decoding="async"></div>
     <div class="cell" style="--i:7;--w:76%;--h:30%" title="Athena Education"><img src="sponsors/athena-education.svg?v=2" alt="Athena Education" decoding="async"></div>
     <div class="cell" style="--i:8;--w:74%;--h:30%" title="Claude by Anthropic"><img src="sponsors/claude.svg?v=1" alt="Claude by Anthropic" decoding="async"></div>
+    <div class="cell cell-cta">
+      <div class="cta-txt">
+        <span>Your logo here</span>
+        <b>Put your brand on <span class="nowrap">G-ORB!T.</span></b>
+        <div class="cta-btns"><a class="cta-go" href="/sponsor" data-cur>Become a sponsor <i aria-hidden="true">→</i></a><a class="cta-more" href="/sponsor#how" data-cur>What sponsors get</a></div>
+      </div>
+      <svg class="cta-car" viewBox="0 0 1000 320" aria-hidden="true">
+        <path class="cta-ground" d="M20 282H980"/>
+        <g class="cta-line">
+          <path d="M60 238Q64 210 150 202L520 182Q700 162 850 136L930 130Q948 130 948 148L948 226Q948 238 934 238Z"/>
+          <path d="M30 250L190 244L192 254L30 260Z"/>
+          <path d="M850 92L975 82L975 96L850 104ZM890 102L895 134M940 96L940 130"/>
+          <path d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0"/>
+        </g>
+        <g transform="rotate(-4 560 205)"><rect class="cta-ping" x="430" y="182" width="260" height="44" rx="10"/><g class="cta-decal"><rect x="430" y="182" width="260" height="44" rx="10"/><text x="560" y="211" text-anchor="middle">YOUR LOGO</text></g></g>
+      </svg>
+    </div>
   </div>
 </section>
 
