@@ -9,8 +9,9 @@
 <meta property="og:description" content="A mentorship initiative by Team N!TRO for STEM Racing students and mentors.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://teamnitro.org/catalyst">
-<meta property="og:image" content="https://teamnitro.org/og-image.png?v=3">
+<meta property="og:image" content="https://teamnitro.org/og-catalyst.png?v=1">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://teamnitro.org/og-catalyst.png?v=1">
 <link rel="canonical" href="https://teamnitro.org/catalyst">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -268,6 +269,18 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 ::-webkit-scrollbar-thumb{background:rgb(0 255 204 / .35);border-radius:10px;border:2px solid #000}
 ::-webkit-scrollbar-thumb:hover{background:rgb(0 255 204 / .6)}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:880px}
+.faq-i{border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .3s}
+.faq-i[open]{border-color:rgb(0 255 204 / .45)}
+.faq-i summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;cursor:pointer;list-style:none;font-size:clamp(17px,1.6vw,20px);font-weight:700;letter-spacing:-.02em}
+.faq-i summary::-webkit-details-marker{display:none}
+.faq-i summary span{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgb(0 255 204 / .45)}
+.faq-i summary span::before,.faq-i summary span::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;margin:-.8px 0 0 -5.5px;background:var(--olo);transition:transform .3s}
+.faq-i summary span::after{transform:rotate(90deg)}
+.faq-i[open] summary span::after{transform:rotate(0)}
+.faq-i p{margin:0;padding:0 22px 20px;color:var(--mut);font-size:15.5px;max-width:62ch}
 </style>
 </head>
 <body>
@@ -378,6 +391,15 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     </div>
   </section>
 
+  <section id="faq">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Questions</div>
+        <h2>Good to <em>know.</em></h2>
+      </div>
+    </div>
+    <div class="faq"><details class="faq-i"><summary>Who is Catalyst for?<span aria-hidden="true"></span></summary><p>STEM Racing students and teams at any stage, from a first car to a national final, and anyone with experience they’d like to share.</p></details><details class="faq-i"><summary>Does it cost anything?<span aria-hidden="true"></span></summary><p>No. The mentorship community and the Learn lessons are free.</p></details><details class="faq-i"><summary>How do I get help?<span aria-hidden="true"></span></summary><p>Join the WhatsApp community and introduce yourself with your team, your interests and one specific question. You can also use the form below or email N!TRO.</p></details><details class="faq-i"><summary>Can I become a mentor?<span aria-hidden="true"></span></summary><p>Yes. Choose “Offer mentorship” in the form below, or introduce yourself in the community and say what experience you’d like to share.</p></details><details class="faq-i"><summary>Is it safe for younger students?<span aria-hidden="true"></span></summary><p>Check WhatsApp’s group privacy settings before sharing personal information, and involve a parent or teacher before arranging a call.</p></details></div>
+  </section>
   <section id="contact">
     <div class="contact">
       <div>
