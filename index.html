@@ -297,6 +297,26 @@ p{margin:0}
   animation:cue 2.2s var(--ease-io) infinite}
 @keyframes cue{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
 @media(max-width:1100px){.scroll-cue{display:none}}
+.hero-car{display:none}
+@media(min-width:1180px) and (min-height:800px){
+  .hero-car{display:block;position:absolute;right:var(--gut);bottom:clamp(130px,17vh,170px);width:min(44vw,640px);margin:0;pointer-events:none;z-index:0;
+    animation:hcIn 1.6s var(--ease) .5s both}
+  .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
+  .hc-line path{fill:none;stroke:var(--olo);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
+    filter:drop-shadow(0 0 10px rgb(0 255 204 / .5));animation:hcDraw 2.2s var(--ease-io) .7s forwards}
+  .hc-ground{stroke:rgb(255 255 225 / .18);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
+  .hc-streak path{stroke:rgb(0 255 204 / .5);stroke-width:2;stroke-linecap:round;stroke-dasharray:60 400;animation:hcStreak 1.2s linear infinite}
+  .hc-streak path:nth-child(2){animation-delay:.3s;animation-duration:1.5s}
+  .hc-streak path:nth-child(3){animation-delay:.6s}
+  .hc-streak path:nth-child(4){animation-delay:.15s;animation-duration:1.7s}
+  .hero-car figcaption{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px;font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .hero-car figcaption span{width:8px;height:8px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
+  .hero .hero-award{top:calc(50% - 240px)}
+}
+@keyframes hcIn{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+@keyframes hcDraw{to{stroke-dashoffset:0}}
+@keyframes hcStreak{from{stroke-dashoffset:460}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.hero-car,.hc-line path,.hc-streak path{animation:none!important}.hc-line path{stroke-dashoffset:0}}
 .hero-award{display:none}
 @media(min-width:1180px){
   .hero-award{position:absolute;right:calc(var(--gut) + 56px);top:calc(50% - 150px);display:flex;flex-direction:column;gap:12px;width:300px;
@@ -1115,6 +1135,20 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     <div class="tick"><div class="tick-n"><span class="count" data-to="10">0</span><em>th</em></div><div class="tick-l">National finals</div></div>
   </div>
   <div class="scroll-cue" aria-hidden="true">Scroll <span></span></div>
+  <figure class="hero-car" aria-hidden="true">
+    <svg viewBox="0 0 1000 300">
+      <g class="hc-streak"><path d="M-160 150H40"/><path d="M-260 196H20"/><path d="M-120 236H60"/><path d="M-200 112H90"/></g>
+      <path class="hc-ground" d="M0 282H1000"/>
+      <g class="hc-line">
+        <path pathLength="1" d="M60 238Q64 210 150 202L520 182Q700 162 850 136L930 130Q948 130 948 148L948 226Q948 238 934 238Z"/>
+        <path pathLength="1" d="M30 250L190 244L192 254L30 260Z"/>
+        <path pathLength="1" d="M850 92L975 82L975 96L850 104ZM890 102L895 134M940 96L940 130"/>
+        <path pathLength="1" d="M936 184a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
+        <path pathLength="1" d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0"/>
+      </g>
+    </svg>
+    <figcaption><span></span>ORB!TUS · our first car</figcaption>
+  </figure>
   <a class="hero-award rise" style="--d:560ms" href="#results" data-cur>
     <span class="ha-k">Winner · National Finals 2026</span>
     <span class="ha-t">Team Identity Award</span>
