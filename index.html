@@ -822,8 +822,7 @@ html{-webkit-tap-highlight-color:transparent}
 .bp-hidden{stroke:rgb(0 255 204 / .35);stroke-width:1;stroke-dasharray:3 6;fill:none}
 .bp-draw path{fill:none;stroke:var(--olo);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;
   stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1);filter:drop-shadow(0 0 6px rgb(0 255 204 / .45))}
-.bp-draw path:nth-child(2){transition-delay:.25s}.bp-draw path:nth-child(3){transition-delay:.4s}.bp-draw path:nth-child(4){transition-delay:.55s}
-.bp-draw path:nth-child(5){transition-delay:.7s}.bp-draw path:nth-child(6){transition-delay:.85s}
+.bp-draw > g:nth-child(2) path{transition-delay:.25s}.bp-draw > g:nth-child(3) path{transition-delay:.4s}.bp-draw > g:nth-child(4) path{transition-delay:.7s}
 .bp.in .bp-draw path{stroke-dashoffset:0}
 .bp-call path{stroke:var(--pink);stroke-width:1.2;fill:none;opacity:0;transition:opacity .6s 1.6s}
 .bp-call circle{fill:var(--pink);opacity:0;transition:opacity .6s 1.5s}
@@ -834,6 +833,27 @@ html{-webkit-tap-highlight-color:transparent}
 .bp-l.bp-r{transform:translateX(-100%)}
 .bp-l b{font-family:var(--fm);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--pink)}
 .bp.in .bp-l{opacity:1}
+/* exploded view + part highlighting */
+.bp-draw > g{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .35s;transform-box:view-box}
+.bp-brg circle{fill:none;stroke:var(--olo);stroke-width:2.2;opacity:0;transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .4s}
+.bp.ex .bp-fw{transform:translate(-20px,36px)}
+.bp.ex .bp-rw{transform:translate(22px,-46px)}
+.bp.ex [data-part=wheels]{transform:translateY(42px)}
+.bp.ex .bp-brg circle{opacity:1;stroke:var(--vanilla)}
+.bp.ex .bp-b1,.bp.ex .bp-b2{transform:translate(78px,42px) scale(1.9)}
+.bp-xl text{font-family:var(--fm);font-size:12px;letter-spacing:.16em;fill:var(--pink);opacity:0;transition:opacity .4s}
+.bp.ex .bp-xl text{opacity:1;transition-delay:.45s}
+.bp.ex .bp-l,.bp.ex .bp-call{opacity:0!important;transition:opacity .25s}
+.bp-tog{position:absolute;z-index:2;left:clamp(14px,2vw,22px);top:clamp(14px,2vw,22px);display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgb(0 0 0 / .6);backdrop-filter:blur(6px)}
+.bp-tog button{font:inherit;font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border:0;border-radius:999px;background:none;color:var(--mut);cursor:pointer;transition:background .25s,color .25s}
+.bp-tog button[aria-pressed=true]{background:var(--olo);color:#000}
+.bp-draw [data-part]{cursor:pointer;pointer-events:all}
+.bp[data-hl] .bp-draw > g{opacity:.2}
+.bp[data-hl=body] .bp-draw > [data-part=body],.bp[data-hl=printed] .bp-draw > [data-part=printed],.bp[data-hl=wheels] .bp-draw > [data-part=wheels],.bp[data-hl=bearings] .bp-draw > [data-part=bearings]{opacity:1}
+.bp[data-hl=body] .bp-draw > [data-part=body] path,.bp[data-hl=printed] .bp-draw > [data-part=printed] path,.bp[data-hl=wheels] .bp-draw > [data-part=wheels] path{stroke:var(--pink);filter:drop-shadow(0 0 8px rgb(240 79 106 / .6))}
+.bp[data-hl=bearings] .bp-brg circle{opacity:1;stroke:var(--pink)}
+.bp-notes article{transition:border-color .25s,background .25s,transform .25s}
+.bp-notes article.hl,.bp-notes article:focus-visible{border-color:var(--pink);background:linear-gradient(140deg,rgb(240 79 106 / .1),transparent 70%),var(--glass);outline:none}
 .bp-list{display:none}
 .bp-stats{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px;margin-top:14px}
 .bp-stats > div{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--glass)}
@@ -844,7 +864,8 @@ html{-webkit-tap-highlight-color:transparent}
 .bp-stats .bp-quote b{font-family:var(--fd);font-size:clamp(22px,2.3vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
 .bp-stats .bp-quote > span{font-family:var(--fd);font-size:15px;letter-spacing:0;text-transform:none;line-height:1.65;max-width:52ch}
 @media(max-width:760px){
-  .bp-l,.bp-call{display:none}
+  .bp-l,.bp-call,.bp-xl{display:none}
+  .bp-tog{left:10px;top:10px}.bp-tog button{padding:8px 11px;font-size:9px}
   .bp-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding:0;list-style:none}
   .bp-list li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid rgb(240 79 106 / .35);border-radius:12px;font-size:14px;color:var(--mut)}
   .bp-list b{font-family:var(--fm);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--pink)}
@@ -1060,6 +1081,32 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
   .line > span{transform:none}
   .step::before{width:100%}
 </style></noscript>
+<script>
+/* blueprint: exploded view toggle and part highlighting */
+document.addEventListener("DOMContentLoaded", function(){
+  var bp = document.getElementById("bp"); if(!bp) return;
+  var tog = bp.querySelectorAll(".bp-tog button"), notes = document.querySelectorAll(".bp-notes article[data-part]");
+  Array.prototype.forEach.call(tog, function(b){ b.addEventListener("click", function(){
+    var ex = b.getAttribute("data-v") === "1";
+    bp.classList.toggle("ex", ex);
+    Array.prototype.forEach.call(tog, function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+  }); });
+  function hl(part){
+    if(part) bp.setAttribute("data-hl", part); else bp.removeAttribute("data-hl");
+    Array.prototype.forEach.call(notes, function(n){ n.classList.toggle("hl", n.getAttribute("data-part") === part); });
+  }
+  Array.prototype.forEach.call(bp.querySelectorAll(".bp-draw [data-part]"), function(g){
+    g.addEventListener("mouseenter", function(){ hl(g.getAttribute("data-part")); });
+    g.addEventListener("mouseleave", function(){ hl(null); });
+  });
+  Array.prototype.forEach.call(notes, function(n){
+    n.addEventListener("mouseenter", function(){ hl(n.getAttribute("data-part")); });
+    n.addEventListener("mouseleave", function(){ hl(null); });
+    n.addEventListener("focus", function(){ hl(n.getAttribute("data-part")); });
+    n.addEventListener("blur", function(){ hl(null); });
+  });
+});
+</script>
 <script>window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1219,19 +1266,36 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     </p>
   </div>
 
-  <figure class="bp rise" aria-label="ORB!TUS side view with its main parts labelled">
+  <figure class="bp rise" id="bp" aria-label="ORB!TUS side view with its main parts labelled">
+    <div class="bp-tog" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="0">Assembled</button><button type="button" aria-pressed="false" data-v="1">Exploded</button></div>
     <svg class="bp-svg" viewBox="0 0 1000 360" aria-hidden="true">
       <defs><pattern id="bpGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgb(0 255 204 / .07)"/></pattern></defs>
       <rect width="1000" height="360" fill="url(#bpGrid)"/>
       <path class="bp-ground" d="M0 282H1000"/>
       <path class="bp-hidden" d="M240 248H780"/>
       <g class="bp-draw">
+        <g data-part="body">
         <path pathLength="1" d="M60 238Q64 214 140 206L520 184Q700 166 850 140L930 134Q948 134 948 152L948 226Q948 238 934 238Z"/>
-        <path pathLength="1" d="M30 250L190 244L192 254L30 260Z"/>
-        <path pathLength="1" d="M850 96L975 86L975 100L850 108ZM890 106L895 138M940 100L940 134"/>
         <path pathLength="1" d="M936 186a24 24 0 1 1-48 0a24 24 0 1 1 48 0M924 186a12 12 0 1 1-24 0a12 12 0 1 1 24 0"/>
+        </g>
+        <g data-part="printed" class="bp-fw">
+        <path pathLength="1" d="M30 250L190 244L192 254L30 260Z"/>
+        </g>
+        <g data-part="printed" class="bp-rw">
+        <path pathLength="1" d="M850 96L975 86L975 100L850 108ZM890 106L895 138M940 100L940 134"/>
+        </g>
+        <g data-part="wheels">
         <path pathLength="1" d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M247 248a7 7 0 1 1-14 0a7 7 0 1 1 14 0M240.0 241.0L240.0 221.0M245.5 243.6L261.1 231.2M246.8 249.6L266.3 254.0M243.0 254.3L251.7 272.3M237.0 254.3L228.3 272.3M233.2 249.6L213.7 254.0M234.5 243.6L218.9 231.2"/>
         <path pathLength="1" d="M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M787 248a7 7 0 1 1-14 0a7 7 0 1 1 14 0M780.0 241.0L780.0 221.0M785.5 243.6L801.1 231.2M786.8 249.6L806.3 254.0M783.0 254.3L791.7 272.3M777.0 254.3L768.3 272.3M773.2 249.6L753.7 254.0M774.5 243.6L758.9 231.2"/>
+        </g>
+        <g data-part="bearings" class="bp-brg"><circle class="bp-b1" cx="240" cy="248" r="7"/><circle class="bp-b2" cx="780" cy="248" r="7"/></g>
+      </g>
+      <g class="bp-xl" aria-hidden="true">
+        <text x="430" y="226">BODY · PU FOAM</text>
+        <text x="12" y="338">FRONT WING · PA12</text>
+        <text x="996" y="26" text-anchor="end">REAR WING · PA12</text>
+        <text x="240" y="348" text-anchor="middle">WHEEL · SLS</text><text x="780" y="348" text-anchor="middle">WHEEL · SLS</text>
+        <text x="318" y="322" text-anchor="middle">BEARING</text><text x="858" y="322" text-anchor="middle">BEARING</text>
       </g>
       <g class="bp-call">
         <path d="M470 186V66"/><circle cx="470" cy="186" r="5"/>
@@ -1246,10 +1310,10 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     <span class="bp-l" style="--x:78%;--y:91%"><b>Bearings</b>BOCA hybrid ceramic</span>
   </figure>
   <div class="bp-notes">
-    <article class="rise" style="--d:0ms"><b>Body</b><p>Machined from polyurethane foam on a CNC router, then sanded and finished. Light, stiff, and quick to remake when the design moves on.</p></article>
-    <article class="rise" style="--d:70ms"><b>Printed parts</b><p>Made in PA12 nylon by MJF printing: strong, precise and the same from one part to the next.</p></article>
-    <article class="rise" style="--d:140ms"><b>Wheels</b><p>Seven spokes printed in SLS nylon, cutting weight where the wheel doesn’t need it.</p></article>
-    <article class="rise" style="--d:210ms"><b>Bearings</b><p>BOCA hybrids: ceramic balls in steel races, harder, rounder and lighter than steel on steel.</p></article>
+    <article class="rise" data-part="body" style="--d:0ms" tabindex="0"><b>Body</b><p>Machined from polyurethane foam on a CNC router, then sanded and finished. Light, stiff, and quick to remake when the design moves on.</p></article>
+    <article class="rise" data-part="printed" style="--d:70ms" tabindex="0"><b>Printed parts</b><p>Made in PA12 nylon by MJF printing: strong, precise and the same from one part to the next.</p></article>
+    <article class="rise" data-part="wheels" style="--d:140ms" tabindex="0"><b>Wheels</b><p>Seven spokes printed in SLS nylon, cutting weight where the wheel doesn’t need it.</p></article>
+    <article class="rise" data-part="bearings" style="--d:210ms" tabindex="0"><b>Bearings</b><p>BOCA hybrids: ceramic balls in steel races, harder, rounder and lighter than steel on steel.</p></article>
   </div>
   <div class="bp-stats rise" style="--d:120ms">
     <div><b><span class="count" data-to="51">0</span><em>g</em></b><span>Final mass</span></div>
