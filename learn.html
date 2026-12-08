@@ -199,6 +199,33 @@ main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .jump a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--mut)}
 .jump a:hover{color:var(--olo);border-color:var(--olo)}
+.hero-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.fbd{margin:26px 0 0;padding:18px 18px 14px;border:1px solid var(--line-olo);border-radius:22px;background:radial-gradient(120% 100% at 80% 0%,rgb(34 52 116 / .45),transparent 60%),rgb(0 0 0 / .35)}
+.fbd svg{display:block;width:100%;height:auto;overflow:visible}
+.fbd figcaption{margin-top:8px;font-family:var(--fm);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);text-align:right}
+.fb-grid path{stroke:rgb(0 255 204 / .06);stroke-width:1;fill:none}
+.fb-ground{stroke:rgb(255 255 225 / .22);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
+.fb-car path{fill:none;stroke:rgb(255 255 225 / .7);stroke-width:2.4;stroke-linejoin:round}
+.fb-gas path{fill:none;stroke:var(--olo);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 14;opacity:.7;animation:fbGas .7s linear infinite}
+@keyframes fbGas{to{stroke-dashoffset:-24}}
+.fb-f{cursor:pointer;text-decoration:none}
+.fb-f text{font-family:var(--fm);font-size:20px;letter-spacing:.2em;font-weight:700}
+.fb-f .fb-eq{font-size:16px;letter-spacing:.06em;font-weight:400;opacity:.75}
+.fb-arrow{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:fbDraw 1.1s var(--ease,cubic-bezier(.16,1,.3,1)) forwards}
+.fb-thrust .fb-arrow{stroke:var(--olo);filter:drop-shadow(0 0 8px rgb(0 255 204 / .6));animation-delay:.2s}
+.fb-thrust text{fill:var(--olo)}
+.fb-drag .fb-arrow,.fb-fric .fb-arrow{stroke:var(--pink);filter:drop-shadow(0 0 8px rgb(240 79 106 / .55))}
+.fb-drag .fb-arrow{animation-delay:.5s}.fb-fric .fb-arrow{animation-delay:.7s}
+.fb-drag text,.fb-fric text{fill:var(--pink)}
+.fb-weight .fb-arrow{stroke:var(--vanilla);animation-delay:.9s}
+.fb-weight text{fill:var(--vanilla)}
+@keyframes fbDraw{to{stroke-dashoffset:0}}
+.fb-f:hover .fb-arrow,.fb-f:focus-visible .fb-arrow{stroke-width:7}
+.fb-f:hover text{text-decoration:underline}
+.fb-dir{font-family:var(--fm);font-size:16px;letter-spacing:.24em;fill:var(--mut)}
+@media(max-width:1000px){.hero-row{grid-template-columns:1fr}.fbd{margin-top:8px}}
+@media(max-width:560px){.fb-f text{font-size:26px}.fb-f .fb-eq{display:none}.fb-dir{font-size:22px}.fbd{padding:12px 10px 10px}.fbd figcaption{font-size:9.5px;letter-spacing:.14em}}
+@media(prefers-reduced-motion:reduce){.fb-arrow{animation:none;stroke-dashoffset:0}.fb-gas path{animation:none}}
 /* simulator */
 .bench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
 @media(max-width:900px){.bench{grid-template-columns:1fr}}
@@ -388,9 +415,38 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
   <section class="hero-l">
     <div class="eyebrow">N!TRO Catalyst · Learn</div>
     <h1>The physics <span class="nowrap">of</span><br><em>twenty metres.</em></h1>
+    <div class="hero-row">
+      <div class="hero-txt">
     <p class="lead">What decides a STEM Racing run, with real numbers. Try the race bench, then the seven topics.</p>
-    <div class="facts"><span>Free for any team</span><span>Race simulator</span><span>Worked examples</span><span>Real numbers</span></div>
-    <div class="jump"><a href="#t1">Bearings &amp; friction</a><a href="#t2">Newton’s third law</a><a href="#t3">Drag maths</a><a href="#t4">Substitution</a><a href="#t5">Launch energy</a><a href="#t6">The CO₂ cartridge</a><a href="#t7">Race data</a></div>
+      <div class="facts"><span>Free for any team</span><span>Race simulator</span><span>Worked examples</span><span>Real numbers</span></div>
+      <div class="jump"><a href="#t1">Bearings &amp; friction</a><a href="#t2">Newton’s third law</a><a href="#t3">Drag maths</a><a href="#t4">Substitution</a><a href="#t5">Launch energy</a><a href="#t6">The CO₂ cartridge</a><a href="#t7">Race data</a></div>
+      </div>
+    <figure class="fbd" aria-label="Forces on the car during a run: thrust from the CO2 cartridge pushes it forward, while drag, rolling friction and weight act against it">
+      <svg viewBox="0 0 1200 420" role="img" aria-hidden="true">
+        <defs>
+          <marker id="ahO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00ffcc"/></marker>
+          <marker id="ahP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f04f6a"/></marker>
+          <marker id="ahV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffffe1"/></marker>
+        </defs>
+        <g class="fb-grid"><path d="M0 100H1200M0 200H1200M0 300H1200M200 0V420M400 0V420M600 0V420M800 0V420M1000 0V420"/></g>
+        <path class="fb-ground" d="M20 322H1180"/>
+        <g class="fb-car" transform="translate(170 40)">
+          <path d="M60 238Q64 210 150 202L520 182Q700 162 850 136L930 130Q948 130 948 148L948 226Q948 238 934 238Z"/>
+          <path d="M30 250L190 244L192 254L30 260Z"/>
+          <path d="M850 92L975 82L975 96L850 104ZM890 102L895 134M940 96L940 130"/>
+          <path d="M936 184a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
+          <path d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0"/>
+        </g>
+        <g class="fb-gas"><path d="M1124 214H1190M1124 224H1196M1124 234H1186"/></g>
+        <a href="#t2" class="fb-f fb-thrust"><path class="fb-arrow" d="M1150 70H880" marker-end="url(#ahO)"/><text x="1150" y="40" text-anchor="end">THRUST</text><text class="fb-eq" x="1150" y="104" text-anchor="end">gas pushed back, car pushed forward</text></a>
+        <a href="#t3" class="fb-f fb-drag"><path class="fb-arrow" d="M40 268H200" marker-end="url(#ahP)"/><text x="40" y="206">DRAG</text><text class="fb-eq" x="40" y="236">½ · ρ · v² · Cd · A</text></a>
+        <a href="#t1" class="fb-f fb-fric"><path class="fb-arrow" d="M380 352H520" marker-end="url(#ahP)"/><path class="fb-arrow" d="M920 352H1060" marker-end="url(#ahP)"/><text x="380" y="396">FRICTION · μ · m · g</text></a>
+        <a href="#t2" class="fb-f fb-weight"><path class="fb-arrow" d="M680 150V300" marker-end="url(#ahV)"/><text x="700" y="160">WEIGHT · m · g</text></a>
+        <text class="fb-dir" x="40" y="40">← DIRECTION OF TRAVEL</text>
+      </svg>
+      <figcaption>Tap a force to jump to its topic.</figcaption>
+    </figure>
+    </div>
   </section>
 
   <section id="bench">
