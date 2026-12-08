@@ -332,14 +332,13 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
       <figure class="hero-car" aria-hidden="true">
         <svg viewBox="0 0 1000 320">
           <path class="hc-ground" d="M0 282H1000"/>
-          <g class="hc-line">
-            <path d="M60 238Q64 214 140 206L520 184Q700 166 850 140L930 134Q948 134 948 152L948 226Q948 238 934 238Z"/>
-            <path d="M30 250L190 244L192 254L30 260Z"/>
-            <path d="M850 96L975 86L975 100L850 108ZM890 106L895 138M940 100L940 134"/>
-            <path d="M936 186a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
-            <path d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0"/>
+          <g class="hc-line"><defs><mask id="spMask"><rect x="-50" y="-50" width="1100" height="450" fill="#fff"/><circle cx="280" cy="228" r="57"/><circle cx="790" cy="228" r="57"/><path d="M60 248H136V280H60Z"/></mask></defs>
+        <path mask="url(#spMask)" d="M120 252C126 238 160 228 214 222L330 212C420 205 500 196 580 196C660 196 700 178 760 168L880 160C912 158 932 180 932 212C932 244 912 266 880 266L760 262L330 258L170 258Q132 258 120 252Z"/>
+        <path d="M58 266C90 258 150 256 206 260C150 268 90 271 58 266ZM70 250L118 246Q128 246 130 254L132 272Q132 277 127 277H70Q62 277 62 270V256Q62 250 70 250Z"/>
+        <path d="M842 116L926 110Q938 110 938 120V140Q938 148 930 148H850Q840 148 840 138V124Q840 116 842 116ZM866 148L862 162M906 148L904 160"/>
+        <path d="M334 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0M297 228a17 17 0 1 1-34 0a17 17 0 1 1 34 0M844 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0M807 228a17 17 0 1 1-34 0a17 17 0 1 1 34 0"/>
           </g>
-          <g class="hc-decal" transform="rotate(-4 560 205)"><rect x="440" y="186" width="240" height="40" rx="10"/><text x="560" y="213" text-anchor="middle">YOUR LOGO HERE</text></g>
+          <g class="hc-decal" transform="rotate(-2 555 226)"><rect x="435" y="208" width="240" height="36" rx="9"/><text x="555" y="232" text-anchor="middle">YOUR LOGO HERE</text></g>
         </svg>
         <figcaption>G-ORB!T · 2026–27</figcaption>
       </figure>
@@ -392,17 +391,57 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
           <svg id="stSvg" viewBox="0 0 1000 330" role="img" aria-labelledby="stCap">
             <rect width="1000" height="330" fill="#050608"/>
             <path d="M0 290H1000" stroke="rgba(255,255,225,.18)" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
-            <g fill="rgba(255,255,225,.04)" stroke="#00ffcc" stroke-width="2.6" stroke-linejoin="round">
-              <path d="M60 246Q64 222 140 214L520 192Q700 174 850 148L930 142Q948 142 948 160L948 234Q948 246 934 246Z"/>
-              <path d="M30 258L190 252L192 262L30 268Z"/>
-              <path d="M836 72L986 60L986 98L836 110Z"/>
-              <path d="M880 108L885 146M940 101L940 142" fill="none"/>
-              <path d="M936 194a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
-              <path d="M272 256a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 256a32 32 0 1 1-64 0a32 32 0 1 1 64 0" fill="#050608"/>
-            </g>
-            <g class="st-spot" data-spot="side" transform="rotate(-4 560 213)"><rect class="st-plate" x="436" y="190" width="248" height="46" rx="9"/><g class="st-art"></g></g>
-            <g class="st-spot" data-spot="wing" transform="rotate(-4.6 911 85)"><rect class="st-plate" x="846" y="69" width="130" height="32" rx="6"/><g class="st-art"></g></g>
-            <g class="st-spot" data-spot="nose" transform="rotate(-3 180 231)"><rect class="st-plate" x="112" y="219" width="136" height="24" rx="6"/><g class="st-art"></g></g>
+            <g transform="translate(0 8)"><defs>
+<linearGradient id="stbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a70cc"/><stop offset=".3" stop-color="#2a3d88"/><stop offset=".75" stop-color="#16214f"/><stop offset="1" stop-color="#080c22"/></linearGradient>
+<linearGradient id="stpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8aa0"/><stop offset=".5" stop-color="#f04f6a"/><stop offset="1" stop-color="#9e1f37"/></linearGradient>
+<linearGradient id="stnyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf2"/><stop offset=".55" stop-color="#e4e1d4"/><stop offset="1" stop-color="#a9a598"/></linearGradient>
+<linearGradient id="stpa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#585c66"/><stop offset=".5" stop-color="#2f323a"/><stop offset="1" stop-color="#17191e"/></linearGradient>
+<radialGradient id="ststl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c3c7cf"/><stop offset="1" stop-color="#5a5f69"/></radialGradient>
+<linearGradient id="stch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#5a5f69"/></linearGradient>
+<radialGradient id="stsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<filter id="stb2" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="stb6" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+<clipPath id="stcl"><path d="M120 252C126 238 160 228 214 222L330 212C420 205 500 196 580 196C660 196 700 178 760 168L880 160C912 158 932 180 932 212C932 244 912 266 880 266L760 262L330 258L170 258Q132 258 120 252Z"/></clipPath>
+</defs><ellipse cx="520" cy="283" rx="440" ry="10" fill="url(#stsh)"/><path d="M858 162L866 134H876L872 161ZM898 160L902 134H912L910 160Z" fill="url(#stpa)"/>
+<path d="M826 132C860 120 912 118 948 124C912 132 860 136 826 132Z" fill="url(#stpa)"/>
+<path d="M842 116L926 110Q938 110 938 120V140Q938 148 930 148H850Q840 148 840 138V124Q840 116 842 116Z" fill="url(#stpa)" opacity=".6"/>
+<path d="M842 116L926 110Q938 110 938 120V140Q938 148 930 148H850Q840 148 840 138V124Q840 116 842 116Z" fill="none" stroke="#f04f6a" stroke-width="1.8"/>
+<path d="M846 119L926 113" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/><path d="M120 252C126 238 160 228 214 222L330 212C420 205 500 196 580 196C660 196 700 178 760 168L880 160C912 158 932 180 932 212C932 244 912 266 880 266L760 262L330 258L170 258Q132 258 120 252Z" fill="url(#stbd)"/>
+<g clip-path="url(#stcl)">
+<path d="M100 250L940 236V280H100Z" fill="#000" opacity=".35"/>
+<path d="M760 168L880 160C912 158 932 180 932 212C932 244 912 266 880 266L760 262Z" fill="#000" opacity=".12"/>
+<path d="M140 246L330 238L600 230L760 222L940 214V224L760 232L600 240L330 248L140 254Z" fill="url(#stpk)"/>
+<path d="M140 254L330 248L600 240L760 232L940 224" fill="none" stroke="#00ffcc" stroke-width="1.6"/>
+<path d="M170 234C230 226 300 220 360 216C440 210 510 203 580 203C660 203 700 186 760 176L880 168C905 167 920 180 926 200" fill="none" stroke="#a9b8ff" stroke-opacity=".45" stroke-width="9" filter="url(#stb6)"/>
+</g>
+<path d="M150 236C200 228 280 220 330 214C420 207 500 198 580 198C660 198 700 180 760 170L880 162C905 161 922 172 928 190" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M760 170C766 200 766 232 760 262" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M360 258v5a7 7 0 0 0 14 0v-5M690 261v5a7 7 0 0 0 14 0v-5" fill="none" stroke="url(#stch)" stroke-width="2.6"/><path d="M58 266C90 258 150 256 206 260C150 268 90 271 58 266Z"/><path d="M84 254C110 248 150 247 176 249C150 254 110 256 84 254Z" fill="url(#stpa)"/>
+<path d="M120 254L132 262" stroke="#2f323a" stroke-width="5"/>
+<path d="M70 250L118 246Q128 246 130 254L132 272Q132 277 127 277H70Q62 277 62 270V256Q62 250 70 250Z" fill="url(#stpa)"/>
+<path d="M70 250L118 246Q128 246 130 254L132 272Q132 277 127 277H70Q62 277 62 270V256Q62 250 70 250Z" fill="none" stroke="#f04f6a" stroke-width="1.8"/>
+<path d="M70 252L118 248" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/><g class="bp-wh">
+<ellipse cx="280" cy="282" rx="34" ry="3.5" fill="#000" opacity=".7" filter="url(#stb2)"/>
+<path d="M334 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0ZM322 228a42 42 0 1 0-84 0a42 42 0 1 0 84 0Z" fill="url(#stnyl)" fill-rule="evenodd"/>
+<path d="M275.9 213.6L274.4 185.4L285.6 185.4L284.1 213.6ZM288.7 215.8L309.9 197.1L316.8 205.8L293.9 222.3ZM295.0 227.2L322.8 232.1L320.3 242.9L293.1 235.2ZM290.0 239.2L303.5 264.0L293.5 268.8L282.5 242.8ZM277.5 242.8L266.5 268.8L256.5 264.0L270.0 239.2ZM266.9 235.2L239.7 242.9L237.2 232.1L265.0 227.2ZM266.1 222.3L243.2 205.8L250.1 197.1L271.3 215.8Z" fill="url(#stnyl)"/>
+<circle cx="280" cy="228" r="17" fill="url(#stnyl)"/>
+<path d="M334 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0ZM332.5 228a52.5 52.5 0 1 0-105.0 0a52.5 52.5 0 1 0 105.0 0Z" fill="#fff" opacity=".5" fill-rule="evenodd"/>
+<path d="M242 198A48 48 0 0 1 300 183" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+<path d="M324 240A46 46 0 0 1 280 274" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5"/>
+<path d="M323 228a43 43 0 1 1-86 0a43 43 0 1 1 86 0ZM321 228a41 41 0 1 0-82 0a41 41 0 1 0 82 0Z" fill="#000" opacity=".22" fill-rule="evenodd"/><circle cx="280" cy="228" r="9" fill="#14161c"/>
+</g><g class="bp-wh">
+<ellipse cx="790" cy="282" rx="34" ry="3.5" fill="#000" opacity=".7" filter="url(#stb2)"/>
+<path d="M844 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0ZM832 228a42 42 0 1 0-84 0a42 42 0 1 0 84 0Z" fill="url(#stnyl)" fill-rule="evenodd"/>
+<path d="M785.9 213.6L784.4 185.4L795.6 185.4L794.1 213.6ZM798.7 215.8L819.9 197.1L826.8 205.8L803.9 222.3ZM805.0 227.2L832.8 232.1L830.3 242.9L803.1 235.2ZM800.0 239.2L813.5 264.0L803.5 268.8L792.5 242.8ZM787.5 242.8L776.5 268.8L766.5 264.0L780.0 239.2ZM776.9 235.2L749.7 242.9L747.2 232.1L775.0 227.2ZM776.1 222.3L753.2 205.8L760.1 197.1L781.3 215.8Z" fill="url(#stnyl)"/>
+<circle cx="790" cy="228" r="17" fill="url(#stnyl)"/>
+<path d="M844 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0ZM842.5 228a52.5 52.5 0 1 0-105.0 0a52.5 52.5 0 1 0 105.0 0Z" fill="#fff" opacity=".5" fill-rule="evenodd"/>
+<path d="M752 198A48 48 0 0 1 810 183" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+<path d="M834 240A46 46 0 0 1 790 274" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5"/>
+<path d="M833 228a43 43 0 1 1-86 0a43 43 0 1 1 86 0ZM831 228a41 41 0 1 0-82 0a41 41 0 1 0 82 0Z" fill="#000" opacity=".22" fill-rule="evenodd"/><circle cx="790" cy="228" r="9" fill="#14161c"/>
+</g><g class="b1"><circle cx="280" cy="228" r="8" fill="url(#ststl)"/><circle cx="280" cy="228" r="5" fill="#1d2027"/><circle cx="280" cy="228" r="2.4" fill="#f04f6a"/></g><g class="b2"><circle cx="790" cy="228" r="8" fill="url(#ststl)"/><circle cx="790" cy="228" r="5" fill="#1d2027"/><circle cx="790" cy="228" r="2.4" fill="#f04f6a"/></g></g>
+            <g class="st-spot" data-spot="side" transform="rotate(-2 555 233)"><rect class="st-plate" x="430" y="214" width="250" height="38" rx="8"/><g class="st-art"></g></g>
+            <g class="st-spot" data-spot="wing" transform="rotate(-3.5 889 136)"><rect class="st-plate" x="848" y="125" width="82" height="22" rx="5"/><g class="st-art"></g></g>
+            <g class="st-spot" data-spot="nose" transform="rotate(-4 177 247)"><rect class="st-plate" x="138" y="240" width="80" height="15" rx="4"/><g class="st-art"></g></g>
             <text id="stTag" x="40" y="44" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" letter-spacing="3" fill="rgba(255,255,225,.55)">G-ORB!T · 2026–27</text>
           </svg>
           <figcaption id="stCap">A preview of your brand on G-ORB!T. Placement and size on the real car are agreed together.</figcaption>
