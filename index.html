@@ -519,6 +519,18 @@ p{margin:0}
 .sw-m b{font-size:17px;font-weight:700;letter-spacing:-.01em}
 .sw-m code{font-family:var(--fm);font-size:11px;color:var(--mut)}
 @media(max-width:900px){.swatches{grid-template-columns:repeat(2,1fr)}}
+/* identity: bigger, living swatches */
+@media(min-width:901px){
+  .swatches{display:flex}
+  .sw{flex:1 1 0;min-width:0;transition:flex .7s var(--ease),transform .5s var(--ease)}
+  .swatches:hover .sw:hover,.sw:focus-visible{flex-grow:1.8}
+  .sw-c{aspect-ratio:auto;height:clamp(220px,22vw,300px)}
+  .sw:hover .sw-c{transform:none}
+}
+.sw-aa{position:absolute;right:18px;bottom:6px;font-size:clamp(64px,7vw,104px);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--fg);opacity:.9;
+  transition:transform .7s var(--ease);transform-origin:right bottom}
+.sw:hover .sw-aa{transform:scale(1.12)}
+.sw-use{position:absolute;left:18px;top:16px;font-family:var(--fm);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);opacity:.75;max-width:70%}
 
 .toast{position:fixed;left:50%;bottom:28px;z-index:120;padding:12px 20px;border-radius:999px;
   border:1px solid rgb(0 255 204 / .5);background:rgb(0 0 0 / .8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -1321,10 +1333,10 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     </p>
   </div>
   <div class="swatches">
-    <button class="sw rise" type="button" data-hex="#00FFCC" aria-label="Copy Olo, #00FFCC" style="--d:0ms"><span class="sw-c" style="background:#00FFCC"></span><span class="sw-m"><b>Olo</b><code>#00FFCC</code></span></button>
-    <button class="sw rise" type="button" data-hex="#F04F6A" aria-label="Copy Diva Pink, #F04F6A" style="--d:70ms"><span class="sw-c" style="background:#F04F6A"></span><span class="sw-m"><b>Diva Pink</b><code>#F04F6A</code></span></button>
-    <button class="sw rise" type="button" data-hex="#223474" aria-label="Copy Laser Beam, #223474" style="--d:140ms"><span class="sw-c" style="background:#223474"></span><span class="sw-m"><b>Laser Beam</b><code>#223474</code></span></button>
-    <button class="sw rise" type="button" data-hex="#FFFFE1" aria-label="Copy Vanilla, #FFFFE1" style="--d:210ms"><span class="sw-c" style="background:#FFFFE1"></span><span class="sw-m"><b>Vanilla</b><code>#FFFFE1</code></span></button>
+    <button class="sw rise" type="button" data-hex="#00FFCC" aria-label="Copy Olo, #00FFCC" style="--d:0ms"><span class="sw-c" style="background:#00FFCC;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Headlines &amp; highlights</span></span><span class="sw-m"><b>Olo</b><code>#00FFCC</code></span></button>
+    <button class="sw rise" type="button" data-hex="#F04F6A" aria-label="Copy Diva Pink, #F04F6A" style="--d:70ms"><span class="sw-c" style="background:#F04F6A;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Accents &amp; the “!”</span></span><span class="sw-m"><b>Diva Pink</b><code>#F04F6A</code></span></button>
+    <button class="sw rise" type="button" data-hex="#223474" aria-label="Copy Laser Beam, #223474" style="--d:140ms"><span class="sw-c" style="background:#223474;--fg:#00FFCC"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Backgrounds &amp; depth</span></span><span class="sw-m"><b>Laser Beam</b><code>#223474</code></span></button>
+    <button class="sw rise" type="button" data-hex="#FFFFE1" aria-label="Copy Vanilla, #FFFFE1" style="--d:210ms"><span class="sw-c" style="background:#FFFFE1;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Body text</span></span><span class="sw-m"><b>Vanilla</b><code>#FFFFE1</code></span></button>
   </div>
 </section>
 
