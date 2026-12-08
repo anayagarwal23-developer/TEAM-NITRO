@@ -841,7 +841,7 @@ html{-webkit-tap-highlight-color:transparent}
 .bp-stats > div > span{font-family:var(--fm);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .bp-stats .bp-quote{border-color:rgb(0 255 204 / .4);background:linear-gradient(120deg,rgb(0 255 204 / .1),transparent 70%)}
 .bp-stats .bp-quote b{font-family:var(--fd);font-size:clamp(22px,2.3vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
-.bp-stats .bp-quote > span{font-family:var(--fd);font-size:15px;letter-spacing:0;text-transform:none}
+.bp-stats .bp-quote > span{font-family:var(--fd);font-size:15px;letter-spacing:0;text-transform:none;line-height:1.65;max-width:52ch}
 @media(max-width:760px){
   .bp-l,.bp-call{display:none}
   .bp-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding:0;list-style:none}
@@ -1049,7 +1049,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 @media(hover:none){.cell[title]::after{display:none}}
 
 .rx-share{margin-top:14px}
-.rx-share[hidden]{display:none}
+.rx-share[hidden],.rx-team[hidden]{display:none}
 </style>
 <noscript><style>
   .pre,.cur,.cur-r,.rail,.tele,#reaction{display:none}
