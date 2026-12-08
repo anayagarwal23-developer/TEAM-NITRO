@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
 <meta name="description" content="This page isn’t on the circuit. Head back to Team N!TRO.">
-<meta name="robots" content="noindex">
 <title>DNF — Team N!TRO</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -38,6 +37,19 @@ p{margin:34px 0 0;max-width:46ch;font-size:clamp(17px,1.5vw,21px);line-height:1.
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .quick a{padding:9px 15px;border:1px solid rgb(255 255 225 / .14);border-radius:999px;color:rgb(255 255 225 / .7);text-decoration:none;font-size:14px;transition:color .25s,border-color .25s}
 .quick a:hover{color:#00ffcc;border-color:#00ffcc}
+.quick a{display:inline-flex;align-items:center;line-height:1.2}
+.lights i{animation:lit .35s ease forwards;animation-delay:calc(var(--n) * .35s + .3s)}
+@keyframes lit{to{background:var(--pink);border-color:var(--pink);box-shadow:0 0 22px rgb(240 79 106 / .7)}}
+.spin{position:fixed;right:3vw;top:50%;width:min(46vw,700px);transform:translateY(-40%);pointer-events:none;z-index:-1}
+.spin svg{width:100%;height:auto;overflow:visible}
+.sp-skid{fill:none;stroke:rgb(240 79 106 / .55);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 16;stroke-dashoffset:600;animation:skid 1.6s var(--ease) 2.2s forwards;opacity:0}
+@keyframes skid{from{opacity:1;stroke-dasharray:600 600}to{opacity:1;stroke-dashoffset:0;stroke-dasharray:600 600}}
+.sp-car{transform-box:fill-box;transform-origin:center;animation:spinIn 1.6s var(--ease) 2.2s both}
+.sp-car path{fill:none;stroke:var(--vanilla);stroke-width:2.6;stroke-linejoin:round;opacity:.85}
+@keyframes spinIn{from{transform:translate(-260px,60px) rotate(0deg);opacity:0}to{transform:translate(0,0) rotate(-11deg);opacity:1}}
+.sp-track{stroke:rgb(255 255 225 / .14);stroke-width:2;stroke-dasharray:8 10;fill:none}
+@media(max-width:900px){.spin{display:none}}
+@media(prefers-reduced-motion:reduce){.lights i,.sp-car,.sp-skid{animation-duration:.01s;animation-delay:0s}}
 
 /* smooth fade between pages, and scrollbars in team colours */
 @view-transition{navigation:auto}
@@ -52,9 +64,23 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 </head>
 <body>
 <a class="brand" href="/"><img src="/logo-team-nitro.webp" srcset="/logo-team-nitro-sm.webp 240w, /logo-team-nitro.webp 480w" sizes="103px" alt="Team N!TRO" width="480" height="159" decoding="async"></a>
+<div class="spin" aria-hidden="true">
+  <svg viewBox="0 0 1000 600">
+    <path class="sp-track" d="M0 470H1000"/>
+    <path class="sp-skid" d="M-260 470C-120 470 0 466 120 452S300 430 360 418"/>
+    <path class="sp-skid" d="M-260 456C-120 456 20 450 640 410"/>
+    <g transform="translate(40 140)"><g class="sp-car">
+      <path d="M60 238Q64 210 150 202L520 182Q700 162 850 136L930 130Q948 130 948 148L948 226Q948 238 934 238Z"/>
+      <path d="M30 250L190 244L192 254L30 260Z"/>
+      <path d="M850 92L975 82L975 96L850 104ZM890 102L895 134M940 96L940 130"/>
+      <path d="M936 184a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
+      <path d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0"/>
+    </g></g>
+  </svg>
+</div>
 <main>
   <p class="mono" style="margin:0">Error 404 · Off track</p>
-  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="lights" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></div>
   <h1>DNF.</h1>
   <p>Wrong turn — this page isn’t on the circuit. It may have moved, or the link has a typo.</p>
   <a class="btn" href="/">Back to the pits →</a>
