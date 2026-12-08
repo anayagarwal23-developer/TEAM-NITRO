@@ -109,30 +109,8 @@ h2 span{color:var(--olo)}
 .cell img.ok{opacity:1}
 .cell:hover{background:#fff}
 .cell:hover img{transform:scale(1.05)}
-.cell-cta{grid-column:1 / -1;aspect-ratio:auto;background:var(--olo);color:#000;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:22px clamp(20px,3vw,48px);padding:clamp(26px,3.4vw,46px) clamp(22px,3vw,44px)}
-.cell-cta:hover{background:var(--olo)}
-.cta-txt{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.cta-txt > span{font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
-.cta-txt > b{font-size:clamp(30px,3.9vw,54px);font-weight:900;letter-spacing:-.045em;line-height:.98}
-.cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.cta-btns a{font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:14px 20px;border-radius:999px;transition:background .25s,color .25s}
-.cta-go{background:#000;color:var(--olo)}
-.cta-go i{display:inline-block;font-style:normal;transition:transform .3s var(--ease)}
-.cta-go:hover{background:var(--pink);color:#000}
-.cta-go:hover i{transform:translateX(4px)}
-.cta-more{border:1.5px solid rgb(0 0 0 / .55);color:#000}
-.cta-more:hover{background:#000;color:var(--olo)}
-.cta-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/9;border:2px dashed rgb(0 0 0 / .45);border-radius:18px;background:rgb(0 0 0 / .05)}
-.cta-slot::before{content:"";position:absolute;inset:-2px;border-radius:18px;border:2px solid var(--pink);opacity:0;animation:slotPing 2.6s ease-out infinite}
-.cta-slot em{font-style:normal;font-family:var(--fm);font-weight:700;font-size:clamp(14px,1.4vw,19px);letter-spacing:.24em;text-transform:uppercase;color:#fff;background:var(--pink);padding:12px 20px;border-radius:10px;transform:rotate(-3deg);box-shadow:0 12px 30px -10px rgb(240 79 106 / .8)}
-.cta-slot small{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
-.nowrap{white-space:nowrap}
-@keyframes slotPing{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.06,1.12)}}
-@media(max-width:760px){.cell-cta{grid-template-columns:1fr}.cta-slot{order:-1;aspect-ratio:auto;padding:26px 0}}
-@media(max-width:600px){.cta-btns{flex-direction:column;align-self:stretch}.cta-btns a{text-align:center;padding:16px 20px}.cta-txt > b{font-size:clamp(30px,9vw,38px)}}
-@media(prefers-reduced-motion:reduce){.cta-slot::before{display:none}}
 @media(max-width:900px){.board{grid-template-columns:repeat(2,1fr);border-radius:18px}}
-@media(max-width:600px){.cell:not(.cell-cta){aspect-ratio:5/4}}
+@media(max-width:600px){.cell{aspect-ratio:5/4}}
 
 /* get in touch */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,72px);align-items:start}
@@ -361,14 +339,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     <div class="cell" style="--w:42%;--h:56%" title="Bomba Pizzeria &amp; Taqueria"><img src="/sponsors/bomba.svg?v=2" alt="Bomba Pizzeria &amp; Taqueria" decoding="async"></div>
     <div class="cell" style="--w:76%;--h:30%" title="Athena Education"><img src="/sponsors/athena-education.svg?v=2" alt="Athena Education" decoding="async"></div>
     <div class="cell" style="--w:74%;--h:30%" title="Claude by Anthropic"><img src="/sponsors/claude.svg?v=1" alt="Claude by Anthropic" decoding="async"></div>
-    <div class="cell cell-cta">
-      <div class="cta-txt">
-        <span>Your logo here</span>
-        <b>Your logo, on <span class="nowrap">the next car.</span></b>
-        <div class="cta-btns"><a class="cta-go" href="#contact" data-cur>Get in touch <i aria-hidden="true">→</i></a><a class="cta-more" href="#how" data-cur>How it works</a></div>
-      </div>
-      <div class="cta-slot" aria-hidden="true"><em>Your logo</em><small>G-ORB!T · 2026–27</small></div>
-    </div>
   </div>
     </section>
 
