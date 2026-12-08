@@ -38,6 +38,16 @@ p{margin:34px 0 0;max-width:46ch;font-size:clamp(17px,1.5vw,21px);line-height:1.
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .quick a{padding:9px 15px;border:1px solid rgb(255 255 225 / .14);border-radius:999px;color:rgb(255 255 225 / .7);text-decoration:none;font-size:14px;transition:color .25s,border-color .25s}
 .quick a:hover{color:#00ffcc;border-color:#00ffcc}
+
+/* smooth fade between pages, and scrollbars in team colours */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:rgb(0 255 204 / .35);border-radius:10px;border:2px solid #000}
+::-webkit-scrollbar-thumb:hover{background:rgb(0 255 204 / .6)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style>
 </head>
 <body>
