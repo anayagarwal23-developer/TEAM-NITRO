@@ -272,6 +272,13 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 
 /* FAQ */
 .faq{display:grid;gap:10px;max-width:880px}
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.faq-wrap .faq-head{position:sticky;top:calc(var(--hdr,76px) + 40px);margin:0;display:block}
+.faq-wrap .faq{max-width:none}
+.faq-more{margin:22px 0 0;color:var(--mut);font-size:16px}
+.faq-more a{color:var(--olo);border-bottom:1px solid rgb(0 255 204 / .4);padding-bottom:2px;transition:border-color .25s}
+.faq-more a:hover{border-color:var(--olo)}
+@media(max-width:900px){.faq-wrap{grid-template-columns:1fr}.faq-wrap .faq-head{position:static}}
 .faq-i{border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .3s}
 .faq-i[open]{border-color:rgb(0 255 204 / .45)}
 .faq-i summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;cursor:pointer;list-style:none;font-size:clamp(17px,1.6vw,20px);font-weight:700;letter-spacing:-.02em}
@@ -393,13 +400,16 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
   </section>
 
   <section id="faq">
-    <div class="sectionhead">
+   <div class="faq-wrap">
+    <div class="sectionhead faq-head">
       <div>
         <div class="eyebrow">Questions</div>
         <h2>Good to <em>know.</em></h2>
+        <p class="faq-more">Still have a question? <a href="#contact">Ask the team →</a></p>
       </div>
     </div>
     <div class="faq"><details class="faq-i"><summary>Who is Catalyst for?<span aria-hidden="true"></span></summary><p>STEM Racing students and teams at any stage, from a first car to a national final, and anyone with experience they’d like to share.</p></details><details class="faq-i"><summary>Does it cost anything?<span aria-hidden="true"></span></summary><p>No. The mentorship community and the Learn lessons are free.</p></details><details class="faq-i"><summary>How do I get help?<span aria-hidden="true"></span></summary><p>Join the WhatsApp community and introduce yourself with your team, your interests and one specific question. You can also use the form below or email N!TRO.</p></details><details class="faq-i"><summary>Can I become a mentor?<span aria-hidden="true"></span></summary><p>Yes. Choose “Offer mentorship” in the form below, or introduce yourself in the community and say what experience you’d like to share.</p></details><details class="faq-i"><summary>Is it safe for younger students?<span aria-hidden="true"></span></summary><p>Check WhatsApp’s group privacy settings before sharing personal information, and involve a parent or teacher before arranging a call.</p></details></div>
+   </div>
   </section>
   <section id="contact">
     <div class="contact">
