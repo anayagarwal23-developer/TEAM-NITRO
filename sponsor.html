@@ -120,6 +120,46 @@ h2 span{color:var(--olo)}
 .email:hover{color:var(--olo)}
 .email small{display:block;margin-bottom:4px;font-family:var(--fm);font-size:10px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .contact .funds-h{margin:34px 0 0;font-family:var(--fm);font-size:10px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+/* ---------- logo studio ---------- */
+.studio{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.st-stage{margin:0;padding:clamp(10px,1.4vw,16px);border:1px solid var(--line);border-radius:22px;background:#050608;position:sticky;top:96px}
+.st-stage svg{display:block;width:100%;height:auto;border-radius:14px}
+.st-stage figcaption{margin:10px 4px 2px;font-size:12.5px;line-height:1.5;color:var(--mut)}
+.st-spot{cursor:pointer}
+.st-spot .st-plate{stroke:rgb(255 255 225 / .35);stroke-width:1.5;stroke-dasharray:5 5;transition:fill .3s,stroke .3s}
+.st-spot:hover .st-plate{stroke:var(--olo)}
+.st-spot.on .st-plate{stroke:none;filter:drop-shadow(0 0 16px rgb(240 79 106 / .45))}
+.st-spot.on{animation:stPop .45s cubic-bezier(.16,1,.3,1)}
+@keyframes stPop{0%{opacity:.4}100%{opacity:1}}
+.st-ctl{display:flex;flex-direction:column;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:22px;background:var(--glass)}
+.st-ctl > label{font-size:14px;font-weight:700;margin-bottom:8px}
+.st-ctl input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:#05070b;border:1px solid rgb(255 255 225 / .14);border-radius:12px;padding:14px 16px;outline:none;transition:border-color .2s}
+.st-ctl input[type=text]:focus{border-color:var(--olo)}
+.st-or{display:flex;align-items:center;gap:12px;margin:14px 0;font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.st-or::before,.st-or::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.st-up-row{display:flex;gap:10px;flex-wrap:wrap}
+.st-up{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border:1.5px dashed rgb(0 255 204 / .5);border-radius:12px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);cursor:pointer;transition:background .2s}
+.st-up:hover,.st-up:focus-within{background:rgb(0 255 204 / .07)}
+.st-up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.st-clear{font:inherit;font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;border-radius:12px;border:1px solid var(--line-2);background:none;color:var(--mut);cursor:pointer}
+.st-clear:hover{color:var(--pink);border-color:var(--pink)}
+.st-clear[hidden]{display:none}
+.st-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--mut)}
+.st-note.err{color:var(--pink)}
+.st-h{margin:22px 0 8px;font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.st-seg{display:flex;gap:8px;flex-wrap:wrap}
+.st-seg button{flex:1;min-height:44px;padding:10px 12px;font:inherit;font-size:14px;color:var(--mut);background:#05070b;border:1px solid rgb(255 255 225 / .12);border-radius:12px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.st-seg button:hover{color:var(--ink)}
+.st-seg button[aria-checked=true]{color:var(--olo);border-color:var(--olo);background:rgb(0 255 204 / .07)}
+.st-sw button{flex:0 0 auto;width:52px;display:grid;place-items:center}
+.st-sw i{display:block;width:22px;height:22px;border-radius:50%}
+.st-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.st-act .btn{padding-inline:14px}
+@media(max-width:900px){.studio{grid-template-columns:1fr}.st-stage{top:74px;z-index:3;padding:8px;box-shadow:0 18px 40px -12px #000}.st-stage figcaption{display:none}}
+.try{display:inline-block;align-self:flex-start;justify-self:start;width:max-content;max-width:100%;margin-top:18px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);text-decoration:none;border-bottom:1px solid rgb(0 255 204 / .4);padding-bottom:3px}
+.try:hover{color:var(--pink);border-color:var(--pink)}
+@media(max-width:420px){.st-act{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.st-spot.on{animation:none}}
 .funds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .funds span{padding:7px 13px;border:1px solid var(--line-2);border-radius:999px;font-size:13px;color:var(--mut)}
 form{padding:clamp(24px,3vw,34px);border:1px solid var(--line);border-radius:22px;background:var(--glass)}
@@ -313,6 +353,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <a class="btn" href="#contact">Get in touch ↓</a>
         <a class="btn ghost" href="#achievements">See our achievements ↓</a>
       </div>
+      <a class="try" href="#studio">Or try your logo on the car ↓</a>
     </div>
 
     <section id="achievements">
@@ -341,6 +382,59 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     <div class="cell" style="--w:76%;--h:30%" title="Athena Education"><img src="/sponsors/athena-education.svg?v=2" alt="Athena Education" decoding="async"></div>
     <div class="cell" style="--w:74%;--h:30%" title="Claude by Anthropic"><img src="/sponsors/claude.svg?v=1" alt="Claude by Anthropic" decoding="async"></div>
   </div>
+    </section>
+
+    <section id="studio">
+      <div class="eyebrow">Try it on the car</div>
+      <h2>See your brand<br><span>on G-ORB!T.</span></h2>
+      <div class="studio">
+        <figure class="st-stage">
+          <svg id="stSvg" viewBox="0 0 1000 330" role="img" aria-labelledby="stCap">
+            <rect width="1000" height="330" fill="#050608"/>
+            <path d="M0 290H1000" stroke="rgba(255,255,225,.18)" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
+            <g fill="rgba(255,255,225,.04)" stroke="#00ffcc" stroke-width="2.6" stroke-linejoin="round">
+              <path d="M60 246Q64 222 140 214L520 192Q700 174 850 148L930 142Q948 142 948 160L948 234Q948 246 934 246Z"/>
+              <path d="M30 258L190 252L192 262L30 268Z"/>
+              <path d="M836 72L986 60L986 98L836 110Z"/>
+              <path d="M880 108L885 146M940 101L940 142" fill="none"/>
+              <path d="M936 194a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
+              <path d="M272 256a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 256a32 32 0 1 1-64 0a32 32 0 1 1 64 0" fill="#050608"/>
+            </g>
+            <g class="st-spot" data-spot="side" transform="rotate(-4 560 213)"><rect class="st-plate" x="436" y="190" width="248" height="46" rx="9"/><g class="st-art"></g></g>
+            <g class="st-spot" data-spot="wing" transform="rotate(-4.6 911 85)"><rect class="st-plate" x="846" y="69" width="130" height="32" rx="6"/><g class="st-art"></g></g>
+            <g class="st-spot" data-spot="nose" transform="rotate(-3 180 231)"><rect class="st-plate" x="112" y="219" width="136" height="24" rx="6"/><g class="st-art"></g></g>
+            <text id="stTag" x="40" y="44" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" letter-spacing="3" fill="rgba(255,255,225,.55)">G-ORB!T · 2026–27</text>
+          </svg>
+          <figcaption id="stCap">A preview of your brand on G-ORB!T. Placement and size on the real car are agreed together.</figcaption>
+        </figure>
+        <div class="st-ctl">
+          <label for="stName">Brand name</label>
+          <input id="stName" type="text" maxlength="28" placeholder="Type your brand" autocomplete="organization">
+          <div class="st-or"><span>or</span></div>
+          <div class="st-up-row">
+            <label class="st-up" for="stFile"><input id="stFile" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">Upload your logo</label>
+            <button class="st-clear" id="stClear" type="button" hidden>Remove logo</button>
+          </div>
+          <p class="st-note" id="stNote">PNG, JPG, SVG or WebP. Your file stays on your device; nothing is uploaded.</p>
+          <p class="st-h">Placement</p>
+          <div class="st-seg" id="stPlace" role="radiogroup" aria-label="Placement">
+            <button type="button" role="radio" aria-checked="true" data-v="side">Side</button>
+            <button type="button" role="radio" aria-checked="false" data-v="wing">Rear wing</button>
+            <button type="button" role="radio" aria-checked="false" data-v="nose">Nose</button>
+          </div>
+          <p class="st-h">Decal</p>
+          <div class="st-seg st-sw" id="stPlate" role="radiogroup" aria-label="Decal colour">
+            <button type="button" role="radio" aria-checked="true" data-v="#f04f6a" data-fg="#ffffff" aria-label="Pink"><i style="background:#f04f6a"></i></button>
+            <button type="button" role="radio" aria-checked="false" data-v="#ffffe1" data-fg="#000000" aria-label="Vanilla"><i style="background:#ffffe1"></i></button>
+            <button type="button" role="radio" aria-checked="false" data-v="#00ffcc" data-fg="#000000" aria-label="Olo"><i style="background:#00ffcc"></i></button>
+            <button type="button" role="radio" aria-checked="false" data-v="#000000" data-fg="#ffffff" aria-label="Black"><i style="background:#000;border:1px solid rgb(255 255 225 / .4)"></i></button>
+          </div>
+          <div class="st-act">
+            <button class="btn" id="stSave" type="button">Save image ↓</button>
+            <a class="btn ghost" id="stSend" href="#contact">Send it to us →</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="how">
@@ -471,6 +565,114 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
   els.forEach(function(e){ if(e.classList.contains("rv")) io.observe(e); });
   function sweep(){ els.forEach(function(e){ if(e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); }); }
   addEventListener("scroll", function(){ requestAnimationFrame(sweep); }, {passive:true}); addEventListener("hashchange", sweep);
+})();
+</script>
+<script>
+/* logo studio: everything happens in the browser; nothing is uploaded */
+(function(){
+  var svg = document.getElementById("stSvg"); if(!svg) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var nameIn = document.getElementById("stName"), fileIn = document.getElementById("stFile"),
+      clearB = document.getElementById("stClear"), note = document.getElementById("stNote"),
+      noteTxt = note.textContent;
+  var st = { spot: "side", plate: "#f04f6a", fg: "#ffffff", img: null, ratio: 1 };
+  var spots = Array.prototype.slice.call(svg.querySelectorAll(".st-spot"));
+
+  function render(){
+    var name = nameIn.value.trim();
+    spots.forEach(function(g){
+      var on = g.getAttribute("data-spot") === st.spot, r = g.querySelector(".st-plate"), art = g.querySelector(".st-art");
+      g.classList.toggle("on", on);
+      r.setAttribute("fill", on ? st.plate : "none");
+      while(art.firstChild) art.removeChild(art.firstChild);
+      if(!on) return;
+      var x = +r.getAttribute("x"), y = +r.getAttribute("y"), w = +r.getAttribute("width"), h = +r.getAttribute("height"),
+          pad = h * .16;
+      if(st.img){
+        var im = document.createElementNS(NS, "image");
+        im.setAttribute("href", st.img);
+        im.setAttribute("x", x + pad); im.setAttribute("y", y + pad);
+        im.setAttribute("width", w - pad * 2); im.setAttribute("height", h - pad * 2);
+        im.setAttribute("preserveAspectRatio", "xMidYMid meet");
+        art.appendChild(im);
+      }else{
+        var t = document.createElementNS(NS, "text");
+        t.textContent = name || "YOUR BRAND";
+        t.setAttribute("x", x + w / 2); t.setAttribute("y", y + h / 2);
+        t.setAttribute("text-anchor", "middle"); t.setAttribute("dominant-baseline", "central");
+        t.setAttribute("font-family", "Archivo, Arial Black, Helvetica, sans-serif");
+        t.setAttribute("font-weight", "900"); t.setAttribute("fill", st.fg);
+        if(!name) t.setAttribute("letter-spacing", h * .06);
+        var fs = h * .56; t.setAttribute("font-size", fs);
+        art.appendChild(t);
+        var len = t.getComputedTextLength ? t.getComputedTextLength() : 0, room = w - pad * 2.4;
+        if(len > room) t.setAttribute("font-size", Math.max(6, fs * room / len));
+      }
+    });
+    document.getElementById("stTag").textContent = (name ? name.toUpperCase() + "  ×  " : "") + "G-ORB!T · 2026–27";
+  }
+
+  function radio(id, fn){
+    var group = document.getElementById(id), bs = Array.prototype.slice.call(group.querySelectorAll("button"));
+    bs.forEach(function(b){ b.addEventListener("click", function(){
+      bs.forEach(function(o){ o.setAttribute("aria-checked", String(o === b)); });
+      fn(b); render();
+    }); });
+    group.addEventListener("keydown", function(e){
+      if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var i = bs.indexOf(document.activeElement); if(i < 0) return;
+      var n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click(); e.preventDefault();
+    });
+    return bs;
+  }
+  var placeBs = radio("stPlace", function(b){ st.spot = b.getAttribute("data-v"); });
+  radio("stPlate", function(b){ st.plate = b.getAttribute("data-v"); st.fg = b.getAttribute("data-fg"); });
+  spots.forEach(function(g){ g.addEventListener("click", function(){
+    var v = g.getAttribute("data-spot");
+    placeBs.forEach(function(b){ if(b.getAttribute("data-v") === v) b.click(); });
+  }); });
+
+  nameIn.addEventListener("input", render);
+  fileIn.addEventListener("change", function(){
+    var f = fileIn.files && fileIn.files[0]; if(!f) return;
+    if(!/^image\/(png|jpeg|svg\+xml|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024){
+      note.textContent = "Please choose a PNG, JPG, SVG or WebP under 5 MB."; note.classList.add("err"); fileIn.value = ""; return;
+    }
+    var rd = new FileReader();
+    rd.onload = function(){ st.img = rd.result; clearB.hidden = false; note.textContent = f.name + " is on the car."; note.classList.remove("err"); render(); };
+    rd.readAsDataURL(f);
+  });
+  clearB.addEventListener("click", function(){ st.img = null; fileIn.value = ""; clearB.hidden = true; note.textContent = noteTxt; render(); });
+
+  document.getElementById("stSave").addEventListener("click", function(){
+    var clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", NS); clone.setAttribute("width", "2000"); clone.setAttribute("height", "660");
+    Array.prototype.forEach.call(clone.querySelectorAll(".st-spot:not(.on)"), function(g){ g.parentNode.removeChild(g); });
+    var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml" }));
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement("canvas"); c.width = 2000; c.height = 660;
+      c.getContext("2d").drawImage(img, 0, 0, 2000, 660); URL.revokeObjectURL(url);
+      c.toBlob(function(b){
+        var a = document.createElement("a"), n = (nameIn.value.trim() || "your-brand").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        a.href = URL.createObjectURL(b); a.download = (n || "your-brand") + "-on-g-orbit.png";
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      }, "image/png");
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); note.textContent = "Saving didn't work in this browser. A screenshot works too."; note.classList.add("err"); };
+    img.src = url;
+  });
+
+  document.getElementById("stSend").addEventListener("click", function(){
+    var name = nameIn.value.trim(), msg = document.getElementById("message"), org = document.querySelector('#sponsorForm [name="organisation"], #sponsorForm #org');
+    var where = { side: "the side", wing: "the rear wing", nose: "the nose" }[st.spot];
+    if(msg && !msg.value.trim()) msg.value = "Hi Team N!TRO, we'd like to see " + (name || "our brand") + " on " + where + " of G-ORB!T. ";
+    if(org && name && !org.value) org.value = name;
+    setTimeout(function(){ if(msg) msg.focus({ preventScroll: true }); }, 700);
+  });
+
+  render();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(render);
 })();
 </script>
 <script>window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };</script>
