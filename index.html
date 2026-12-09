@@ -1873,21 +1873,14 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
     else cio.observe(el);
   });
 
-  /* ---------- SCROLL SPEED: drives heading stretch + hero streaks ---------- */
-  var vel = 0, lastY = window.scrollY, velOn = false, wdthNow = 108,
-      stretchOK = !RM && matchMedia("(min-width:761px) and (pointer:fine)").matches,
-      rootStyle = document.documentElement.style;
+  /* ---------- SCROLL SPEED: drives hero streaks ---------- */
+  var vel = 0, lastY = window.scrollY, velOn = false;
   function velTick(){
     var y = window.scrollY, raw = y - lastY;
     lastY = y;
     vel += (raw - vel) * 0.16;
-    if(stretchOK){
-      /* subtle: at most +6 width, and only redraw when it visibly changes */
-      var w = 108 + Math.min(Math.abs(vel) / 45, 1) * 6;
-      if(Math.abs(w - wdthNow) > 0.15){ wdthNow = w; rootStyle.setProperty("--wdth", w.toFixed(2)); }
-    }
     if(Math.abs(vel) > 0.05 || raw !== 0) requestAnimationFrame(velTick);
-    else{ vel = 0; velOn = false; if(stretchOK){ wdthNow = 108; rootStyle.removeProperty("--wdth"); } }
+    else{ vel = 0; velOn = false; }
   }
   window.addEventListener("scroll", function(){
     if(!velOn){ velOn = true; requestAnimationFrame(velTick); }
