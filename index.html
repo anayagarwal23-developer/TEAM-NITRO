@@ -298,6 +298,23 @@ p{margin:0}
 @keyframes cue{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
 @media(max-width:1100px){.scroll-cue{display:none}}
 .hero-car{display:none}
+@media(max-width:1179px){
+  .hero-car{display:block;margin:0;pointer-events:none;animation:hcIn 1.4s var(--ease) .4s both}
+  .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
+  .hc-car{filter:drop-shadow(0 14px 22px rgb(0 0 0 / .45))}
+  .hc-ground{stroke:rgb(255 255 225 / .18);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
+  .hc-streak{display:none}
+  .hero-car figcaption{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .hero-car figcaption span{width:7px;height:7px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
+}
+@media(min-width:761px) and (max-width:1179px){
+  .hero-car{position:absolute;right:var(--gut);top:clamp(250px,34%,330px);width:min(42vw,440px);z-index:0}
+  .hero-car figcaption{justify-content:flex-end}
+}
+@media(max-width:760px){
+  .hero-car{order:1;width:calc(100% + 12px);margin:34px 0 -6px -6px}
+  .ticker{order:2}
+}
 @media(min-width:1180px) and (min-height:800px){
   .hero-car{display:block;position:absolute;right:var(--gut);bottom:clamp(130px,17vh,170px);width:min(44vw,640px);margin:0;pointer-events:none;z-index:0;
     animation:hcIn 1.6s var(--ease) .5s both}
@@ -875,7 +892,7 @@ html{-webkit-tap-highlight-color:transparent}
 .bp-stats .bp-quote > span{font-family:var(--fd);font-size:15px;letter-spacing:0;text-transform:none;line-height:1.65;max-width:52ch}
 @media(max-width:760px){
   .bp-l,.bp-call,.bp-xl{display:none}
-  .bp-tog{left:10px;top:10px}.bp-tog button{padding:8px 11px;font-size:9px}
+  .bp-tog{position:relative;left:auto;top:auto;width:fit-content;margin:0 0 14px}.bp-tog button{padding:8px 12px;font-size:9px}
   .bp-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding:0;list-style:none}
   .bp-list li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid rgb(240 79 106 / .35);border-radius:12px;font-size:14px;color:var(--mut)}
   .bp-list b{font-family:var(--fm);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--pink)}
