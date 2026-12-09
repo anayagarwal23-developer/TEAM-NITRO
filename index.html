@@ -446,7 +446,20 @@ p{margin:0}
 /* ============================================================
    TEAM
    ============================================================ */
-.roster{margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--line-2)}
+.roster{margin-top:18px;border-top:1px solid var(--line-2)}
+.rleg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(40px,6vw,64px)}
+.rleg .mono{margin-right:8px;color:var(--mut)}
+.rleg button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;transition:border-color .25s,background .25s}
+.rleg i,.rc::before{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+.rc::before{content:""}
+[data-a=en]{--c:var(--olo)}[data-a=br]{--c:var(--pink)}[data-a=op]{--c:var(--vanilla)}[data-a=tm]{--c:var(--mut)}
+.rleg button:hover,.rleg button:focus-visible,.rleg button[aria-pressed=true]{border-color:var(--c);background:rgb(255 255 255 / .04);outline:none}
+.mem-r{display:flex;flex-wrap:wrap;gap:8px}
+.rc{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;line-height:1.3;color:var(--ink);transition:opacity .3s,border-color .3s,background .3s}
+.roster[data-hl] .rc{opacity:.22}
+.roster[data-hl=en] .rc[data-a=en],.roster[data-hl=br] .rc[data-a=br],.roster[data-hl=op] .rc[data-a=op]{opacity:1;border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.mem-n{transition:color .45s,text-shadow .45s,opacity .3s}
+.roster[data-hl=en] .mem:not(:has(.rc[data-a=en])) .mem-n,.roster[data-hl=br] .mem:not(:has(.rc[data-a=br])) .mem-n,.roster[data-hl=op] .mem:not(:has(.rc[data-a=op])) .mem-n{opacity:.3}
 .mem{position:relative;display:grid;grid-template-columns:64px minmax(200px,1fr) 1.4fr;
   align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(22px,2.6vw,34px) 0;
   border-bottom:1px solid var(--line-2);transition:padding-left .55s var(--ease)}
@@ -458,10 +471,12 @@ p{margin:0}
 .mem-n{font-size:clamp(30px,4.4vw,62px);font-weight:900;letter-spacing:-.05em;line-height:.94;
   color:var(--pink);transition:color .45s,text-shadow .45s}
 .mem:hover .mem-n{text-shadow:0 0 44px rgb(240 79 106 / .45)}
-.mem-r{font-size:15px;line-height:1.5;color:var(--mut)}
 @media(max-width:760px){
   .mem{grid-template-columns:40px 1fr;gap:6px 14px}
-  .mem-r{grid-column:2}
+  .mem-r{grid-column:2;gap:6px;margin-top:6px}
+  .rc{font-size:12px;padding:5px 10px;gap:6px}
+  .rleg button{font-size:12px;padding:7px 11px}
+  .rleg .mono{width:100%;margin:0 0 2px}
 }
 .advisor{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,44px);align-items:center;
   margin-top:26px;padding:clamp(22px,2.6vw,32px);border:1px dashed rgb(0 255 204 / .28);
@@ -1109,6 +1124,25 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
   .step::before{width:100%}
 </style></noscript>
 <script>
+/* team: highlight roles by area */
+document.addEventListener("DOMContentLoaded", function(){
+  var r = document.getElementById("roster"); if(!r) return;
+  var bs = document.querySelectorAll(".rleg button"), pinned = null;
+  function set(a){ if(a) r.setAttribute("data-hl", a); else r.removeAttribute("data-hl"); }
+  Array.prototype.forEach.call(bs, function(b){
+    var a = b.getAttribute("data-a");
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("mouseenter", function(){ set(a); });
+    b.addEventListener("mouseleave", function(){ set(pinned); });
+    b.addEventListener("click", function(){
+      pinned = pinned === a ? null : a;
+      Array.prototype.forEach.call(bs, function(o){ o.setAttribute("aria-pressed", String(o.getAttribute("data-a") === pinned)); });
+      set(pinned);
+    });
+  });
+});
+</script>
+<script>
 /* blueprint: exploded view toggle and part highlighting */
 document.addEventListener("DOMContentLoaded", function(){
   var bp = document.getElementById("bp"); if(!bp) return;
@@ -1487,13 +1521,19 @@ document.addEventListener("DOMContentLoaded", function(){
     </p>
   </div>
 
-  <div class="roster">
-    <article class="mem rise" style="--d:0ms"><div class="mem-i">01</div><div class="mem-n">Aariv</div><div class="mem-r">Marketing Manager · Sponsorship Manager · Digital Presence Lead</div></article>
-    <article class="mem rise" style="--d:60ms"><div class="mem-i">02</div><div class="mem-n">Aryeh</div><div class="mem-r">Manufacturing Engineer · Co-Design Engineer · Technical Lead</div></article>
-    <article class="mem rise" style="--d:120ms"><div class="mem-i">03</div><div class="mem-n">Rehnuma</div><div class="mem-r">Design Engineer · Co-Manufacturing Engineer</div></article>
-    <article class="mem rise" style="--d:180ms"><div class="mem-i">04</div><div class="mem-n">Vivaan</div><div class="mem-r">Aerodynamics Specialist · Non-Technical Lead · Resource Manager</div></article>
-    <article class="mem rise" style="--d:240ms"><div class="mem-i">05</div><div class="mem-n">Aarna</div><div class="mem-r">Project Manager · Graphic Designer · Portfolio Head</div></article>
-    <article class="mem rise" style="--d:300ms"><div class="mem-i">06</div><div class="mem-n">Rudrav</div><div class="mem-r">Team member</div></article>
+  <div class="rleg rise" role="group" aria-label="Highlight roles by area">
+    <span class="mono">Who covers what</span>
+    <button type="button" data-a="en"><i></i>Engineering</button>
+    <button type="button" data-a="br"><i></i>Brand &amp; media</button>
+    <button type="button" data-a="op"><i></i>Operations</button>
+  </div>
+  <div class="roster" id="roster">
+    <article class="mem rise" style="--d:0ms"><div class="mem-i">01</div><div class="mem-n">Aariv</div><div class="mem-r"><span class="rc" data-a="br">Marketing Manager</span><span class="rc" data-a="op">Sponsorship Manager</span><span class="rc" data-a="br">Digital Presence Lead</span></div></article>
+    <article class="mem rise" style="--d:60ms"><div class="mem-i">02</div><div class="mem-n">Aryeh</div><div class="mem-r"><span class="rc" data-a="en">Manufacturing Engineer</span><span class="rc" data-a="en">Co-Design Engineer</span><span class="rc" data-a="en">Technical Lead</span></div></article>
+    <article class="mem rise" style="--d:120ms"><div class="mem-i">03</div><div class="mem-n">Rehnuma</div><div class="mem-r"><span class="rc" data-a="en">Design Engineer</span><span class="rc" data-a="en">Co-Manufacturing Engineer</span></div></article>
+    <article class="mem rise" style="--d:180ms"><div class="mem-i">04</div><div class="mem-n">Vivaan</div><div class="mem-r"><span class="rc" data-a="en">Aerodynamics Specialist</span><span class="rc" data-a="op">Non-Technical Lead</span><span class="rc" data-a="op">Resource Manager</span></div></article>
+    <article class="mem rise" style="--d:240ms"><div class="mem-i">05</div><div class="mem-n">Aarna</div><div class="mem-r"><span class="rc" data-a="op">Project Manager</span><span class="rc" data-a="br">Graphic Designer</span><span class="rc" data-a="br">Portfolio Head</span></div></article>
+    <article class="mem rise" style="--d:300ms"><div class="mem-i">06</div><div class="mem-n">Rudrav</div><div class="mem-r"><span class="rc" data-a="tm">Team member</span></div></article>
   </div>
 
   <aside class="advisor rise" style="--d:120ms">
