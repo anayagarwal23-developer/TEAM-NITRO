@@ -433,9 +433,20 @@ p{margin:0}
   background:linear-gradient(90deg,var(--olo),var(--pink));transition:width 1s var(--ease) var(--d,0ms)}
 .in .step::before{width:100%}
 .step:hover{background:rgb(0 255 204 / .028)}
-.step-n{font-family:var(--fm);font-size:10px;letter-spacing:.2em;color:var(--pink)}
+.step-n{display:flex;align-items:center;justify-content:space-between;font-family:var(--fm);font-size:10px;letter-spacing:.2em;color:var(--pink)}
+.step-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;border:1px solid rgb(0 255 204 / .3);background:rgb(0 255 204 / .05);transition:transform .5s var(--ease),background .4s,border-color .4s}
+.step-ic svg{width:20px;height:20px;fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step:hover .step-ic{transform:translateY(-4px) rotate(-6deg);background:rgb(0 255 204 / .12);border-color:var(--olo)}
+.step h3{margin:clamp(22px,3vw,40px) 0 12px;font-size:clamp(21px,1.9vw,27px);letter-spacing:-.03em}
+.steps-loop{position:relative;height:84px}
+.steps-loop svg{position:absolute;inset:0 0 14px;width:100%;height:70px;overflow:visible}
+.sl-path{fill:none;stroke:var(--olo);stroke-width:1.6;stroke-dasharray:6 7;vector-effect:non-scaling-stroke;opacity:.7;animation:slFlow 1.6s linear infinite}
+.sl-head{fill:none;stroke:var(--olo);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.sl-tag{position:absolute;left:62.5%;top:50px;transform:translate(-50%,-50%);padding:6px 14px;border:1px solid rgb(0 255 204 / .35);border-radius:999px;background:#05070d;font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);white-space:nowrap}
+@keyframes slFlow{to{stroke-dashoffset:-26}}
+@media(max-width:900px){.steps-loop{display:none}}
+@media(prefers-reduced-motion:reduce){.sl-path{animation:none}}
 .step-loop{margin-left:10px;color:var(--olo)}
-.step h3{margin:clamp(30px,4vw,54px) 0 12px;font-size:clamp(21px,1.9vw,27px);letter-spacing:-.03em}
 .step p{font-size:15px;line-height:1.55;color:var(--mut)}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}
   .step:nth-child(2n){border-right:0}
@@ -1500,10 +1511,14 @@ document.addEventListener("DOMContentLoaded", function(){
     </p>
   </div>
   <div class="steps">
-    <article class="step" style="--d:0ms"><div class="step-n">01</div><h3>Research</h3><p>The rulebook sets the boundaries. Last season’s race data sets the targets.</p></article>
-    <article class="step" style="--d:120ms"><div class="step-n">02</div><h3>Design</h3><p>Parametric CAD checked in CFD, so nothing is drawn twice. Change one constraint, the whole body follows.</p></article>
-    <article class="step" style="--d:240ms"><div class="step-n">03</div><h3>Manufacture</h3><p>CNC-machined foam and MJF-printed PA12 — where tolerances stop being theoretical.</p></article>
-    <article class="step" style="--d:360ms"><div class="step-n">04 <span class="step-loop">↺ 02</span></div><h3>Test</h3><p>Smoke testing, then track runs. The model stays a hypothesis until the track agrees — then the loop starts again.</p></article>
+    <article class="step" style="--d:0ms"><div class="step-n">01<span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/></svg></span></div><h3>Research</h3><p>The rulebook sets the boundaries. Last season’s race data sets the targets.</p></article>
+    <article class="step" style="--d:120ms"><div class="step-n">02<span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.2L16 5l3 3L8.2 18.8z"/><path d="M14 7l3 3"/></svg></span></div><h3>Design</h3><p>Parametric CAD checked in CFD, so nothing is drawn twice. Change one constraint, the whole body follows.</p></article>
+    <article class="step" style="--d:240ms"><div class="step-n">03<span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span></div><h3>Manufacture</h3><p>CNC-machined foam and MJF-printed PA12 — where tolerances stop being theoretical.</p></article>
+    <article class="step" style="--d:360ms"><div class="step-n"><span>04 <span class="step-loop">↺ 02</span></span><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.5M10 3h4M17.8 7.2l1.6-1.6"/></svg></span></div><h3>Test</h3><p>Smoke testing, then track runs. The model stays a hypothesis until the track agrees — then the loop starts again.</p></article>
+  </div>
+  <div class="steps-loop" aria-hidden="true">
+    <svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path class="sl-path" d="M875 0V30Q875 50 855 50H395Q375 50 375 30V6"/><path class="sl-head" d="M367 14L375 4L383 14"/></svg>
+    <span class="sl-tag">↺ What the track teaches goes straight back into design</span>
   </div>
 </section>
 
