@@ -2,9 +2,9 @@
    without a connection. Pages always come from the network first so new
    content shows straight away; fonts, scripts and images are reused from
    the device once downloaded and refreshed in the background. */
-var CACHE = "nitro-v46";
+var CACHE = "nitro-v47";
 var SHELL = ["/", "/sponsor", "/catalyst", "/favicon.svg", "/logo-192.png", "/logo-team-nitro.webp",
-  "/logo-team-nitro-lg.webp", "/fonts/archivo-latin.woff2", "/fonts/jetbrains-mono-latin.woff2", "/js/lenis-1.3.4.min.js"];
+  "/logo-team-nitro-lg.webp", "/img/orbitus.webp", "/fonts/archivo-latin.woff2", "/fonts/jetbrains-mono-latin.woff2", "/js/lenis-1.3.4.min.js"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
