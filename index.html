@@ -315,8 +315,8 @@ p{margin:0}
   .hero-car{order:1;width:calc(100% + 12px);margin:34px 0 -6px -6px}
   .ticker{order:2}
 }
-@media(min-width:1180px) and (min-height:800px){
-  .hero-car{display:block;position:absolute;right:var(--gut);bottom:clamp(130px,17vh,170px);width:min(44vw,640px);margin:0;pointer-events:none;z-index:0;
+@media(min-width:1180px){
+  .hero-car{display:block;position:absolute;left:calc(var(--gut) + clamp(560px,43vw,670px));right:calc(var(--gut) - 24px);top:clamp(400px,calc(50% + 20px),560px);margin:0;pointer-events:none;z-index:0;
     animation:hcIn 1.6s var(--ease) .5s both}
   .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
   .hc-car{filter:drop-shadow(0 18px 30px rgb(0 0 0 / .45))}
@@ -325,9 +325,9 @@ p{margin:0}
   .hc-streak path:nth-child(2){animation-delay:.3s;animation-duration:1.5s}
   .hc-streak path:nth-child(3){animation-delay:.6s}
   .hc-streak path:nth-child(4){animation-delay:.15s;animation-duration:1.7s}
-  .hero-car figcaption{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px;font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .hero-car figcaption{display:flex;align-items:center;justify-content:flex-start;padding-left:4%;gap:10px;margin-top:10px;font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
   .hero-car figcaption span{width:8px;height:8px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
-  .hero .hero-award{top:calc(50% - 240px)}
+  .hero .hero-award{top:clamp(110px,calc(50% - 330px),240px)}
 }
 @keyframes hcIn{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
 @keyframes hcStreak{from{stroke-dashoffset:460}to{stroke-dashoffset:0}}
