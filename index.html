@@ -1142,6 +1142,39 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 
 .rx-share{margin-top:14px}
 .rx-share[hidden],.rx-team[hidden]{display:none}
+
+/* about: three teams merge into one */
+.merge{align-self:center;padding-right:clamp(0px,3vw,40px)}
+.merge svg{display:block;width:100%;max-width:520px;height:auto;overflow:visible}
+.mg-l{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 10;animation:mgFlow 1.6s linear infinite}
+.mg-1{stroke:var(--olo)}.mg-2{stroke:var(--pink)}.mg-3{stroke:var(--vanilla);opacity:.75}
+.mg-out{fill:none;stroke:var(--olo);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 10px rgb(0 255 204 / .7))}
+.mg-node{fill:#000;stroke:var(--olo);stroke-width:3}
+.mg-t{font-family:var(--fm);font-size:12px;letter-spacing:.16em;text-transform:uppercase;fill:var(--mut)}
+.mg-t1{fill:var(--olo)}.mg-t2{fill:var(--pink)}.mg-t3{fill:var(--vanilla)}
+.mg-big{font-family:var(--fd,inherit);font-size:30px;font-weight:900;letter-spacing:-.04em;fill:var(--ink)}
+@keyframes mgFlow{to{stroke-dashoffset:-32}}
+@media(max-width:800px){.merge{order:2;margin-top:28px;padding:0}}
+@media(prefers-reduced-motion:reduce){.mg-l{animation:none}}
+/* engineering: real car view */
+.bp-photo{position:absolute;left:clamp(18px,3vw,36px);right:clamp(18px,3vw,36px);top:50%;width:calc(100% - 2 * clamp(18px,3vw,36px));height:auto;
+  transform:translateY(-44%) scale(.96);opacity:0;pointer-events:none;transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 22px 26px rgb(0 0 0 / .6))}
+.bp.ph .bp-photo{opacity:1;transform:translateY(-44%)}
+.bp.ph .bp-svg{opacity:0;transition:opacity .4s}
+.bp-svg{transition:opacity .5s .1s}
+.bp.ph .bp-l,.bp.ph .bp-call{opacity:0!important;transition:opacity .25s}
+/* results: award card */
+.award.aw2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;align-items:center}
+.aw2 .mono{grid-column:auto}
+.aw-l{display:flex;flex-direction:column;gap:14px}
+.aw-l .body{margin:0;max-width:26em}
+.aw-sw{display:flex;align-items:center;gap:8px;margin-top:4px}
+.aw-sw i{width:26px;height:26px;border-radius:8px;background:var(--c);box-shadow:0 0 0 1px rgb(255 255 225 / .15)}
+.aw-sw a{margin-left:10px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);text-decoration:none;white-space:nowrap}
+.aw-mark{display:flex;justify-content:center}
+.aw-mark img{width:min(100%,340px);height:auto;filter:drop-shadow(0 0 40px rgb(0 255 204 / .25))}
+@media(max-width:1000px){.award.aw2{grid-template-columns:1fr auto}.aw-mark{display:none}}
+@media(max-width:800px){.award.aw2{grid-template-columns:1fr}}
 </style>
 <noscript><style>
   .pre,.cur,.cur-r,.rail,.tele,#reaction{display:none}
@@ -1176,8 +1209,9 @@ document.addEventListener("DOMContentLoaded", function(){
   var bp = document.getElementById("bp"); if(!bp) return;
   var tog = bp.querySelectorAll(".bp-tog button"), notes = document.querySelectorAll(".bp-notes article[data-part]");
   Array.prototype.forEach.call(tog, function(b){ b.addEventListener("click", function(){
-    var ex = b.getAttribute("data-v") === "1";
-    bp.classList.toggle("ex", ex);
+    var v = b.getAttribute("data-v");
+    bp.classList.toggle("ex", v === "1");
+    bp.classList.toggle("ph", v === "2");
     Array.prototype.forEach.call(tog, function(o){ o.setAttribute("aria-pressed", String(o === b)); });
   }); });
   function hl(part){
@@ -1353,7 +1387,20 @@ document.addEventListener("DOMContentLoaded", function(){
     the fastest car we can defend in front of judges.
   </p>
   <div class="split">
-    <div></div>
+    <div class="merge rise" style="--d:200ms" aria-hidden="true">
+      <svg viewBox="0 0 520 230">
+        <path class="mg-l mg-1" d="M10 40C150 40 190 115 330 115"/>
+        <path class="mg-l mg-2" d="M10 115H330"/>
+        <path class="mg-l mg-3" d="M10 190C150 190 190 115 330 115"/>
+        <path class="mg-out" d="M330 115H500"/>
+        <circle class="mg-node" cx="330" cy="115" r="7"/>
+        <text x="10" y="28" class="mg-t mg-t1">N!TRO</text>
+        <text x="10" y="103" class="mg-t mg-t2">Energise</text>
+        <text x="10" y="178" class="mg-t mg-t3">Radeon</text>
+        <text x="500" y="98" text-anchor="end" class="mg-big">Team N!TRO</text>
+        <text x="500" y="142" text-anchor="end" class="mg-t">6 specialists · Aug 2026</text>
+      </svg>
+    </div>
     <div>
       <p class="body rise" style="--d:240ms">
         The work runs wider than the car: research, CAD, CFD, manufacture, testing, branding, enterprise and a
@@ -1382,7 +1429,7 @@ document.addEventListener("DOMContentLoaded", function(){
   </div>
 
   <figure class="bp rise" id="bp" aria-label="ORB!TUS side view with its main parts labelled">
-    <div class="bp-tog" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="0">Assembled</button><button type="button" aria-pressed="false" data-v="1">Exploded</button></div>
+    <div class="bp-tog" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="0">Assembled</button><button type="button" aria-pressed="false" data-v="1">Exploded</button><button type="button" aria-pressed="false" data-v="2">Real car</button></div>
     <svg class="bp-svg" viewBox="0 0 1000 360" aria-hidden="true">
       <defs>
 <linearGradient id="bpbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a70cc"/><stop offset=".3" stop-color="#2a3d88"/><stop offset=".75" stop-color="#16214f"/><stop offset="1" stop-color="#080c22"/></linearGradient>
@@ -1458,6 +1505,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <path d="M790 228V322"/><circle cx="790" cy="228" r="5"/>
       </g>
     </svg>
+    <img class="bp-photo" src="/img/orbitus.webp" width="1600" height="470" alt="ORB!TUS, the real car, side view" loading="lazy" decoding="async">
     <span class="bp-l" style="--x:52%;--y:10%"><b>Body</b>Polyurethane foam, CNC machined</span>
     <span class="bp-l bp-r" style="--x:93%;--y:1%"><b>Printed parts</b>MJF PA12</span>
     <span class="bp-l" style="--x:28%;--y:91%"><b>Wheels</b>7-spoke SLS nylon</span>
@@ -1560,10 +1608,14 @@ document.addEventListener("DOMContentLoaded", function(){
     <article class="res rise" style="--d:80ms"><div class="res-n">10<span style="font-size:.45em">th</span></div><div><div class="rank" data-n="93" data-r="10" aria-hidden="true"></div><div class="res-t">National Finals</div><div class="res-s">Out of 93 teams · top 11%</div></div></article>
     <article class="res res-nom rise" style="--d:160ms"><div class="res-n">NOM</div><div><div class="rank rank-nom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="res-t">Best Pit Display</div><div class="res-s">Nominated · National Finals 2026</div></div></article>
   </div>
-  <article class="award rise" style="--d:120ms">
-    <p class="mono">Winner · National Finals 2026</p>
-    <h3 class="award-t">Team Identity<br>Award.</h3>
-    <p class="body">The palette, the mark and the voice you’re reading now.</p>
+  <article class="award aw2 rise" style="--d:120ms">
+    <div class="aw-l">
+      <p class="mono">Winner · National Finals 2026</p>
+      <h3 class="award-t">Team Identity<br>Award.</h3>
+      <p class="body">The palette, the mark and the voice you’re reading now.</p>
+      <div class="aw-sw" aria-label="The four colours: Olo, Diva Pink, Laser Beam, Vanilla"><i style="--c:#00ffcc"></i><i style="--c:#f04f6a"></i><i style="--c:#223474"></i><i style="--c:#ffffe1"></i><a href="#identity">See the identity →</a></div>
+    </div>
+    <div class="aw-mark" aria-hidden="true"><img src="/logo-team-nitro-lg.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="medal" aria-hidden="true">
       <svg class="medal-ring" viewBox="0 0 200 200"><defs><path id="mring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
         <text><textPath href="#mring" textLength="486">TEAM IDENTITY AWARD · NATIONAL FINALS 2026 · WINNER · </textPath></text></svg>
