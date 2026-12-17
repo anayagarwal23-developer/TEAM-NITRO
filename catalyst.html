@@ -297,6 +297,37 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .faq-i summary span::after{transform:rotate(90deg)}
 .faq-i[open] summary span::after{transform:rotate(0)}
 .faq-i p{margin:0;padding:0 22px 20px;color:var(--mut);font-size:15.5px;max-width:62ch}
+
+/* card visuals */
+.pv{position:relative;margin:-6px 0 22px;border:1px solid var(--line);border-radius:14px;background:#030405;overflow:hidden}
+.pv-lane{height:96px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-around;background:repeating-linear-gradient(90deg,transparent 0 46px,rgb(255 255 225 / .04) 46px 47px),#030405}
+.pv-lane .ln{position:relative;display:block;height:20px;border-bottom:1px dashed rgb(255 255 225 / .12)}
+.pv-lane em{position:absolute;left:0;top:-2px;font-style:normal;font-family:var(--fm);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.pv-lane .dot{position:absolute;left:96px;bottom:-5px;width:22px;height:9px;border-radius:5px 9px 9px 5px}
+.pv-lane .base{background:rgb(255 255 225 / .35);animation:lane 3.4s cubic-bezier(.5,0,.3,1) infinite}
+.pv-lane .you{background:var(--olo);box-shadow:0 0 14px var(--olo),-18px 0 18px -6px rgb(0 255 204 / .6);animation:lane 3.4s cubic-bezier(.5,0,.3,1) infinite;animation-name:laneFast}
+.pv-lane .fin{position:absolute;right:18px;top:10px;bottom:10px;width:6px;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,#000 6px 12px);opacity:.7}
+@keyframes lane{0%{left:96px}12%{left:96px}78%,100%{left:calc(100% - 50px)}}
+@keyframes laneFast{0%{left:96px}12%{left:96px}66%,100%{left:calc(100% - 50px)}}
+.pv-topics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px;background:#030405}
+.pv-topics a{display:flex;flex-direction:column;gap:6px;min-height:72px;padding:9px 8px;border-radius:10px;border:1px solid var(--line);font-size:11px;line-height:1.25;color:var(--mut);text-decoration:none;transition:border-color .3s,color .3s,transform .3s}
+.pv-topics a b{font-family:var(--fm);font-size:10px;letter-spacing:.1em;color:var(--olo)}
+.pv-topics a:nth-child(even) b{color:var(--pink)}
+.path:hover .pv-topics a{animation:tpk 1.6s ease both}
+.pv-topics a:nth-child(2){animation-delay:.08s!important}.pv-topics a:nth-child(3){animation-delay:.16s!important}.pv-topics a:nth-child(4){animation-delay:.24s!important}.pv-topics a:nth-child(5){animation-delay:.32s!important}.pv-topics a:nth-child(6){animation-delay:.4s!important}.pv-topics a:nth-child(7){animation-delay:.48s!important}
+@keyframes tpk{0%,100%{transform:none}30%{transform:translateY(-4px);border-color:rgb(0 255 204 / .5);color:var(--ink)}}
+@media(max-width:1100px){.pv-topics{grid-template-columns:repeat(4,minmax(0,1fr))}.pv-topics a{min-height:58px}}
+@media(max-width:420px){.pv-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.pv-topics a:nth-child(7){grid-column:span 3;min-height:0}}
+.pv-ic{position:absolute;right:26px;top:26px;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid rgb(0 255 204 / .35);background:rgb(0 255 204 / .06)}
+.pv-ic svg{width:22px;height:22px;fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.faq-ppl{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:12px 18px 12px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font-size:14px;text-decoration:none;transition:border-color .3s}
+.faq-ppl:hover{border-color:rgb(0 255 204 / .5)}
+.faq-ppl b{color:var(--ink)}
+.faq-ppl .stk{display:flex}
+.faq-ppl .stk i{display:grid;place-items:center;width:34px;height:34px;margin-left:-6px;border-radius:50%;border:2px solid #000;font-style:normal;font-size:11px;font-weight:900;color:#000;background:linear-gradient(135deg,var(--olo),#00b894)}
+.faq-ppl .stk i:first-child{margin-left:0}
+.faq-ppl .stk i:nth-child(even){background:linear-gradient(135deg,var(--pink),#c8324d);color:#fff}
+@media(prefers-reduced-motion:reduce){.pv-lane .dot{animation:none;left:calc(100% - 50px)}.path:hover .pv-topics a{animation:none}}
 </style>
 </head>
 <body>
@@ -358,6 +389,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     </div>
     <div class="paths">
       <article class="path">
+        <div class="pv pv-lane" aria-hidden="true"><span class="ln"><i class="dot base"></i><em>Baseline</em></span><span class="ln"><i class="dot you"></i><em>Your change</em></span><b class="fin"></b></div>
         <div class="num">RACE BENCH</div>
         <h3>Change the car, watch the run.</h3>
         <p>Set the mass, drag, frontal area and bearings, run the lane, pin a baseline and see what one change is worth.</p>
@@ -365,6 +397,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <a class="textlink" href="/learn#bench">Open the race bench →</a>
       </article>
       <article class="path">
+        <div class="pv pv-topics" aria-hidden="true"><a href="/learn#t1" tabindex="-1"><b>01</b>Bearings &amp; friction</a><a href="/learn#t2" tabindex="-1"><b>02</b>Newton’s third law</a><a href="/learn#t3" tabindex="-1"><b>03</b>Drag maths</a><a href="/learn#t4" tabindex="-1"><b>04</b>Sub&shy;stitution</a><a href="/learn#t5" tabindex="-1"><b>05</b>Launch energy</a><a href="/learn#t6" tabindex="-1"><b>06</b>The CO₂ cartridge</a><a href="/learn#t7" tabindex="-1"><b>07</b>Race data</a></div>
         <div class="num">SEVEN TOPICS</div>
         <h3>How a STEM Racing car works.</h3>
         <p>Friction, forces, drag, launch energy, the CO₂ cartridge and race data, explained with real numbers.</p>
@@ -384,14 +417,14 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     </div>
     <div class="paths">
       <article class="path">
-        <div class="num">01 / SEEK GUIDANCE</div>
+        <span class="pv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9V12.5M12 14.4v.1"/></svg></span><div class="num">01 / SEEK GUIDANCE</div>
         <h3>Bring your next challenge.</h3>
         <p>Working on a car, a portfolio or a team idea? Introduce yourself in the mentorship community and tell us what you would like help with.</p>
         <div class="tags"><span>Design &amp; engineering</span><span>Manufacturing</span><span>Enterprise &amp; portfolios</span></div>
         <a class="textlink" href="#contact" data-role="student">Prepare your introduction ↓</a>
       </article>
       <article class="path">
-        <div class="num">02 / SHARE YOUR EXPERIENCE</div>
+        <span class="pv-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1"/><path d="M9 14a3 3 0 1 1 6 0c0 1.3-1 2-1.5 3h-3C10 16 9 15.3 9 14z"/><path d="M10.5 20h3"/></svg></span><div class="num">02 / SHARE YOUR EXPERIENCE</div>
         <h3>Be someone’s catalyst.</h3>
         <p>Have experience to share? Connect with N!TRO about mentoring, giving feedback or helping students think through their next step.</p>
         <div class="tags"><span>Technical feedback</span><span>Team development</span><span>Ideas &amp; collaboration</span></div>
@@ -421,6 +454,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <div class="eyebrow">Questions</div>
         <h2>Good to <em>know.</em></h2>
         <p class="faq-more">Still have a question? <a href="#contact">Ask the team →</a></p>
+        <a class="faq-ppl" href="#mentors"><span class="stk" aria-hidden="true"><i>AV</i><i>RG</i><i>VP</i><i>RK</i><i>ST</i></span><span><b>5 people</b> you can message directly</span></a>
       </div>
     </div>
     <div class="faq"><details class="faq-i"><summary>Who is Catalyst for?<span aria-hidden="true"></span></summary><p>STEM Racing students and teams at any stage, from a first car to a national final, and anyone with experience they’d like to share.</p></details><details class="faq-i"><summary>Does it cost anything?<span aria-hidden="true"></span></summary><p>No. The mentorship community and the Learn lessons are free.</p></details><details class="faq-i"><summary>How do I get help?<span aria-hidden="true"></span></summary><p>Join the WhatsApp community and introduce yourself with your team, your interests and one specific question. You can also use the form below or email N!TRO.</p></details><details class="faq-i"><summary>Can I become a mentor?<span aria-hidden="true"></span></summary><p>Yes. Choose “Offer mentorship” in the form below, or introduce yourself in the community and say what experience you’d like to share.</p></details><details class="faq-i"><summary>Is it safe for younger students?<span aria-hidden="true"></span></summary><p>Check WhatsApp’s group privacy settings before sharing personal information, and involve a parent or teacher before arranging a call.</p></details></div>
@@ -439,7 +473,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <p class="micro">WhatsApp opens externally. Check its group privacy settings before sharing personal information.</p>
         <div class="eyebrow" style="margin-top:38px">Talk to a human</div>
         <p>Mentor contacts supplied by N!TRO. Introduce yourself, explain your question, and arrange a suitable time before calling. Availability is not guaranteed. Younger students: involve a parent or teacher.</p>
-        <div class="mentors">
+        <div class="mentors" id="mentors">
           <a class="mentor" href="https://wa.me/919899629300" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">AV</span><span class="mentor-tx"><b>Aryeh Vij</b><small>+91 98996 29300</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
           <a class="mentor" href="https://wa.me/917827280072" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">RG</span><span class="mentor-tx"><b>Reyansh Gupta</b><small>+91 78272 80072</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
           <a class="mentor" href="https://wa.me/917042950311" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">VP</span><span class="mentor-tx"><b>Vivaan Puri</b><small>+91 70429 50311</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
