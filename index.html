@@ -1175,6 +1175,40 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .aw-mark img{width:min(100%,340px);height:auto;filter:drop-shadow(0 0 40px rgb(0 255 204 / .25))}
 @media(max-width:1000px){.award.aw2{grid-template-columns:1fr auto}.aw-mark{display:none}}
 @media(max-width:800px){.award.aw2{grid-template-columns:1fr}}
+
+/* small drawings on the Catalyst and What's next cards */
+.nx-art{display:block;width:100%;height:auto;max-height:96px;margin:18px 0 4px;overflow:visible}
+.nx-art text{font-family:var(--fm);font-size:11px;fill:var(--ink);letter-spacing:.04em}
+.nx-art .b1{fill:rgb(0 255 204 / .1);stroke:rgb(0 255 204 / .5)}
+.nx-art .b2{fill:rgb(240 79 106 / .12);stroke:rgb(240 79 106 / .5)}
+.nx-art .t1,.nx-art .t2,.nx-art .t3{fill:var(--pink);animation:nxTy 1.2s infinite}
+.nx-art .t2{animation-delay:.15s}.nx-art .t3{animation-delay:.3s}
+@keyframes nxTy{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.nx-art .ln{fill:none;stroke:rgb(0 255 204 / .35);stroke-width:1.5;stroke-dasharray:4 5;animation:nxDash 3s linear infinite}
+.nx-art .n{fill:var(--olo);filter:drop-shadow(0 0 6px rgb(0 255 204 / .6))}
+.nx-art .n.p{fill:var(--pink);filter:drop-shadow(0 0 6px rgb(240 79 106 / .6))}
+@keyframes nxDash{to{stroke-dashoffset:-36}}
+.nx-art .lane{stroke:rgb(255 255 225 / .14);stroke-dasharray:4 6}
+.nx-art .fin{stroke:var(--ink);stroke-width:5;stroke-dasharray:5 5;opacity:.6}
+.nx-art .car{fill:rgb(255 255 225 / .4)}
+.nx-art .c2{fill:var(--olo);filter:drop-shadow(0 0 8px var(--olo))}
+.nx-art .c1{animation:nxRunA 3.4s cubic-bezier(.5,0,.3,1) infinite}
+.nx-art .c2{animation:nxRunB 3.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes nxRunA{0%,12%{transform:none}80%,100%{transform:translateX(226px)}}
+@keyframes nxRunB{0%,12%{transform:none}66%,100%{transform:translateX(226px)}}
+.nx-art .body{fill:rgb(34 52 116 / .55);stroke:rgb(255 255 225 / .25)}
+.nx-art .fl{fill:none;stroke:var(--olo);stroke-width:1.4;stroke-dasharray:18 14;opacity:.7;animation:nxDash 1.6s linear infinite}
+.nx-art .f2{stroke:var(--pink);animation-duration:2s}.nx-art .f3{opacity:.35;animation-duration:2.4s}
+.nx-art .ly{fill:rgb(0 255 204 / .14);stroke:rgb(0 255 204 / .55);transform-box:fill-box;transform-origin:bottom;animation:nxLy 3.6s ease-in-out infinite}
+.nx-art .l2{animation-delay:.3s}.nx-art .l3{animation-delay:.6s;fill:rgb(240 79 106 / .2);stroke:rgb(240 79 106 / .6)}
+@keyframes nxLy{0%{transform:scaleY(0);opacity:0}20%,80%{transform:none;opacity:1}100%{opacity:0}}
+.nx-art .hd{fill:none;stroke:var(--ink);stroke-opacity:.6;stroke-width:1.5;stroke-linejoin:round}
+.nx-art .ring{fill:none;stroke:rgb(0 255 204 / .4);stroke-width:1.5;stroke-dasharray:3 5}
+.nx-art .orb{fill:var(--pink);filter:drop-shadow(0 0 8px var(--pink));transform-origin:150px 45px;animation:nxSpin 4s linear infinite}
+@keyframes nxSpin{to{transform:rotate(360deg)}}
+.nx-art .ring ~ text{text-anchor:middle;fill:var(--mut)}
+.nx-art + b{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.nx-art *{animation:none!important}}
 </style>
 <noscript><style>
   .pre,.cur,.cur-r,.rail,.tele,#reaction{display:none}
@@ -1732,9 +1766,9 @@ document.addEventListener("DOMContentLoaded", function(){
       <b style="color:var(--ink);font-weight:500">N!TRO Catalyst</b>: our mentorship community for STEM Racing teams, plus free lessons on the physics of the car.
   </p>
   <div class="next">
-    <a class="nx nx-link rise" style="--d:0ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg></span><span class="mono">01</span></span><b>Seek guidance</b><p>Bring one specific question about your car, portfolio or team.</p><span class="nx-go">Join the community →</span></a>
-    <a class="nx nx-link rise" style="--d:90ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10.5 9.5l4 4M3 20c0-3 2-5 5-5"/></svg></span><span class="mono">02</span></span><b>Share experience</b><p>Mentors give feedback and a second pair of eyes.</p><span class="nx-go">Become a mentor →</span></a>
-    <a class="nx nx-link rise" style="--d:180ms" href="/learn" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18c2-8 5-12 7-12s5 4 7 12"/><circle cx="12" cy="6" r="1.5"/></svg></span><span class="mono">03</span></span><b>Learn the physics</b><p>A race simulator and seven worked topics, free for every team.</p><span class="nx-go">Open Learn →</span></a>
+    <a class="nx nx-link rise" style="--d:0ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg></span><span class="mono">01</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><rect class="b1" x="20" y="14" width="196" height="32" rx="16"/><text x="36" y="35">“How do I cut drag?”</text><rect class="b2" x="130" y="52" width="150" height="26" rx="13"/><circle class="t1" cx="248" cy="65" r="3"/><circle class="t2" cx="260" cy="65" r="3"/><circle class="t3" cx="272" cy="65" r="3"/></svg><b>Seek guidance</b><p>Bring one specific question about your car, portfolio or team.</p><span class="nx-go">Join the community →</span></a>
+    <a class="nx nx-link rise" style="--d:90ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10.5 9.5l4 4M3 20c0-3 2-5 5-5"/></svg></span><span class="mono">02</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="ln" d="M40 45L110 22L190 60L260 30M110 22L190 60M40 45L190 60"/><circle class="n" cx="40" cy="45" r="7"/><circle class="n p" cx="110" cy="22" r="7"/><circle class="n" cx="190" cy="60" r="9"/><circle class="n p" cx="260" cy="30" r="7"/></svg><b>Share experience</b><p>Mentors give feedback and a second pair of eyes.</p><span class="nx-go">Become a mentor →</span></a>
+    <a class="nx nx-link rise" style="--d:180ms" href="/learn" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18c2-8 5-12 7-12s5 4 7 12"/><circle cx="12" cy="6" r="1.5"/></svg></span><span class="mono">03</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="lane" d="M16 34H284M16 64H284"/><path class="fin" d="M276 22V76"/><rect class="car c1" x="20" y="29" width="26" height="10" rx="5"/><rect class="car c2" x="20" y="59" width="26" height="10" rx="5"/></svg><b>Learn the physics</b><p>A race simulator and seven worked topics, free for every team.</p><span class="nx-go">Open Learn →</span></a>
   </div>
   <div class="contact rise" style="--d:120ms">
     <a class="btn" href="/catalyst" data-cur>Explore Catalyst →</a>
@@ -1782,9 +1816,9 @@ document.addEventListener("DOMContentLoaded", function(){
     </ol>
   </div>
   <div class="next">
-    <article class="nx nx-plain rise" style="--d:0ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span><span class="mono">01</span></span><b>New aero language</b><p>Cleaner airflow between body and floor.</p></article>
-    <article class="nx nx-plain rise" style="--d:90ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg></span><span class="mono">02</span></span><b>Smarter manufacture</b><p>Each feature made the way that holds it best.</p></article>
-    <article class="nx nx-plain rise" style="--d:180ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span><span class="mono">03</span></span><b>One design loop</b><p>Three teams' methods, one loop.</p></article>
+    <article class="nx nx-plain rise" style="--d:0ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span><span class="mono">01</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="body" d="M30 66C70 66 90 42 150 40S250 52 272 66Z"/><path class="fl f1" d="M10 34C80 34 110 24 160 24S250 34 292 38"/><path class="fl f2" d="M10 50C70 50 100 32 160 32S250 44 292 50"/><path class="fl f3" d="M10 78H292"/></svg><b>New aero language</b><p>Cleaner airflow between body and floor.</p></article>
+    <article class="nx nx-plain rise" style="--d:90ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg></span><span class="mono">02</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><rect class="ly l1" x="70" y="66" width="160" height="12" rx="3"/><rect class="ly l2" x="86" y="50" width="128" height="12" rx="3"/><rect class="ly l3" x="104" y="34" width="92" height="12" rx="3"/><path class="hd" d="M150 6V18M138 18H162L150 28Z"/></svg><b>Smarter manufacture</b><p>Each feature made the way that holds it best.</p></article>
+    <article class="nx nx-plain rise" style="--d:180ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span><span class="mono">03</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><circle class="ring" cx="150" cy="45" r="30"/><circle class="orb" cx="150" cy="15" r="5"/><text x="150" y="8">R</text><text x="190" y="49">D</text><text x="150" y="88">M</text><text x="110" y="49">T</text></svg><b>One design loop</b><p>Three teams' methods, one loop.</p></article>
   </div>
   <aside class="sponsor-call rise" style="--d:120ms" aria-labelledby="sponsorCallTitle">
     <div>
