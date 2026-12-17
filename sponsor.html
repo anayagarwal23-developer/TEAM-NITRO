@@ -88,7 +88,6 @@ h2 span{color:var(--olo)}
 .stat.nom{border-style:dashed}
 .stat.nom b{color:transparent;-webkit-text-stroke:1.5px var(--pink)}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.stats{grid-template-columns:1fr}}
 .highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
 .hl{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border:1px solid var(--line-2);border-radius:18px}
 .hl i{flex:none;width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
@@ -160,8 +159,11 @@ h2 span{color:var(--olo)}
 .try:hover{color:var(--pink);border-color:var(--pink)}
 @media(max-width:420px){.st-act{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.st-spot.on{animation:none}}
-.funds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.funds span{padding:7px 13px;border:1px solid var(--line-2);border-radius:999px;font-size:13px;color:var(--mut)}
+.funds{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.funds li{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line-2);border-radius:16px;background:var(--glass);font-size:14.5px;font-weight:600;line-height:1.3;transition:border-color .3s,transform .4s var(--ease)}
+.funds li:hover{border-color:rgb(0 255 204 / .45);transform:translateY(-2px)}
+.funds svg{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;background:rgb(0 255 204 / .07);border:1px solid rgb(0 255 204 / .3);fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:380px){.funds{grid-template-columns:1fr}}
 form{padding:clamp(24px,3vw,34px);border:1px solid var(--line);border-radius:22px;background:var(--glass)}
 form h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.035em;line-height:1.05}
 .micro{margin-top:10px;font-size:13px;color:var(--mut)}
@@ -341,6 +343,41 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
   opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .cell[title]:hover::after{opacity:1;transform:translate(-50%,0)}
 @media(hover:none){.cell[title]::after{display:none}}
+
+/* steps on a race line */
+.how{position:relative;padding-top:46px}
+.how::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:repeating-linear-gradient(90deg,rgb(0 255 204 / .35) 0 10px,transparent 10px 18px)}
+.how::after{content:"";position:absolute;top:10px;left:0;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgb(240 79 106 / .2),0 0 22px var(--pink),-40px 0 30px -6px rgb(240 79 106 / .5);opacity:0}
+.how.go::after{animation:howRun 2.6s cubic-bezier(.55,0,.25,1) forwards}
+@keyframes howRun{0%{left:0;opacity:0}8%{opacity:1}100%{left:calc(100% - 12px);opacity:1}}
+.how-s{overflow:visible}
+.how-s::before{content:"";position:absolute;left:clamp(24px,2.6vw,32px);top:-38px;width:16px;height:16px;margin-left:15px;border-radius:50%;background:#000;border:2px solid rgb(0 255 204 / .4);transition:background .4s,border-color .4s,box-shadow .4s}
+.how.go .how-s::before{background:var(--olo);border-color:var(--olo);box-shadow:0 0 16px var(--olo)}
+.how.go .how-s:nth-child(1)::before{transition-delay:.3s}
+.how.go .how-s:nth-child(2)::before{transition-delay:1.1s}
+.how.go .how-s:nth-child(3)::before{transition-delay:1.9s}
+.how-s em{z-index:0}
+@media(max-width:860px){
+ .how{padding-top:0;padding-left:34px}
+ .how::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgb(0 255 204 / .35) 0 10px,transparent 10px 18px)}
+ .how::after{left:4px;top:0}
+ @keyframes howRunV{0%{top:0;opacity:0}8%{opacity:1}100%{top:calc(100% - 12px);opacity:1}}
+ .how.go::after{animation-name:howRunV}
+ .how-s::before{left:-33px;top:38px;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.how::after{display:none}.how .how-s::before{background:var(--olo);border-color:var(--olo)}}
+/* tighter achievements on phones */
+@media(max-width:480px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stat{padding:18px 16px}
+ .stat b{font-size:42px}
+ .stat span{margin-top:14px;font-size:15px}
+ .stat em{font-size:9px;letter-spacing:.1em}
+ .hl{padding:16px 18px;gap:14px}
+ .hl b{font-size:16px}
+ .hl p{font-size:14px}
+ .highlights{gap:10px;margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -513,7 +550,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
           <a class="email" href="mailto:aryeh.vij@icloud.com?subject=Sponsoring%20Team%20N!TRO"><small>Email Team N!TRO</small>aryeh.vij@icloud.com ↗</a>
           <a class="email" href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener"><small>Follow the build</small>@teamnitro_tbs ↗</a>
           <p class="funds-h">Your support goes into</p>
-          <div class="funds"><span>Race materials</span><span>CNC &amp; 3D-printing time</span><span>Pit display &amp; portfolios</span><span>Travel to finals</span></div>
+          <ul class="funds"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Race materials</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><path d="M12 11v4M9 15h6l-1 3h-4z"/><path d="M5 21h14"/></svg><span>CNC &amp; 3D-printing time</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 9h6M7 12h10"/></svg><span>Pit display &amp; portfolios</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>Travel to finals</span></li></ul>
         </div>
 
         <!-- sent through FormSubmit to the address in data-to; opens an email draft if that ever fails -->
@@ -771,6 +808,11 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   });
   lv.querySelector(".lv-go").addEventListener("click",function(){var on=lv.querySelector(".lv-keys .on"); if(on) pick(on.getAttribute("data-v"),false);});
 })();
+</script>
+<script>
+(function(){var h=document.querySelector(".how");if(!h)return;
+if(!("IntersectionObserver" in window)){h.classList.add("go");return;}
+var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){h.classList.add("go");o.disconnect();}},{threshold:.35});o.observe(h);})();
 </script>
 </body>
 </html>
