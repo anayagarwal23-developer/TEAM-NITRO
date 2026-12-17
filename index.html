@@ -300,35 +300,52 @@ p{margin:0}
 .hero-car{display:none}
 @media(max-width:1179px){
   .hero-car{display:block;margin:0;pointer-events:none;animation:hcIn 1.4s var(--ease) .4s both}
-  .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
+  .hero-car{position:relative}
+  .hero-car svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
+  .hero-car::before{content:"";position:absolute;left:4%;right:2%;top:18%;bottom:6%;filter:blur(26px);background:radial-gradient(42% 55% at 42% 62%,rgb(90 120 255 / .55),transparent 72%),radial-gradient(26% 40% at 86% 66%,rgb(240 79 106 / .45),transparent 72%),radial-gradient(22% 40% at 10% 55%,rgb(240 79 106 / .38),transparent 72%)}
   .hc-car{filter:drop-shadow(0 14px 22px rgb(0 0 0 / .45))}
   .hc-ground{stroke:rgb(255 255 225 / .18);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
   .hc-streak{display:none}
   .hero-car figcaption{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
   .hero-car figcaption span{width:7px;height:7px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
 }
-@media(min-width:761px) and (max-width:1179px){
-  .hero-car{position:absolute;right:var(--gut);top:clamp(250px,34%,330px);width:min(42vw,440px);z-index:0}
+@media(min-width:961px) and (max-width:1179px){
+  .hero-car{display:none!important}
   .hero-car figcaption{justify-content:flex-end}
 }
-@media(max-width:760px){
+@media(max-width:960px){
   .hero-car{order:1;width:calc(100% + 12px);margin:34px 0 -6px -6px}
   .ticker{order:2}
 }
 @media(min-width:1180px){
-  .hero-car{display:block;position:absolute;left:calc(var(--gut) + clamp(560px,43vw,670px));right:calc(var(--gut) - 24px);top:clamp(400px,calc(50% + 20px),560px);margin:0;pointer-events:none;z-index:0;
-    animation:hcIn 1.6s var(--ease) .5s both}
-  .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
-  .hc-car{filter:drop-shadow(0 18px 30px rgb(0 0 0 / .45))}
-  .hc-ground{stroke:rgb(255 255 225 / .18);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
-  .hc-streak path{stroke:rgb(0 255 204 / .5);stroke-width:2;stroke-linecap:round;stroke-dasharray:60 400;animation:hcStreak 1.2s linear infinite}
-  .hc-streak path:nth-child(2){animation-delay:.3s;animation-duration:1.5s}
-  .hc-streak path:nth-child(3){animation-delay:.6s}
-  .hc-streak path:nth-child(4){animation-delay:.15s;animation-duration:1.7s}
-  .hero-car figcaption{display:flex;align-items:center;justify-content:flex-start;padding-left:4%;gap:10px;margin-top:10px;font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-  .hero-car figcaption span{width:8px;height:8px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
-  .hero .hero-award{top:clamp(110px,calc(50% - 330px),240px)}
+  .hero .hero-award{top:clamp(96px,calc(50% - 360px),190px);width:296px;padding:22px 24px;gap:10px}
+  .hero .ha-t{font-size:32px}
+  .hero .ha-big{font-size:64px}
+  .hero .ha-s{font-size:13.5px}
 }
+.hero-head{position:relative}
+.hh-car{display:none}
+@media(min-width:961px){
+  .hh-car{display:block;position:absolute;left:3.95em;right:calc(var(--gut) * -.3);bottom:-.02em;margin:0;pointer-events:none;z-index:1;font-size:clamp(46px,9.4vw,146px);
+    animation:hcIn 1.6s var(--ease) .5s both}
+  .hh-car svg{position:relative;display:block;width:100%;height:auto;overflow:visible;
+    transform:translate3d(calc(var(--px,0) * 14px),calc(var(--py,0) * 6px),0);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+  .hh-car::before{content:"";position:absolute;left:6%;right:2%;top:22%;bottom:-4%;z-index:0;filter:blur(34px);
+    background:radial-gradient(42% 55% at 42% 62%,rgb(90 120 255 / .6),transparent 72%),radial-gradient(26% 40% at 84% 66%,rgb(240 79 106 / .5),transparent 72%),radial-gradient(22% 40% at 10% 55%,rgb(240 79 106 / .42),transparent 72%)}
+  .hh-car::after{content:"";position:absolute;left:4%;right:1%;bottom:1.5%;height:22px;z-index:0;filter:blur(6px);
+    background:radial-gradient(50% 50% at 50% 50%,rgb(0 255 204 / .5),transparent 70%)}
+  .hh-car .hc-car{filter:drop-shadow(0 22px 26px rgb(0 0 0 / .6))}
+  .hh-car .hc-ground{stroke:rgb(0 255 204 / .35);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
+  .hh-car .hc-streak path{fill:none;stroke:rgb(0 255 204 / .55);stroke-width:2;stroke-linecap:round;stroke-dasharray:60 400;animation:hcStreak 1.2s linear infinite}
+  .hh-car .hc-streak path:nth-child(2){animation-delay:.3s;animation-duration:1.5s}
+  .hh-car .hc-streak path:nth-child(3){animation-delay:.6s}
+  .hh-car .hc-streak path:nth-child(4){animation-delay:.15s;animation-duration:1.7s}
+  .hh-tag{position:absolute;right:3%;top:calc(100% + 14px);display:flex;align-items:center;gap:10px;font-family:var(--fm);font-size:10.5px;font-weight:400;
+    letter-spacing:.2em;line-height:1;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+  .hh-tag span{width:8px;height:8px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
+  .hh-tag b{font-weight:400;color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){.hh-car,.hh-car .hc-streak path{animation:none!important}.hh-car svg{transform:none;transition:none}}
 @keyframes hcIn{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
 @keyframes hcStreak{from{stroke-dashoffset:460}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.hero-car,.hc-streak path{animation:none!important}}
@@ -1270,11 +1287,21 @@ document.addEventListener("DOMContentLoaded", function(){
   <div class="hero-tag rise">
     <b>STEM Racing</b><i></i>The British School, New Delhi<i class="ht-x"></i><span class="ht-x">N!TRO × Energise × Radeon</span>
   </div>
+  <div class="hero-head">
   <h1 class="h-xl">
     <span class="line" style="--d:0ms"><span>Together</span></span>
     <span class="line" style="--d:90ms"><span>we are</span></span>
     <span class="line accent" style="--d:180ms"><span>N!TRO.</span></span>
   </h1>
+    <figure class="hh-car" aria-hidden="true">
+      <svg viewBox="0 0 1000 300">
+        <g class="hc-streak"><path d="M-160 150H40"/><path d="M-260 196H20"/><path d="M-120 236H60"/><path d="M-200 112H90"/></g>
+        <path class="hc-ground" d="M0 282H1000"/>
+        <g class="hc-car"><image href="/img/orbitus.webp" x="0" y="60" width="1000" height="293"/></g>
+      </svg>
+      <figcaption class="hh-tag"><span></span><b>ORB!TUS</b> · our former car · 10th at nationals</figcaption>
+    </figure>
+  </div>
   <p class="hero-lead rise" style="--d:340ms">
     Six specialists, one <b>CO₂-powered car</b> and twenty metres of track that forgives nothing.
     Every gram argued for.
@@ -2486,6 +2513,19 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     d.addEventListener("cancel", function(){ d.remove(); });
     d.append(top, ol, ok); document.body.append(d); d.showModal();
   });
+})();
+</script>
+<script>
+/* hero: the car drifts a little with the pointer */
+(function(){
+  var car=document.querySelector(".hh-car"),hero=document.getElementById("top");
+  if(!car||!hero||matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(hover: hover)").matches) return;
+  var raf=0,x=0,y=0;
+  hero.addEventListener("pointermove",function(e){
+    var r=hero.getBoundingClientRect(); x=(e.clientX-r.left)/r.width-.5; y=(e.clientY-r.top)/r.height-.5;
+    if(!raf) raf=requestAnimationFrame(function(){raf=0;car.style.setProperty("--px",x.toFixed(3));car.style.setProperty("--py",y.toFixed(3));});
+  });
+  hero.addEventListener("pointerleave",function(){car.style.setProperty("--px",0);car.style.setProperty("--py",0);});
 })();
 </script>
 </body>
