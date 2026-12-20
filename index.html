@@ -1209,6 +1209,24 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .nx-art .ring ~ text{text-anchor:middle;fill:var(--mut)}
 .nx-art + b{margin-top:14px}
 @media(prefers-reduced-motion:reduce){.nx-art *{animation:none!important}}
+
+/* team: every role as one block, grouped by area */
+.rmix{margin-top:18px}
+.rmix-bar{display:flex;gap:4px;height:16px}
+.rmix-bar i{flex:1;min-width:6px;border-radius:4px;background:var(--c);opacity:.85;transform-origin:left;transition:opacity .3s,transform .3s,box-shadow .3s}
+.rmix-bar i.g{margin-left:10px}
+.rmix-bar[data-hl] i,.rmix-bar[data-m] i{opacity:.14}
+.rmix-bar[data-hl=en] i[data-a=en],.rmix-bar[data-hl=br] i[data-a=br],.rmix-bar[data-hl=op] i[data-a=op]{opacity:1;box-shadow:0 0 14px var(--c)}
+.rmix-bar[data-m] i.on{opacity:1;transform:scaleY(1.5);box-shadow:0 0 14px var(--c)}
+.rmix.in .rmix-bar i{animation:rmIn .7s var(--ease) both;animation-delay:calc(var(--k) * 40ms)}
+@keyframes rmIn{from{transform:scaleX(0);opacity:0}}
+.rmix-cap{margin-top:10px;color:var(--mut);min-height:1.4em;transition:color .3s}
+.rmix-cap b{color:var(--ink);font-weight:400}
+.rleg button em{font-style:normal;font-family:var(--fm);font-size:11px;color:var(--mut);margin-left:2px}
+.mem-s{display:flex;align-items:center;gap:5px;margin-top:12px;font-family:var(--fm);font-size:10px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);text-shadow:none}
+.mem-s i{width:14px;height:5px;border-radius:3px;background:var(--c)}
+.mem-s i:last-of-type{margin-right:6px}
+@media(prefers-reduced-motion:reduce){.rmix.in .rmix-bar i{animation:none}}
 </style>
 <noscript><style>
   .pre,.cur,.cur-r,.rail,.tele,#reaction{display:none}
@@ -1593,7 +1611,7 @@ document.addEventListener("DOMContentLoaded", function(){
       <span class="line accent" style="--d:90ms"><span>no passengers.</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      Every person here holds two or three roles. On a team this size there is nowhere to hide,
+      Most of us hold two or three roles. On a team this size there is nowhere to hide,
       and nothing gets done twice.
     </p>
   </div>
@@ -1603,6 +1621,10 @@ document.addEventListener("DOMContentLoaded", function(){
     <button type="button" data-a="en"><i></i>Engineering</button>
     <button type="button" data-a="br"><i></i>Brand &amp; media</button>
     <button type="button" data-a="op"><i></i>Operations</button>
+  </div>
+  <div class="rmix rise" style="--d:80ms">
+    <div class="rmix-bar" id="rmix" aria-hidden="true"></div>
+    <p class="rmix-cap mono" id="rmixCap"></p>
   </div>
   <div class="roster" id="roster">
     <article class="mem rise" style="--d:0ms"><div class="mem-i">01</div><div class="mem-n">Aariv</div><div class="mem-r"><span class="rc" data-a="br">Marketing Manager</span><span class="rc" data-a="op">Sponsorship Manager</span><span class="rc" data-a="br">Digital Presence Lead</span></div></article>
@@ -2613,6 +2635,50 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   });
   hero.addEventListener("pointerleave",function(){car.style.setProperty("--px",0);car.style.setProperty("--py",0);});
 })();
+</script>
+<script>
+/* team: build the role blocks, counts and per-person lines from the roster itself */
+document.addEventListener("DOMContentLoaded", function(){
+  var r = document.getElementById("roster"), bar = document.getElementById("rmix"), cap = document.getElementById("rmixCap");
+  if(!r || !bar) return;
+  var mems = r.querySelectorAll(".mem"), areas = ["en","br","op"], names = {en:"Engineering", br:"Brand & media", op:"Operations"};
+  var total = 0, k = 0, count = {en:0, br:0, op:0};
+  areas.forEach(function(a, ai){
+    Array.prototype.forEach.call(mems, function(m, mi){
+      Array.prototype.forEach.call(m.querySelectorAll('.rc[data-a="'+a+'"]'), function(rc){
+        var i = document.createElement("i");
+        i.setAttribute("data-a", a); i.setAttribute("data-m", mi); i.style.setProperty("--k", k++);
+        if(ai && !count[a]) i.className = "g";
+        bar.appendChild(i); count[a]++; total++;
+      });
+    });
+  });
+  function base(){ cap.innerHTML = "<b>" + total + " roles</b> across " + mems.length + " people"; }
+  base();
+  Array.prototype.forEach.call(document.querySelectorAll(".rleg button"), function(b){
+    var a = b.getAttribute("data-a"), em = document.createElement("em");
+    em.textContent = count[a]; b.appendChild(em);
+    b.addEventListener("mouseenter", function(){ bar.setAttribute("data-hl", a); cap.innerHTML = "<b>" + count[a] + " of " + total + " roles</b> are " + names[a].replace("&","&amp;"); });
+    b.addEventListener("mouseleave", function(){ var p = document.querySelector('.rleg button[aria-pressed="true"]'); if(p){ p.dispatchEvent(new Event("mouseenter")); } else { bar.removeAttribute("data-hl"); base(); } });
+  });
+  Array.prototype.forEach.call(mems, function(m, mi){
+    var rcs = m.querySelectorAll(".rc"), s = document.createElement("span"), nm = m.querySelector(".mem-n");
+    s.className = "mem-s";
+    Array.prototype.forEach.call(rcs, function(rc){ var d = document.createElement("i"); d.setAttribute("data-a", rc.getAttribute("data-a")); s.appendChild(d); });
+    s.appendChild(document.createTextNode(rcs.length + (rcs.length === 1 ? " role" : " roles")));
+    nm.appendChild(s);
+    m.addEventListener("mouseenter", function(){
+      bar.removeAttribute("data-hl"); bar.setAttribute("data-m", mi);
+      Array.prototype.forEach.call(bar.children, function(i){ i.classList.toggle("on", i.getAttribute("data-m") === String(mi)); });
+      cap.innerHTML = "<b>" + nm.firstChild.textContent.trim() + "</b> covers " + rcs.length + " of " + total + " roles";
+    });
+    m.addEventListener("mouseleave", function(){ bar.removeAttribute("data-m"); Array.prototype.forEach.call(bar.children, function(i){ i.classList.remove("on"); }); base(); });
+  });
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ bar.parentNode.classList.add("in"); io.disconnect(); } }, {threshold:.4});
+    io.observe(bar);
+  }
+});
 </script>
 </body>
 </html>
