@@ -1336,6 +1336,11 @@ svg.la-five{width:170px}
 @media(max-width:700px){.gs-car{padding:26px 10px 10px}.gs-cta{position:static;display:block;width:max-content;margin:0 auto 20px}}
 @media(prefers-reduced-motion:reduce){.gs-f{animation:none}}
 
+/* phones: both hero buttons on one row */
+.burger{flex:none}
+@media(max-width:350px){.hdr-cta{padding-inline:14px!important;letter-spacing:.08em!important}}
+@media(max-width:560px){.hero-cta{gap:8px}.hero-cta .btn{flex:1 1 auto;justify-content:center;text-align:center;padding-inline:12px;letter-spacing:.06em;white-space:nowrap}}
+
 /* process: the car takes shape, stage by stage */
 .step-art{display:block;width:100%;height:auto;margin-top:26px;overflow:visible}
 .step-art use,.step-art path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
