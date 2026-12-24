@@ -20,6 +20,10 @@
 <title>Learn with N!TRO — the physics of a STEM Racing car</title>
 <style>
 
+/* stand-in while Archivo loads, sized to match so nothing jumps */
+@font-face{font-family:"Archivo F";font-weight:100 600;size-adjust:98%;ascent-override:89.6%;descent-override:21.4%;line-gap-override:0%;src:local("Arial"),local("Roboto"),local("Liberation Sans")}
+@font-face{font-family:"Archivo F";font-weight:700;size-adjust:98%;ascent-override:89.6%;descent-override:21.4%;line-gap-override:0%;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Liberation Sans Bold"),local("Arial")}
+@font-face{font-family:"Archivo F";font-weight:800 900;size-adjust:120%;ascent-override:73.2%;descent-override:17.5%;line-gap-override:0%;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Liberation Sans Bold"),local("Arial")}
 @font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62.5% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:400 700;font-display:swap;src:url(/fonts/jetbrains-mono-latin.woff2) format("woff2")}
 /* N!TRO brand tokens — same as teamnitro.org */
@@ -27,7 +31,7 @@
   --olo:#00ffcc;--pink:#f04f6a;--laser:#223474;--vanilla:#ffffe1;--bg:#000;
   --ink:var(--vanilla);--mut:rgb(255 255 225 / .6);--line:rgb(255 255 225 / .12);--line-olo:rgb(0 255 204 / .2);
   --card:rgb(255 255 225 / .03);--gut:clamp(20px,5vw,64px);--maxw:1320px;
-  --fd:"Archivo",-apple-system,"Segoe UI",sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --fd:"Archivo","Archivo F",-apple-system,"Segoe UI",sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -262,7 +266,10 @@ main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 .tk-r .good{color:var(--olo)}.tk-r .bad{color:#ff8296}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:900px){.track{position:sticky;top:calc(var(--hdr,72px) + 6px);z-index:5;padding:10px;box-shadow:0 18px 40px -10px #000}.tk-r{margin-top:8px;font-size:14px}}
-@media(max-width:700px){.hero .facts{display:none}}
+.ph-br{display:none}
+@media(max-width:560px){.ph-br{display:inline}}
+@media(max-width:700px){.hero-l .facts{display:none}}
+@media(max-width:340px){.hero-l h1{font-size:41px}}
 .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .out div{padding:14px 16px;border:1px solid var(--line);border-radius:14px}
 .out b{display:block;font-family:var(--fm);font-size:clamp(20px,2.4vw,28px)}
@@ -571,7 +578,7 @@ sub{font-size:.72em;line-height:0}
 <main id="main">
   <section class="hero-l">
     <div class="eyebrow">N!TRO Catalyst · Learn</div>
-    <h1>The physics <span class="nowrap">of</span><br><em>twenty metres.</em></h1>
+    <h1><span class="nowrap">The physics of</span><br><em>twenty <br class="ph-br">metres.</em></h1>
     <div class="hero-row">
       <div class="hero-txt">
     <p class="lead">What decides a STEM Racing run, with real numbers. Try the race bench, then the seven topics.</p>
