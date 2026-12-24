@@ -1227,6 +1227,41 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .mem-s i{width:14px;height:5px;border-radius:3px;background:var(--c)}
 .mem-s i:last-of-type{margin-right:6px}
 @media(prefers-reduced-motion:reduce){.rmix.in .rmix-bar i{animation:none}}
+
+/* timeline: season at a glance (sticky mini map) */
+.tl-map{position:sticky;top:84px;z-index:6;margin-top:clamp(32px,5vw,52px);padding:14px 18px 16px;border:1px solid var(--line-2);border-radius:18px;background:rgb(5 6 8 / .82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tm-in{position:relative;--cols:13}
+.tm-months{display:grid;grid-template-columns:repeat(12,1fr) 1fr;font-family:var(--fm);font-size:10px;letter-spacing:.12em;color:var(--mut)}
+.tm-months span{position:relative;padding-left:4px;border-left:1px solid var(--line-2);line-height:1.2}
+.tm-months span em{position:absolute;left:4px;top:-13px;font-style:normal;font-size:9px;color:var(--olo);letter-spacing:.14em}
+.tm-months .tm-now{color:var(--olo);border-left:1px dashed rgb(0 255 204 / .5)}
+.tm-in:has(em:not(:empty)){padding-top:12px}
+.tm-line{position:relative;height:56px;margin-top:8px}
+.tm-line::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;border-radius:2px;background:var(--line-2)}
+.tm-fill{position:absolute;left:0;top:16px;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--olo),var(--pink));box-shadow:0 0 12px rgb(0 255 204 / .5);transition:width .5s var(--ease)}
+.tm-range{position:absolute;top:13px;height:8px;border-radius:4px;background:rgb(0 255 204 / .14);border:1px solid rgb(0 255 204 / .35)}
+.tm-pt{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;padding:0;border:0;background:none;color:var(--mut);font:inherit;cursor:pointer}
+.tm-pt{width:18px}
+.tm-pt i{flex:none;width:12px;height:12px;margin-top:11px;border-radius:50%;background:#000;border:2px solid rgb(255 255 225 / .35);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
+.tm-pt b{position:absolute;top:32px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:9.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;width:max-content;opacity:0;pointer-events:none;padding:4px 8px;border-radius:6px;background:#000;border:1px solid var(--line-2);color:var(--ink);transition:opacity .2s}
+.tm-pt:hover b,.tm-pt:focus-visible b,.tm-pt.here b{opacity:1}
+.tm-pt:hover i,.tm-pt:focus-visible i{transform:scale(1.25)}
+.tm-pt:focus-visible{outline:none}
+.tm-pt.nx b{transform:translateX(-88%)}
+.tm-pt:first-of-type b{transform:translateX(-12%)}
+.tm-pt.lit i{background:var(--olo);border-color:var(--olo)}
+.tm-pt.key i{width:16px;height:16px;margin-top:9px;border-color:rgb(240 79 106 / .6)}
+.tm-pt.key.lit i{background:var(--pink);border-color:var(--pink);box-shadow:0 0 14px var(--pink)}
+.tm-pt.nx i{border-style:dashed;border-color:var(--olo)}
+.tm-pt.here i{box-shadow:0 0 0 5px rgb(0 255 204 / .18),0 0 16px var(--olo)}
+.tm-pt.key.here i{box-shadow:0 0 0 5px rgb(240 79 106 / .2),0 0 18px var(--pink)}
+@media(max-width:700px){.tl-map{top:72px;padding:10px 12px 12px;border-radius:14px}.tm-months{font-size:9px;letter-spacing:0}.tm-months span{padding-left:2px}.tm-months .tm-now{font-size:0}.tm-months .tm-now::after{content:"→";font-size:10px}.tm-pt b{font-size:8.5px}}
+/* the two big results stand out as cards */
+.lap.key > div{padding:clamp(18px,2vw,24px) clamp(18px,2.2vw,26px);border:1px solid rgb(240 79 106 / .38);border-radius:18px;background:radial-gradient(22rem 12rem at 0% 0%,rgb(240 79 106 / .12),transparent 70%),var(--glass)}
+body:not(.tl-h) .lap.key:nth-of-type(odd) > div{background:radial-gradient(22rem 12rem at 100% 0%,rgb(240 79 106 / .12),transparent 70%),var(--glass)}
+.lap-next > div{padding:clamp(18px,2vw,24px) clamp(18px,2.2vw,26px);border:1px dashed rgb(0 255 204 / .45);border-radius:18px;background:rgb(0 255 204 / .04)}
+.js-tl .lap:not(.lit){opacity:.5}
+.lap{scroll-margin-top:200px}
 </style>
 <noscript><style>
   .pre,.cur,.cur-r,.rail,.tele,#reaction{display:none}
@@ -1692,17 +1727,23 @@ document.addEventListener("DOMContentLoaded", function(){
       Eleven months from first meeting to the National Finals.
     </p>
   </div>
+  <div class="tl-map rise" id="tlMap" role="navigation" aria-label="Season at a glance">
+    <div class="tm-in">
+      <div class="tm-months" aria-hidden="true"><span class="yr">S<em>2025</em></span><span>O<em></em></span><span>N<em></em></span><span>D<em></em></span><span class="yr">J<em>2026</em></span><span>F<em></em></span><span>M<em></em></span><span>A<em></em></span><span>M<em></em></span><span>J<em></em></span><span>J<em></em></span><span>A<em></em></span><span class="tm-now">Now</span></div>
+      <div class="tm-line" id="tmLine"><i class="tm-fill" id="tmFill"></i></div>
+    </div>
+  </div>
   <div class="tl-pin" id="tlPin"><div class="tl-sticky" id="tlScroll">
   <div class="track" id="track">
     <div class="track-fill" id="trackFill"></div>
-    <article class="lap"><time>SEP 2025</time><div><h3>Team N!TRO forms</h3><p>Five people, a rulebook and a deadline. Roles assigned in the first week.</p></div></article>
-    <article class="lap"><time>OCT 2025</time><div><h3>Identity goes live</h3><p>Name, palette, logo and website — the identity that would later win an award at Nationals.</p></div></article>
-    <article class="lap"><time>DEC 2025</time><div><h3>ORB!TUS begins</h3><p>Research closes and the first parametric model opens. The car stops being an idea.</p></div></article>
-    <article class="lap key"><time>10 MAY 2026</time><div><span class="lap-b">P3 · of 57</span><h3>Regional Finals</h3><p>3rd of 57, first time out. Enough to reach the National Finals.</p></div></article>
-    <article class="lap"><time>MAY–JUL 2026</time><div><h3>Nationals development</h3><p>Everything rebuilt for a bigger stage: car, portfolios, pit display, presentation.</p></div></article>
-    <article class="lap key"><time>31 JUL–2 AUG 2026</time><div><span class="lap-b">P10 · of 93</span><span class="lap-b lap-b-olo">Award winner</span><h3>National Finals</h3><p>10th of 93. Team Identity Award won, nominated for Best Pit Display.</p></div></article>
-    <article class="lap"><time>AUG 2026</time><div><h3>Three become one</h3><p>N!TRO, Energise and Radeon become one team.</p></div></article>
-    <article class="lap lap-next"><time>NEXT</time><div><span class="lap-b lap-b-olo">In testing</span><h3>G-ORB!T</h3><p>A new car, a merged team, and a result of our own to beat.</p></div></article>
+    <article class="lap" data-m="0.3" data-s="Team forms"><time>SEP 2025</time><div><h3>Team N!TRO forms</h3><p>Five people, a rulebook and a deadline. Roles assigned in the first week.</p></div></article>
+    <article class="lap" data-m="1.4" data-s="Identity"><time>OCT 2025</time><div><h3>Identity goes live</h3><p>Name, palette, logo and website — the identity that would later win an award at Nationals.</p></div></article>
+    <article class="lap" data-m="3.4" data-s="ORB!TUS"><time>DEC 2025</time><div><h3>ORB!TUS begins</h3><p>Research closes and the first parametric model opens. The car stops being an idea.</p></div></article>
+    <article class="lap key" data-m="8.3" data-s="P3 Regionals"><time>10 MAY 2026</time><div><span class="lap-b">P3 · of 57</span><h3>Regional Finals</h3><p>3rd of 57, first time out. Enough to reach the National Finals.</p></div></article>
+    <article class="lap" data-m="8.5" data-e="10.9" data-s="Development"><time>MAY–JUL 2026</time><div><h3>Nationals development</h3><p>Everything rebuilt for a bigger stage: car, portfolios, pit display, presentation.</p></div></article>
+    <article class="lap key" data-m="11" data-s="P10 + award"><time>31 JUL–2 AUG 2026</time><div><span class="lap-b">P10 · of 93</span><span class="lap-b lap-b-olo">Award winner</span><h3>National Finals</h3><p>10th of 93. Team Identity Award won, nominated for Best Pit Display.</p></div></article>
+    <article class="lap" data-m="11.6" data-s="Merger"><time>AUG 2026</time><div><h3>Three become one</h3><p>N!TRO, Energise and Radeon become one team.</p></div></article>
+    <article class="lap lap-next" data-m="12.9" data-s="G-ORB!T"><time>NEXT</time><div><span class="lap-b lap-b-olo">In testing</span><h3>G-ORB!T</h3><p>A new car, a merged team, and a result of our own to beat.</p></div></article>
   </div>
   </div></div>
 </section>
@@ -2678,6 +2719,35 @@ document.addEventListener("DOMContentLoaded", function(){
     var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ bar.parentNode.classList.add("in"); io.disconnect(); } }, {threshold:.4});
     io.observe(bar);
   }
+});
+</script>
+<script>
+/* timeline: build the mini map from the laps, keep it in step while scrolling */
+document.addEventListener("DOMContentLoaded", function(){
+  var line = document.getElementById("tmLine"), fill = document.getElementById("tmFill");
+  if(!line) return;
+  var laps = [].slice.call(document.querySelectorAll("#track .lap[data-m]")), SPAN = 13, pts = [];
+  function pc(m){ return Math.min(100, m / SPAN * 100); }
+  laps.forEach(function(l){
+    var m = parseFloat(l.getAttribute("data-m")), e = l.getAttribute("data-e");
+    if(e){ var r = document.createElement("span"); r.className = "tm-range"; r.style.left = pc(m) + "%"; r.style.width = (pc(parseFloat(e)) - pc(m)) + "%"; line.appendChild(r); }
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "tm-pt" + (l.classList.contains("key") ? " key" : "") + (l.classList.contains("lap-next") ? " nx" : "");
+    b.style.left = pc(e ? (m + parseFloat(e)) / 2 : m) + "%";
+    b.innerHTML = "<i></i><b></b>"; b.querySelector("b").textContent = l.getAttribute("data-s");
+    b.setAttribute("aria-label", l.querySelector("time").textContent + ": " + l.querySelector("h3").textContent);
+    b.addEventListener("click", function(){ l.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"}); });
+    line.appendChild(b); pts.push(b);
+  });
+  var tick = false;
+  function paint(){
+    tick = false; var cur = -1;
+    laps.forEach(function(l, k){ var on = l.classList.contains("lit"); pts[k].classList.toggle("lit", on); if(on) cur = k; });
+    pts.forEach(function(p, k){ p.classList.toggle("here", k === cur); });
+    fill.style.width = cur < 0 ? "0" : pts[cur].style.left;
+  }
+  var late; addEventListener("scroll", function(){ if(!tick){ tick = true; requestAnimationFrame(paint); } clearTimeout(late); late = setTimeout(paint, 140); }, {passive:true});
+  paint();
 });
 </script>
 </body>
