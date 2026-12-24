@@ -1024,22 +1024,7 @@ body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
 .js-tl .lap:not(.lit){opacity:.42}
 /* ===== G-ORB!T concept drawing ===== */
 .next-head .line > span{white-space:nowrap}
-.next-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
-.concept{margin:0;position:relative}
-.concept svg{display:block;width:100%;height:auto;overflow:visible}
-.cc-grid path{stroke:rgb(0 255 204 / .07);stroke-width:1;fill:none}
-.cc-ground{stroke:rgb(255 255 225 / .2);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
-.cc-line path{fill:none;stroke:var(--olo);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:9 7;filter:drop-shadow(0 0 8px rgb(0 255 204 / .45));
-  animation:ccdash 18s linear infinite}
-.cc-decal rect{fill:var(--pink);filter:drop-shadow(0 0 18px rgb(240 79 106 / .55))}
-.cc-decal text{font-family:var(--fm);font-size:17px;letter-spacing:.18em;fill:#fff;font-weight:700}
-.cc-decal{animation:ccpulse 3s ease-in-out infinite}
-.concept figcaption{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:14px;font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.cc-dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:ccpulse 1.6s ease-in-out infinite}
-@keyframes ccdash{to{stroke-dashoffset:-320}}
-@keyframes ccpulse{50%{opacity:.55}}
-@media(max-width:1180px){.next-head{grid-template-columns:1fr}.concept{max-width:620px}}
-@media(prefers-reduced-motion:reduce){.cc-line path,.cc-decal,.cc-dot{animation:none}}
+@media(max-width:1180px){.next-head{grid-template-columns:1fr}}
 .inl{color:var(--olo);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .inl:hover{color:var(--pink)}
 .nx-plain{min-height:0}
@@ -1170,11 +1155,11 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .nx-art .lane{stroke:rgb(255 255 225 / .14);stroke-dasharray:4 6}
 .nx-art .fin{stroke:var(--ink);stroke-width:5;stroke-dasharray:5 5;opacity:.6}
 .nx-art .car{fill:rgb(255 255 225 / .4)}
-.nx-art .c2{fill:var(--olo);filter:drop-shadow(0 0 8px var(--olo))}
+.nx-art .c1{opacity:.55}
 .nx-art .c1{animation:nxRunA 3.4s cubic-bezier(.5,0,.3,1) infinite}
 .nx-art .c2{animation:nxRunB 3.4s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes nxRunA{0%,12%{transform:none}80%,100%{transform:translateX(226px)}}
-@keyframes nxRunB{0%,12%{transform:none}66%,100%{transform:translateX(226px)}}
+@keyframes nxRunA{0%,12%{transform:none}80%,100%{transform:translateX(188px)}}
+@keyframes nxRunB{0%,12%{transform:none}66%,100%{transform:translateX(188px)}}
 .nx-art .body{fill:rgb(34 52 116 / .55);stroke:rgb(255 255 225 / .25)}
 .nx-art .fl{fill:none;stroke:var(--olo);stroke-width:1.4;stroke-dasharray:18 14;opacity:.7;animation:nxDash 1.6s linear infinite}
 .nx-art .f2{stroke:var(--pink);animation-duration:2s}.nx-art .f3{opacity:.35;animation-duration:2.4s}
@@ -1333,6 +1318,19 @@ svg.la-five{width:170px}
 .la-f b{position:absolute;top:-4px;bottom:-4px;left:calc(100% / var(--n) * (var(--r) - 1));width:max(4px,calc(60% / var(--n)));border-radius:2px;background:var(--pink);box-shadow:0 0 14px var(--pink)}
 @media(min-width:701px){body:not(.tl-h) .lap:nth-of-type(odd) svg.la{margin-left:auto}body:not(.tl-h) .lap:nth-of-type(odd) .la-id{justify-content:flex-end}}
 @media(max-width:700px){.la{margin-top:14px}svg.la{width:min(100%,250px)}svg.la-five{width:140px}.la-id img{height:30px}}
+
+/* what's next: G-ORB!T on the test stage */
+.gstage{position:relative;margin-top:clamp(32px,4vw,56px);border:1px solid var(--line-2);border-radius:26px;overflow:hidden;
+  background:radial-gradient(60% 60% at 55% 45%,rgb(34 52 116 / .8),transparent 72%),radial-gradient(30% 40% at 90% 30%,rgb(240 79 106 / .22),transparent 70%),#050608}
+.gs-car{display:block;width:100%;height:auto;padding:clamp(20px,3vw,44px) clamp(12px,4vw,70px) clamp(8px,1vw,16px);overflow:visible}
+.gs-f{fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:90 60;opacity:.55;animation:gsFlow 2.4s linear infinite}
+.gs-f.f2{opacity:.8;animation-duration:1.9s}.gs-f.f3{stroke:var(--vanilla);opacity:.35}.gs-f.f4{opacity:.25;animation-duration:1.4s}
+@keyframes gsFlow{to{stroke-dashoffset:-150}}
+.gs-cta{position:absolute;left:clamp(18px,3vw,34px);top:clamp(16px,2.4vw,28px);padding:12px 18px;border:1px solid rgb(0 255 204 / .4);border-radius:999px;background:rgb(0 0 0 / .55);font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--olo);transition:background .3s,color .3s}
+.gs-cta:hover{background:var(--olo);color:#000}
+.gstage .gtrack{margin:0;border-width:1px 0 0;border-radius:0;background:rgb(0 0 0 / .45)}
+@media(max-width:700px){.gs-car{padding:26px 10px 10px}.gs-cta{position:static;display:block;width:max-content;margin:0 auto 20px}}
+@media(prefers-reduced-motion:reduce){.gs-f{animation:none}}
 
 /* process: the car takes shape, stage by stage */
 .step-art{display:block;width:100%;height:auto;margin-top:26px;overflow:visible}
@@ -1919,7 +1917,7 @@ document.addEventListener("DOMContentLoaded", function(){
   <div class="next">
     <a class="nx nx-link rise" style="--d:0ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg></span><span class="mono">01</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><rect class="b1" x="20" y="14" width="196" height="32" rx="16"/><text x="36" y="35">“How do I cut drag?”</text><rect class="b2" x="130" y="52" width="150" height="26" rx="13"/><circle class="t1" cx="248" cy="65" r="3"/><circle class="t2" cx="260" cy="65" r="3"/><circle class="t3" cx="272" cy="65" r="3"/></svg><b>Seek guidance</b><p>Bring one specific question about your car, portfolio or team.</p><span class="nx-go">Join the community →</span></a>
     <a class="nx nx-link rise" style="--d:90ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10.5 9.5l4 4M3 20c0-3 2-5 5-5"/></svg></span><span class="mono">02</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="ln" d="M40 45L110 22L190 60L260 30M110 22L190 60M40 45L190 60"/><circle class="n" cx="40" cy="45" r="7"/><circle class="n p" cx="110" cy="22" r="7"/><circle class="n" cx="190" cy="60" r="9"/><circle class="n p" cx="260" cy="30" r="7"/></svg><b>Share experience</b><p>Mentors give feedback and a second pair of eyes.</p><span class="nx-go">Become a mentor →</span></a>
-    <a class="nx nx-link rise" style="--d:180ms" href="/learn" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18c2-8 5-12 7-12s5 4 7 12"/><circle cx="12" cy="6" r="1.5"/></svg></span><span class="mono">03</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="lane" d="M16 34H284M16 64H284"/><path class="fin" d="M276 22V76"/><rect class="car c1" x="20" y="29" width="26" height="10" rx="5"/><rect class="car c2" x="20" y="59" width="26" height="10" rx="5"/></svg><b>Learn the physics</b><p>A race simulator and seven worked topics, free for every team.</p><span class="nx-go">Open Learn →</span></a>
+    <a class="nx nx-link rise" style="--d:180ms" href="/learn" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18c2-8 5-12 7-12s5 4 7 12"/><circle cx="12" cy="6" r="1.5"/></svg></span><span class="mono">03</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="lane" d="M16 34H284M16 64H284"/><path class="fin" d="M276 22V76"/><image class="car c1" href="/img/orbitus.webp" x="16" y="19" width="66" height="19.4"/><image class="car c2" href="/img/orbitus.webp" x="16" y="49" width="66" height="19.4"/></svg><b>Learn the physics</b><p>A race simulator and seven worked topics, free for every team.</p><span class="nx-go">Open Learn →</span></a>
   </div>
   <div class="contact rise" style="--d:120ms">
     <a class="btn" href="/catalyst" data-cur>Explore Catalyst →</a>
@@ -1940,24 +1938,27 @@ document.addEventListener("DOMContentLoaded", function(){
     ORB!TUS set the floor. G-ORB!T has to clear it.
   </p>
   </div>
-  <figure class="concept rise" style="--d:160ms" aria-hidden="true">
-    <svg viewBox="0 0 1000 320">
-      <g class="cc-grid"><path d="M0 80H1000M0 160H1000M0 240H1000M200 0V320M400 0V320M600 0V320M800 0V320"/></g>
-      <path class="cc-ground" d="M20 282H980"/>
-      <g class="cc-line"><defs><mask id="ccMask"><rect x="-50" y="-50" width="1100" height="450" fill="#fff"/><circle cx="403" cy="220" r="65"/><circle cx="835" cy="220" r="65"/><path d="M54 194H106V270H54Z"/></mask></defs>
-        <path mask="url(#ccMask)" d="M76 185Q76 178 83 177L194 160Q201 159 208 159L402 159Q409 159 409 152L410 138Q410 131 417 129L448 123Q455 121 458 115L463 106Q466 100 473 100L585 100Q592 100 599 99L732 90Q739 89 746 89L917 97Q924 97 924 104L924 198Q924 203 920 203L920 203Q915 203 915 207L914 268Q914 275 907 275L764 275Q757 275 757 268L756 210Q756 203 749 203L699 203Q696 203 696 200L696 200Q695 198 692 198L690 198Q685 198 685 203L684 268Q684 275 677 275L341 275Q334 275 334 268L333 228Q333 221 329 216L329 216Q325 210 318 210L189 210Q185 210 184 206L184 206Q184 202 180 202L117 202Q113 202 112 206L112 206Q112 210 108 210L83 210Q76 210 76 203Z"/>
-        <path mask="url(#ccMask)" d="M279 209L284 206Q288 204 288 199L291 166Q292 160 298 160L423 159Q427 159 430 156L430 156Q433 153 437 153L481 153Q484 153 484 156L484 156Q485 159 488 159L810 159Q816 159 822 161L914 187" style="opacity:.55"/>
-        <path d="M52 254C80 246 150 244 214 248C150 256 80 259 52 254ZM60 196H96Q104 196 104 204V268H60Q54 268 54 262V202Q54 196 60 196Z"/>
-        <path d="M836 62L946 52V70L836 80ZM884 80L880 95M928 74L926 93"/>
-        <path d="M465 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0M421 220a18 18 0 1 1-36 0a18 18 0 1 1 36 0M897 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0M853 220a18 18 0 1 1-36 0a18 18 0 1 1 36 0"/>
-      </g>
-      <g class="cc-decal" transform="rotate(-1.5 745 128)"><rect x="630" y="113" width="230" height="30" rx="8"/><text x="745" y="134" text-anchor="middle">YOUR LOGO HERE</text></g>
-    </svg>
-    <figcaption><span class="cc-dot"></span>G-ORB!T · in testing</figcaption>
-  </figure>
   </div>
+  <div class="gstage rise" style="--d:120ms">
+    <svg class="gs-car" viewBox="0 10 1000 300" role="img" aria-label="Stylised drawing of G-ORB!T with air flowing over it">
+      <path class="gs-f f1" d="M-60 40C200 40 330 70 460 62S760 34 1060 40"/><path class="gs-f f2" d="M-60 84C160 96 300 118 400 96S640 50 780 50S960 40 1060 58"/><path class="gs-f f3" d="M-60 132C40 140 120 158 220 142S390 108 450 92S640 74 760 66S930 38 1060 30"/><path class="gs-f f4" d="M-60 296C200 300 700 300 1060 292"/>
+      <g id="gbCar" transform="translate(0 8)"><defs>
+<linearGradient id="gbbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a70cc"/><stop offset=".3" stop-color="#2a3d88"/><stop offset=".75" stop-color="#16214f"/><stop offset="1" stop-color="#080c22"/></linearGradient>
+<linearGradient id="gbpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8aa0"/><stop offset=".5" stop-color="#f04f6a"/><stop offset="1" stop-color="#9e1f37"/></linearGradient>
+<linearGradient id="gbnyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf2"/><stop offset=".55" stop-color="#e4e1d4"/><stop offset="1" stop-color="#a9a598"/></linearGradient>
+<linearGradient id="gbpa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#585c66"/><stop offset=".5" stop-color="#2f323a"/><stop offset="1" stop-color="#17191e"/></linearGradient>
+<radialGradient id="gbstl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c3c7cf"/><stop offset="1" stop-color="#5a5f69"/></radialGradient>
+<linearGradient id="gbch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#5a5f69"/></linearGradient>
+<radialGradient id="gbsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<filter id="gbb2" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="gbb6" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+<clipPath id="gbcl"><path d="M76 185Q76 178 83 177L194 160Q201 159 208 159L402 159Q409 159 409 152L410 138Q410 131 417 129L448 123Q455 121 458 115L463 106Q466 100 473 100L585 100Q592 100 599 99L732 90Q739 89 746 89L917 97Q924 97 924 104L924 198Q924 203 920 203L920 203Q915 203 915 207L914 268Q914 275 907 275L764 275Q757 275 757 268L756 210Q756 203 749 203L699 203Q696 203 696 200L696 200Q695 198 692 198L690 198Q685 198 685 203L684 268Q684 275 677 275L341 275Q334 275 334 268L333 228Q333 221 329 216L329 216Q325 210 318 210L189 210Q185 210 184 206L184 206Q184 202 180 202L117 202Q113 202 112 206L112 206Q112 210 108 210L83 210Q76 210 76 203Z"/></clipPath>
+<clipPath id="gbtc"><path d="M380 160L410 131L473 96L600 98L746 86L924 95V160Z"/></clipPath><linearGradient id="gbtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs><ellipse cx="500" cy="283" rx="450" ry="10" fill="url(#gbsh)"/><path d="M882 80L876 96H886L892 80ZM926 74L922 94H932L936 74Z" fill="url(#gbpa)"/><path d="M836 62L946 52V70L836 80Z" fill="url(#gbpa)"/><path d="M836 62L946 52V70L836 80Z" fill="none" stroke="#f04f6a" stroke-width="1.8"/><path d="M76 185Q76 178 83 177L194 160Q201 159 208 159L402 159Q409 159 409 152L410 138Q410 131 417 129L448 123Q455 121 458 115L463 106Q466 100 473 100L585 100Q592 100 599 99L732 90Q739 89 746 89L917 97Q924 97 924 104L924 198Q924 203 920 203L920 203Q915 203 915 207L914 268Q914 275 907 275L764 275Q757 275 757 268L756 210Q756 203 749 203L699 203Q696 203 696 200L696 200Q695 198 692 198L690 198Q685 198 685 203L684 268Q684 275 677 275L341 275Q334 275 334 268L333 228Q333 221 329 216L329 216Q325 210 318 210L189 210Q185 210 184 206L184 206Q184 202 180 202L117 202Q113 202 112 206L112 206Q112 210 108 210L83 210Q76 210 76 203Z" fill="url(#gbbd)"/><g clip-path="url(#gbcl)"><path d="M0 205H1000V300H0Z" fill="#000" opacity=".38"/><g clip-path="url(#gbtc)"><path d="M380 86H930V162H380Z" fill="url(#gbtg)"/></g><path d="M180 196L420 190L760 186L930 184V192L760 194L420 198L180 204Z" fill="url(#gbpk)"/><path d="M180 204L420 198L760 194L930 192" fill="none" stroke="#00ffcc" stroke-width="1.6"/></g><path d="M279 209L284 206Q288 204 288 199L291 166Q292 160 298 160L423 159Q427 159 430 156L430 156Q433 153 437 153L481 153Q484 153 484 156L484 156Q485 159 488 159L810 159Q816 159 822 161L914 187" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.4"/><path d="M86 178L200 160L404 160M476 102L590 101L740 91L912 98" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/><path d="M916 100V200" stroke="#000" stroke-opacity=".3" stroke-width="1.2"/><path d="M52 254C80 246 150 244 214 248C150 256 80 259 52 254Z" fill="url(#gbpa)"/><path d="M60 196H96Q104 196 104 204V268H60Q54 268 54 262V202Q54 196 60 196Z" fill="url(#gbpa)"/><path d="M60 196H96Q104 196 104 204V268H60Q54 268 54 262V202Q54 196 60 196Z" fill="none" stroke="#f04f6a" stroke-width="1.8"/><g><ellipse cx="403" cy="281" rx="40" ry="4" fill="#000" opacity=".7" filter="url(#gbb2)"/><path d="M465 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0ZM454 220a51 51 0 1 0-102 0a51 51 0 1 0 102 0Z" fill="url(#gbnyl)" fill-rule="evenodd"/><path d="M397.7 201.7L396.3 168.4L409.7 168.4L408.3 201.7ZM414.0 204.5L439.1 182.6L447.5 193.1L420.6 212.7ZM422.0 218.9L454.8 224.9L451.8 238.0L419.6 229.2ZM415.7 234.2L431.4 263.5L419.3 269.4L406.2 238.7ZM399.8 238.7L386.7 269.4L374.6 263.5L390.3 234.2ZM386.4 229.2L354.2 238.0L351.2 224.9L384.0 218.9ZM385.4 212.7L358.5 193.1L366.9 182.6L392.0 204.5Z" fill="url(#gbnyl)"/><circle cx="403" cy="220" r="20" fill="url(#gbnyl)"/><path d="M465 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0ZM463.5 220a60.5 60.5 0 1 0-121.0 0a60.5 60.5 0 1 0 121.0 0Z" fill="#fff" opacity=".5" fill-rule="evenodd"/><path d="M455 220a52 52 0 1 1-104 0a52 52 0 1 1 104 0ZM453 220a50 50 0 1 0-100 0a50 50 0 1 0 100 0Z" fill="#000" opacity=".22" fill-rule="evenodd"/><path d="M359 186A55 55 0 0 1 425 168" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="403" cy="220" r="9" fill="url(#gbstl)"/><circle cx="403" cy="220" r="3" fill="#f04f6a"/></g><g><ellipse cx="835" cy="281" rx="40" ry="4" fill="#000" opacity=".7" filter="url(#gbb2)"/><path d="M897 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0ZM886 220a51 51 0 1 0-102 0a51 51 0 1 0 102 0Z" fill="url(#gbnyl)" fill-rule="evenodd"/><path d="M829.7 201.7L828.3 168.4L841.7 168.4L840.3 201.7ZM846.0 204.5L871.1 182.6L879.5 193.1L852.6 212.7ZM854.0 218.9L886.8 224.9L883.8 238.0L851.6 229.2ZM847.7 234.2L863.4 263.5L851.3 269.4L838.2 238.7ZM831.8 238.7L818.7 269.4L806.6 263.5L822.3 234.2ZM818.4 229.2L786.2 238.0L783.2 224.9L816.0 218.9ZM817.4 212.7L790.5 193.1L798.9 182.6L824.0 204.5Z" fill="url(#gbnyl)"/><circle cx="835" cy="220" r="20" fill="url(#gbnyl)"/><path d="M897 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0ZM895.5 220a60.5 60.5 0 1 0-121.0 0a60.5 60.5 0 1 0 121.0 0Z" fill="#fff" opacity=".5" fill-rule="evenodd"/><path d="M887 220a52 52 0 1 1-104 0a52 52 0 1 1 104 0ZM885 220a50 50 0 1 0-100 0a50 50 0 1 0 100 0Z" fill="#000" opacity=".22" fill-rule="evenodd"/><path d="M791 186A55 55 0 0 1 857 168" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="835" cy="220" r="9" fill="url(#gbstl)"/><circle cx="835" cy="220" r="3" fill="#f04f6a"/></g></g>
+      <g transform="rotate(-1.5 745 136)" font-family="Archivo,Arial Black,sans-serif"><rect x="622" y="118" width="246" height="36" rx="8" fill="#f04f6a"/><text x="745" y="143" text-anchor="middle" font-size="20" font-weight="900" letter-spacing="1.5" fill="#fff">YOUR BRAND</text></g>
+    </svg>
+    <a class="gs-cta" href="/sponsor" data-cur>Try your name on the car →</a>
   <!-- G-ORB!T progress: move data-now to the stage the car is in (1 Design, 2 Manufacture, 3 Testing, 4 Race) -->
-  <div class="gtrack rise" style="--d:120ms" data-now="3" role="group" aria-label="G-ORB!T progress">
+  <div class="gtrack" data-now="3" role="group" aria-label="G-ORB!T progress">
     <p class="mono gtrack-h">Where G-ORB!T is now</p>
     <ol class="gtrack-steps">
       <li><i></i><b>Design</b><span>Shaping the concept</span></li>
@@ -1965,6 +1966,7 @@ document.addEventListener("DOMContentLoaded", function(){
       <li><i></i><b>Testing</b><span>Proving it on track</span></li>
       <li><i></i><b>Race</b><span>Competition day</span></li>
     </ol>
+  </div>
   </div>
   <div class="next">
     <article class="nx nx-plain rise" style="--d:0ms"><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span><span class="mono">01</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="body" d="M30 66C70 66 90 42 150 40S250 52 272 66Z"/><path class="fl f1" d="M10 34C80 34 110 24 160 24S250 34 292 38"/><path class="fl f2" d="M10 50C70 50 100 32 160 32S250 44 292 50"/><path class="fl f3" d="M10 78H292"/></svg><b>New aero language</b><p>Cleaner airflow between body and floor.</p></article>
