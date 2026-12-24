@@ -346,13 +346,17 @@ details p{margin:10px 0 0}
 .nitro{position:relative;grid-column:1/-1;margin-top:14px;padding:20px 22px;padding-right:min(42%,380px);overflow:hidden;
   border:1px solid rgb(240 79 106 / .35);border-left:3px solid var(--pink);border-radius:14px;
   background:linear-gradient(100deg,rgb(240 79 106 / .09),rgb(34 52 116 / .22) 60%,rgb(0 0 0 / .3))}
-.nitro::after{content:"";position:absolute;right:18px;top:50%;width:min(38%,340px);aspect-ratio:1600/470;transform:translateY(-50%);
-  background:url(/img/orbitus.webp) center/contain no-repeat;filter:drop-shadow(0 10px 18px rgb(0 0 0 / .6));pointer-events:none}
+.nv{position:absolute;right:18px;top:50%;width:min(38%,340px);height:auto;transform:translateY(-50%);overflow:visible}
+@media(min-width:701px){.nitro{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:174px}}
+.nv image{filter:drop-shadow(0 10px 14px rgb(0 0 0 / .55))}
+.nv path{fill:none;stroke:var(--olo);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.nv .p{stroke:var(--pink)}.nv .q{stroke:rgb(255 255 225 / .3);stroke-width:3}
+.nv text{font-family:var(--fm,monospace);font-size:26px;fill:var(--olo)}.nv text.p{fill:var(--pink);stroke:none}.nv text.q{fill:var(--mut);stroke:none}
 .nitro .mono{display:inline-flex;align-items:center;gap:8px;color:var(--pink)}
 .nitro .mono::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
 .nitro p{position:relative;margin:8px 0 0;color:var(--ink)}
 .nitro .eq{position:relative}
-@media(max-width:700px){.nitro,.topic .nitro{padding:18px 16px 100px}.nitro::after{right:50%;top:auto;bottom:10px;width:min(260px,88%);transform:translateX(50%);}}
+@media(max-width:700px){.nitro,.topic .nitro{padding:18px 16px}.nv{position:static;display:block;width:100%;max-width:340px;margin:18px auto 0;transform:none}}
 .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .next a{display:flex;flex-direction:column;gap:10px;padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--card,rgb(255 255 255 / .02));
   color:inherit;text-decoration:none;transition:border-color .3s,transform .3s,box-shadow .3s}
@@ -536,7 +540,7 @@ sub{font-size:.72em;line-height:0}
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="nav">
-    <a class="brand" href="/" aria-label="Team N!TRO home">
+    <a class="brand" href="/">
       <img src="/logo-team-nitro.webp" srcset="/logo-team-nitro-sm.webp 240w, /logo-team-nitro.webp 480w" sizes="103px" alt="Team N!TRO" width="480" height="159" decoding="async">
       <small>LEARN</small>
     </a>
@@ -570,10 +574,10 @@ sub{font-size:.72em;line-height:0}
         <path class="fb-ground" d="M20 310H1180"/>
         <image href="/img/orbitus.webp" x="170" y="114" width="860" height="252.6"/>
         <g class="fb-gas" transform="translate(165 0) scale(-1 1)"><path d="M0 184H66M0 194H74M0 204H62"/></g>
-        <a href="#t2" class="fb-f fb-thrust" aria-label="Thrust: go to Newton’s third law"><path class="fb-arrow" d="M30 60H300" marker-end="url(#ahO)"/><text x="30" y="36">THRUST</text><text class="fb-eq" x="30" y="94">gas pushed back, car pushed forward</text></a>
-        <a href="#t3" class="fb-f fb-drag" aria-label="Drag: go to drag maths"><path class="fb-arrow" d="M1172 262H1044" marker-end="url(#ahP)"/><text x="1172" y="180" text-anchor="end">DRAG</text><text class="fb-eq" x="1172" y="208" text-anchor="end">½ · ρ · v² · Cd · A</text></a>
-        <a href="#t1" class="fb-f fb-fric" aria-label="Friction: go to bearings and friction"><path class="fb-arrow" d="M462 344H322" marker-end="url(#ahP)"/><path class="fb-arrow" d="M940 344H800" marker-end="url(#ahP)"/><text x="322" y="390">FRICTION · μ · m · g</text></a>
-        <a href="#t2" class="fb-f fb-weight" aria-label="Weight: go to Newton’s third law"><path class="fb-arrow" d="M664 96V296" marker-end="url(#ahV)"/><text x="684" y="112">WEIGHT · m · g</text></a>
+        <a href="#t2" class="fb-f fb-thrust" aria-label="THRUST gas pushed back, car pushed forward"><path class="fb-arrow" d="M30 60H300" marker-end="url(#ahO)"/><text x="30" y="36">THRUST</text><text class="fb-eq" x="30" y="94">gas pushed back, car pushed forward</text></a>
+        <a href="#t3" class="fb-f fb-drag" aria-label="DRAG ½ · ρ · v² · Cd · A"><path class="fb-arrow" d="M1172 262H1044" marker-end="url(#ahP)"/><text x="1172" y="180" text-anchor="end">DRAG</text><text class="fb-eq" x="1172" y="208" text-anchor="end">½ · ρ · v² · Cd · A</text></a>
+        <a href="#t1" class="fb-f fb-fric" aria-label="FRICTION · μ · m · g"><path class="fb-arrow" d="M462 344H322" marker-end="url(#ahP)"/><path class="fb-arrow" d="M940 344H800" marker-end="url(#ahP)"/><text x="322" y="390">FRICTION · μ · m · g</text></a>
+        <a href="#t2" class="fb-f fb-weight" aria-label="WEIGHT · m · g"><path class="fb-arrow" d="M664 96V296" marker-end="url(#ahV)"/><text x="684" y="112">WEIGHT · m · g</text></a>
         <text class="fb-dir" x="1172" y="40" text-anchor="end">DIRECTION OF TRAVEL →</text>
       </svg>
       <div class="fbd-keys">
@@ -654,7 +658,7 @@ sub{font-size:.72em;line-height:0}
         
           <div class="box"><h4>Spin-down test</h4><p>Spin a wheel by hand and time how long it takes to stop. Repeat five times for each bearing and compare the averages. Longer spin = less friction. Change only one thing between tests.</p><div class="spin" id="spin"><p class="spin-h">Your five spins, in seconds</p><div class="spin-i"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 1"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 2"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 3"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 4"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 5"></div><p class="spin-o" aria-live="polite">Type your times to get the mean and range.</p></div></div>
         </div>
-        <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS runs <b>BOCA hybrid ceramic bearings</b> on a <b>51 g</b> car. With ceramic bearings (μ ≈ 0.006) the rolling force is 0.006 × 0.051 × 9.81 ≈ <b>0.0030 N</b>, against about 0.0110 N with dusty steel bearings: roughly a quarter of the friction.</p></div>
+        <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS runs <b>BOCA hybrid ceramic bearings</b> on a <b>51 g</b> car. With ceramic bearings (μ ≈ 0.006) the rolling force is 0.006 × 0.051 × 9.81 ≈ <b>0.0030 N</b>, against about 0.0110 N with dusty steel bearings: roughly a quarter of the friction.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus-wheel-r.webp" x="70" y="18" width="222" height="209"/><circle cx="470" cy="122" r="82" fill="#c3c7cf"/><circle cx="470" cy="122" r="64" fill="#1d2027"/><circle cx="470" cy="122" r="48" fill="none" stroke="#f4f5f0" stroke-width="25" stroke-linecap="round" stroke-dasharray="0 37.7"/><circle cx="470" cy="122" r="30" fill="#c3c7cf"/><circle cx="470" cy="122" r="16" fill="#14161c"/><path d="M50 60A130 130 0 0 1 120 6M120 6l-22 2M120 6l-10 20"/><path class="q" d="M306 122H374"/><text x="470" y="244" text-anchor="middle">ceramic balls</text></svg></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">A 60 g car has bearings with μ = 0.01. What is the rolling force? (g = 9.81 m/s²)</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: 0.01 × 0.060 kg × 9.81 ≈ 0.0059 N. Remember to turn grams into kilograms first.">0.0059 N</button><button type="button" data-ok="0" data-why="Close, but check the mass: 60 g is 0.060 kg, so the answer is ten times smaller.">0.059 N</button><button type="button" data-ok="0" data-why="That uses 60 instead of 0.060 kg. Always convert grams to kilograms.">5.9 N</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
 
@@ -668,7 +672,7 @@ sub{font-size:.72em;line-height:0}
           <div class="box"><h4>At the stop</h4><p>The car hits the catch and pushes on it; the catch pushes back on the car with an equal force, which stops it.</p></div>
         </div>
         <p><b>The common mistake:</b> drawing both forces of a pair on the same object. Draw each arrow on the object it acts on.</p>
-        <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS weighs <b>51 g</b>, so the Earth pulls it down with 0.051 × 9.81 ≈ <b>0.50 N</b>, and ORB!TUS pulls the Earth up with the same 0.50 N. The track pushing up on the car is a separate pair.</p></div>
+        <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS weighs <b>51 g</b>, so the Earth pulls it down with 0.051 × 9.81 ≈ <b>0.50 N</b>, and ORB!TUS pulls the Earth up with the same 0.50 N. The track pushing up on the car is a separate pair.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M20 214Q340 176 660 214"/><image href="/img/orbitus.webp" x="40" y="34" width="600" height="176"/><path d="M340 60V176M340 176l-14-18M340 176l14-18"/><path class="p" d="M340 262V214M340 214l-14 18M340 214l14 18"/><text x="360" y="34">0.50 N</text><text class="p" x="362" y="258">0.50 N</text></svg></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">The gas pushes the car forwards. What is the other force in that pair?</p><div class="quiz-o"><button type="button" data-ok="0" data-why="That’s a real force, but it pairs with the car pushing down on the track.">The track pushes the car up</button><button type="button" data-ok="1" data-why="Right: same size, opposite direction, acting on the other object (the gas).">The car pushes the gas backwards</button><button type="button" data-ok="0" data-why="Drag acts on the car too. A pair always acts on two different objects.">Drag pushes the car backwards</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
 
@@ -682,7 +686,7 @@ sub{font-size:.72em;line-height:0}
           <div class="box"><h4>Worked example</h4><p>C<sub>d</sub> = 0.6, A = 0.0013 m², v = 20 m/s:</p><span class="eq">½ × 1.20 × 400 × 0.6 × 0.0013 = 0.187 N</span><p>At 10 m/s it is only 0.047 N, a quarter as much.</p></div>
         
         </div>
-        <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C<sub>d</sub> 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p></div>
+        <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C<sub>d</sub> 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M660 84C560 60 480 56 400 62C280 70 200 34 60 22M660 116C600 100 560 92 520 84"/><image href="/img/orbitus.webp" x="20" y="48" width="600" height="176"/><path class="p" d="M664 160H616M616 160l16-12M616 160l16 12"/><text class="p" x="660" y="206" text-anchor="end">0.16 N</text></svg></div>
               <div class="dragdemo"><p class="quiz-h"><span>Try it</span></p>
           <label for="dragV">Speed <b id="dvv">20 m/s</b></label><input id="dragV" type="range" min="0" max="25" step="0.5" value="20">
           <div class="dd-bar"><i id="ddFill"></i></div>
@@ -704,7 +708,7 @@ sub{font-size:.72em;line-height:0}
           <div class="box"><h4>Worked example: momentum</h4><span class="eq">p = m × v = 0.055 kg × 16 m/s = 0.88 kg·m/s</span></div>
         
         </div>
-        <div class="nitro"><span class="mono">Our car</span><span class="eq">v = 20 m ÷ 1.088 s = 18.4 m/s ≈ 66 km/h</span><span class="eq">p = 0.051 kg × 18.4 m/s ≈ 0.94 kg·m/s</span><p>Average speed and momentum for ORB!TUS’s predicted run.</p></div>
+        <div class="nitro"><span class="mono">Our car</span><span class="eq">v = 20 m ÷ 1.088 s = 18.4 m/s ≈ 66 km/h</span><span class="eq">p = 0.051 kg × 18.4 m/s ≈ 0.94 kg·m/s</span><p>Average speed and momentum for ORB!TUS’s predicted run.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus.webp" x="90" y="44" width="570" height="167"/><path d="M10 90H84M34 128H96M0 164H76"/><path class="q" d="M10 222H664"/><text x="340" y="254" text-anchor="middle">18.4 m/s average</text></svg></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">A car covers 20 m in 1.6 s. What is its average speed?</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: v = s ÷ t = 20 m ÷ 1.6 s = 12.5 m/s.">12.5 m/s</button><button type="button" data-ok="0" data-why="That’s 20 × 1.6. Speed is distance divided by time.">32 m/s</button><button type="button" data-ok="0" data-why="That’s 1.6 ÷ 20, the wrong way round. Distance goes on top.">0.08 m/s</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
 
@@ -719,7 +723,7 @@ sub{font-size:.72em;line-height:0}
           <div class="box"><h4>Where the energy goes</h4><p>Real cars finish far slower because drag and rolling resistance take energy away the whole run. Use the race bench above: it shows the energy lost to drag for your settings.</p></div>
         
         </div>
-        <div class="nitro"><span class="mono">Our car</span><p>For ORB!TUS (51 g), the same 1.5 N·s with no losses gives 1.5 ÷ 0.051 ≈ <b>29.4 m/s</b> and ½ × 0.051 × 29.4² ≈ <b>22 J</b>. Its predicted 1.088 s run averages 18.4 m/s, so drag and friction take a large share of that energy over 20 m.</p></div>
+        <div class="nitro"><span class="mono">Our car</span><p>For ORB!TUS (51 g), the same 1.5 N·s with no losses gives 1.5 ÷ 0.051 ≈ <b>29.4 m/s</b> and ½ × 0.051 × 29.4² ≈ <b>22 J</b>. Its predicted 1.088 s run averages 18.4 m/s, so drag and friction take a large share of that energy over 20 m.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><g fill="#fff" fill-opacity=".22"><circle cx="66" cy="104" r="12"/><circle cx="36" cy="96" r="17"/><circle cx="14" cy="120" r="12"/></g><image href="/img/orbitus.webp" x="80" y="48" width="580" height="170"/><path d="M250 24H440M440 24l-20-14M440 24l-20 14"/><text x="250" y="66">1.5 N·s</text></svg></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">An impulse of 1.5 N·s acts on a 60 g car with no losses. What speed does it reach?</p><div class="quiz-o"><button type="button" data-ok="0" data-why="Check the units: 60 g is 0.060 kg, not 0.6 kg.">2.5 m/s</button><button type="button" data-ok="1" data-why="Right: Δv = impulse ÷ mass = 1.5 ÷ 0.060 = 25 m/s.">25 m/s</button><button type="button" data-ok="0" data-why="That multiplies instead of dividing. Δv = impulse ÷ mass.">90 m/s</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
 
@@ -727,14 +731,14 @@ sub{font-size:.72em;line-height:0}
         <header><span class="code">06 · CHEMISTRY</span></header>
         <h3>The CO₂ cartridge: moles, gas &amp; pressure</h3>
         <p>An 8 g cartridge holds liquid carbon dioxide under high pressure. When it is pierced, the liquid turns into gas and expands to hundreds of times its volume in a fraction of a second.</p>
-        <span class="eq">n = m ÷ M      pV = nRT</span>
+        <span class="eq">n = m ÷ M<span style="display:inline-block;width:2.5em"></span>pV = nRT</span>
         <figure class="viz"><svg viewBox="0 0 640 190" role="img" aria-label="An 8 gram cartridge of carbon dioxide becomes about 4.4 litres of gas, roughly four and a half one-litre bottles"><rect x="20" y="70" width="70" height="30" rx="15" class="vz-cart2"/><text x="55" y="126" text-anchor="middle" class="vz-t">8 g CO₂</text><path d="M100 85H136" class="vz-ar vz-olo" marker-end="url(#vzA3)"/><defs><marker id="vzA3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00ffcc"/></marker></defs><path d="M164 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB0"><path d="M164 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="150" y="60" width="48" height="96" clip-path="url(#vzB0)" class="vz-gasf" style="--d:300ms"/><text x="174" y="176" text-anchor="middle" class="vz-k">1 L</text><path d="M256 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB1"><path d="M256 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="242" y="60" width="48" height="96" clip-path="url(#vzB1)" class="vz-gasf" style="--d:440ms"/><text x="266" y="176" text-anchor="middle" class="vz-k">1 L</text><path d="M348 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB2"><path d="M348 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="334" y="60" width="48" height="96" clip-path="url(#vzB2)" class="vz-gasf" style="--d:580ms"/><text x="358" y="176" text-anchor="middle" class="vz-k">1 L</text><path d="M440 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB3"><path d="M440 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="426" y="60" width="48" height="96" clip-path="url(#vzB3)" class="vz-gasf" style="--d:720ms"/><text x="450" y="176" text-anchor="middle" class="vz-k">1 L</text><path d="M532 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB4"><path d="M532 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="518" y="118" width="48" height="38" clip-path="url(#vzB4)" class="vz-gasf" style="--d:860ms"/><text x="542" y="176" text-anchor="middle" class="vz-k">1 L</text><text x="620" y="30" text-anchor="end" class="vz-t vz-olo-t">≈ 4.4 litres of gas</text></svg><figcaption>At 20 °C and normal pressure, 8 g of CO₂ fills about four and a half litre bottles.</figcaption></figure>
         <div class="cols">
           <div class="box"><h4>Worked example</h4><p>Molar mass of CO₂ = 44.0 g/mol, so n = 8 ÷ 44.0 = <b>0.18 mol</b>.</p><p>At 20 °C (293 K) and normal pressure (101 325 Pa):</p><span class="eq">V = nRT ÷ p = 0.18 × 8.314 × 293 ÷ 101 325 ≈ 0.0044 m³</span><p>That is about <b>4.4 litres</b> of gas from 8 grams.</p></div>
           <div class="box"><h4>Why temperature matters</h4><p>Pressure rises with temperature (p ∝ T at a fixed volume). A cartridge left in a warm pit area holds a higher pressure than one kept cool, so keep them at the same temperature for fair tests.</p></div>
         
         </div>
-        <div class="nitro"><span class="mono">Our car</span><p>The 8 g of CO₂ is about <b>16%</b> of ORB!TUS’s 51 g, and it leaves the car during the launch, so the car is lighter for the rest of the run.</p></div>
+        <div class="nitro"><span class="mono">Our car</span><p>The 8 g of CO₂ is about <b>16%</b> of ORB!TUS’s 51 g, and it leaves the car during the launch, so the car is lighter for the rest of the run.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus.webp" x="70" y="8" width="540" height="159"/><rect x="40" y="186" width="94" height="30" rx="6" fill="#f04f6a"/><rect x="140" y="186" width="504" height="30" rx="6" fill="rgb(255 255 225 / .16)"/><text class="p" x="40" y="250">8 g CO₂</text><text class="q" x="644" y="250" text-anchor="end">51 g car</text></svg></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">How many moles of CO₂ are in a 12 g cartridge? (M = 44 g/mol)</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: n = m ÷ M = 12 ÷ 44 ≈ 0.27 mol.">0.27 mol</button><button type="button" data-ok="0" data-why="That’s 44 ÷ 12, the wrong way round. Mass goes on top.">3.7 mol</button><button type="button" data-ok="0" data-why="That multiplies. Moles = mass ÷ molar mass.">528 mol</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
 
@@ -750,7 +754,7 @@ sub{font-size:.72em;line-height:0}
           <figure class="viz dt" id="dtg"><svg viewBox="0 0 640 260" role="img" aria-label="Distance against time for the race bench car: flat at the start, then steeper, reaching 20 metres in just under a second"><g id="dtAx"></g><path id="dtC" class="vz-dtc"/><path id="dtT" class="vz-ar vz-pk"/><circle id="dtP" r="7" class="vz-dtp"/></svg><label class="dt-l" for="dtR"><span>Move along the run</span><b id="dtO"></b></label><input type="range" id="dtR" min="0" max="100" value="35"><figcaption>The pink line is the gradient at that moment. Steeper means faster. From the race bench model with ORB!TUS’s 51 g and example shape values.</figcaption></figure>
         
         </div>
-        <div class="nitro"><span class="mono">Our car</span><p>Compare every run with the prediction. ORB!TUS was predicted at <b>1.088 s</b>, so a run of, say, 1.12 s would be (1.12 − 1.088) ÷ 1.088 ≈ <b>2.9%</b> slower than predicted: worth checking the launch or the bearings.</p></div>
+        <div class="nitro"><span class="mono">Our car</span><p>Compare every run with the prediction. ORB!TUS was predicted at <b>1.088 s</b>, so a run of, say, 1.12 s would be (1.12 − 1.088) ÷ 1.088 ≈ <b>2.9%</b> slower than predicted: worth checking the launch or the bearings.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M20 16V214M20 214H664"/><rect x="20" y="40" width="560" height="44" rx="8" fill="rgb(0 255 204 / .28)"/><rect x="20" y="130" width="576" height="44" rx="8" fill="rgb(240 79 106 / .32)"/><path d="M580 26V98"/><path class="p" d="M596 116V188"/><text x="40" y="71">predicted 1.088 s</text><text class="p" x="40" y="161" style="fill:#ffb3bf">this run 1.12 s</text><text class="p" x="664" y="250" text-anchor="end">2.9% slower</text></svg></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">Five runs: 1.10, 1.12, 1.11, 1.45 and 1.13 s. What is the mean once you take out the run that doesn’t fit?</p><div class="quiz-o"><button type="button" data-ok="0" data-why="That’s the mean of all five. The 1.45 s run is far from the rest, so check it and leave it out.">1.18 s</button><button type="button" data-ok="1" data-why="Right: leave out 1.45 s, then (1.10 + 1.12 + 1.11 + 1.13) ÷ 4 = 1.115 s.">1.115 s</button><button type="button" data-ok="0" data-why="Close, but that’s the middle value (the median), not the mean.">1.12 s</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
     </div>
