@@ -335,6 +335,23 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .faq-ppl .stk i:nth-child(even){background:linear-gradient(135deg,var(--pink),#c8324d);color:#fff}
 @media(prefers-reduced-motion:reduce){.pv-lane .dot{animation:none;left:calc(100% - 120px)}.pv-lane .base{left:calc(100% - 170px)}.path:hover .pv-topics a{animation:none}}
 
+/* first message builder */
+.fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+.fm-in,.fm-out{padding:clamp(20px,2.4vw,30px);border:1px solid var(--line-olo);border-radius:20px;background:var(--card)}
+.fm-in{display:grid;gap:16px;align-content:start}
+.fm-in label{display:block;margin-bottom:8px;font-size:14px;font-weight:700}
+.fm-in input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#05070f;border:1px solid rgb(255 255 225 / .16);border-radius:12px;padding:13px 15px;outline:none}
+.fm-in input:focus{border-color:var(--olo);box-shadow:0 0 0 3px rgb(0 255 204 / .18)}
+.fm-in .micro{margin:0}
+.fm-out{display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:radial-gradient(28rem 18rem at 100% 0%,rgb(34 52 116 / .6),transparent 70%),#030405}
+.fm-b small{display:block;margin-bottom:12px;font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.fm-b p{margin:0;padding:18px 20px;border-radius:20px 20px 5px 20px;background:var(--olo);color:#000;font-size:clamp(16px,1.4vw,19px);line-height:1.5;overflow-wrap:anywhere}
+.fm-b p i{font-style:normal;opacity:.62;border-bottom:1.5px dashed rgb(0 0 0 / .5)}
+.fm-out ol{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0;padding:0;list-style:none;color:var(--mut);font-size:15px}
+@media(min-width:561px){.fm-in{grid-template-columns:1fr 1fr}.fm-in > :nth-child(n+3){grid-column:1/-1}}
+@media(max-width:800px){.fm{grid-template-columns:1fr}}
+@media(max-width:520px){.fm-out ol{display:grid}.fm-out .button{width:100%;justify-content:center;text-align:center}}
+
 /* message starters */
 form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.5;color:var(--mut)}
 .starts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -597,13 +614,18 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     <div class="sectionhead">
       <div>
         <div class="eyebrow">From hello to what’s next</div>
-        <h2>Make the first connection.</h2>
+        <h2>Write your<br><em>first message.</em></h2>
       </div>
+      <p>Mentors can help fastest when they know what’s wrong and what you’ve tried. Fill in what you can.</p>
     </div>
-    <div class="steps">
-      <article class="step"><span class="num">01</span><h3>Join the community</h3><p>Open the WhatsApp invitation and follow WhatsApp’s steps to join the mentorship community.</p></article>
-      <article class="step"><span class="num">02</span><h3>Introduce yourself</h3><p>Share your team, your interests and one specific question. Mentors can introduce the experience they would like to share.</p></article>
-      <article class="step"><span class="num">03</span><h3>Start a conversation</h3><p>Connect in the community or email N!TRO directly to discuss mentorship and possible next steps.</p></article>
+    <div class="fm">
+      <div class="fm-in"><div><label for="fmName">Your first name</label><input id="fmName" type="text" maxlength="90" placeholder="A name is enough, no surname" autocomplete="given-name"></div><div><label for="fmTeam">Your team</label><input id="fmTeam" type="text" maxlength="90" placeholder="Team name or school" autocomplete="off"></div><div><label for="fmProb">What’s going wrong</label><input id="fmProb" type="text" maxlength="90" placeholder="The rear wheels rub" autocomplete="off"></div><div><label for="fmTried">What you’ve tried</label><input id="fmTried" type="text" maxlength="90" placeholder="Sanding the axle holes" autocomplete="off"></div>
+        <p class="micro">This stays on your device. Nothing is sent until you paste it.</p>
+      </div>
+      <div class="fm-out">
+        <div class="fm-b"><small>Your first message</small><p id="fmMsg"></p></div>
+        <ol><li><button class="button primary" type="button" id="fmCopy">Copy message</button></li><li><a class="button" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Open the community <span aria-hidden="true">↗</span></a></li><li><span>Paste it and send.</span></li></ol>
+      </div>
     </div>
   </section>
 
@@ -759,6 +781,23 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
     });
   }
+})();
+</script>
+<script>
+/* first message builder: text only, nothing leaves the page */
+(function(){
+  var out=document.getElementById("fmMsg"), btn=document.getElementById("fmCopy"), ids=["fmName","fmTeam","fmProb","fmTried"], blank=["your name","your team","what’s going wrong","what you’ve tried"];
+  function parts(){ var v=ids.map(function(id){ return document.getElementById(id).value.trim().replace(/[.\s]+$/,""); });
+    return ["Hi, I’m ",[0]," from ",[1],". Our problem: ",[2],". So far we’ve tried: ",[3],". What should we check next?"].map(function(p){ return typeof p==="string"?p:{t:v[p[0]],b:blank[p[0]]}; }); }
+  function show(){ out.textContent=""; parts().forEach(function(p){
+    if(typeof p==="string") out.append(p); else if(p.t) out.append(p.t); else { var i=document.createElement("i"); i.textContent=p.b; out.append(i); } }); }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input",show); }); show();
+  btn.addEventListener("click",function(){
+    var t=parts().map(function(p){ return typeof p==="string"?p:(p.t||"["+p.b+"]"); }).join("");
+    function ok(){ btn.textContent="Copied ✓"; setTimeout(function(){ btn.textContent="Copy message"; },1800); }
+    function no(){ var r=document.createRange(); r.selectNodeContents(out); var g=getSelection(); g.removeAllRanges(); g.addRange(r); btn.textContent="Selected, now copy it"; setTimeout(function(){ btn.textContent="Copy message"; },2600); }
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,no); else no();
+  });
 })();
 </script>
 <script>window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };</script>
