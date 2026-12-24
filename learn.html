@@ -248,13 +248,21 @@ main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 .seg button{flex:1;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--mut);font-size:14px;cursor:pointer}
 .seg button[aria-pressed=true]{border-color:var(--olo);color:var(--olo);background:rgb(0 255 204 / .1)}
 .run-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.lane{position:relative;height:96px;margin-top:6px;border-radius:14px;background:linear-gradient(90deg,rgb(255 255 225 / .04),rgb(255 255 225 / .02));border:1px solid var(--line);overflow:hidden}
-.lane::before{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:1px dashed rgb(255 255 225 / .18)}
-.lane i{position:absolute;top:0;bottom:0;width:1px;background:rgb(255 255 225 / .1)}
-.lane .ghost,.lane .car{position:absolute;top:50%;left:4%;width:42px;height:14px;margin:-7px 0 0 -21px;border-radius:7px 14px 14px 7px}
-.lane .car{background:var(--olo);box-shadow:0 0 18px rgb(0 255 204 / .6)}
-.lane .ghost{background:transparent;border:1.5px dashed var(--pink);opacity:.8}
-.lane small{position:absolute;bottom:6px;font-family:var(--fm);font-size:11px;color:var(--mut)}
+.track{grid-column:1/-1;padding:14px;border:1px solid var(--line-olo,rgb(0 255 204 / .2));border-radius:20px;background:#04060a}
+.lane{position:relative;display:grid;gap:6px;overflow:hidden;border-radius:12px;padding-right:22px;background:repeating-linear-gradient(90deg,rgb(255 255 225 / .05) 0 1px,transparent 1px 10%)}
+.lane::after{content:"";position:absolute;right:6px;top:0;bottom:0;width:12px;background:repeating-conic-gradient(var(--vanilla,#ffffe1) 0 25%,#000 0 50%) 0 0/12px 12px}
+.ln-r{position:relative;height:clamp(46px,6.6vw,84px);border-bottom:1px dashed rgb(255 255 225 / .16)}
+.ln-r:last-child{border:0}
+.ln-r span{position:absolute;left:8px;top:6px;font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--olo)}
+.ln-b span{color:var(--pink)}
+.ln-r img{position:absolute;bottom:0;left:0;height:auto;width:var(--cw);--cw:clamp(96px,13vw,190px);margin-bottom:calc(var(--cw) * -.055);margin-left:calc((100% - var(--cw)) * var(--x,0))}
+.ln-b img{opacity:.6}
+.tk-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:12px 4px 0;color:var(--mut);font-size:15px}
+.tk-r b{font-family:var(--fm);font-size:clamp(24px,2.8vw,34px);line-height:1;color:var(--olo);font-variant-numeric:tabular-nums}
+.tk-r .good{color:var(--olo)}.tk-r .bad{color:#ff8296}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.track{position:sticky;top:calc(var(--hdr,72px) + 6px);z-index:5;padding:10px;box-shadow:0 18px 40px -10px #000}.tk-r{margin-top:8px;font-size:14px}}
+@media(max-width:700px){.hero .facts{display:none}}
 .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .out div{padding:14px 16px;border:1px solid var(--line);border-radius:14px}
 .out b{display:block;font-family:var(--fm);font-size:clamp(20px,2.4vw,28px)}
@@ -598,9 +606,17 @@ sub{font-size:.72em;line-height:0}
         <div class="eyebrow">Race bench</div>
         <h2>Change the car,<br><em>watch the run.</em></h2>
       </div>
-      <p>Set the car, press Run, then pin it as a baseline. Change one thing and run again to see exactly what that one change is worth.</p>
+      <p>Move a slider and see what it costs or saves against ORB!TUS’s starting setup. Then race the two side by side.</p>
     </div>
     <div class="bench">
+      <div class="track" id="track">
+        <div class="lane" id="lane" aria-hidden="true">
+          <div class="ln-r ln-b"><span id="gl">ORB!TUS start</span><img class="ghost" id="ghost" src="/img/orbitus.webp" width="1600" height="470" alt=""></div>
+          <div class="ln-r ln-y"><span>Your car</span><img class="car" id="car" src="/img/orbitus.webp" width="1600" height="470" alt=""></div>
+        </div>
+        <p class="tk-r"><b id="tt">—</b><span id="tw"></span></p>
+        <p class="sr" id="say" aria-live="polite"></p>
+      </div>
       <div class="panel">
         <div class="slider"><label for="m">Car mass <b id="mv"></b></label><input id="m" type="range" min="40" max="90" step="1" value="51"></div>
         <div class="slider"><label for="cd">Drag coefficient (Cd) <b id="cdv"></b></label><input id="cd" type="range" min="0.2" max="1.2" step="0.01" value="0.6"></div>
@@ -614,21 +630,20 @@ sub{font-size:.72em;line-height:0}
         <div class="presets" role="group" aria-label="Try a change"><span>Try a change:</span>
           <button type="button" data-p="base">ORB!TUS start</button><button type="button" data-p="heavy">Heavier car</button><button type="button" data-p="blunt">Blunt shape</button><button type="button" data-p="dusty">Dusty bearings</button></div>
         <div class="run-row">
-          <button class="button primary" type="button" id="run">Run the lane →</button>
-          <button class="button" type="button" id="pin" disabled>Pin as baseline</button>
+          <button class="button primary" type="button" id="run">Race them →</button>
+          <button class="button" type="button" id="pin">Make this the car to beat</button>
         </div>
-        <p class="note">Starts at ORB!TUS’s 51 g with hybrid ceramic bearings; the shape values are examples. A learning model, not a race prediction. Thrust is <span class="mono" style="letter-spacing:0;text-transform:none">F = F₀·e<sup>−t/τ</sup></span> with F₀ = 6 N and τ = 0.25 s (about 1.5 N·s in total), air density 1.20 kg/m³, rolling resistance μ·m·g at the wheels, and a small constant tether drag of 0.02 N.</p>
+        <p class="note">Starts at ORB!TUS’s 51 g with hybrid ceramic bearings; the shape values are examples. A learning model, not a race prediction. The race plays slower than real time so you can follow it. Thrust is <span class="mono" style="letter-spacing:0;text-transform:none">F = F₀·e<sup>−t/τ</sup></span> with F₀ = 6 N and τ = 0.25 s (about 1.5 N·s in total), air density 1.20 kg/m³, rolling resistance μ·m·g at the wheels, and a small constant tether drag of 0.02 N.</p>
       </div>
       <div class="panel">
-        <div class="lane" id="lane" aria-hidden="true"><div class="ghost" id="ghost" hidden></div><div class="car" id="car"></div><small style="left:4%">0 m</small><small style="left:48%">10 m</small><small style="right:4%">20 m</small></div>
-        <div class="out" aria-live="polite">
+        <div class="out">
           <div><b id="t">—</b><span>Finish time · 20 m</span><em class="delta" id="dt"></em></div>
           <div><b id="vmax">—</b><span>Top speed</span><em class="delta" id="dv"></em></div>
           <div><b id="ke">—</b><span>Energy at the finish</span><em class="delta" id="dke"></em></div>
           <div><b id="lost">—</b><span>Lost to drag</span><em class="delta" id="dl"></em></div>
         </div>
         <canvas id="plot" width="640" height="330" aria-label="Speed over the run"></canvas>
-        <p class="note">Speed against distance: <span style="color:var(--olo)">this run</span> and <span style="color:var(--pink)">your pinned baseline</span>.</p>
+        <p class="note">Speed against distance: <span style="color:var(--olo)">your car</span> and <span style="color:var(--pink)">the car to beat</span>.</p>
       </div>
     </div>
   </section>
@@ -771,7 +786,7 @@ sub{font-size:.72em;line-height:0}
     <div class="next">
       <a href="/catalyst"><span class="mono">Ask a mentor</span><b>Stuck on something? Bring it to Catalyst.</b><p>Free mentorship from students and mentors who have built and raced a car.</p><span>Join Catalyst →</span></a>
       <a href="/#engineering"><span class="mono">See it on a car</span><b>Take ORB!TUS apart, part by part.</b><p>The exploded view of our former car, with every main part labelled.</p><span>Open the car →</span></a>
-      <a href="#bench"><span class="mono">Try it again</span><b>Change one thing on the race bench.</b><p>Pin a baseline, change one setting and see what it is worth.</p><span>Back to the bench →</span></a>
+      <a href="#bench"><span class="mono">Try it again</span><b>Change one thing on the race bench.</b><p>Change one setting and race it against ORB!TUS’s starting setup.</p><span>Back to the bench →</span></a>
     </div>
   </section>
 </main>
@@ -796,15 +811,18 @@ sub{font-size:.72em;line-height:0}
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  var m = $("m"), cd = $("cd"), a = $("a"), brg = $("brg"), mu = 0.006, base = null, last = null, anim = 0;
+  var m = $("m"), cd = $("cd"), a = $("a"), brg = $("brg"), mu = 0.006, base = null, last = null, anim = 0, who = "ORB!TUS start";
   function labels(){ $("mv").textContent = m.value + " g"; $("cdv").textContent = (+cd.value).toFixed(2); $("av").textContent = (+a.value).toFixed(1) + " cm²"; }
   brg.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
     brg.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    mu = +b.dataset.mu;
+    mu = +b.dataset.mu; live(); say();
   });
-  [m, cd, a].forEach(function(s){ s.addEventListener("input", labels); });
+  [m, cd, a].forEach(function(s){ s.addEventListener("input", function(){ labels(); live(); }); s.addEventListener("change", say); });
   labels();
+  function park(){ cancelAnimationFrame(anim); $("car").style.setProperty("--x", 0); $("ghost").style.setProperty("--x", 0); }
+  function live(){ last = simulate(); show(last); park(); }
+  function say(){ $("say").textContent = $("tt").textContent + ", " + $("tw").textContent; }
   function simulate(){
     var mass = m.value / 1000, Cd = +cd.value, A = a.value / 10000, rho = 1.2, g = 9.81, F0 = 6, tau = 0.25, tether = 0.02;
     var t = 0, x = 0, v = 0, dt = 0.0005, vmax = 0, lost = 0, trace = [[0,0]], mark = 0.1;
@@ -821,18 +839,18 @@ sub{font-size:.72em;line-height:0}
   function fmt(r){ return { t: r.t ? r.t.toFixed(3) + " s" : "did not finish", vmax: r.vmax.toFixed(1) + " m/s", ke: r.ke.toFixed(2) + " J", lost: r.lost.toFixed(2) + " J" }; }
   function delta(id, now, was, unit, lowerIsBetter, dp){
     var el = $(id); if (was == null || now == null) { el.textContent = ""; return; }
-    var d = now - was; if (Math.abs(d) < Math.pow(10, -dp) / 2) { el.textContent = "same as baseline"; el.className = "delta"; return; }
+    var d = now - was; if (Math.abs(d) < Math.pow(10, -dp) / 2) { el.textContent = "no change"; el.className = "delta"; return; }
     var good = lowerIsBetter ? d < 0 : d > 0;
-    el.textContent = (d > 0 ? "+" : "−") + Math.abs(d).toFixed(dp) + unit + " vs baseline"; el.className = "delta " + (good ? "good" : "bad");
+    el.textContent = (d > 0 ? "+" : "−") + Math.abs(d).toFixed(dp) + unit; el.className = "delta " + (good ? "good" : "bad");
   }
   function plot(r){
-    var c = $("plot"), x = c.getContext("2d"), W = c.width, H = c.height, P = 30, top = 32;
-    x.clearRect(0, 0, W, H);
-    x.strokeStyle = "rgba(255,255,225,.12)"; x.lineWidth = 1; x.font = "11px JetBrains Mono, monospace"; x.fillStyle = "rgba(255,255,225,.55)";
-    for (var i = 0; i <= 4; i++) { var yy = H - P - (H - P - 12) * i / 4; x.beginPath(); x.moveTo(P, yy); x.lineTo(W - 8, yy); x.stroke(); x.fillText(Math.round(top * i / 4), 4, yy + 4); }
-    x.fillText("0 m", P, H - 10); x.fillText("20 m", W - 40, H - 10); x.fillText("m/s", 34, 14);
+    var c = $("plot"), x = c.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), W = c.clientWidth || 640, H = Math.round(W * (W < 500 ? .66 : .516)), P = 34, top = 32;
+    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    x.strokeStyle = "rgba(255,255,225,.12)"; x.lineWidth = 1; x.font = "12px 'JetBrains Mono', monospace"; x.fillStyle = "rgba(255,255,225,.62)";
+    for (var i = 0; i <= 4; i++) { var yy = H - P - (H - P - 14) * i / 4; x.beginPath(); x.moveTo(P, yy); x.lineTo(W - 8, yy); x.stroke(); x.fillText(Math.round(top * i / 4), 8, yy + 4); }
+    x.fillText("0 m", P, H - 12); x.fillText("20 m", W - 42, H - 12); x.fillText("m/s", 40, 28);
     function line(tr, col, dash){ x.strokeStyle = col; x.lineWidth = 2.5; x.setLineDash(dash || []); x.beginPath();
-      tr.forEach(function(p, i){ var px = P + (W - P - 8) * p[0] / 20, py = H - P - (H - P - 12) * Math.min(p[1], top) / top; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); x.setLineDash([]); }
+      tr.forEach(function(p, i){ var px = P + (W - P - 8) * p[0] / 20, py = H - P - (H - P - 14) * Math.min(p[1], top) / top; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); x.setLineDash([]); }
     if (base) line(base.trace, "#f04f6a", [6, 5]);
     line(r.trace, "#00ffcc");
   }
@@ -840,24 +858,36 @@ sub{font-size:.72em;line-height:0}
     var f = fmt(r); $("t").textContent = f.t; $("vmax").textContent = f.vmax; $("ke").textContent = f.ke; $("lost").textContent = f.lost;
     delta("dt", r.t, base && base.t, " s", true, 3); delta("dv", r.vmax, base && base.vmax, " m/s", false, 1);
     delta("dke", r.ke, base && base.ke, " J", false, 2); delta("dl", r.lost, base && base.lost, " J", true, 2);
+    var tw = $("tw"), d = r.t && base && base.t ? r.t - base.t : null, name = who === "ORB!TUS start" ? "ORB!TUS’s start" : "the car to beat";
+    $("tt").textContent = f.t;
+    if (d === null) { tw.textContent = r.t ? "" : "It stopped before 20 m"; tw.className = ""; }
+    else if (Math.abs(d) < .0005) { tw.textContent = "Same time as " + name; tw.className = ""; }
+    else { tw.textContent = Math.abs(d).toFixed(3) + " s " + (d < 0 ? "faster" : "slower") + " than " + name; tw.className = d < 0 ? "good" : "bad"; }
     plot(r);
   }
   function race(r){
     cancelAnimationFrame(anim);
-    var car = $("car"), ghost = $("ghost"), lane = $("lane"), span = lane.clientWidth * 0.92, start = null, total = (r.t || 3) * 1000;
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function posAt(tr, frac){ var idx = Math.min(tr.length - 1, Math.floor(frac * (tr.length - 1))); return tr[idx][0] / 20; }
+    var car = $("car"), ghost = $("ghost"), start = null, slow = 1.6;
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, end = Math.max(r.t || 3, base.t || 3) * slow * 1000;
+    /* distance covered after t seconds: walk the speed trace */
+    function table(o){ var out = [0]; for (var i = 1; i < o.trace.length; i++) { var a = o.trace[i-1], b = o.trace[i]; out.push(out[i-1] + 2 * (b[0] - a[0]) / Math.max(.01, a[1] + b[1])); } return out; }
+    var A = table(r), B = table(base);
+    function at(o, T, t){ if (t >= T[T.length-1]) return o.trace[T.length-1][0] / 20; var i = 1; while (T[i] < t) i++; var k = (t - T[i-1]) / (T[i] - T[i-1]); return (o.trace[i-1][0] + k * (o.trace[i][0] - o.trace[i-1][0])) / 20; }
     function step(ts){
       if (!start) start = ts;
-      var frac = reduce ? 1 : Math.min(1, (ts - start) / total);
-      car.style.left = (4 + 92 * Math.min(1, posAt(r.trace, frac))) + "%";
-      if (base) { ghost.hidden = false; ghost.style.left = (4 + 92 * Math.min(1, posAt(base.trace, Math.min(1, frac * total / ((base.t || 3) * 1000))))) + "%"; }
-      if (frac < 1) anim = requestAnimationFrame(step);
+      var ms = reduce ? end : ts - start, t = ms / 1000 / slow;
+      car.style.setProperty("--x", at(r, A, t)); ghost.style.setProperty("--x", at(base, B, t));
+      if (ms < end) anim = requestAnimationFrame(step);
     }
     anim = requestAnimationFrame(step);
   }
-  $("run").addEventListener("click", function(){ last = simulate(); show(last); race(last); $("pin").disabled = false; });
-  $("pin").addEventListener("click", function(){ if (!last) return; base = last; show(last); $("pin").textContent = "Baseline pinned ✓"; setTimeout(function(){ $("pin").textContent = "Pin as baseline"; }, 1600); });
+  $("run").addEventListener("click", function(){
+    last = simulate(); show(last); race(last); say();
+    var k = $("track").getBoundingClientRect(); if (k.top < 0 || k.bottom > innerHeight) $("track").scrollIntoView({ block: "center", behavior: "smooth" });
+  });
+  $("pin").addEventListener("click", function(){ base = last; who = "saved"; $("gl").textContent = "Car to beat"; show(last); park(); say(); $("pin").textContent = "Saved ✓"; setTimeout(function(){ $("pin").textContent = "Make this the car to beat"; }, 1600); });
+  base = simulate();
+  addEventListener("resize", function(){ plot(last); });
   last = simulate(); show(last);
 })();
 </script>
