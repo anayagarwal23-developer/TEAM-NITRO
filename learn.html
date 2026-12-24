@@ -392,7 +392,7 @@ footer.sf p{margin:0}
 .tnav a.on{color:#000;background:var(--olo);border-color:var(--olo);font-weight:700}
 .tnav a.on em{color:#000;opacity:.6}
 .tnav-bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--olo),var(--pink));box-shadow:0 0 10px rgb(0 255 204 / .5)}
-.topic{scroll-margin-top:calc(var(--hdr,76px) + 80px)}
+.topic{scroll-margin-top:calc(var(--hdr,76px) + 80px - 96px)}
 /* topics: a glow on the one you're reading */
 .topic{transition:border-color .4s,box-shadow .4s}
 .topic.on{border-color:rgb(0 255 204 / .45);box-shadow:0 30px 80px -50px rgb(0 255 204 / .45)}
@@ -496,6 +496,39 @@ sub{font-size:.72em;line-height:0}
 .dt-l{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:10px;font-size:15px;color:var(--mut)}
 .dt-l b{font-family:var(--fm);font-weight:500;color:var(--ink)}
 .dt input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--olo)}
+
+/* phones: topics fold to a title and one line */
+.fold-b{display:none}
+@media(max-width:700px){
+  .topic.shut > *{display:none}
+  .topic.shut > header,.topic.shut > h3{display:flex}.topic.shut > h3{display:block}
+  .topic.shut > h3 + p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .js .topic > .fold-b,.js .topic.shut > .fold-b{display:flex}
+  .fold-b{align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:16px;border:1px solid var(--line-olo);border-radius:999px;background:transparent;color:var(--olo);font:500 14.5px var(--fd);cursor:pointer}
+  .topic.shut .fold-b{background:rgb(0 255 204 / .08)}
+}
+/* formula sheet */
+.fsheet{margin:clamp(48px,7vw,88px) 0}
+.fs-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.fs-h h2{margin:0}.fs-h em{font-style:normal;color:var(--olo)}
+.fs-p{min-height:46px;padding:0 22px;border:1px solid var(--line-olo);border-radius:999px;background:transparent;color:var(--ink);font:500 14.5px var(--fd);cursor:pointer}
+.fs-p:hover{border-color:var(--olo);color:var(--olo)}
+.fs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line-olo);border-radius:20px;overflow:hidden;background:rgb(255 255 225 / .1);gap:1px}
+.fs-g a{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2px 16px;align-items:baseline;padding:18px 22px;background:#060707;color:var(--ink);text-decoration:none;transition:background .25s}
+.fs-g a:hover{background:#07120f}
+.fs-g span{font-weight:600;font-size:15.5px}
+.fs-g b{font-family:var(--fm);font-weight:500;font-size:16px;color:var(--olo)}
+.fs-g small{grid-column:2;font-size:13.5px;color:var(--mut)}
+@media(max-width:800px){.fs-g{grid-template-columns:1fr}.fs-g a{padding:14px 16px}}
+@media(max-width:420px){.fs-g a{grid-template-columns:1fr}.fs-g small{grid-column:1}}
+@page{margin:15mm}
+@media print{
+  html,body{background:#fff!important}
+  body.p-sheet > *:not(main),body.p-sheet main > *:not(#topics),body.p-sheet #topics > *:not(#formulas){display:none!important}
+  body.p-sheet .fsheet *{color:#000!important;background:#fff!important;border-color:#999!important;opacity:1!important}
+  body.p-sheet .fsheet,body.p-sheet main,body.p-sheet #topics{margin:0!important;padding:0!important;border:0!important;min-height:0!important}
+  body.p-sheet .fs-g{display:block!important;overflow:visible!important;border-radius:0;border:1px solid #999}body.p-sheet .fs-g a{break-inside:avoid;padding:12px 16px}body.p-sheet .fs-g a{border-bottom:1px solid #ccc}body.p-sheet .fs-p{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -727,6 +760,7 @@ sub{font-size:.72em;line-height:0}
       </article>
     </div>
     <p class="rules">These are learning numbers and simplified models. Always check your own event’s current rules for cartridge, mass, dimensions and safety, and test changes with repeated runs.</p>
+    <div class="fsheet" id="formulas"><div class="fs-h"><h2>Every formula,<br><em>one sheet.</em></h2><button type="button" class="fs-p" id="fsP">Print the sheet</button></div><div class="fs-g"><a href="#t1"><span>Rolling resistance</span><b>F<sub>roll</sub> = μ · m · g</b><small>friction coefficient × mass (kg) × 9.81</small></a><a href="#t2"><span>Weight</span><b>W = m · g</b><small>mass (kg) × 9.81, in newtons</small></a><a href="#t3"><span>Drag force</span><b>F<sub>drag</sub> = ½ · ρ · v² · C<sub>d</sub> · A</b><small>air density, speed squared, shape, frontal area (m²)</small></a><a href="#t4"><span>Average speed</span><b>v = s ÷ t</b><small>distance (m) ÷ time (s)</small></a><a href="#t4"><span>Momentum</span><b>p = m · v</b><small>mass (kg) × speed (m/s)</small></a><a href="#t5"><span>Impulse</span><b>F · t = m · Δv</b><small>force × time = change in momentum</small></a><a href="#t5"><span>Kinetic energy</span><b>E = ½ · m · v²</b><small>in joules</small></a><a href="#t6"><span>Moles</span><b>n = m ÷ M</b><small>mass (g) ÷ molar mass (g/mol)</small></a><a href="#t6"><span>Gas law</span><b>p · V = n · R · T</b><small>R = 8.314, temperature in kelvin</small></a><a href="#t7"><span>Mean and range</span><b>mean = sum ÷ count</b><small>range = slowest − fastest</small></a></div></div>
     <h2 class="next-h">Done the seven?<br><em>Here’s where to go next.</em></h2>
     <div class="next">
       <a href="/catalyst"><span class="mono">Ask a mentor</span><b>Stuck on something? Bring it to Catalyst.</b><p>Free mentorship from students and mentors who have built and raced a car.</p><span>Join Catalyst →</span></a>
@@ -949,6 +983,30 @@ document.querySelectorAll(".quiz").forEach(function(q){
     r.style.setProperty("--p",r.value+"%");
   }
   r.addEventListener("input",draw); draw();
+})();
+</script>
+<script>
+/* phones: fold topics; any link to a topic opens it first */
+(function(){
+  var ts=[].slice.call(document.querySelectorAll(".topic")); if(!ts.length) return;
+  document.documentElement.classList.add("js");
+  function set(t,shut){ t.classList.toggle("shut",shut); var b=t.querySelector(".fold-b"); b.setAttribute("aria-expanded",String(!shut)); b.textContent=shut?"Open this topic ↓":"Close this topic ↑"; }
+  function openHash(h){ var t=h&&h.length>1&&document.getElementById(h.slice(1)); t=t&&t.closest(".topic"); if(t) set(t,false); return t; }
+  ts.forEach(function(t,i){
+    var b=document.createElement("button"); b.type="button"; b.className="fold-b"; t.appendChild(b); set(t,i>0);
+    b.addEventListener("click",function(){
+      var shut=!t.classList.contains("shut"); set(t,shut);
+      if(shut) t.scrollIntoView({block:"start",behavior:"instant"});
+      dispatchEvent(new Event("scroll"));
+    });
+  });
+  document.addEventListener("click",function(e){ var a=e.target.closest('a[href^="#t"]'); if(a) openHash(a.getAttribute("href")); },true);
+  addEventListener("hashchange",function(){ openHash(location.hash); });
+  var t=openHash(location.hash); if(t) t.scrollIntoView();
+  addEventListener("beforeprint",function(){ if(!document.body.classList.contains("p-sheet")) ts.forEach(function(x){ set(x,false); }); });
+  var p=document.getElementById("fsP");
+  if(p) p.addEventListener("click",function(){ document.body.classList.add("p-sheet"); print(); });
+  addEventListener("afterprint",function(){ document.body.classList.remove("p-sheet"); });
 })();
 </script>
 </body>

@@ -381,6 +381,19 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 
 .try,.lv-go{padding-top:12px;padding-bottom:6px}
 @media(max-width:360px){.top{gap:10px}.top nav{gap:12px}.brand img{height:28px}nav a.nav-learn{padding:10px 12px}}
+
+/* message starters */
+form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.5;color:var(--mut)}
+.starts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.starts button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:border-color .25s,background .25s}
+.starts button:hover{border-color:rgb(0 255 204 / .5)}
+.starts button[aria-pressed=true]{border-color:var(--olo);background:rgb(0 255 204 / .1)}
+
+@media(max-width:700px){
+  .how-s{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px;padding:20px}
+  .how-s em{display:none}.how-ic{grid-row:1 / span 2}.how-s b{margin-top:0;font-size:21px}.how-s p{margin-top:6px}
+  .cell{aspect-ratio:auto;height:108px}
+}
 </style>
 </head>
 <body>
@@ -574,7 +587,8 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
             <option>Something else</option>
           </select>
           <label for="message">Message</label>
-          <textarea id="message" name="message" maxlength="3000" placeholder="What would you like to explore with N!TRO?" required></textarea>
+          <p class="st-h" id="stH">Not sure what to write? Start with a topic.</p><div class="starts" role="group" aria-labelledby="stH"><button type="button" aria-pressed="false" data-t="We would like to help with funding. Our company does: |What we would like from the partnership: ">Funding</button><button type="button" aria-pressed="false" data-t="We can offer materials: |What we would like from the partnership: ">Materials</button><button type="button" aria-pressed="false" data-t="We can offer machine time. Our machines: |What we would like from the partnership: ">Machine time</button><button type="button" aria-pressed="false" data-t="We can offer expertise in: |What we would like from the partnership: ">Expertise</button><button type="button" aria-pressed="false" data-t="I would like to know more about: ">Just curious</button></div>
+        <textarea id="message" name="message" maxlength="3000" placeholder="What would you like to explore with N!TRO?" required></textarea>
           <label class="hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
           <button class="btn" type="submit">Send message →</button>
           <p class="status" role="status" aria-live="polite"></p>
@@ -816,6 +830,22 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
 (function(){var h=document.querySelector(".how");if(!h)return;
 if(!("IntersectionObserver" in window)){h.classList.add("go");return;}
 var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){h.classList.add("go");o.disconnect();}},{threshold:.35});o.observe(h);})();
+</script>
+<script>
+/* message starters: tap a topic for an outline; anything the visitor typed is never overwritten */
+(function(){
+  var w=document.querySelector(".starts"), m=document.getElementById("message"); if(!w||!m) return;
+  var bs=[].slice.call(w.querySelectorAll("button")), last="";
+  w.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    var t=b.dataset.t.replace(/\|/g,"\n"), v=m.value;
+    if(!v.trim()||v===last) m.value=t; else m.value=v.replace(/\s+$/,"")+"\n\n"+t;
+    last=m.value===t?t:"";
+    bs.forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); });
+    m.dispatchEvent(new Event("input",{bubbles:true}));
+    var i=m.value.indexOf(t)+t.indexOf(": ")+2; m.focus(); m.setSelectionRange(i,i);
+  });
+})();
 </script>
 </body>
 </html>
