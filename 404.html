@@ -45,7 +45,6 @@ p{margin:34px 0 0;max-width:46ch;font-size:clamp(17px,1.5vw,21px);line-height:1.
 .sp-skid{fill:none;stroke:rgb(240 79 106 / .55);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 16;stroke-dashoffset:600;animation:skid 1.6s var(--ease) 2.2s forwards;opacity:0}
 @keyframes skid{from{opacity:1;stroke-dasharray:600 600}to{opacity:1;stroke-dashoffset:0;stroke-dasharray:600 600}}
 .sp-car{transform-box:fill-box;transform-origin:center;animation:spinIn 1.6s var(--ease) 2.2s both}
-.sp-car path{fill:none;stroke:var(--vanilla);stroke-width:2.6;stroke-linejoin:round;opacity:.85}
 @keyframes spinIn{from{transform:translate(-260px,60px) rotate(0deg);opacity:0}to{transform:translate(0,0) rotate(-11deg);opacity:1}}
 .sp-track{stroke:rgb(255 255 225 / .14);stroke-width:2;stroke-dasharray:8 10;fill:none}
 @media(max-width:900px){.spin{display:none}}
@@ -70,11 +69,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
     <path class="sp-skid" d="M-260 470C-120 470 0 466 120 452S300 430 360 418"/>
     <path class="sp-skid" d="M-260 456C-120 456 20 450 640 410"/>
     <g transform="translate(40 140)"><g class="sp-car">
-      <path d="M60 238Q64 210 150 202L520 182Q700 162 850 136L930 130Q948 130 948 148L948 226Q948 238 934 238Z"/>
-      <path d="M30 250L190 244L192 254L30 260Z"/>
-      <path d="M850 92L975 82L975 96L850 104ZM890 102L895 134M940 96L940 130"/>
-      <path d="M936 184a24 24 0 1 1-48 0a24 24 0 1 1 48 0"/>
-      <path d="M272 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0M812 248a32 32 0 1 1-64 0a32 32 0 1 1 64 0"/>
+      <image href="/img/orbitus.webp" x="20" y="10" width="900" height="264.4"/>
     </g></g>
   </svg>
 </div>

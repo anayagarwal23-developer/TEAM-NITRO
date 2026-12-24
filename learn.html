@@ -346,14 +346,13 @@ details p{margin:10px 0 0}
 .nitro{position:relative;grid-column:1/-1;margin-top:14px;padding:20px 22px;padding-right:min(42%,380px);overflow:hidden;
   border:1px solid rgb(240 79 106 / .35);border-left:3px solid var(--pink);border-radius:14px;
   background:linear-gradient(100deg,rgb(240 79 106 / .09),rgb(34 52 116 / .22) 60%,rgb(0 0 0 / .3))}
-.nitro::after{content:"";position:absolute;right:-2%;top:50%;width:min(40%,360px);aspect-ratio:1600/470;transform:translateY(-50%);
-  background:url(/img/orbitus.webp) center/contain no-repeat;filter:drop-shadow(0 10px 18px rgb(0 0 0 / .6));
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);pointer-events:none}
+.nitro::after{content:"";position:absolute;right:18px;top:50%;width:min(38%,340px);aspect-ratio:1600/470;transform:translateY(-50%);
+  background:url(/img/orbitus.webp) center/contain no-repeat;filter:drop-shadow(0 10px 18px rgb(0 0 0 / .6));pointer-events:none}
 .nitro .mono{display:inline-flex;align-items:center;gap:8px;color:var(--pink)}
 .nitro .mono::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
 .nitro p{position:relative;margin:8px 0 0;color:var(--ink)}
 .nitro .eq{position:relative}
-@media(max-width:700px){.nitro,.topic .nitro{padding:18px 16px 100px}.nitro::after{right:50%;top:auto;bottom:10px;width:260px;transform:translateX(50%);-webkit-mask-image:none;mask-image:none}}
+@media(max-width:700px){.nitro,.topic .nitro{padding:18px 16px 100px}.nitro::after{right:50%;top:auto;bottom:10px;width:min(260px,88%);transform:translateX(50%);}}
 .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .next a{display:flex;flex-direction:column;gap:10px;padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--card,rgb(255 255 255 / .02));
   color:inherit;text-decoration:none;transition:border-color .3s,transform .3s,box-shadow .3s}
@@ -482,6 +481,21 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .topic .quiz-f:empty{min-height:0;margin:0}
 .cols>*{min-width:0}
 @media(max-width:360px){.topic .box table{font-size:12px}.topic .box td{padding-inline:3px}}
+
+sub{font-size:.72em;line-height:0}
+.spin{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.topic .spin-h{margin:0 0 10px;color:var(--ink);font-size:14.5px}
+.spin-i{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.spin-i input{width:100%;min-height:44px;padding:0 6px;border:1px solid var(--line);border-radius:10px;background:rgb(255 255 225 / .03);color:var(--ink);font:500 16px var(--fm);text-align:center;-moz-appearance:textfield;appearance:textfield}
+.spin-i input::-webkit-inner-spin-button{display:none}
+.spin-i input:focus-visible{outline:2px solid var(--olo);outline-offset:1px}
+.topic .spin-o{margin:12px 0 0;font-size:15px}.spin-o b{color:var(--olo)}
+.dt{grid-column:1/-1;margin:0}
+.vz-dtc{fill:none;stroke:var(--olo);stroke-width:3;stroke-linejoin:round}
+.vz-dtp{fill:var(--vanilla);stroke:#000;stroke-width:2}
+.dt-l{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:10px;font-size:15px;color:var(--mut)}
+.dt-l b{font-family:var(--fm);font-weight:500;color:var(--ink)}
+.dt input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--olo)}
 </style>
 </head>
 <body>
@@ -602,15 +616,15 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <header><span class="code">01 · PHYSICS · CHEMISTRY</span></header>
         <h3>Bearings &amp; friction</h3>
         <p>Once the cartridge is empty, the car coasts, and every bit of friction steals speed. Rolling resistance at the axles is roughly a constant force, <b>μ·m·g</b>, so a heavier car and dirtier bearings both lose more. Cleaning bearings with isopropyl alcohol (IPA) removes old grease and dust; ceramic balls are lighter and harder than steel, so they roll with less resistance.</p>
-        <span class="eq">F_roll = μ · m · g</span>
+        <span class="eq">F<sub>roll</sub> = μ · m · g</span>
         <figure class="viz"><div class="hbars" role="img" aria-label="Rolling force for a 55 g car: dusty steel 0.0119 N, cleaned steel 0.0065 N, cleaned ceramic 0.0032 N"><div class="hb"><span class="hb-n">Steel · dusty</span><span class="hb-t"><i class="vz-bar" style="--w:100%;--c:#f04f6a;--d:0ms"></i><b>0.0119 N</b></span></div><div class="hb"><span class="hb-n">Steel · cleaned</span><span class="hb-t"><i class="vz-bar" style="--w:54.6%;--c:#ffffe1;--d:150ms"></i><b>0.0065 N</b></span></div><div class="hb"><span class="hb-n">Ceramic · cleaned</span><span class="hb-t"><i class="vz-bar" style="--w:26.9%;--c:#00ffcc;--d:300ms"></i><b>0.0032 N</b></span></div></div><figcaption>Rolling force on a 55 g car. Cleaning and ceramic balls cut it to about a quarter.</figcaption></figure>
         <div class="cols">
           <div class="box"><h4>Worked example</h4><p>A 55 g car (0.055 kg), g = 9.81 m/s².</p>
-            <table><tr><th>Bearings</th><th>μ</th><th>Force</th></tr>
+            <table><tr><th>Bearings</th><th style="text-transform:none">μ</th><th>Force</th></tr>
             <tr><td>Steel, dusty</td><td>0.022</td><td>0.0119 N</td></tr><tr><td>Steel, cleaned</td><td>0.012</td><td>0.0065 N</td></tr><tr><td>Ceramic, cleaned</td><td>0.006</td><td>0.0032 N</td></tr></table>
             <p>Over 20 m, cleaning steel bearings saves about 0.0054 N × 20 m ≈ 0.11 J of energy.</p></div>
         
-          <div class="box"><h4>Spin-down test</h4><p>Spin a wheel by hand and time how long it takes to stop. Repeat five times for each bearing and compare the averages. Longer spin = less friction. Change only one thing between tests.</p></div>
+          <div class="box"><h4>Spin-down test</h4><p>Spin a wheel by hand and time how long it takes to stop. Repeat five times for each bearing and compare the averages. Longer spin = less friction. Change only one thing between tests.</p><div class="spin" id="spin"><p class="spin-h">Your five spins, in seconds</p><div class="spin-i"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 1"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 2"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 3"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 4"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 5"></div><p class="spin-o" aria-live="polite">Type your times to get the mean and range.</p></div></div>
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS runs <b>BOCA hybrid ceramic bearings</b> on a <b>51 g</b> car. With ceramic bearings (μ ≈ 0.006) the rolling force is 0.006 × 0.051 × 9.81 ≈ <b>0.0030 N</b>, against about 0.0110 N with dusty steel bearings: roughly a quarter of the friction.</p></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">A 60 g car has bearings with μ = 0.01. What is the rolling force? (g = 9.81 m/s²)</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: 0.01 × 0.060 kg × 9.81 ≈ 0.0059 N. Remember to turn grams into kilograms first.">0.0059 N</button><button type="button" data-ok="0" data-why="Close, but check the mass: 60 g is 0.060 kg, so the answer is ten times smaller.">0.059 N</button><button type="button" data-ok="0" data-why="That uses 60 instead of 0.060 kg. Always convert grams to kilograms.">5.9 N</button></div><p class="quiz-f" aria-live="polite"></p></div>
@@ -620,7 +634,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <header><span class="code">02 · PHYSICS</span></header>
         <h3>Newton’s third law</h3>
         <p>Forces always come in pairs: if A pushes B, B pushes A back with the same size force in the opposite direction. The key is that the two forces act on <b>different objects</b>, so they never cancel each other out.</p>
-        <figure class="viz"><svg viewBox="0 0 640 190" role="img" aria-label="At launch the gas pushes the car forwards and the car pushes the gas backwards, with equal force"><text x="20" y="22" class="vz-k">← direction of travel</text><path d="M150 118Q150 96 178 92L400 84Q430 82 440 92L452 104V128H150Z" class="vz-car"/><circle cx="210" cy="132" r="16" class="vz-wh"/><circle cx="400" cy="132" r="16" class="vz-wh"/><rect x="440" y="96" width="26" height="22" rx="5" class="vz-cart"/><g class="vz-gas"><circle cx="490" cy="107" r="7"/><circle cx="520" cy="100" r="9"/><circle cx="555" cy="110" r="11"/><circle cx="592" cy="102" r="13"/></g><path d="M300 64H170" class="vz-ar vz-olo" marker-end="url(#vzA1)"/><text x="170" y="52" class="vz-t vz-olo-t">gas pushes the car forwards</text><path d="M476 160H600" class="vz-ar vz-pk" marker-end="url(#vzA2)"/><text x="600" y="182" text-anchor="end" class="vz-t vz-pk-t">car pushes the gas backwards</text><defs><marker id="vzA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00ffcc"/></marker><marker id="vzA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f04f6a"/></marker></defs></svg><figcaption>One pair: same size, opposite directions, acting on <b>different objects</b>.</figcaption></figure>
+        <figure class="viz"><svg class="vz-n3" viewBox="0 0 640 210" role="img" aria-label="ORB!TUS at launch: the gas pushes the car forwards and the car pushes the gas backwards, with equal force"><path d="M20 166H620" class="vz-ax"/><g class="vz-gas"><circle cx="196" cy="92" r="6"/><circle cx="168" cy="88" r="9"/><circle cx="132" cy="95" r="12"/><circle cx="90" cy="89" r="15"/></g><image href="/img/orbitus.webp" x="200" y="48" width="400" height="117.5"/><path d="M330 34H470" class="vz-ar vz-olo" marker-end="url(#vzA1)"/><text x="330" y="22" class="vz-t vz-olo-t">gas pushes the car</text><path d="M190 128H50" class="vz-ar vz-pk" marker-end="url(#vzA2)"/><text x="20" y="194" class="vz-t vz-pk-t">car pushes the gas</text><text x="20" y="22" class="vz-k">direction of travel →</text><defs><marker id="vzA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00ffcc"/></marker><marker id="vzA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f04f6a"/></marker></defs></svg><figcaption>One pair: same size, opposite directions, acting on <b>different objects</b>.</figcaption></figure>
         <div class="cols">
           <div class="box"><h4>At the launch</h4><p>The car pushes the gas backwards out of the cartridge; the gas pushes the car forwards. That forward push on the car is the thrust.</p></div>
           <div class="box"><h4>At the stop</h4><p>The car hits the catch and pushes on it; the catch pushes back on the car with an equal force, which stops it.</p></div>
@@ -634,17 +648,17 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
         <header><span class="code">03 · MATHS · PHYSICS</span></header>
         <h3>Drag maths</h3>
         <p>Air resistance grows with the <b>square</b> of speed: double the speed and the drag is four times bigger. That is why shape and frontal area matter so much at 20 m/s.</p>
-        <span class="eq">F_drag = ½ · ρ · v² · C_d · A</span>
+        <span class="eq">F<sub>drag</sub> = ½ · ρ · v² · C<sub>d</sub> · A</span>
         <div class="cols">
-          <div class="box"><h4>The letters</h4><ul><li>ρ: air density, about 1.20 kg/m³</li><li>v: speed in m/s</li><li>C_d: drag coefficient (shape)</li><li>A: frontal area in m² (13 cm² = 0.0013 m²)</li></ul></div>
-          <div class="box"><h4>Worked example</h4><p>C_d = 0.6, A = 0.0013 m², v = 20 m/s:</p><span class="eq">½ × 1.20 × 400 × 0.6 × 0.0013 = 0.187 N</span><p>At 10 m/s it is only 0.047 N, a quarter as much.</p></div>
+          <div class="box"><h4>The letters</h4><ul><li>ρ: air density, about 1.20 kg/m³</li><li>v: speed in m/s</li><li>C<sub>d</sub>: drag coefficient (shape)</li><li>A: frontal area in m² (13 cm² = 0.0013 m²)</li></ul></div>
+          <div class="box"><h4>Worked example</h4><p>C<sub>d</sub> = 0.6, A = 0.0013 m², v = 20 m/s:</p><span class="eq">½ × 1.20 × 400 × 0.6 × 0.0013 = 0.187 N</span><p>At 10 m/s it is only 0.047 N, a quarter as much.</p></div>
         
         </div>
-        <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C_d 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p></div>
+        <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C<sub>d</sub> 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p></div>
               <div class="dragdemo"><p class="quiz-h"><span>Try it</span></p>
           <label for="dragV">Speed <b id="dvv">20 m/s</b></label><input id="dragV" type="range" min="0" max="25" step="0.5" value="20">
           <div class="dd-bar"><i id="ddFill"></i></div>
-          <p class="dd-out"><b id="ddF">0.187 N</b> of drag with C_d 0.6 and 13 cm². <span id="ddCmp"></span></p></div>
+          <p class="dd-out"><b id="ddF">0.187 N</b> of drag with C<sub>d</sub> 0.6 and 13 cm². <span id="ddCmp"></span></p></div>
         <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">If the car goes three times as fast, the drag force becomes…</p><div class="quiz-o"><button type="button" data-ok="0" data-why="Drag grows with the square of speed, not in step with it.">3 times bigger</button><button type="button" data-ok="0" data-why="Not quite: square the 3, don’t double it.">6 times bigger</button><button type="button" data-ok="1" data-why="Right: drag ∝ v², and 3² = 9.">9 times bigger</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
 
@@ -705,6 +719,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
           <div class="box"><h4>Worked example: six runs (s)</h4><table><tr><td>1.21</td><td>1.18</td><td>1.24</td><td>1.19</td><td style="color:var(--pink)">1.62</td><td>1.20</td></tr></table>
             <p>Mean of all six = 1.27 s. The 1.62 s run is far from the others (maybe a bad launch), so check what happened. Without it: mean = <b>1.20 s</b>, range = 1.24 − 1.18 = <b>0.06 s</b>.</p></div>
           <div class="box"><h4>Distance–time graphs</h4><p>Plot distance against time using split timings. The gradient (slope) is the speed: flat at first because the car starts from rest, quickly steeper while the cartridge pushes, then easing off slightly as drag and friction slow the car.</p></div>
+          <figure class="viz dt" id="dtg"><svg viewBox="0 0 640 260" role="img" aria-label="Distance against time for the race bench car: flat at the start, then steeper, reaching 20 metres in just under a second"><g id="dtAx"></g><path id="dtC" class="vz-dtc"/><path id="dtT" class="vz-ar vz-pk"/><circle id="dtP" r="7" class="vz-dtp"/></svg><label class="dt-l" for="dtR"><span>Move along the run</span><b id="dtO"></b></label><input type="range" id="dtR" min="0" max="100" value="35"><figcaption>The pink line is the gradient at that moment. Steeper means faster. From the race bench model with ORB!TUS’s 51 g and example shape values.</figcaption></figure>
         
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>Compare every run with the prediction. ORB!TUS was predicted at <b>1.088 s</b>, so a run of, say, 1.12 s would be (1.12 − 1.088) ÷ 1.088 ≈ <b>2.9%</b> slower than predicted: worth checking the launch or the bearings.</p></div>
@@ -902,6 +917,38 @@ document.querySelectorAll(".quiz").forEach(function(q){
   btn.addEventListener("click",function(){set(!svg.classList.contains("ex"));});
   dot.addEventListener("click",function(){set(!svg.classList.contains("ex"));});
   dot.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(!svg.classList.contains("ex"));}});
+})();
+</script>
+<script>
+/* spin-down test: mean and range of the visitor's own times */
+(function(){
+  var w=document.getElementById("spin"); if(!w) return;
+  var out=w.querySelector(".spin-o"), ins=[].slice.call(w.querySelectorAll("input"));
+  w.addEventListener("input",function(){
+    var v=ins.map(function(x){ return parseFloat(x.value); }).filter(function(x){ return x>0; });
+    if(v.length<2){ out.textContent=v.length?"One spin proves nothing. Add another.":"Type your times to get the mean and range."; return; }
+    var mean=v.reduce(function(a,b){ return a+b; },0)/v.length, rg=Math.max.apply(0,v)-Math.min.apply(0,v);
+    out.innerHTML="Mean of "+v.length+": <b>"+mean.toFixed(2)+" s</b> · range: <b>"+rg.toFixed(2)+" s</b>";
+  });
+})();
+/* distance-time graph: same model and starting values as the race bench */
+(function(){
+  var r=document.getElementById("dtR"); if(!r) return;
+  var $=function(i){ return document.getElementById(i); }, t=0,x=0,v=0,d=.0005,m=.051,T=[[0,0,0]];
+  while(x<20&&t<5){ v+=(6*Math.exp(-t/.25)-.5*1.2*v*v*.6*.0013-.006*m*9.81-.02)/m*d; x+=v*d; t+=d; T.push([t,Math.min(x,20),v]); }
+  var X=function(s){ return 60+s*550; }, Y=function(q){ return 220-q*10; }, g="", k;
+  for(k=0;k<=20;k+=5) g+='<path class="vz-ax" opacity=".5" d="M60 '+Y(k)+'H610"/><text class="vz-k" text-anchor="end" x="50" y="'+(Y(k)+4)+'">'+k+(k===20?" m":"")+'</text>';
+  for(k=0;k<=4;k++) g+='<text class="vz-k" text-anchor="middle" x="'+X(k/4)+'" y="246">'+(k/4)+(k===4?" s":"")+'</text>';
+  $("dtAx").innerHTML=g;
+  $("dtC").setAttribute("d",T.filter(function(p,i){ return i%25===0||i===T.length-1; }).map(function(p,i){ return (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1); }).join(""));
+  function draw(){
+    var p=T[Math.round((T.length-1)*r.value/100)], px=X(p[0]), py=Y(p[1]), sl=-p[2]*10/550, n=110/Math.sqrt(1+sl*sl);
+    $("dtP").setAttribute("cx",px); $("dtP").setAttribute("cy",py);
+    $("dtT").setAttribute("d","M"+(px-n)+" "+(py-n*sl)+"L"+(px+n)+" "+(py+n*sl));
+    $("dtO").textContent=p[0].toFixed(2)+" s · "+p[1].toFixed(1)+" m · gradient\u00a0"+p[2].toFixed(1)+"\u00a0m/s";
+    r.style.setProperty("--p",r.value+"%");
+  }
+  r.addEventListener("input",draw); draw();
 })();
 </script>
 </body>
