@@ -469,8 +469,14 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .dragdemo label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
 .dragdemo label b{font-family:var(--fm);color:var(--ink)}
 .dragdemo input{width:100%;margin-top:10px;accent-color:var(--olo)}
-.dd-bar{height:14px;margin-top:14px;border-radius:8px;background:rgb(255 255 225 / .06);overflow:hidden}
-.dd-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--olo),var(--pink));transition:width .15s}
+.dd-g{display:block;width:100%;max-width:760px;height:auto;margin:18px auto 0;overflow:visible}
+.dd-g text{font-family:var(--fm);font-size:13px;fill:var(--mut)}
+.dd-g path{fill:none;stroke-width:1.5}
+.dd-g .g{stroke:rgb(255 255 225 / .1)}
+.dd-g .c{stroke:var(--olo);stroke-width:3;stroke-linecap:round}
+.dd-g path.v{stroke:var(--pink);stroke-dasharray:5 5}.dd-g circle.v{fill:var(--pink);filter:drop-shadow(0 0 8px var(--pink))}
+.dd-g path.h{stroke:var(--ink);stroke-opacity:.5;stroke-dasharray:3 5}.dd-g circle.h{fill:var(--ink)}
+@media(max-width:560px){.dd-g text{font-size:21px}}
 .topic .dd-out{margin:12px 0 0;font-size:15px}
 .dd-out b{font-family:var(--fm);color:var(--olo)}
 
@@ -707,7 +713,8 @@ sub{font-size:.72em;line-height:0}
         <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C<sub>d</sub> 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M660 84C560 60 480 56 400 62C280 70 200 34 60 22M660 116C600 100 560 92 520 84"/><image href="/img/orbitus.webp" x="20" y="48" width="600" height="176"/><path class="p" d="M664 160H616M616 160l16-12M616 160l16 12"/><text class="p" x="660" y="206" text-anchor="end">0.16 N</text></svg></div>
               <div class="dragdemo"><p class="quiz-h"><span>Try it</span></p>
           <label for="dragV">Speed <b id="dvv">20 m/s</b></label><input id="dragV" type="range" min="0" max="25" step="0.5" value="20">
-          <div class="dd-bar"><i id="ddFill"></i></div>
+          <svg class="dd-g" id="ddG" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230H610"/><text x="52" y="235" text-anchor="end">0.0</text><path class="g" d="M60 163H610"/><text x="52" y="168" text-anchor="end">0.1</text><path class="g" d="M60 97H610"/><text x="52" y="102" text-anchor="end">0.2</text><path class="g" d="M60 30H610"/><text x="52" y="35" text-anchor="end">0.3</text><text x="60" y="254" text-anchor="middle">0</text><text x="170" y="254" text-anchor="middle">5</text><text x="280" y="254" text-anchor="middle">10</text><text x="390" y="254" text-anchor="middle">15</text><text x="500" y="254" text-anchor="middle">20</text><text x="638" y="254" text-anchor="end">25 m/s</text><text x="66" y="20">drag, N</text>
+            <path class="c" d="M60.0 230.0 71.0 229.9 82.0 229.7 93.0 229.3 104.0 228.8 115.0 228.1 126.0 227.2 137.0 226.2 148.0 225.0 159.0 223.7 170.0 222.2 181.0 220.6 192.0 218.8 203.0 216.8 214.0 214.7 225.0 212.4 236.0 210.0 247.0 207.5 258.0 204.7 269.0 201.8 280.0 198.8 291.0 195.6 302.0 192.2 313.0 188.7 324.0 185.1 335.0 181.2 346.0 177.3 357.0 173.1 368.0 168.8 379.0 164.4 390.0 159.8 401.0 155.0 412.0 150.1 423.0 145.1 434.0 139.8 445.0 134.4 456.0 128.9 467.0 123.2 478.0 117.4 489.0 111.4 500.0 105.2 511.0 98.9 522.0 92.4 533.0 85.8 544.0 79.0 555.0 72.0 566.0 65.0 577.0 57.7 588.0 50.3 599.0 42.7 610.0 35.0"/><path class="h" id="ddH"/><path class="v" id="ddV"/><circle class="h" id="ddHd" r="6"/><circle class="v" id="ddVd" r="9"/></svg>
           <p class="dd-out"><b id="ddF">0.187 N</b> of drag with C<sub>d</sub> 0.6 and 13 cm². <span id="ddCmp"></span></p></div>
         <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">If the car goes three times as fast, the drag force becomes…</p><div class="quiz-o"><button type="button" data-ok="0" data-why="Drag grows with the square of speed, not in step with it.">3 times bigger</button><button type="button" data-ok="0" data-why="Not quite: square the 3, don’t double it.">6 times bigger</button><button type="button" data-ok="1" data-why="Right: drag ∝ v², and 3² = 9.">9 times bigger</button></div><p class="quiz-f" aria-live="polite"></p></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-drag">Get three checks and a mentor →</a></p>
@@ -932,11 +939,13 @@ document.querySelectorAll(".quiz").forEach(function(q){
 /* drag demo: F = ½·ρ·v²·Cd·A with the example shape */
 (function(){
   var r=document.getElementById("dragV"); if(!r) return;
+  function mark(id,v,F){ var x=60+v*22, y=230-F/0.3*200, d=document.getElementById(id+"d");
+    document.getElementById(id).setAttribute("d","M60 "+y+"H"+x+"V230"); d.setAttribute("cx",x); d.setAttribute("cy",y); }
   function upd(){
-    var v=+r.value, F=0.5*1.2*v*v*0.6*0.0013, max=0.5*1.2*625*0.6*0.0013;
+    var v=+r.value, F=0.5*1.2*v*v*0.6*0.0013;
     document.getElementById("dvv").textContent=v+" m/s";
     document.getElementById("ddF").textContent=F.toFixed(3)+" N";
-    document.getElementById("ddFill").style.width=(F/max*100)+"%";
+    mark("ddV",v,F); mark("ddH",v/2,F/4);
     var h=v/2, Fh=0.5*1.2*h*h*0.6*0.0013;
     document.getElementById("ddCmp").textContent = v>0 ? "At half the speed ("+h+" m/s) it would be "+Fh.toFixed(3)+" N, a quarter as much." : "";
   }
