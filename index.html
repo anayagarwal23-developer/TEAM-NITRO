@@ -1282,6 +1282,27 @@ body:not(.tl-h) .lap.key:nth-of-type(odd) > div{background:radial-gradient(22rem
 .tm-pt{height:44px}
 @media(max-width:380px){.award-t{font-size:34px}.award{padding-inline:20px}.aw-sw a{margin-left:0}}
 
+/* team: one card per person, each role explained */
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;border:0}
+.mem,.mem:hover{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:clamp(22px,2vw,30px)}
+.mem{border:1px solid var(--line-2);border-radius:22px;background:rgb(255 255 225 / .025);overflow:hidden;transition:border-color .35s,transform .5s var(--ease)}
+.mem:hover{border-color:rgb(240 79 106 / .5);transform:translateY(-4px)}
+.mem::before{background:radial-gradient(22rem 14rem at 0 0,rgb(240 79 106 / .14),transparent 70%)}
+.mem-i{position:absolute;right:24px;top:26px;color:var(--mut)}
+.mem-n{margin:0;font-size:clamp(34px,3.6vw,54px);line-height:1}
+.mem-r{display:grid;gap:0;margin-top:22px}
+.mem .rc{display:grid;grid-template-columns:7px minmax(0,1fr);gap:2px 14px;align-items:center;padding:13px 0;border:0;border-top:1px solid var(--line-2);border-radius:0;font-size:16px;background:none}
+.mem .rc b{font-weight:700;letter-spacing:-.01em}
+.mem .rc small{grid-column:2;font-size:14px;line-height:1.4;color:var(--mut)}
+.roster[data-hl] .mem .rc[data-a]{background:none;border-color:var(--line-2)}
+@media(max-width:1000px){.roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .roster{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gut));padding:4px var(--gut) 14px;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .roster::-webkit-scrollbar{display:none}
+  .roster > .mem{flex:0 0 82%;scroll-snap-align:start}
+  .roster > .mem.rise{opacity:1;transform:none}
+}
+
 /* phones: less scrolling, same content */
 @media(max-width:700px){
   .sec{padding-block:64px}
@@ -1730,12 +1751,12 @@ document.addEventListener("DOMContentLoaded", function(){
     <p class="rmix-cap mono" id="rmixCap"></p>
   </div>
   <div class="roster" id="roster">
-    <article class="mem rise" style="--d:0ms"><div class="mem-i">01</div><div class="mem-n">Aariv</div><div class="mem-r"><span class="rc" data-a="br">Marketing Manager</span><span class="rc" data-a="op">Sponsorship Manager</span><span class="rc" data-a="br">Digital Presence Lead</span></div></article>
-    <article class="mem rise" style="--d:60ms"><div class="mem-i">02</div><div class="mem-n">Aryeh</div><div class="mem-r"><span class="rc" data-a="en">Manufacturing Engineer</span><span class="rc" data-a="en">Co-Design Engineer</span><span class="rc" data-a="en">Technical Lead</span></div></article>
-    <article class="mem rise" style="--d:120ms"><div class="mem-i">03</div><div class="mem-n">Rehnuma</div><div class="mem-r"><span class="rc" data-a="en">Design Engineer</span><span class="rc" data-a="en">Co-Manufacturing Engineer</span></div></article>
-    <article class="mem rise" style="--d:180ms"><div class="mem-i">04</div><div class="mem-n">Vivaan</div><div class="mem-r"><span class="rc" data-a="en">Aerodynamics Specialist</span><span class="rc" data-a="op">Non-Technical Lead</span><span class="rc" data-a="op">Resource Manager</span></div></article>
-    <article class="mem rise" style="--d:240ms"><div class="mem-i">05</div><div class="mem-n">Aarna</div><div class="mem-r"><span class="rc" data-a="op">Project Manager</span><span class="rc" data-a="br">Graphic Designer</span><span class="rc" data-a="br">Portfolio Head</span></div></article>
-    <article class="mem rise" style="--d:300ms"><div class="mem-i">06</div><div class="mem-n">Rudrav</div><div class="mem-r"><span class="rc" data-a="en">Technical Head</span></div></article>
+    <article class="mem rise" style="--d:0ms"><div class="mem-i">01</div><h3 class="mem-n">Aariv</h3><div class="mem-r"><span class="rc" data-a="br"><b>Marketing Manager</b><small>Gets the team known</small></span><span class="rc" data-a="op"><b>Sponsorship Manager</b><small>Works with our sponsors</small></span><span class="rc" data-a="br"><b>Digital Presence Lead</b><small>Looks after how we show up online</small></span></div></article>
+    <article class="mem rise" style="--d:60ms"><div class="mem-i">02</div><h3 class="mem-n">Aryeh</h3><div class="mem-r"><span class="rc" data-a="en"><b>Manufacturing Engineer</b><small>Turns the design into a real car</small></span><span class="rc" data-a="en"><b>Co-Design Engineer</b><small>Helps design the car</small></span><span class="rc" data-a="en"><b>Technical Lead</b><small>Leads the engineering work</small></span></div></article>
+    <article class="mem rise" style="--d:120ms"><div class="mem-i">03</div><h3 class="mem-n">Rehnuma</h3><div class="mem-r"><span class="rc" data-a="en"><b>Design Engineer</b><small>Designs the car in CAD</small></span><span class="rc" data-a="en"><b>Co-Manufacturing Engineer</b><small>Helps make and build the parts</small></span></div></article>
+    <article class="mem rise" style="--d:180ms"><div class="mem-i">04</div><h3 class="mem-n">Vivaan</h3><div class="mem-r"><span class="rc" data-a="en"><b>Aerodynamics Specialist</b><small>Studies how air moves around the car</small></span><span class="rc" data-a="op"><b>Non-Technical Lead</b><small>Leads the work away from the car</small></span><span class="rc" data-a="op"><b>Resource Manager</b><small>Makes sure we have what we need</small></span></div></article>
+    <article class="mem rise" style="--d:240ms"><div class="mem-i">05</div><h3 class="mem-n">Aarna</h3><div class="mem-r"><span class="rc" data-a="op"><b>Project Manager</b><small>Keeps the season on schedule</small></span><span class="rc" data-a="br"><b>Graphic Designer</b><small>Creates our visuals</small></span><span class="rc" data-a="br"><b>Portfolio Head</b><small>Leads the portfolios for the judges</small></span></div></article>
+    <article class="mem rise" style="--d:300ms"><div class="mem-i">06</div><h3 class="mem-n">Rudrav</h3><div class="mem-r"><span class="rc" data-a="en"><b>Technical Head</b><small>Oversees the technical side</small></span></div></article>
   </div>
 
   <aside class="advisor rise" style="--d:120ms">
@@ -1829,10 +1850,10 @@ document.addEventListener("DOMContentLoaded", function(){
     </p>
   </div>
   <div class="swatches">
-    <button class="sw rise" type="button" data-hex="#00FFCC" aria-label="Copy Olo, #00FFCC" style="--d:0ms"><span class="sw-c" style="background:#00FFCC;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Headlines &amp; highlights</span></span><span class="sw-m"><b>Olo</b><code>#00FFCC</code></span></button>
-    <button class="sw rise" type="button" data-hex="#F04F6A" aria-label="Copy Diva Pink, #F04F6A" style="--d:70ms"><span class="sw-c" style="background:#F04F6A;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Accents &amp; the “!”</span></span><span class="sw-m"><b>Diva Pink</b><code>#F04F6A</code></span></button>
-    <button class="sw rise" type="button" data-hex="#223474" aria-label="Copy Laser Beam, #223474" style="--d:140ms"><span class="sw-c" style="background:#223474;--fg:#00FFCC"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Backgrounds &amp; depth</span></span><span class="sw-m"><b>Laser Beam</b><code>#223474</code></span></button>
-    <button class="sw rise" type="button" data-hex="#FFFFE1" aria-label="Copy Vanilla, #FFFFE1" style="--d:210ms"><span class="sw-c" style="background:#FFFFE1;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Body text</span></span><span class="sw-m"><b>Vanilla</b><code>#FFFFE1</code></span></button>
+    <button class="sw rise" type="button" data-hex="#00FFCC" title="Copy this colour" style="--d:0ms"><span class="sw-c" style="background:#00FFCC;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Headlines &amp; highlights</span></span><span class="sw-m"><b>Olo</b><code>#00FFCC</code></span></button>
+    <button class="sw rise" type="button" data-hex="#F04F6A" title="Copy this colour" style="--d:70ms"><span class="sw-c" style="background:#F04F6A;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Accents &amp; the “!”</span></span><span class="sw-m"><b>Diva Pink</b><code>#F04F6A</code></span></button>
+    <button class="sw rise" type="button" data-hex="#223474" title="Copy this colour" style="--d:140ms"><span class="sw-c" style="background:#223474;--fg:#00FFCC"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Backgrounds &amp; depth</span></span><span class="sw-m"><b>Laser Beam</b><code>#223474</code></span></button>
+    <button class="sw rise" type="button" data-hex="#FFFFE1" title="Copy this colour" style="--d:210ms"><span class="sw-c" style="background:#FFFFE1;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Body text</span></span><span class="sw-m"><b>Vanilla</b><code>#FFFFE1</code></span></button>
   </div>
   <div class="idv rise" id="idv" style="--bg:#00FFCC;--tx:#000000" role="group" aria-label="Try the palette">
     <div class="idv-s"><span class="mono" id="idvK">Black on Olo</span><p>Together<br>we are N!TRO.</p></div>
@@ -1873,7 +1894,7 @@ document.addEventListener("DOMContentLoaded", function(){
       <div class="cta-txt">
         <span>Your logo here</span>
         <b>Put your brand on <span class="nowrap">G-ORB!T.</span></b>
-        <div class="cta-btns"><a class="cta-go" href="/sponsor" data-cur>Become a sponsor <i aria-hidden="true">→</i></a><a class="cta-more" href="/sponsor#how" data-cur>What sponsors get</a></div>
+        <div class="cta-btns"><a class="cta-go" href="/sponsor" data-cur>Become a sponsor <i aria-hidden="true">→</i></a><a class="cta-more" href="/sponsor#livery" data-cur>What sponsors get</a></div>
       </div>
       <svg class="cta-car" viewBox="0 0 1000 320" aria-hidden="true">
         <path class="cta-ground" d="M20 282H980"/>
@@ -2771,6 +2792,10 @@ document.addEventListener("DOMContentLoaded", function(){
   Array.prototype.forEach.call(document.querySelectorAll(".rleg button"), function(b){
     var a = b.getAttribute("data-a"), em = document.createElement("em");
     em.textContent = count[a]; b.appendChild(em);
+    b.addEventListener("click", function(){ /* swipe row on phones: bring the first match into view */
+      var f = r.querySelector('.rc[data-a="'+a+'"]');
+      if(f && r.scrollWidth > r.clientWidth + 4) r.scrollTo({left: f.closest(".mem").offsetLeft - mems[0].offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    });
     b.addEventListener("mouseenter", function(){ bar.setAttribute("data-hl", a); cap.innerHTML = "<b>" + count[a] + " of " + total + " roles</b> are " + names[a].replace("&","&amp;"); });
     b.addEventListener("mouseleave", function(){ var p = document.querySelector('.rleg button[aria-pressed="true"]'); if(p){ p.dispatchEvent(new Event("mouseenter")); } else { bar.removeAttribute("data-hl"); base(); } });
   });
@@ -2848,7 +2873,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script>
 /* swipe rows on phones can be reached and scrolled with a keyboard */
-addEventListener("load",function(){ document.querySelectorAll("#next .next").forEach(function(r){ if(r.scrollWidth>r.clientWidth+4){ r.tabIndex=0; r.setAttribute("role","group"); r.setAttribute("aria-label","What G-ORB!T changes"); } }); });
+addEventListener("load",function(){ [["#next .next","What G-ORB!T changes"],["#roster","The team"]].forEach(function(x){ var r=document.querySelector(x[0]); if(r&&r.scrollWidth>r.clientWidth+4){ r.tabIndex=0; r.setAttribute("role","group"); r.setAttribute("aria-label",x[1]); } }); });
 </script>
 </body>
 </html>
