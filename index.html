@@ -828,7 +828,7 @@ html{-webkit-tap-highlight-color:transparent}
   background:radial-gradient(40rem 22rem at 100% 0%,rgb(240 79 106 / .14),transparent 70%),var(--glass)}
 .sponsor-call::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--pink),transparent)}
 .sponsor-call .mono{color:var(--pink)}
-.catalyst-intro{margin-top:clamp(24px,3vw,36px)}
+
 .nowrap{white-space:nowrap}
 .sponsor-call-t{margin:14px 0 14px;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.045em;line-height:.95}
 .sponsor-call-actions{display:flex;flex-direction:column;align-items:stretch;gap:12px}
@@ -888,32 +888,12 @@ html{-webkit-tap-highlight-color:transparent}
   background:radial-gradient(120% 90% at 50% 40%,rgb(34 52 116 / .45),rgb(0 0 0 / .2) 70%)}
 .bp-svg{display:block;width:100%;height:auto;overflow:visible}
 .bp-ground{stroke:rgb(255 255 225 / .25);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
-.bp-hidden{stroke:rgb(0 255 204 / .35);stroke-width:1;stroke-dasharray:3 6;fill:none}
 .bp-draw{opacity:0;transform:translateX(-48px);transform-box:view-box;transition:opacity 1s .15s,transform 1.4s cubic-bezier(.16,1,.3,1) .15s}
 .bp.in .bp-draw{opacity:1;transform:none}
-.bp-shadow{opacity:0;transition:opacity 1.2s .5s}.bp.in .bp-shadow{opacity:1}
-.bp-asm path{fill:none;stroke:rgb(255 255 225 / .4);stroke-width:1.2;stroke-dasharray:4 5;opacity:0;transition:opacity .3s}
-.bp.ex .bp-asm path{opacity:1;transition-delay:.5s}
-.bp-call path{stroke:var(--pink);stroke-width:1.2;fill:none;opacity:0;transition:opacity .6s 1.6s}
-.bp-call circle{fill:var(--pink);opacity:0;transition:opacity .6s 1.5s}
-.bp.in .bp-call path,.bp.in .bp-call circle{opacity:1}
-.bp-l{position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);display:flex;flex-direction:column;gap:2px;
-  padding:8px 12px;border:1px solid rgb(240 79 106 / .45);border-radius:10px;background:rgb(0 0 0 / .78);
-  font-size:13px;line-height:1.3;color:var(--mut);white-space:nowrap;opacity:0;transition:opacity .6s 1.8s}
-.bp-l.bp-r{transform:translateX(-100%)}
-.bp-l b{font-family:var(--fm);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--pink)}
-.bp.in .bp-l{opacity:1}
 /* exploded view + part highlighting */
 .bp-draw > g{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .35s;transform-box:view-box}
 .bp-brg > g{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.16,1,.3,1)}
-.bp.ex .bp-body{transform:translateY(-30px)}
-.bp.ex .bp-fw{transform:translate(-34px,28px)}
-.bp.ex .bp-rw{transform:translate(10px,-80px)}
-.bp.ex [data-part=wheels]{transform:translateY(44px)}
-.bp.ex .bp-b1,.bp.ex .bp-b2{transform:translate(92px,44px) scale(1.9)}
-.bp-xl text{font-family:var(--fm);font-size:12px;letter-spacing:.16em;fill:var(--pink);opacity:0;transition:opacity .4s}
 .bp.ex .bp-xl text{opacity:1;transition-delay:.45s}
-.bp.ex .bp-l,.bp.ex .bp-call{opacity:0!important;transition:opacity .25s}
 .bp-tog{position:absolute;z-index:2;left:clamp(14px,2vw,22px);top:clamp(14px,2vw,22px);display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgb(0 0 0 / .6);backdrop-filter:blur(6px)}
 .bp-tog button{font:inherit;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border:0;border-radius:999px;background:none;color:var(--mut);cursor:pointer;transition:background .25s,color .25s}
 .bp-tog button[aria-pressed=true]{background:var(--olo);color:#000}
@@ -934,7 +914,7 @@ html{-webkit-tap-highlight-color:transparent}
 .bp-stats .bp-quote b{font-family:var(--fd);font-size:clamp(22px,2.3vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
 .bp-stats .bp-quote > span{font-family:var(--fd);font-size:15px;letter-spacing:0;text-transform:none;line-height:1.65;max-width:52ch}
 @media(max-width:760px){
-  .bp-l,.bp-call,.bp-xl{display:none}
+  .bp-xl{display:none}
   .bp-tog{position:relative;left:auto;top:auto;width:fit-content;margin:0 0 14px}.bp-tog button{padding:8px 12px;font-size:11px}
   .bp-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding:0;list-style:none}
   .bp-list li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid rgb(240 79 106 / .35);border-radius:12px;font-size:14px;color:var(--mut)}
@@ -942,7 +922,7 @@ html{-webkit-tap-highlight-color:transparent}
   .bp-stats{grid-template-columns:1fr 1fr}
   .bp-stats .bp-quote{grid-column:1 / -1}
 }
-@media(prefers-reduced-motion:reduce){.bp-draw,.bp-shadow{opacity:1;transform:none;transition:none}.bp-call path,.bp-call circle,.bp-l{opacity:1;transition:none}}
+@media(prefers-reduced-motion:reduce){.bp-draw{opacity:1;transform:none;transition:none}.bp-draw g{transition:none!important}}
 /* ---------- team: cards ---------- */
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,64px)}
 .cm{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.4vw,30px);border:1px solid var(--line-2);border-radius:22px;
@@ -1162,7 +1142,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .bp.ph .bp-photo{opacity:1;transform:translateY(-44%)}
 .bp.ph .bp-svg{opacity:0;transition:opacity .4s}
 .bp-svg{transition:opacity .5s .1s}
-.bp.ph .bp-l,.bp.ph .bp-call{opacity:0!important;transition:opacity .25s}
 /* results: award card */
 .award.aw2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;align-items:center}
 .aw2 .mono{grid-column:auto}
@@ -1281,6 +1260,39 @@ body:not(.tl-h) .lap.key:nth-of-type(odd) > div{background:radial-gradient(22rem
 .aw-sw{flex-wrap:wrap}.aw-sw a{padding:14px 0}
 .tm-pt{height:44px}
 @media(max-width:380px){.award-t{font-size:34px}.award{padding-inline:20px}.aw-sw a{margin-left:0}}
+
+/* car section: drawing traced from ORB!TUS, exploded view cut from its picture */
+.bp-draw,.bp-draw g{transform-box:view-box;transform-origin:50% 50%}
+.bp-draw .bp-brg > g{transform-box:fill-box}
+.bp-rw,.bp-pd,.bp-fw,.bp-hl{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .35s}
+.bp-draw .px,.bp-draw .ln,.bp-grid,.bp-ground{transition:opacity .4s}
+.bp-draw .px{opacity:0}
+.bp.ex .bp-draw .px,.bp.ph .bp-draw .px{opacity:1}
+.bp.ex .bp-draw .ln,.bp.ph .bp-draw .ln{opacity:0}
+.bp.ex .bp-grid,.bp.ex .bp-ground{opacity:0}
+.bp-draw .ln *{fill:none;stroke:var(--olo);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-opacity:.6}
+.bp-draw .ln .f{fill:rgb(10 20 44 / .92);stroke-opacity:1}
+.bp-draw .ln.p *{stroke:var(--pink)}
+.bp-draw .ln .k{stroke:var(--vanilla);stroke-opacity:.8}
+.bp-brg{opacity:0;transition:opacity .3s}
+.bp.ex .bp-brg{opacity:1}
+.bp.ex .bp-draw{transform:scale(.8)}
+@media(max-width:900px){.bp.ex .bp-draw{transform:scale(.88)}.bp-xl{display:none}}
+@media(max-width:1280px){.bp-tog{position:relative;left:auto;top:auto;width:fit-content;margin:0 0 14px}}
+.bp.ex .bp-body{transform:translateY(-14px)}
+.bp.ex .bp-hl{transform:translateY(-104px)}
+.bp.ex .bp-rw{transform:translate(-62px,-150px)}
+.bp.ex .bp-pd{transform:translate(-160px,62px)}
+.bp.ex .bp-fw{transform:translate(130px,24px)}
+.bp.ex [data-part=wheels]{transform:translateY(185px)}
+.bp.ex .bp-b1,.bp.ex .bp-b2{transform:translate(150px,185px) scale(1.7)}
+.bp-asm path{fill:none;stroke:rgb(0 255 204 / .5);stroke-width:2;stroke-dasharray:6 8;opacity:0;transition:opacity .3s}
+.bp.ex .bp-asm path{opacity:1;transition-delay:.5s}
+.bp-xl text{font-family:var(--fd);font-size:20px;fill:var(--ink);opacity:0;transition:opacity .3s}
+.bp-xl .t{font-family:var(--fm);font-size:16px;letter-spacing:.16em;fill:var(--olo)}
+.bp.ex .bp-xl text{opacity:1;transition-delay:.45s}
+.bp.ex .bp-photo{transform:translateY(-44%)}
+.bp:not(.ex) .bp-pins{opacity:1;transform:translateY(-44%)}
 
 /* team: one card per person, each role explained */
 .roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;border:0}
@@ -1605,87 +1617,32 @@ document.addEventListener("DOMContentLoaded", function(){
 
   <figure class="bp ph rise" id="bp" aria-label="ORB!TUS side view with its main parts labelled">
     <div class="bp-tog" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="2">Real car</button><button type="button" aria-pressed="false" data-v="0">Drawing</button><button type="button" aria-pressed="false" data-v="1">Exploded</button></div>
-    <svg class="bp-svg" viewBox="0 0 1000 360" aria-hidden="true">
+    <svg class="bp-svg" viewBox="0 -93 1600 600" aria-hidden="true">
       <defs>
-<linearGradient id="bpbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a70cc"/><stop offset=".3" stop-color="#2a3d88"/><stop offset=".75" stop-color="#16214f"/><stop offset="1" stop-color="#080c22"/></linearGradient>
-<linearGradient id="bppk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8aa0"/><stop offset=".5" stop-color="#f04f6a"/><stop offset="1" stop-color="#9e1f37"/></linearGradient>
-<linearGradient id="bpnyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf2"/><stop offset=".55" stop-color="#e4e1d4"/><stop offset="1" stop-color="#a9a598"/></linearGradient>
-<linearGradient id="bppa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#585c66"/><stop offset=".5" stop-color="#2f323a"/><stop offset="1" stop-color="#17191e"/></linearGradient>
-<radialGradient id="bpstl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c3c7cf"/><stop offset="1" stop-color="#5a5f69"/></radialGradient>
-<linearGradient id="bpch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#5a5f69"/></linearGradient>
-<radialGradient id="bpsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-<filter id="bpb2" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="2"/></filter>
-<filter id="bpb6" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
-<clipPath id="bpcl"><path d="M120 252C126 238 160 228 214 222L330 212C420 205 500 196 580 196C660 196 700 178 760 168L880 160C912 158 932 180 932 212C932 244 912 266 880 266L760 262L330 258L170 258Q132 258 120 252Z"/></clipPath>
-</defs>
-      <defs><pattern id="bpGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgb(0 255 204 / .07)"/></pattern></defs>
-      <rect width="1000" height="360" fill="url(#bpGrid)"/>
-      <path class="bp-ground" d="M0 282H1000"/>
-      <ellipse class="bp-shadow" cx="520" cy="283" rx="440" ry="10" fill="url(#bpsh)"/>
-      <g class="bp-asm"><path d="M280 198V272M790 198V272M297 272H356M807 272H866M122 222L96 268M886 132V82"/></g>
+        <pattern id="bpGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="rgb(0 255 204 / .07)"/></pattern>
+        <linearGradient id="bpbl" gradientUnits="userSpaceOnUse" x1="0" y1="68" x2="0" y2="345"><stop offset="0" stop-color="#2f52e6"/><stop offset=".33" stop-color="#3a49cf"/><stop offset=".42" stop-color="#2c2f9c"/><stop offset="1" stop-color="#1b1f86"/></linearGradient>
+        <radialGradient id="bpstl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c3c7cf"/><stop offset="1" stop-color="#5a5f69"/></radialGradient>
+        <clipPath id="bpcW"><path d="M70 246L84 238L86 183L87 150L101 114L160 10H330V66L262 67.500L255 69C226 94 206 116 192 138C178 162 172 182 171 205Z"/></clipPath>
+        <clipPath id="bpcP"><path d="M44 350V246L92 234.500C122 220 150 211 180 202L240 183L264 183L280 194V350Z"/></clipPath>
+        <clipPath id="bpcN"><path d="M1378 198H1480V228H1600V346H1379L1404 309C1406 262 1396 222 1378 198Z"/></clipPath>
+        <clipPath id="bpcH"><path d="M912 90H1230V169H1040L918 169Q908 160 912 129Z"/></clipPath>
+        <clipPath id="bpcB"><path clip-rule="evenodd" d="M20 110H102L87 150L86 184H20ZM171 205C172 182 178 162 192 138C206 116 226 94 255 69L330 67V55H900V128H912Q908 160 918 170H1240L1376 198C1396 222 1406 262 1404 309L1379 346H1212L1096 238H1092V350H546V247H520V342H284V196L264 183L240 183L180 202Z"/></clipPath>
+        <clipPath id="bpcO"><path clip-rule="evenodd" d="M0 0H1600V343H0ZM544 263A118 104 0 1 0 308 263A118 104 0 1 0 544 263ZM1416 263A117 106 0 1 0 1182 263A117 106 0 1 0 1416 263Z"/></clipPath>
+      </defs>
+      <rect class="bp-grid" y="-93" width="1600" height="600" fill="url(#bpGrid)"/>
+      <path class="bp-ground" d="M0 360H1600"/>
       <g class="bp-draw">
-        <g data-part="printed" class="bp-rw"><path d="M858 162L866 134H876L872 161ZM898 160L902 134H912L910 160Z" fill="url(#bppa)"/>
-<path d="M826 132C860 120 912 118 948 124C912 132 860 136 826 132Z" fill="url(#bppa)"/>
-<path d="M842 116L926 110Q938 110 938 120V140Q938 148 930 148H850Q840 148 840 138V124Q840 116 842 116Z" fill="url(#bppa)" opacity=".6"/>
-<path d="M842 116L926 110Q938 110 938 120V140Q938 148 930 148H850Q840 148 840 138V124Q840 116 842 116Z" fill="none" stroke="#f04f6a" stroke-width="1.8"/>
-<path d="M846 119L926 113" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g>
-        <g data-part="body" class="bp-body"><path d="M120 252C126 238 160 228 214 222L330 212C420 205 500 196 580 196C660 196 700 178 760 168L880 160C912 158 932 180 932 212C932 244 912 266 880 266L760 262L330 258L170 258Q132 258 120 252Z" fill="url(#bpbd)"/>
-<g clip-path="url(#bpcl)">
-<path d="M100 250L940 236V280H100Z" fill="#000" opacity=".35"/>
-<path d="M760 168L880 160C912 158 932 180 932 212C932 244 912 266 880 266L760 262Z" fill="#000" opacity=".12"/>
-<path d="M140 246L330 238L600 230L760 222L940 214V224L760 232L600 240L330 248L140 254Z" fill="url(#bppk)"/>
-<path d="M140 254L330 248L600 240L760 232L940 224" fill="none" stroke="#00ffcc" stroke-width="1.6"/>
-<path d="M170 234C230 226 300 220 360 216C440 210 510 203 580 203C660 203 700 186 760 176L880 168C905 167 920 180 926 200" fill="none" stroke="#a9b8ff" stroke-opacity=".45" stroke-width="9" filter="url(#bpb6)"/>
-</g>
-<path d="M150 236C200 228 280 220 330 214C420 207 500 198 580 198C660 198 700 180 760 170L880 162C905 161 922 172 928 190" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M760 170C766 200 766 232 760 262" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.2"/>
-<path d="M360 258v5a7 7 0 0 0 14 0v-5M690 261v5a7 7 0 0 0 14 0v-5" fill="none" stroke="url(#bpch)" stroke-width="2.6"/></g>
-        <g data-part="printed" class="bp-fw"><path d="M58 266C90 258 150 256 206 260C150 268 90 271 58 266Z"/><path d="M84 254C110 248 150 247 176 249C150 254 110 256 84 254Z" fill="url(#bppa)"/>
-<path d="M120 254L132 262" stroke="#2f323a" stroke-width="5"/>
-<path d="M70 250L118 246Q128 246 130 254L132 272Q132 277 127 277H70Q62 277 62 270V256Q62 250 70 250Z" fill="url(#bppa)"/>
-<path d="M70 250L118 246Q128 246 130 254L132 272Q132 277 127 277H70Q62 277 62 270V256Q62 250 70 250Z" fill="none" stroke="#f04f6a" stroke-width="1.8"/>
-<path d="M70 252L118 248" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g>
-        <g data-part="wheels"><g class="bp-wh">
-<ellipse cx="280" cy="282" rx="34" ry="3.5" fill="#000" opacity=".7" filter="url(#bpb2)"/>
-<path d="M334 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0ZM322 228a42 42 0 1 0-84 0a42 42 0 1 0 84 0Z" fill="url(#bpnyl)" fill-rule="evenodd"/>
-<path d="M275.9 213.6L274.4 185.4L285.6 185.4L284.1 213.6ZM288.7 215.8L309.9 197.1L316.8 205.8L293.9 222.3ZM295.0 227.2L322.8 232.1L320.3 242.9L293.1 235.2ZM290.0 239.2L303.5 264.0L293.5 268.8L282.5 242.8ZM277.5 242.8L266.5 268.8L256.5 264.0L270.0 239.2ZM266.9 235.2L239.7 242.9L237.2 232.1L265.0 227.2ZM266.1 222.3L243.2 205.8L250.1 197.1L271.3 215.8Z" fill="url(#bpnyl)"/>
-<circle cx="280" cy="228" r="17" fill="url(#bpnyl)"/>
-<path d="M334 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0ZM332.5 228a52.5 52.5 0 1 0-105.0 0a52.5 52.5 0 1 0 105.0 0Z" fill="#fff" opacity=".5" fill-rule="evenodd"/>
-<path d="M242 198A48 48 0 0 1 300 183" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
-<path d="M324 240A46 46 0 0 1 280 274" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5"/>
-<path d="M323 228a43 43 0 1 1-86 0a43 43 0 1 1 86 0ZM321 228a41 41 0 1 0-82 0a41 41 0 1 0 82 0Z" fill="#000" opacity=".22" fill-rule="evenodd"/><circle cx="280" cy="228" r="9" fill="#14161c"/>
-</g><g class="bp-wh">
-<ellipse cx="790" cy="282" rx="34" ry="3.5" fill="#000" opacity=".7" filter="url(#bpb2)"/>
-<path d="M844 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0ZM832 228a42 42 0 1 0-84 0a42 42 0 1 0 84 0Z" fill="url(#bpnyl)" fill-rule="evenodd"/>
-<path d="M785.9 213.6L784.4 185.4L795.6 185.4L794.1 213.6ZM798.7 215.8L819.9 197.1L826.8 205.8L803.9 222.3ZM805.0 227.2L832.8 232.1L830.3 242.9L803.1 235.2ZM800.0 239.2L813.5 264.0L803.5 268.8L792.5 242.8ZM787.5 242.8L776.5 268.8L766.5 264.0L780.0 239.2ZM776.9 235.2L749.7 242.9L747.2 232.1L775.0 227.2ZM776.1 222.3L753.2 205.8L760.1 197.1L781.3 215.8Z" fill="url(#bpnyl)"/>
-<circle cx="790" cy="228" r="17" fill="url(#bpnyl)"/>
-<path d="M844 228a54 54 0 1 1-108 0a54 54 0 1 1 108 0ZM842.5 228a52.5 52.5 0 1 0-105.0 0a52.5 52.5 0 1 0 105.0 0Z" fill="#fff" opacity=".5" fill-rule="evenodd"/>
-<path d="M752 198A48 48 0 0 1 810 183" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
-<path d="M834 240A46 46 0 0 1 790 274" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5"/>
-<path d="M833 228a43 43 0 1 1-86 0a43 43 0 1 1 86 0ZM831 228a41 41 0 1 0-82 0a41 41 0 1 0 82 0Z" fill="#000" opacity=".22" fill-rule="evenodd"/><circle cx="790" cy="228" r="9" fill="#14161c"/>
-</g></g>
-        <g data-part="bearings" class="bp-brg"><g class="bp-b1"><circle cx="280" cy="228" r="8" fill="url(#bpstl)"/><circle cx="280" cy="228" r="5" fill="#1d2027"/><circle cx="280" cy="228" r="2.4" fill="#f04f6a"/></g><g class="bp-b2"><circle cx="790" cy="228" r="8" fill="url(#bpstl)"/><circle cx="790" cy="228" r="5" fill="#1d2027"/><circle cx="790" cy="228" r="2.4" fill="#f04f6a"/></g></g>
+        <g class="bp-asm"><path d="M411 264V449M1301 264V449M411 449H561M1301 449H1451M200 60L140 -50M1080 150V60M1420 270L1540 300M260 260L130 320"/></g>
+        <g data-part="body" class="bp-body"><g class="px"><path d="M100 118C150 92 200 70 256 68C330 66 440 68 545 80C640 92 740 122 860 129H913V168H1225C1270 170 1335 172 1376 199C1396 222 1404 254 1405 308L1380 342H1240L1205 336C1172 300 1142 264 1112 236H1092V342L820 347L546 341V246H536L440 342H282V204L171 204L100 182Z" fill="url(#bpbl)"/><g clip-path="url(#bpcO)"><image href="/img/orbitus.webp" width="1600" height="470" clip-path="url(#bpcB)"/></g><circle cx="411" cy="264" r="11" fill="url(#bpstl)"/><circle cx="1301" cy="264" r="11" fill="url(#bpstl)"/></g><g class="ln"><path class="f" d="M100 118C150 92 200 70 256 68C330 66 440 68 545 80C640 92 740 122 860 129H913V168H1225C1270 170 1335 172 1376 199C1396 222 1404 254 1405 308L1380 342H1240L1205 336C1172 300 1142 264 1112 236H1092V342L820 347L546 341V246H536L440 342H282V204L171 204L100 182Z"/><path d="M100 118C80 128 64 128 40 128Q30 128 30 152Q30 180 42 180H70L100 183M284 183C400 158 520 160 860 160C880 162 890 172 920 184H1055"/><path class="k" d="M698 221H894V319H698Z"/></g></g>
+        <g class="bp-hl"><g class="px"><image href="/img/orbitus.webp" width="1600" height="470" clip-path="url(#bpcH)"/></g><g class="ln"><path d="M932 129A48 33 0 0 1 1020 126M994 145C1006 142 1020 142 1032 146C1042 152 1040 164 1030 169H996C978 162 980 148 994 145Z"/><path class="f" d="M913 129H986C1050 124 1130 106 1206 99C1222 98 1226 112 1214 117L1194 120C1192 142 1200 156 1212 169H1140C1156 154 1160 142 1156 127L1040 144H994C980 146 978 164 996 169H930C914 168 910 152 913 129Z"/></g></g>
+        <g data-part="printed"><g class="bp-rw"><g class="px"><image href="/img/orbitus.webp" width="1600" height="470" clip-path="url(#bpcW)"/></g><g class="ln p"><path class="f" d="M91 240C86 214 85 186 88 158C90 140 95 126 104 113C124 88 146 66 170 44C186 30 198 22 214 22H248V14H290L304 24C314 25 320 30 319 38L306 66H256C228 92 206 114 192 138C178 162 172 182 171 204Z"/></g></g><g class="bp-pd"><g class="px"><image href="/img/orbitus.webp" width="1600" height="470" clip-path="url(#bpcP)"/></g><g class="ln p"><path class="f" d="M50 343V254Q50 250 55 248L92 235C122 220 150 211 180 202L240 184Q252 181 264 185Q281 190 283 204V342L262 347Z"/><path d="M262 185V346"/></g></g><g class="bp-fw"><g class="px"><image href="/img/orbitus.webp" width="1600" height="470" clip-path="url(#bpcN)"/></g><g class="ln p"><path class="f" d="M1376 199C1412 204 1446 212 1473 222L1420 226V236L1432 238C1470 262 1500 300 1575 304Q1578 305 1578 309V342H1380L1404 308C1405 262 1396 222 1376 199Z"/><path d="M1420 236V342"/></g></g></g>
+        <g data-part="wheels"><g class="px"><ellipse cx="411" cy="263" rx="86" ry="88" fill="#8ea2ff" opacity=".2"/><image href="/img/orbitus-wheel-r.webp" x="315" y="165" width="210" height="196"/><ellipse cx="1301" cy="263" rx="86" ry="88" fill="#8ea2ff" opacity=".2"/><image href="/img/orbitus-wheel-f.webp" x="1191" y="165" width="212" height="196"/></g><g class="ln"><ellipse cx="419" cy="263" rx="102" ry="95" class="f"/><ellipse cx="411" cy="263" rx="88" ry="90"/><ellipse cx="411" cy="263" rx="73" ry="76"/><path d="M405 294L405 339M417 294L417 339M382 274L345 296M388 284L351 307M388 244L351 221M382 254L345 232M417 234L417 189M405 234L405 189M440 254L477 232M434 244L471 221M434 284L471 307M440 274L477 296"/><path class="k" d="M434 278L411 291L388 278L388 250L411 237L434 250Z"/><ellipse cx="1297" cy="263" rx="102" ry="95" class="f"/><ellipse cx="1301" cy="263" rx="88" ry="90"/><ellipse cx="1301" cy="263" rx="73" ry="76"/><path d="M1295 294L1295 339M1307 294L1307 339M1272 274L1235 296M1278 284L1241 307M1278 244L1241 221M1272 254L1235 232M1307 234L1307 189M1295 234L1295 189M1330 254L1367 232M1324 244L1361 221M1324 284L1361 307M1330 274L1367 296"/><path class="k" d="M1324 278L1301 291L1278 278L1278 250L1301 237L1324 250Z"/></g></g>
+        <g data-part="bearings" class="bp-brg"><g class="bp-b1"><circle cx="411" cy="264" r="17" fill="url(#bpstl)"/><circle cx="411" cy="264" r="12" fill="#1d2027"/><circle cx="411" cy="264" r="8" fill="none" stroke="#e9ecf2" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="0 6.28"/><circle cx="411" cy="264" r="4" fill="#f04f6a"/></g><g class="bp-b2"><circle cx="1301" cy="264" r="17" fill="url(#bpstl)"/><circle cx="1301" cy="264" r="12" fill="#1d2027"/><circle cx="1301" cy="264" r="8" fill="none" stroke="#e9ecf2" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="0 6.28"/><circle cx="1301" cy="264" r="4" fill="#f04f6a"/></g></g>
       </g>
-      <g class="bp-xl" aria-hidden="true">
-        <text x="520" y="150" text-anchor="middle">BODY · PU FOAM</text>
-        <text x="28" y="332">FRONT WING · PA12</text>
-        <text x="826" y="58" text-anchor="end">REAR WING · PA12</text>
-        <text x="280" y="352" text-anchor="middle">WHEEL · SLS</text><text x="790" y="352" text-anchor="middle">WHEEL · SLS</text>
-        <text x="400" y="276">BEARING</text><text x="910" y="276">BEARING</text>
-      </g>
-      <g class="bp-call">
-        <path d="M520 198V66"/><circle cx="520" cy="198" r="5"/>
-        <path d="M890 113V34"/><circle cx="890" cy="113" r="5"/>
-        <path d="M280 270V322"/><circle cx="280" cy="270" r="5"/>
-        <path d="M790 228V322"/><circle cx="790" cy="228" r="5"/>
-      </g>
+      <g class="bp-xl"><text x="388" y="-43" text-anchor="start"><tspan class="t">REAR WING</tspan><tspan x="388" dy="23">Printed, PA12 nylon</tspan></text><text x="640" y="49" text-anchor="middle"><tspan class="t">BODY</tspan><tspan x="640" dy="23">CNC-machined foam</tspan></text><text x="1156" y="33" text-anchor="start"><tspan class="t">HALO + HELMET</tspan><tspan x="1156" dy="23">On top of the cockpit</tspan></text><text x="88" y="405" text-anchor="start"><tspan class="t">SIDE POD</tspan><tspan x="88" dy="23">Printed, PA12 nylon</tspan></text><text x="1524" y="193" text-anchor="end"><tspan class="t">NOSE</tspan><tspan x="1524" dy="23">Printed, PA12 nylon</tspan></text><text x="632" y="453" text-anchor="start"><tspan class="t">BEARINGS</tspan><tspan x="632" dy="23">Ceramic hybrid</tspan></text><text x="1104" y="393" text-anchor="end"><tspan class="t">WHEELS</tspan><tspan x="1104" dy="23">Printed, SLS nylon</tspan></text></g>
     </svg>
     <img class="bp-photo" src="/img/orbitus.webp" width="1600" height="470" alt="ORB!TUS, the real car, side view" loading="lazy" decoding="async">
     <svg class="bp-photo bp-pins" viewBox="0 0 1600 470" aria-hidden="true"><g data-p="body"><circle class="pr" cx="640" cy="190" r="30"/><circle cx="640" cy="190" r="10"/><path d="M640 180V0"/><text x="656" y="-6" text-anchor="start"><tspan class="t">BODY</tspan><tspan x="656" dy="25">Polyurethane foam, CNC machined</tspan></text></g><g data-p="printed"><circle class="pr" cx="232" cy="60" r="30"/><circle cx="232" cy="60" r="10"/><circle class="pr" cx="1470" cy="262" r="30"/><circle cx="1470" cy="262" r="10"/><path d="M1470 252V70"/><text x="1580" y="24" text-anchor="end"><tspan class="t">PRINTED PARTS</tspan><tspan x="1580" dy="25">MJF PA12 nylon</tspan></text></g><g data-p="wheels"><circle class="pr" cx="410" cy="175" r="30"/><circle cx="410" cy="175" r="10"/><circle class="pr" cx="1303" cy="175" r="30"/><circle cx="1303" cy="175" r="10"/><path d="M410 185V215M410 315V430"/><text x="430" y="425" text-anchor="start"><tspan class="t">WHEELS</tspan><tspan x="430" dy="25">7-spoke SLS nylon</tspan></text></g><g data-p="bearings"><circle class="pr" cx="410" cy="264" r="30"/><circle cx="410" cy="264" r="10"/><circle class="pr" cx="1303" cy="264" r="30"/><circle cx="1303" cy="264" r="10"/><path d="M1303 274V430"/><text x="1283" y="425" text-anchor="end"><tspan class="t">BEARINGS</tspan><tspan x="1283" dy="25">BOCA hybrid ceramic</tspan></text></g></svg>
-    <span class="bp-l" style="--x:52%;--y:10%"><b>Body</b>Polyurethane foam, CNC machined</span>
-    <span class="bp-l bp-r" style="--x:93%;--y:1%"><b>Printed parts</b>MJF PA12</span>
-    <span class="bp-l" style="--x:28%;--y:91%"><b>Wheels</b>7-spoke SLS nylon</span>
-    <span class="bp-l" style="--x:79%;--y:91%"><b>Bearings</b>BOCA hybrid ceramic</span>
   </figure>
   <div class="bp-notes">
     <article class="rise" data-part="body" style="--d:0ms" tabindex="0"><b>Body</b><p>Machined from polyurethane foam on a CNC router, then sanded and finished. Light, stiff, and quick to remake when the design moves on.</p></article>
@@ -1914,6 +1871,7 @@ document.addEventListener("DOMContentLoaded", function(){
 <!-- ============ CATALYST ============ -->
 <section class="sec wrap" id="catalyst">
   <p class="eyebrow rise">09 — Catalyst</p>
+  <div class="split end">
   <h2 class="h-lg">
     <span class="line" style="--d:0ms"><span>Ideas move</span></span>
     <span class="line accent" style="--d:90ms"><span>faster together.</span></span>
@@ -1921,6 +1879,7 @@ document.addEventListener("DOMContentLoaded", function(){
   <p class="body rise catalyst-intro" style="--d:160ms">
       <b style="color:var(--ink);font-weight:500">N!TRO Catalyst</b>: our mentorship community for STEM Racing teams, plus free lessons on the physics of the car.
   </p>
+  </div>
   <div class="next">
     <a class="nx nx-link rise" style="--d:0ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg></span><span class="mono">01</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><rect class="b1" x="20" y="14" width="196" height="32" rx="16"/><text x="36" y="35">“How do I cut drag?”</text><rect class="b2" x="130" y="52" width="150" height="26" rx="13"/><circle class="t1" cx="248" cy="65" r="3"/><circle class="t2" cx="260" cy="65" r="3"/><circle class="t3" cx="272" cy="65" r="3"/></svg><b>Seek guidance</b><p>Bring one specific question about your car, portfolio or team.</p><span class="nx-go">Join the community →</span></a>
     <a class="nx nx-link rise" style="--d:90ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10.5 9.5l4 4M3 20c0-3 2-5 5-5"/></svg></span><span class="mono">02</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="ln" d="M40 45L110 22L190 60L260 30M110 22L190 60M40 45L190 60"/><circle class="n" cx="40" cy="45" r="7"/><circle class="n p" cx="110" cy="22" r="7"/><circle class="n" cx="190" cy="60" r="9"/><circle class="n p" cx="260" cy="30" r="7"/></svg><b>Share experience</b><p>Mentors give feedback and a second pair of eyes.</p><span class="nx-go">Become a mentor →</span></a>
