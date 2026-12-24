@@ -209,23 +209,25 @@ footer.sf{padding-inline:0}
 @media(max-width:480px){.top nav a.hide-xs{display:none}}
 
 .hero{position:relative}
-.hero-car{display:none}
-@media(min-width:1100px){
-  .hero-car{position:absolute;right:-40px;font-size:clamp(50px,9.4vw,128px);top:calc(clamp(48px,9vh,100px) + 40px + 1.6em - .282 * min(500px,35vw));display:block;width:min(500px,35vw);margin:0}
-  .hero-car::before{content:"";position:absolute;inset:10% 0 -6% 6%;z-index:-1;filter:blur(40px);
-    background:radial-gradient(45% 55% at 50% 60%,rgb(0 255 204 / .16),transparent 70%),radial-gradient(22% 35% at 70% 40%,rgb(240 79 106 / .22),transparent 70%)}
-  .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
-  .hc-ground{stroke:rgb(255 255 225 / .2);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
-  .hc-line path{fill:none;stroke:var(--olo);stroke-width:2.4;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgb(0 255 204 / .5))}
-  .hc-decal rect{fill:var(--pink);filter:drop-shadow(0 0 18px rgb(240 79 106 / .55))}
-  .hc-decal text{font-family:var(--fm);font-size:17px;letter-spacing:.18em;fill:#fff;font-weight:700}
-  .hc-decal{animation:decal 3s ease-in-out infinite}
-  .hero-car figcaption{margin-top:10px;text-align:right;font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-  .hero .lede{max-width:30em}
+/* first screen: the visitor's brand on the car, straight away */
+.hb{margin:0;padding:clamp(16px,2.4vw,30px) clamp(12px,2.4vw,30px) clamp(14px,1.8vw,22px);border:1px solid var(--line-2);border-radius:26px;
+  background:radial-gradient(60% 80% at 60% 60%,rgb(34 52 116 / .7),transparent 70%),radial-gradient(34% 46% at 88% 40%,rgb(240 79 106 / .2),transparent 70%),#050608}
+.hb svg{display:block;width:100%;height:auto;pointer-events:none}
+.hb .st-spot.on{animation:none}
+.hb-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:clamp(12px,1.6vw,20px)}
+.hb-row label{font-size:15px;font-weight:700}
+.hb-row input{flex:1 1 240px;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:#05070b;border:1px solid rgb(0 255 204 / .4);border-radius:12px;padding:14px 16px;outline:none}
+.hb-row input:focus{border-color:var(--olo);box-shadow:0 0 0 3px rgb(0 255 204 / .18)}
+.hb-row a{padding:12px 0;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);text-decoration:none}
+.hb-row a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:1000px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:clamp(28px,4vw,60px);align-items:end}
+  .hero .eyebrow,.hero .hb{grid-column:1/-1}
+  .hero h1{font-size:clamp(84px,8.4vw,116px);margin-bottom:0}
+  .hero .hb{margin-top:clamp(30px,3.6vw,48px)}
 }
-@keyframes decal{50%{opacity:.75}}
-@media(prefers-reduced-motion:reduce){.hc-decal{animation:none}}
-
+@media(max-width:999px){.hero .hb{margin-top:36px}}
+@media(max-width:560px){.hero .actions{gap:8px}.hero .actions .btn{flex:1;justify-content:center;text-align:center;padding-inline:8px;letter-spacing:.1em;white-space:nowrap}.hb-row input{flex-basis:100%}}
 
 /* where logos go, on the real ORB!TUS */
 .lv-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -264,19 +266,6 @@ html{scroll-padding-top:96px}
 .rank i{height:18px;border-radius:2px;background:rgb(255 255 225 / .1)}
 .rank i.ahead{background:rgb(255 255 225 / .32)}
 .rank i.us{background:var(--pink);box-shadow:0 0 12px var(--pink)}
-/* hero car on smaller screens too, under the buttons */
-@media(max-width:1099px){
-  .hero-car{display:block;max-width:520px;margin:40px 0 0}
-  .hero-car svg{display:block;width:100%;height:auto;overflow:visible}
-  .hc-ground{stroke:rgb(255 255 225 / .2);stroke-width:1.5;stroke-dasharray:6 8;fill:none}
-  .hc-line path{fill:none;stroke:var(--olo);stroke-width:2.4;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgb(0 255 204 / .5))}
-  .hc-decal rect{fill:var(--pink)}
-  .hc-decal text{font-family:var(--fm);font-size:17px;letter-spacing:.18em;fill:#fff;font-weight:700}
-  .hc-decal{animation:decal 3s ease-in-out infinite}
-  .hero-car figcaption{margin-top:10px;font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-  .hero{display:flex;flex-direction:column}
-  .hero-car{order:9}
-}
 /* hero: a soft glow behind the headline */
 .hero::before{content:"";position:absolute;z-index:-1;left:-10%;top:10%;width:70%;height:70%;background:radial-gradient(closest-side,rgb(0 255 204 / .1),transparent);pointer-events:none}
 /* how partnering works */
@@ -445,31 +434,26 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 
   <main id="main">
     <div class="hero">
-      <figure class="hero-car" aria-hidden="true">
-        <svg viewBox="0 0 1000 320">
-          <path class="hc-ground" d="M0 282H1000"/>
-          <g class="hc-line"><defs><mask id="spMask"><rect x="-50" y="-50" width="1100" height="450" fill="#fff"/><circle cx="403" cy="220" r="65"/><circle cx="835" cy="220" r="65"/><path d="M54 194H106V270H54Z"/></mask></defs>
-        <path mask="url(#spMask)" d="M76 185Q76 178 83 177L194 160Q201 159 208 159L402 159Q409 159 409 152L410 138Q410 131 417 129L448 123Q455 121 458 115L463 106Q466 100 473 100L585 100Q592 100 599 99L732 90Q739 89 746 89L917 97Q924 97 924 104L924 198Q924 203 920 203L920 203Q915 203 915 207L914 268Q914 275 907 275L764 275Q757 275 757 268L756 210Q756 203 749 203L699 203Q696 203 696 200L696 200Q695 198 692 198L690 198Q685 198 685 203L684 268Q684 275 677 275L341 275Q334 275 334 268L333 228Q333 221 329 216L329 216Q325 210 318 210L189 210Q185 210 184 206L184 206Q184 202 180 202L117 202Q113 202 112 206L112 206Q112 210 108 210L83 210Q76 210 76 203Z"/>
-        <path mask="url(#spMask)" d="M279 209L284 206Q288 204 288 199L291 166Q292 160 298 160L423 159Q427 159 430 156L430 156Q433 153 437 153L481 153Q484 153 484 156L484 156Q485 159 488 159L810 159Q816 159 822 161L914 187" style="opacity:.55"/>
-        <path d="M52 254C80 246 150 244 214 248C150 256 80 259 52 254ZM60 196H96Q104 196 104 204V268H60Q54 268 54 262V202Q54 196 60 196Z"/>
-        <path d="M836 62L946 52V70L836 80ZM884 80L880 95M928 74L926 93"/>
-        <path d="M465 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0M421 220a18 18 0 1 1-36 0a18 18 0 1 1 36 0M897 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0M853 220a18 18 0 1 1-36 0a18 18 0 1 1 36 0"/>
-          </g>
-          <g class="hc-decal" transform="rotate(-1.5 745 128)"><rect x="630" y="113" width="230" height="30" rx="8"/><text x="745" y="134" text-anchor="middle">YOUR LOGO HERE</text></g>
-        </svg>
-        <figcaption>G-ORB!T · 2026–27</figcaption>
-      </figure>
       <div class="eyebrow">Partner with Team N!TRO · 2026–27 season</div>
       <h1>Back the<br><span>next car.</span></h1>
-      <p class="lede">
-        First season: <b>top ten in the country</b> and the <b>Team Identity Award</b>.
-        <b>G-ORB!T</b> is now in testing, and we’re looking for partners.
-      </p>
-      <div class="actions">
-        <a class="btn" href="#contact">Get in touch ↓</a>
-        <a class="btn ghost" href="#achievements">See our achievements ↓</a>
+      <div>
+        <p class="lede">
+          First season: <b>top ten in the country</b> and the <b>Team Identity Award</b>.
+          <b>G-ORB!T</b> is now in testing, and we’re looking for partners.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#contact">Get in touch ↓</a>
+          <a class="btn ghost" href="#livery">What you get ↓</a>
+        </div>
       </div>
-      <a class="try" href="#studio">Or try your logo on the car ↓</a>
+      <div class="hb">
+        <svg viewBox="30 44 940 256" aria-hidden="true"><use href="#stCar"/><g id="hbArt"></g></svg>
+        <div class="hb-row">
+          <label for="hbName">See your brand on G-ORB!T</label>
+          <input id="hbName" type="text" maxlength="28" placeholder="Type your brand" autocomplete="organization">
+          <a href="#studio">Add your logo ↓</a>
+        </div>
+      </div>
     </div>
 
     <section id="achievements">
@@ -482,10 +466,8 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="stat nom"><b>NOM</b><span>Best Pit Display</span><em>Nominee · National Finals 2026</em></div>
       </div>
       <div class="highlights">
-        <div class="hl"><i></i><div><b>Results in our very first season</b><p>All in our first year, against far more experienced teams.</p></div></div>
         <div class="hl"><i></i><div><b>Three teams, one standard</b><p>N!TRO, Energise and Radeon merged in August 2026.</p></div></div>
         <div class="hl"><i></i><div><b>N!TRO Catalyst</b><p>Our mentorship community and free lessons. <a class="mono" href="/catalyst">See it →</a></p></div></div>
-        <div class="hl"><i></i><div><b>An award-winning identity</b><p>Team Identity Award winners. See it on Instagram <a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">@teamnitro_tbs</a>.</p></div></div>
       </div>
       <p class="mono" style="color:var(--mut);margin-top:40px">Backed by</p>
       <div class="board">
@@ -534,7 +516,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <svg id="stSvg" viewBox="0 0 1000 330" role="img" aria-labelledby="stCap">
             <rect width="1000" height="330" fill="#050608"/>
             <path d="M0 290H1000" stroke="rgba(255,255,225,.18)" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
-            <g transform="translate(0 8)"><defs>
+            <g id="stCar" transform="translate(0 8)"><defs>
 <linearGradient id="stbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a70cc"/><stop offset=".3" stop-color="#2a3d88"/><stop offset=".75" stop-color="#16214f"/><stop offset="1" stop-color="#080c22"/></linearGradient>
 <linearGradient id="stpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8aa0"/><stop offset=".5" stop-color="#f04f6a"/><stop offset="1" stop-color="#9e1f37"/></linearGradient>
 <linearGradient id="stnyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf2"/><stop offset=".55" stop-color="#e4e1d4"/><stop offset="1" stop-color="#a9a598"/></linearGradient>
@@ -761,6 +743,9 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
       }
     });
     document.getElementById("stTag").textContent = (name ? name.toUpperCase() + "  ×  " : "") + "G-ORB!T · 2026–27";
+    /* the first screen shows the same car */
+    var art = document.getElementById("hbArt"), on = svg.querySelector(".st-spot.on");
+    if(art && on) art.replaceChildren(on.cloneNode(true));
   }
 
   function radio(id, fn){
@@ -783,7 +768,9 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
     placeBs.forEach(function(b){ if(b.getAttribute("data-v") === v) b.click(); });
   }); });
 
-  nameIn.addEventListener("input", render);
+  var heroIn = document.getElementById("hbName");
+  nameIn.addEventListener("input", function(){ heroIn.value = nameIn.value; render(); });
+  heroIn.addEventListener("input", function(){ nameIn.value = heroIn.value; render(); });
   fileIn.addEventListener("change", function(){
     var f = fileIn.files && fileIn.files[0]; if(!f) return;
     if(!/^image\/(png|jpeg|svg\+xml|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024){

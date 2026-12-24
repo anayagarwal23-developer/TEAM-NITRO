@@ -47,7 +47,7 @@ p{margin:34px 0 0;max-width:46ch;font-size:clamp(17px,1.5vw,21px);line-height:1.
 .sp-car{transform-box:fill-box;transform-origin:center;animation:spinIn 1.6s var(--ease) 2.2s both}
 @keyframes spinIn{from{transform:translate(-260px,60px) rotate(0deg);opacity:0}to{transform:translate(0,0) rotate(-11deg);opacity:1}}
 .sp-track{stroke:rgb(255 255 225 / .14);stroke-width:2;stroke-dasharray:8 10;fill:none}
-@media(max-width:900px){.spin{display:none}}
+@media(max-width:900px){.spin{position:relative;order:2;right:auto;top:auto;transform:none;width:100%;max-width:560px;margin-top:-6vw}}
 @media(prefers-reduced-motion:reduce){.lights i,.sp-car,.sp-skid{animation-duration:.01s;animation-delay:0s}}
 
 /* smooth fade between pages, and scrollbars in team colours */
