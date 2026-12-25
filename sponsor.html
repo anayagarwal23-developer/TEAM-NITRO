@@ -276,12 +276,7 @@ html{scroll-padding-top:96px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:how}
 .how-s{position:relative;padding:clamp(24px,2.6vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--glass);overflow:hidden;transition:border-color .35s,transform .45s var(--ease)}
 .how-s:hover{border-color:rgb(0 255 204 / .5);transform:translateY(-4px)}
-.how-s em{position:absolute;right:20px;top:14px;font-style:normal;font-size:64px;font-weight:900;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:1px rgb(0 255 204 / .3)}
-.how-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid rgb(0 255 204 / .35);background:rgb(0 255 204 / .06)}
-.how-ic svg{width:22px;height:22px;fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.how-s b{display:block;margin-top:36px;font-size:clamp(22px,2vw,28px);font-weight:900;letter-spacing:-.035em}
 .how-s p{margin-top:10px;font-size:15.5px;color:var(--mut)}
-.how-s:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;display:none}
 @media(max-width:860px){.how{grid-template-columns:1fr}}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -338,6 +333,29 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .cell[title]:hover::after{opacity:1;transform:translate(-50%,0)}
 @media(hover:none){.cell[title]::after{display:none}}
 
+/* steps: each picture uses the visitor's own brand and choice */
+.how-s{display:flex;flex-direction:column}
+.hw{display:grid;align-items:center;height:216px;margin-bottom:24px;padding:20px;border-radius:14px;overflow:hidden;background:radial-gradient(80% 90% at 50% 100%,rgb(34 52 116 / .75),transparent 75%),#030405}
+.how-s .hw-t{font-size:clamp(22px,2vw,28px);font-weight:900;letter-spacing:-.035em;line-height:1.15}
+.how-s .hw p{margin:0}
+.how-s .hw-b{padding:16px 18px;border-radius:18px 18px 18px 4px;background:var(--olo);color:#000;font-size:clamp(16px,1.35vw,18.5px);line-height:1.4;overflow-wrap:anywhere}
+.hw-b b{font-weight:800;border-bottom:2px solid rgb(0 0 0 / .35)}
+.hw dl{margin:0;display:grid;gap:11px}
+.hw dl>div{display:flex;flex-wrap:wrap;gap:7px}
+.hw dl>div+div{padding-top:10px;border-top:2px dashed rgb(255 255 225 / .22)}
+.hw dt{flex:0 0 100%;font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hw dd{margin:0;padding:7px 12px;border-radius:999px;border:1px solid rgb(0 255 204 / .4);font-size:14.5px;font-weight:700;line-height:1.25}
+.hw dl>div:first-child dd{background:var(--pink);border-color:var(--pink);color:#000}
+.how .hw-3{padding:0}.hw-3 svg{display:block;width:100%;height:100%}
+.hw-3 .st-spot.on{animation:none}
+.hw-r{stroke:rgb(0 255 204 / .4);stroke-width:3}.hw-l{stroke:rgb(255 255 225 / .4);stroke-width:4;stroke-linecap:round}
+.hw-c{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hw-c button{min-height:44px;padding:0 15px;border:1px solid rgb(255 255 225 / .2);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer;transition:border-color .25s,background .25s}
+.hw-c button:hover{border-color:var(--olo)}
+.hw-c button[aria-pressed=true]{background:var(--olo);border-color:var(--olo);color:#000;font-weight:700}
+.hw-go{align-self:flex-start;margin-top:16px;padding-inline:22px;letter-spacing:.1em;white-space:nowrap}
+@media(min-width:861px) and (max-width:1100px){.how-s{padding:16px}.hw{height:230px;padding:16px}.hw-go{padding-inline:16px;letter-spacing:.04em}}
+
 /* steps on a race line */
 .how{position:relative;padding-top:46px}
 .how::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:repeating-linear-gradient(90deg,rgb(0 255 204 / .35) 0 10px,transparent 10px 18px)}
@@ -350,7 +368,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .how.go .how-s:nth-child(1)::before{transition-delay:.3s}
 .how.go .how-s:nth-child(2)::before{transition-delay:1.1s}
 .how.go .how-s:nth-child(3)::before{transition-delay:1.9s}
-.how-s em{z-index:0}
 @media(max-width:860px){
  .how{padding-top:0;padding-left:34px}
  .how::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgb(0 255 204 / .35) 0 10px,transparent 10px 18px)}
@@ -384,8 +401,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .starts button[aria-pressed=true]{border-color:var(--olo);background:rgb(0 255 204 / .1)}
 
 @media(max-width:700px){
-  .how-s{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px;padding:20px}
-  .how-s em{display:none}.how-ic{grid-row:1 / span 2}.how-s b{margin-top:0;font-size:21px}.how-s p{margin-top:6px}
+  .how-s{padding:18px}
   .cell{aspect-ratio:auto;height:108px}
 }
 
@@ -577,9 +593,20 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       <div class="eyebrow">How partnering works</div>
       <div class="sh"><h2>Three steps<br><span>to the grid.</span></h2><p>It starts with a short message, and we work out the rest together.</p></div>
       <div class="how">
-        <article class="how-s"><span class="how-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg></span><em>01</em><b>Say hello</b><p>Send a message or an email. Tell us a little about you and what you’d like from the partnership.</p></article>
-        <article class="how-s"><span class="how-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><em>02</em><b>Shape it together</b><p>We talk through what fits: funding, materials, machine time or expertise, and how your brand is shown.</p></article>
-        <article class="how-s"><span class="how-ic"><svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M5 17l2-5h9l3 5"/><circle cx="8" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><em>03</em><b>Race with us</b><p>Follow G-ORB!T from testing to race day, with updates from the team along the way.</p></article>
+        <article class="how-s">
+          <div class="hw hw-1"><p class="hw-b">Hi, we’re <b data-brand>your brand</b>. We’d like to help with <b data-help>funding</b>.</p></div>
+          <b class="hw-t">Say hello</b><p>Tell us who you are. How would you like to help?</p>
+          <div class="hw-c" role="group" aria-label="How you would like to help"><button type="button" aria-pressed="true">Funding</button><button type="button" aria-pressed="false">Materials</button><button type="button" aria-pressed="false">Machine time</button><button type="button" aria-pressed="false">Expertise</button></div>
+        </article>
+        <article class="how-s">
+          <div class="hw hw-2"><dl><div><dt>You bring</dt><dd data-give>Funding</dd></div><div><dt>You get</dt><dd>Your brand on the car</dd><dd>Updates from the team</dd></div></dl></div>
+          <b class="hw-t">Shape it together</b><p>We talk through what fits both sides, including how and where your brand is shown.</p>
+        </article>
+        <article class="how-s">
+          <div class="hw hw-3"><svg viewBox="440 -60 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="hw-r" d="M-600 290H2000"/><path class="hw-l" d="M1000 150H1180M985 200H1180M1010 246H1180"/><use href="#stCar"/><g id="howArt"></g></svg></div>
+          <b class="hw-t">Race with us</b><p>Follow G-ORB!T from testing to race day, with your brand on board.</p>
+          <button type="button" class="btn hw-go" id="hwGo">Start your message ↓</button>
+        </article>
       </div>
     </section>
 
@@ -750,6 +777,8 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
     /* the first screen shows the same car */
     var art = document.getElementById("hbArt"), on = svg.querySelector(".st-spot.on");
     if(art && on) art.replaceChildren(on.cloneNode(true));
+    var hw = document.getElementById("howArt"); if(hw && on) hw.replaceChildren(on.cloneNode(true));
+    var hb = document.querySelector("[data-brand]"); if(hb) hb.textContent = name || "your brand";
   }
 
   function radio(id, fn){
@@ -855,6 +884,25 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     b.addEventListener("click",function(){pick(b.getAttribute("data-v"),b.classList.contains("lv-pin"));});
   });
   lv.querySelector(".lv-go").addEventListener("click",function(){var on=lv.querySelector(".lv-keys .on"); if(on) pick(on.getAttribute("data-v"),false);});
+})();
+</script>
+<script>
+/* three steps: the chosen kind of help runs through the cards and into the form */
+(function(){
+  var c=document.querySelector(".hw-c"); if(!c) return;
+  var bs=[].slice.call(c.querySelectorAll("button")), pick="Funding";
+  c.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return; pick=b.textContent;
+    bs.forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); });
+    document.querySelector("[data-help]").textContent=pick.toLowerCase();
+    document.querySelector("[data-give]").textContent=pick;
+  });
+  document.getElementById("hwGo").addEventListener("click",function(){
+    var n=document.getElementById("stName").value.trim(), org=document.getElementById("org");
+    if(n&&!org.value) org.value=n;
+    [].slice.call(document.querySelectorAll(".starts button")).forEach(function(b){ if(b.textContent===pick&&b.getAttribute("aria-pressed")!=="true") b.click(); });
+    document.getElementById("message").focus();
+  });
 })();
 </script>
 <script>
