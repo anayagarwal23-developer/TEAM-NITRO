@@ -898,13 +898,6 @@ html{-webkit-tap-highlight-color:transparent}
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-/* ---------- about: the merger ---------- */
-.merge{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:clamp(36px,5vw,56px)}
-.mg{padding:12px 20px;border:1px solid var(--line);border-radius:999px;font-family:var(--fm);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgb(255 255 225 / .03)}
-.merge > i{font-style:normal;font-family:var(--fm);color:var(--mut)}
-.mg-arrow{position:relative;width:clamp(40px,7vw,110px);height:2px;background:linear-gradient(90deg,var(--line),var(--olo))}
-.mg-arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid var(--olo);border-right:0}
-.mg-one{border-color:var(--olo);background:var(--olo);color:#000;font-weight:700;box-shadow:0 0 34px rgb(0 255 204 / .35)}
 .disc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
 .disc li{padding:8px 14px;border-radius:999px;background:rgb(34 52 116 / .45);border:1px solid rgb(120 140 220 / .25);font-size:14px;color:var(--ink)}
 .motto{margin-top:clamp(40px,6vw,70px);font-size:clamp(28px,4.4vw,64px);font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--olo);text-shadow:0 0 60px rgb(0 255 204 / .3)}
@@ -1113,11 +1106,13 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .mg-1{stroke:var(--olo)}.mg-2{stroke:var(--pink)}.mg-3{stroke:var(--vanilla);opacity:.75}
 .mg-out{fill:none;stroke:var(--olo);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 10px rgb(0 255 204 / .7))}
 .mg-node{fill:#000;stroke:var(--olo);stroke-width:3}
+.mg-c path{fill:var(--olo)}.mg-c.c2 path{fill:var(--pink)}.mg-c.c3 path{fill:var(--vanilla)}
 .mg-t{font-family:var(--fm);font-size:12px;letter-spacing:.16em;text-transform:uppercase;fill:var(--mut)}
 .mg-t1{fill:var(--olo)}.mg-t2{fill:var(--pink)}.mg-t3{fill:var(--vanilla)}
 .mg-big{font-family:var(--fd,inherit);font-size:30px;font-weight:900;letter-spacing:-.04em;fill:var(--ink)}
 @keyframes mgFlow{to{stroke-dashoffset:-32}}
-@media(max-width:800px){.merge{order:2;margin-top:28px;padding:0}}
+@media(max-width:999px){.merge{order:2;margin-top:28px;padding:20px;border:1px solid var(--line-2);border-radius:22px;background:var(--glass)}.merge svg{max-width:640px;margin:auto}}
+@media(max-width:560px){.mg-t{font-size:17px;letter-spacing:.06em}.mg-big{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.mg-l{animation:none}}
 /* engineering: real car view */
 .bp-photo{position:absolute;left:clamp(18px,3vw,36px);right:clamp(18px,3vw,36px);top:50%;width:calc(100% - 2 * clamp(18px,3vw,36px));height:auto;
@@ -1294,21 +1289,38 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .rt-h p{margin:0;font-size:clamp(16px,1.4vw,20px);color:var(--mut)}.rt-h b{color:var(--ink)}
 .rt-b{min-height:44px;padding:0 20px;border:1px solid rgb(0 255 204 / .5);border-radius:999px;background:none;color:var(--olo);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
 .rt-b:hover{background:var(--olo);color:#000}
-.rt-t{--cw:24%;position:relative;margin-top:22px;height:clamp(84px,9.4vw,136px);border-bottom:2px solid rgb(0 255 204 / .45);overflow:hidden}
-.rt-t img{position:absolute;left:0;bottom:-7.6%;width:var(--cw);height:auto;transform:translateX(316.6%)}
-.rt-l{position:absolute;inset:0;display:flex;justify-content:space-between}
-.rt-l i{width:1px;background:linear-gradient(transparent,rgb(255 255 225 / .16))}
-.rt-f{position:absolute;right:0;top:0;bottom:0;width:12px;background:repeating-conic-gradient(var(--vanilla) 0 25%,#000 0 50%) 0 0/12px 12px}
-.rt-k{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--fm);font-size:12.5px;color:var(--mut)}
-.rt-r{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4vw,64px);margin-top:clamp(20px,2.6vw,34px)}
+.rt-bs{display:flex;gap:8px}.rt-s[aria-pressed=true]{background:var(--olo);color:#000}
+.rt{--cw:22%}
+.rt-t{position:relative;margin-top:22px;height:clamp(170px,17vw,250px);border-bottom:2px solid rgb(0 255 204 / .45);overflow:hidden}
+.rt-t::after{content:"";position:absolute;left:0;right:0;top:56%;border-top:2px dashed rgb(255 255 225 / .16)}
+.rt-t img{position:absolute;left:0;top:56%;width:var(--cw);height:auto;translate:0 -88%;z-index:2;will-change:transform}
+.rt-o{position:absolute;left:0;bottom:0;width:var(--cw);display:flex;justify-content:flex-end;z-index:2;will-change:transform}
+.rt-o svg{display:block;height:clamp(48px,5.4vw,80px);width:auto;fill:none;stroke:var(--vanilla);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.rt-o svg .f{fill:var(--vanilla);stroke:none}
+.rt-l{position:absolute;inset:0 0 0 var(--cw);display:flex;justify-content:space-between}
+.rt-l i{width:1px;background:linear-gradient(transparent,rgb(255 255 225 / .2))}
+.rt-l i:first-child{width:3px;background:rgb(0 255 204 / .6)}
+.rt-f{position:absolute;right:0;top:0;bottom:0;width:16px;background:repeating-conic-gradient(var(--vanilla) 0 25%,#000 0 50%) 0 0/16px 16px}
+.rt-k{display:flex;justify-content:space-between;margin:10px 0 0 var(--cw);font-family:var(--fm);font-size:12.5px;color:var(--mut)}
+.rt-k span{display:flex;justify-content:center;width:0;white-space:nowrap}.rt-k span:first-child{justify-content:flex-start}.rt-k span:last-child{justify-content:flex-end}
+.rt-i{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;background:none;cursor:grab}
+.rt-i::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--olo) var(--p,100%),rgb(255 255 225 / .16) var(--p,100%))}
+.rt-i::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--olo) var(--p,100%),rgb(255 255 225 / .16) var(--p,100%))}
+.rt-i::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border:4px solid #000;border-radius:50%;background:var(--olo);box-shadow:0 0 0 2px var(--olo)}
+.rt-i::-moz-range-thumb{width:18px;height:18px;border:4px solid #000;border-radius:50%;background:var(--olo);box-shadow:0 0 0 2px var(--olo)}
+.rt-i:focus-visible{outline:2px solid var(--olo);outline-offset:2px;border-radius:12px}
+.rt-r{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:20px clamp(24px,4vw,68px);margin-top:14px}
 .rt-n{margin:0;display:flex;flex-direction:column;color:var(--mut);font-size:15px}
 .rt-n b{min-width:5ch;font-family:var(--fm);font-size:clamp(46px,5.4vw,84px);font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--olo);font-variant-numeric:tabular-nums}
 .rt-n span{margin-top:8px}
-.rt ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
-.rt li{font-size:15.5px;line-height:1.5;color:var(--mut)}.rt li b{display:block;margin-bottom:4px;font-size:17px;color:var(--ink)}
-@media(max-width:900px){.rt-r{grid-template-columns:1fr}.rt ul{gap:14px}}
-@media(max-width:640px){.rt-t{--cw:38%;height:92px}.rt-t img{transform:translateX(163.1%)}.rt ul{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.rt-b{display:none}}
+.rt-v > p{margin:0 0 10px;font-size:15px;color:var(--mut)}
+.rt-v div{display:flex;flex-wrap:wrap;gap:8px}
+.rt-v button{min-height:46px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:none;color:var(--ink);font:700 15px/1 var(--fd);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.rt-v button:hover{border-color:var(--olo)}.rt-v button[aria-pressed=true]{background:var(--vanilla);border-color:var(--vanilla);color:#000}
+.rt-x{font-size:clamp(17px,1.5vw,22px);line-height:1.4;color:var(--mut);text-wrap:balance}.rt-x b{color:var(--ink)}
+@media(max-width:1100px){.rt-r{grid-template-columns:auto minmax(0,1fr)}.rt-x{grid-column:1 / -1}}
+@media(max-width:640px){.rt{--cw:32%}.rt-t{height:150px}.rt-r{grid-template-columns:1fr}.rt-bs{width:100%}.rt-b{flex:1}.rt-v button{flex:1 1 auto;padding:0 10px}.rt-b{padding:0 8px;white-space:nowrap}.rt-k span:nth-child(even){visibility:hidden}.rt-o svg{height:44px}}
+@media(prefers-reduced-motion:reduce){.rt-bs,.mg-c{display:none}}
 
 /* process: the car takes shape, stage by stage */
 .step-art{display:block;width:100%;height:auto;margin-top:26px;overflow:visible}
@@ -1568,7 +1580,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <span class="line accent" style="--d:90ms"><span>one standard.</span></span>
   </h2>
   <p class="lede rise" style="--d:160ms">
-    <b>Team N!TRO</b> represents The British School, New Delhi in STEM Racing — the competition most people
+    <b>Team N!TRO</b> represents The British School, New Delhi in STEM Racing, the competition most people
     still know as F1 in Schools. Each season starts with a block of foam and a CO₂ cartridge, and ends with
     the fastest car we can defend in front of judges.
   </p>
@@ -1580,32 +1592,39 @@ document.addEventListener("DOMContentLoaded", function(){
         <path class="mg-l mg-3" d="M10 190C150 190 190 115 330 115"/>
         <path class="mg-out" d="M330 115H500"/>
         <circle class="mg-node" cx="330" cy="115" r="7"/>
+        <g class="mg-c c1"><path transform="rotate(90) scale(.5)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/><animateMotion dur="4.5s" begin="0s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .6 1" path="M10 40C150 40 190 115 330 115H500"/></g><g class="mg-c c2"><path transform="rotate(90) scale(.5)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/><animateMotion dur="4.5s" begin="0.35s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .6 1" path="M10 115H500"/></g><g class="mg-c c3"><path transform="rotate(90) scale(.5)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/><animateMotion dur="4.5s" begin="0.7s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .6 1" path="M10 190C150 190 190 115 330 115H500"/></g>
         <text x="10" y="28" class="mg-t mg-t1">N!TRO</text>
         <text x="10" y="103" class="mg-t mg-t2">Energise</text>
         <text x="10" y="178" class="mg-t mg-t3">Radeon</text>
         <text x="500" y="98" text-anchor="end" class="mg-big">Team N!TRO</text>
-        <text x="500" y="142" text-anchor="end" class="mg-t">6 specialists · Aug 2026</text>
+        <text x="500" y="142" text-anchor="end" class="mg-t">6 people · Aug 2026</text>
       </svg>
     </div>
     <div>
       <p class="body rise" style="--d:240ms">
-        The work runs wider than the car: research, CAD, CFD, manufacture, testing, branding, enterprise and a
-        presentation that has to hold up to questioning. In August 2026, N!TRO, Energise and Radeon merged —
-        three rosters became one team of six specialists, under one rule:
+        In August 2026, N!TRO, Energise and Radeon merged. Three rosters became one team of six, covering
+        research, design, testing, branding and enterprise under one rule:
         <span class="accent">every detail must have a reason.</span>
       </p>
     </div>
   </div>
   <div class="rt rise" id="rt">
-    <div class="rt-h"><p><b>This is one whole race.</b> ORB!TUS’s predicted 20 metres, at real speed.</p><button type="button" class="rt-b" id="rtB">Run it again</button></div>
-    <div class="rt-t" aria-hidden="true">
+    <div class="rt-h"><p><b>This is one whole race.</b> ORB!TUS’s predicted 20 metres, on one CO₂ cartridge.</p>
+      <div class="rt-bs"><button type="button" class="rt-b" id="rtB">Race again</button><button type="button" class="rt-b rt-s" id="rtS" aria-pressed="false">Slow motion</button></div></div>
+    <div class="rt-t" id="rtT" aria-hidden="true">
       <span class="rt-l"><i></i><i></i><i></i><i></i><i></i></span>
-      <img id="rtC" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async">
       <span class="rt-f"></span>
+      <img id="rtC" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async">
+      <span class="rt-o" id="rtO"></span>
     </div>
     <div class="rt-k" aria-hidden="true"><span>Start</span><span>5 m</span><span>10 m</span><span>15 m</span><span>20 m</span></div>
-    <div class="rt-r"><p class="rt-n"><b id="rtN">1.088</b><span>seconds, predicted</span></p>
-      <ul><li><b>Starts as foam</b>A solid block, machined into a car.</li><li><b>One CO₂ cartridge</b>The only power it gets, all in one push.</li><li><b>Speed isn’t all of it</b>Judges question the design and the decisions behind it.</li></ul></div>
+    <input class="rt-i" id="rtI" type="range" min="0" max="1088" value="1088" aria-label="Move through the race, in thousandths of a second">
+    <div class="rt-r">
+      <p class="rt-n"><b id="rtN">1.088</b><span>seconds, predicted</span></p>
+      <div class="rt-v"><p>Race it against</p>
+        <div role="group" aria-label="Race it against"><button type="button" aria-pressed="false">Walking</button><button type="button" aria-pressed="true">Bike</button><button type="button" aria-pressed="false">Car in town</button></div></div>
+      <p class="rt-x" id="rtX" aria-live="polite">When ORB!TUS finishes, a bike at 20 km/h has gone <b>6.0 metres</b>.</p>
+    </div>
   </div>
 </section>
 
@@ -2892,20 +2911,40 @@ document.addEventListener("DOMContentLoaded", function(){
 addEventListener("load",function(){ [["#roster","The team"]].forEach(function(x){ var r=document.querySelector(x[0]); if(r&&r.scrollWidth>r.clientWidth+4){ r.tabIndex=0; r.setAttribute("role","group"); r.setAttribute("aria-label",x[1]); } }); });
 </script>
 <script>
-/* about: play the predicted run in real time, once when seen and again on request */
+/* about: the predicted run in real time, beside something familiar. Rivals: steady speed x time */
 (function(){
-  var w=document.getElementById("rt"), c=document.getElementById("rtC"), n=document.getElementById("rtN"), T=1088, id=0;
-  if(!w||!c.animate||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  function go(){
-    var me=++id, a, end=(c.parentNode.clientWidth/c.offsetWidth-1)*100;
-    c.getAnimations().forEach(function(x){ x.cancel(); });
-    n.textContent="0.000";
-    a=c.animate([{transform:"translateX(0)"},{transform:"translateX("+end+"%)"}],{duration:T,delay:700,fill:"backwards",easing:"cubic-bezier(.4,.05,.75,.78)"});
-    (function tick(){ if(me!==id) return; var t=Math.max(0,Math.min(T,(a.currentTime||0)-700)); if(a.playState==="finished") t=T;
-      n.textContent=(t/1000).toFixed(3); if(t<T) requestAnimationFrame(tick); })();
+  var g=function(i){ return document.getElementById(i); }, w=g("rt"); if(!w) return;
+  var c=g("rtC"), o=g("rtO"), n=g("rtN"), inp=g("rtI"), sl=g("rtS"), T=1088, slow=false, raf=0, tm=0, cur=1, vb=w.querySelectorAll(".rt-v button");
+  var RV=[{k:5,t:"someone walking at 5 km/h",s:'<svg viewBox="0 0 44 72"><circle class="f" cx="22" cy="10" r="7"/><path d="M22 20V42M22 42L12 69M22 42L33 54L34 69M22 25L11 37M22 25L34 34"/></svg>'},
+    {k:20,t:"a bike at 20 km/h",s:'<svg viewBox="0 0 104 72"><circle cx="21" cy="52" r="18"/><circle cx="83" cy="52" r="18"/><path d="M21 52L38 32H70L52 52H21M38 32L52 52M66 24L83 52M66 24H74M33 28H42M50 3"/><circle class="f" cx="58" cy="6" r="6"/><path d="M38 28L52 14L62 24H69M40 29L53 38L52 52"/></svg>'},
+    {k:50,t:"a car at 50 km/h",s:'<svg viewBox="0 0 150 72"><path d="M14 54H6V38Q8 31 20 30L40 11Q43 8 48 8H84Q89 8 93 12L111 30L136 34Q144 36 144 44V54H132M46 54H100M36 30H108M68 9V30"/><circle cx="30" cy="54" r="14"/><circle cx="116" cy="54" r="14"/></svg>'}];
+  function dist(t){ return RV[cur].k/3.6*t/1000; }
+  /* a hard push, then holding speed; only the finish time is a published figure */
+  function run(u){ var k=.35; return u<k?u*u/(2*k)/(1-k/2):(u-k/2)/(1-k/2); }
+  function draw(t){
+    var W=g("rtT").clientWidth, L=W-c.offsetWidth;
+    c.style.transform="translateX("+(L*run(t/T)).toFixed(1)+"px)";
+    o.style.transform="translateX("+(L*dist(t)/20).toFixed(1)+"px)";
+    n.textContent=(t/1000).toFixed(3); inp.value=t; inp.style.setProperty("--p",(t/T*100)+"%");
+    inp.setAttribute("aria-valuetext",(t/1000).toFixed(2)+" seconds");
   }
-  document.getElementById("rtB").addEventListener("click",go);
-  if("IntersectionObserver" in window) new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ o.disconnect(); go(); } },{threshold:.6}).observe(c.parentNode);
+  function stop(){ cancelAnimationFrame(raf); clearTimeout(tm); }
+  function go(){
+    stop(); draw(0);
+    tm=setTimeout(function(){ var t0=0; raf=requestAnimationFrame(function f(t){ t0=t0||t; var e=Math.min(T,(t-t0)/(slow?6:1)); draw(e); if(e<T) raf=requestAnimationFrame(f); }); },700);
+  }
+  function pick(i){
+    cur=i; o.innerHTML=RV[i].s; vb.forEach(function(x,k){ x.setAttribute("aria-pressed",String(k===i)); });
+    var x=g("rtX"); x.textContent="When ORB!TUS finishes, "+RV[i].t+" has gone "; var b=document.createElement("b"); b.textContent=dist(T).toFixed(1)+" metres"; x.append(b,".");
+  }
+  var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  vb.forEach(function(x,i){ x.addEventListener("click",function(){ pick(i); if(RM) draw(T); else go(); }); });
+  g("rtB").addEventListener("click",go);
+  sl.addEventListener("click",function(){ slow=!slow; sl.setAttribute("aria-pressed",String(slow)); go(); });
+  inp.addEventListener("input",function(){ stop(); draw(+inp.value); });
+  pick(1); draw(T); c.addEventListener("load",function(){ draw(+inp.value); });
+  if("ResizeObserver" in window) new ResizeObserver(function(){ draw(+inp.value); }).observe(g("rtT"));
+  if(!RM && "IntersectionObserver" in window) new IntersectionObserver(function(e,ob){ if(e[0].isIntersecting){ ob.disconnect(); go(); } },{threshold:.6}).observe(g("rtT"));
 })();
 </script>
 </body>
