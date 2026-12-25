@@ -405,6 +405,26 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 @media(max-width:760px){.sk-p{grid-template-columns:1fr}.sk-r{flex-direction:column}.sk-art{min-height:140px;flex:none}#learn .tags,#mentorship .tags{display:none}#learn .textlink,#mentorship .textlink{margin-top:14px}.sectionhead + .sk{margin-top:26px}}
 @media(prefers-reduced-motion:reduce){.sk.js .sk-p:not([hidden]){animation:none}}
 .mentor:last-child:nth-child(odd){grid-column:1 / -1}
+/* checks you can tick off */
+.sk-p li.ck{padding:0}.sk-p li.ck::before{display:none}
+.ck label{position:relative;display:block;margin:0;padding:16px 0 16px 48px;font:inherit;letter-spacing:0;text-transform:none;color:inherit;cursor:pointer}
+.ck input{position:absolute;left:0;top:16px;width:32px;height:32px;margin:0;padding:0;appearance:none;-webkit-appearance:none;border:1.5px solid rgb(0 255 204 / .55);border-radius:10px;background:transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.ck input:checked{background:var(--olo);border-color:var(--olo)}
+.ck label::after{content:"";position:absolute;left:11px;top:22px;width:10px;height:15px;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .2s;pointer-events:none}
+.ck label:has(:checked)::after{transform:rotate(45deg) scale(1)}
+.ck label:hover input{border-color:var(--olo)}
+.sk-g{display:flex;align-items:center;gap:14px;margin:18px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
+.sk-g i{display:flex;gap:5px}.sk-g i b{width:26px;height:6px;border-radius:3px;background:rgb(255 255 225 / .16);transition:background .3s}.sk-g i b.y{background:var(--olo)}
+.sk-t .y{color:var(--olo)}
+.sk-m .button+.button{margin-top:10px}
+/* send the message straight to a mentor */
+.fm-to p{margin:0 0 12px;font-size:16px;font-weight:600;color:var(--ink)}
+.fm-to small{display:block;margin-top:12px;font-size:14.5px;color:var(--mut)}
+.fm-to div{display:flex;flex-wrap:wrap;gap:8px}
+.fm-to a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:5px 18px 5px 6px;border:1px solid rgb(0 255 204 / .4);border-radius:999px;color:var(--ink);font-size:16px;font-weight:600;text-decoration:none;transition:border-color .25s,background .25s}
+.fm-to a:hover{border-color:var(--olo);background:rgb(0 255 204 / .1)}
+.fm-to .mentor-av{width:36px;height:36px;font-size:12.5px}
+.fm-to a:nth-child(even) .mentor-av{background:linear-gradient(135deg,var(--pink),#c8324d);color:#000}
 /* menu for phones and small tablets */
 .mb{display:none;flex:none;width:46px;height:46px;padding:0;place-items:center;border:1px solid rgb(255 255 225 / .2);border-radius:50%;background:rgb(255 255 225 / .05);cursor:pointer}
 .mb i,.mb i::before,.mb i::after{display:block;width:18px;height:2px;border-radius:2px;background:#ffffe1;transition:transform .25s,background .25s}
@@ -476,16 +496,16 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="eyebrow">Start with your problem</div>
         <h2>What are you<br><em>stuck on?</em></h2>
       </div>
-      <p>Pick one. You get three things to try now and a lesson or example to look at. If that doesn’t fix it, bring it to a mentor.</p>
+      <p>Pick one. You get three things to try now. Tick what you’ve done and it goes into your message to a mentor.</p>
     </div>
     <div class="sk">
       <div class="sk-tabs" role="tablist" aria-label="Common problems"><button type="button" role="tab" id="sk-b-speed" aria-controls="stuck-speed" aria-selected="true">Our car is slow</button><button type="button" role="tab" id="sk-b-wheels" aria-controls="stuck-wheels" aria-selected="false" tabindex="-1">Wheels rub or wobble</button><button type="button" role="tab" id="sk-b-drag" aria-controls="stuck-drag" aria-selected="false" tabindex="-1">Cutting drag</button><button type="button" role="tab" id="sk-b-runs" aria-controls="stuck-runs" aria-selected="false" tabindex="-1">Every run is different</button><button type="button" role="tab" id="sk-b-portfolio" aria-controls="stuck-portfolio" aria-selected="false" tabindex="-1">Our portfolio</button><button type="button" role="tab" id="sk-b-sponsors" aria-controls="stuck-sponsors" aria-selected="false" tabindex="-1">Finding sponsors</button></div>
       <div class="sk-ps">
-      <div class="sk-p" role="tabpanel" id="stuck-speed" aria-labelledby="sk-b-speed">
+      <div class="sk-p" role="tabpanel" id="stuck-speed" data-q="our car is slower than we expected" aria-labelledby="sk-b-speed">
         <div class="sk-l">
           <h3>Slower than you expected?</h3>
           <p class="num">Try this first</p>
-          <ol><li><b>Spin every wheel by hand.</b> It should keep turning freely and never rub the body.</li><li><b>Weigh the car.</b> Every gram above the minimum in your rulebook costs time.</li><li><b>Time several runs before you change anything.</b> One slow run tells you very little.</li></ol>
+          <ol><li data-d="spinning every wheel by hand"><b>Spin every wheel by hand.</b> It should keep turning freely and never rub the body.</li><li data-d="weighing the car"><b>Weigh the car.</b> Every gram above the minimum in your rulebook costs time.</li><li data-d="timing several runs"><b>Time several runs before you change anything.</b> One slow run tells you very little.</li></ol>
           <p class="sk-k"><a class="textlink" href="/learn#bench">See what one change is worth →</a><a class="textlink" href="/learn#t1">Lesson: bearings &amp; friction →</a></p>
         </div>
         <div class="sk-r">
@@ -494,11 +514,11 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <button type="button" class="button primary" data-m="Our car is slower than we expected.|Race time: |Car mass: |What we have already tried: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
       </div>
-      <div class="sk-p" role="tabpanel" id="stuck-wheels" aria-labelledby="sk-b-wheels">
+      <div class="sk-p" role="tabpanel" id="stuck-wheels" data-q="our wheels rub or wobble" aria-labelledby="sk-b-wheels">
         <div class="sk-l">
           <h3>Not rolling cleanly?</h3>
           <p class="num">Try this first</p>
-          <ol><li><b>Look at the car from above and from the front.</b> Both axles should be parallel, and all the wheels should sit level.</li><li><b>Turn each wheel slowly, one full turn.</b> If the gap to the body changes, the wheel or axle is not true.</li><li><b>Roll the car gently on a flat table.</b> If it always drifts the same way, check that axle first.</li></ol>
+          <ol><li data-d="checking both axles are parallel"><b>Look at the car from above and from the front.</b> Both axles should be parallel, and all the wheels should sit level.</li><li data-d="turning each wheel a full turn"><b>Turn each wheel slowly, one full turn.</b> If the gap to the body changes, the wheel or axle is not true.</li><li data-d="rolling the car on a flat table"><b>Roll the car gently on a flat table.</b> If it always drifts the same way, check that axle first.</li></ol>
           <p class="sk-k"><a class="textlink" href="/learn#t1">Lesson: bearings &amp; friction →</a></p>
         </div>
         <div class="sk-r">
@@ -507,11 +527,11 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <button type="button" class="button primary" data-m="Our wheels do not roll cleanly.|What happens: |How our wheels and axles are fitted: |What we have already tried: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
       </div>
-      <div class="sk-p" role="tabpanel" id="stuck-drag" aria-labelledby="sk-b-drag">
+      <div class="sk-p" role="tabpanel" id="stuck-drag" data-q="we want to cut drag" aria-labelledby="sk-b-drag">
         <div class="sk-l">
           <h3>Too much air in the way?</h3>
           <p class="num">Try this first</p>
-          <ol><li><b>Look straight at the nose.</b> Everything you can see is frontal area. Less of it means less drag.</li><li><b>Run a finger along the car.</b> Steps, gaps and rough patches disturb the air.</li><li><b>Change one thing, then compare.</b> Otherwise you can’t tell which change helped.</li></ol>
+          <ol><li data-d="checking the frontal area"><b>Look straight at the nose.</b> Everything you can see is frontal area. Less of it means less drag.</li><li data-d="feeling for steps and gaps"><b>Run a finger along the car.</b> Steps, gaps and rough patches disturb the air.</li><li data-d="changing one thing at a time"><b>Change one thing, then compare.</b> Otherwise you can’t tell which change helped.</li></ol>
           <p class="sk-k"><a class="textlink" href="/learn#t3">Lesson: drag maths →</a><a class="textlink" href="/learn#bench">Change the drag, watch the run →</a></p>
         </div>
         <div class="sk-r">
@@ -520,11 +540,11 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <button type="button" class="button primary" data-m="We want to reduce drag on our car.|The part we are looking at: |How we have tested it so far: |What we want to know: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
       </div>
-      <div class="sk-p" role="tabpanel" id="stuck-runs" aria-labelledby="sk-b-runs">
+      <div class="sk-p" role="tabpanel" id="stuck-runs" data-q="every run is different" aria-labelledby="sk-b-runs">
         <div class="sk-l">
           <h3>Can’t trust your times?</h3>
           <p class="num">Try this first</p>
-          <ol><li><b>Repeat the same setup at least five times.</b> Then compare the mean and the range, not the best run.</li><li><b>Keep the cartridges at the same temperature.</b> A warmer cartridge pushes harder.</li><li><b>Write everything down.</b> Lane, cartridge, mass and anything you touched between runs.</li></ol>
+          <ol><li data-d="repeating the same setup five times"><b>Repeat the same setup at least five times.</b> Then compare the mean and the range, not the best run.</li><li data-d="keeping cartridges at one temperature"><b>Keep the cartridges at the same temperature.</b> A warmer cartridge pushes harder.</li><li data-d="writing everything down"><b>Write everything down.</b> Lane, cartridge, mass and anything you touched between runs.</li></ol>
           <p class="sk-k"><a class="textlink" href="/learn#t7">Lesson: race data →</a><a class="textlink" href="/learn#t6">Lesson: the CO₂ cartridge →</a></p>
         </div>
         <div class="sk-r">
@@ -533,11 +553,11 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <button type="button" class="button primary" data-m="Our run times are not consistent.|Our last few times: |What we keep the same each run: |What we want to know: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
       </div>
-      <div class="sk-p" role="tabpanel" id="stuck-portfolio" aria-labelledby="sk-b-portfolio">
+      <div class="sk-p" role="tabpanel" id="stuck-portfolio" data-q="our portfolio needs work" aria-labelledby="sk-b-portfolio">
         <div class="sk-l">
           <h3>Not telling the story yet?</h3>
           <p class="num">Try this first</p>
-          <ol><li><b>Write one line for each page.</b> What should a judge remember from it?</li><li><b>Give the reason for every decision.</b> Then show the test, sketch or number behind it.</li><li><b>Hand it to someone outside the team.</b> After two minutes, ask what they remember.</li></ol>
+          <ol><li data-d="writing one line for each page"><b>Write one line for each page.</b> What should a judge remember from it?</li><li data-d="giving a reason for every decision"><b>Give the reason for every decision.</b> Then show the test, sketch or number behind it.</li><li data-d="showing it to someone outside the team"><b>Hand it to someone outside the team.</b> After two minutes, ask what they remember.</li></ol>
           <p class="sk-k"><a class="textlink" href="/#identity">See the identity that won an award →</a></p>
         </div>
         <div class="sk-r">
@@ -546,11 +566,11 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <button type="button" class="button primary" data-m="We would like feedback on our portfolio.|Which part: |What we have so far: |What we are unsure about: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
       </div>
-      <div class="sk-p" role="tabpanel" id="stuck-sponsors" aria-labelledby="sk-b-sponsors">
+      <div class="sk-p" role="tabpanel" id="stuck-sponsors" data-q="we need sponsors" aria-labelledby="sk-b-sponsors">
         <div class="sk-l">
           <h3>Not sure who to ask?</h3>
           <p class="num">Try this first</p>
-          <ol><li><b>Start with people you know.</b> Family, school and local businesses are easier to reach than big brands.</li><li><b>Say what they get.</b> A logo on the car, in your pit or on your website.</li><li><b>Ask for one clear thing.</b> Material, machine time or a set amount.</li></ol>
+          <ol><li data-d="asking people we know"><b>Start with people you know.</b> Family, school and local businesses are easier to reach than big brands.</li><li data-d="saying what they get"><b>Say what they get.</b> A logo on the car, in your pit or on your website.</li><li data-d="asking for one clear thing"><b>Ask for one clear thing.</b> Material, machine time or a set amount.</li></ol>
           <p class="sk-k"><a class="textlink" href="/sponsor">See how we ask →</a></p>
         </div>
         <div class="sk-r">
@@ -617,7 +637,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     </div>
   </section>
 
-  <section>
+  <section id="first">
     <div class="sectionhead">
       <div>
         <div class="eyebrow">From hello to what’s next</div>
@@ -626,12 +646,13 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       <p>Mentors can help fastest when they know what’s wrong and what you’ve tried. Fill in what you can.</p>
     </div>
     <div class="fm">
-      <div class="fm-in"><div><label for="fmName">Your first name</label><input id="fmName" type="text" maxlength="90" placeholder="A name is enough, no surname" autocomplete="given-name"></div><div><label for="fmTeam">Your team</label><input id="fmTeam" type="text" maxlength="90" placeholder="Team name or school" autocomplete="off"></div><div><label for="fmProb">What’s going wrong</label><input id="fmProb" type="text" maxlength="90" placeholder="The rear wheels rub" autocomplete="off"></div><div><label for="fmTried">What you’ve tried</label><input id="fmTried" type="text" maxlength="90" placeholder="Sanding the axle holes" autocomplete="off"></div>
-        <p class="micro">This stays on your device. Nothing is sent until you paste it.</p>
+      <div class="fm-in"><div><label for="fmName">Your first name</label><input id="fmName" type="text" maxlength="90" placeholder="A name is enough, no surname" autocomplete="given-name"></div><div><label for="fmTeam">Your team</label><input id="fmTeam" type="text" maxlength="90" placeholder="Team name or school" autocomplete="off"></div><div><label for="fmProb">What’s going wrong</label><input id="fmProb" type="text" maxlength="90" placeholder="The rear wheels rub" autocomplete="off"></div><div><label for="fmTried">What you’ve tried</label><input id="fmTried" type="text" maxlength="180" placeholder="Sanding the axle holes" autocomplete="off"></div>
+        <p class="micro">This stays on your device. Nothing is sent until you press send in WhatsApp.</p>
       </div>
       <div class="fm-out">
         <div class="fm-b"><small>Your first message</small><p id="fmMsg"></p></div>
-        <ol><li><button class="button primary" type="button" id="fmCopy">Copy message</button></li><li><a class="button" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Open the community <span aria-hidden="true">↗</span></a></li><li><span>Paste it and send.</span></li></ol>
+        <div class="fm-to" id="fmTo" hidden><p>Open it in WhatsApp, ready to send, for</p><div></div><small>Younger students: ask a parent or teacher first.</small></div>
+        <ol><li><button class="button" type="button" id="fmCopy">Copy message</button></li><li><a class="button" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Open the community <span aria-hidden="true">↗</span></a></li></ol>
       </div>
     </div>
   </section>
@@ -801,11 +822,17 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   var out=document.getElementById("fmMsg"), btn=document.getElementById("fmCopy"), ids=["fmName","fmTeam","fmProb","fmTried"], blank=["your name","your team","what’s going wrong","what you’ve tried"];
   function parts(){ var v=ids.map(function(id){ return document.getElementById(id).value.trim().replace(/[.\s]+$/,""); });
     return ["Hi, I’m ",[0]," from ",[1],". Our problem: ",[2],". So far we’ve tried: ",[3],". What should we check next?"].map(function(p){ return typeof p==="string"?p:{t:v[p[0]],b:blank[p[0]]}; }); }
+  function plain(){ return parts().map(function(p){ return typeof p==="string"?p:(p.t||"["+p.b+"]"); }).join(""); }
   function show(){ out.textContent=""; parts().forEach(function(p){
-    if(typeof p==="string") out.append(p); else if(p.t) out.append(p.t); else { var i=document.createElement("i"); i.textContent=p.b; out.append(i); } }); }
+    if(typeof p==="string") out.append(p); else if(p.t) out.append(p.t); else { var i=document.createElement("i"); i.textContent=p.b; out.append(i); } });
+    to.forEach(function(a){ a.href=a.dataset.u+"?text="+encodeURIComponent(plain().replace("Hi, I’m","Hi "+a.dataset.n+", I’m")); }); }
+  /* the mentors come from the contact list lower down, so there is one place to change them */
+  var box=document.getElementById("fmTo"), to=[].map.call(document.querySelectorAll("#mentors .mentor"),function(m){
+    var a=document.createElement("a"), n=m.querySelector("b").textContent.split(" ")[0]; a.dataset.u=m.href.split("?")[0]; a.dataset.n=n; a.target="_blank"; a.rel="noopener noreferrer"; a.append(m.querySelector(".mentor-av").cloneNode(true),n); box.querySelector("div").append(a); return a; });
+  box.hidden=!to.length;
   ids.forEach(function(id){ document.getElementById(id).addEventListener("input",show); }); show();
   btn.addEventListener("click",function(){
-    var t=parts().map(function(p){ return typeof p==="string"?p:(p.t||"["+p.b+"]"); }).join("");
+    var t=plain();
     function ok(){ btn.textContent="Copied ✓"; setTimeout(function(){ btn.textContent="Copy message"; },1800); }
     function no(){ var r=document.createRange(); r.selectNodeContents(out); var g=getSelection(); g.removeAllRanges(); g.addRange(r); btn.textContent="Selected, now copy it"; setTimeout(function(){ btn.textContent="Copy message"; },2600); }
     if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,no); else no();
@@ -861,6 +888,25 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   }
   if(!fromHash()) pick(0);
   addEventListener("hashchange",fromHash);
+  /* tick what you have tried: it goes into the message on the right and the first-message builder */
+  var auto={};
+  function fill(id,v){ var f=document.getElementById(id); if(f.value&&f.value!==auto[id]) return; f.value=auto[id]=v; f.dispatchEvent(new Event("input",{bubbles:true})); }
+  function list(p){ return [].filter.call(p.querySelectorAll(".ck"),function(l){ return l.querySelector("input").checked; }).map(function(l){ return l.dataset.d; }).join(", "); }
+  function carry(p){ fill("fmProb",p.dataset.q); fill("fmTried",list(p)); }
+  pans.forEach(function(p){
+    var ol=p.querySelector("ol"), b=p.querySelector("[data-m]"), t=p.querySelector(".sk-t"), raw=b.dataset.m, g=document.createElement("p"), w2=document.createElement("button");
+    if(raw.indexOf("already tried")<0) raw+="|What we have already tried: ";
+    [].forEach.call(ol.children,function(li){ var l=document.createElement("label"), c=document.createElement("input"); c.type="checkbox"; l.append(c); while(li.firstChild) l.append(li.firstChild); li.append(l); li.classList.add("ck"); });
+    g.className="sk-g"; g.setAttribute("role","status"); g.innerHTML="<i aria-hidden=true><b></b><b></b><b></b></i><span></span>"; ol.after(g);
+    w2.type="button"; w2.className="button"; w2.textContent="Send it on WhatsApp ↓"; b.after(w2);
+    w2.addEventListener("click",function(){ carry(p); document.getElementById("first").scrollIntoView(); document.getElementById("fmName").focus({preventScroll:true}); });
+    function upd(){ var d=list(p), n=p.querySelectorAll(".ck input:checked").length;
+      g.querySelectorAll("b").forEach(function(x,i){ x.classList.toggle("y",i<n); });
+      g.lastChild.textContent=n===3?"All three tried. Time to ask a mentor.":n?n+" of 3 tried":"Tick each one as you try it";
+      b.dataset.m=raw.replace(/already tried: $/,"already tried: "+d);
+      t.textContent=""; b.dataset.m.split("|").forEach(function(x,i){ if(i) t.append(document.createElement("br")); if(d&&x.indexOf("already tried")>-1){ var y=document.createElement("span"); y.className="y"; y.textContent=d; t.append(x.slice(0,x.length-d.length),y); } else t.append(x); }); }
+    ol.addEventListener("change",function(){ upd(); carry(p); }); upd();
+  });
   var m=document.getElementById("message"), role=document.getElementById("role");
   w.addEventListener("click",function(e){
     var b=e.target.closest("button[data-m]"); if(!b||!m) return;
