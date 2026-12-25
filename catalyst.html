@@ -405,6 +405,19 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 @media(max-width:760px){.sk-p{grid-template-columns:1fr}.sk-r{flex-direction:column}.sk-art{min-height:140px;flex:none}#learn .tags,#mentorship .tags{display:none}#learn .textlink,#mentorship .textlink{margin-top:14px}.sectionhead + .sk{margin-top:26px}}
 @media(prefers-reduced-motion:reduce){.sk.js .sk-p:not([hidden]){animation:none}}
 .mentor:last-child:nth-child(odd){grid-column:1 / -1}
+/* menu for phones and small tablets */
+.mb{display:none;flex:none;width:46px;height:46px;padding:0;place-items:center;border:1px solid rgb(255 255 225 / .2);border-radius:50%;background:rgb(255 255 225 / .05);cursor:pointer}
+.mb i,.mb i::before,.mb i::after{display:block;width:18px;height:2px;border-radius:2px;background:#ffffe1;transition:transform .25s,background .25s}
+.mb i{position:relative}.mb i::before,.mb i::after{content:"";position:absolute;left:0}.mb i::before{top:-6px}.mb i::after{top:6px}
+.mb[aria-expanded=true] i{background:transparent}.mb[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}.mb[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
+.mm{position:absolute;top:100%;left:0;right:0;z-index:30;padding:8px clamp(18px,5vw,40px) 22px;background:#040507;border-block:1px solid rgb(0 255 204 / .25);box-shadow:0 40px 60px -10px #000}
+.mm[hidden]{display:none}
+.mm a{display:block;padding:15px 0;border-bottom:1px solid rgb(255 255 225 / .1);color:#ffffe1;font-family:var(--fd);font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.2;text-transform:none;text-decoration:none}
+.mm a small{display:block;margin-top:3px;font-size:15px;font-weight:400;letter-spacing:0;color:rgb(255 255 225 / .65)}
+.mm a[aria-current]{color:#00ffcc}
+.mm a:last-child{border-bottom:0}
+@media(max-width:700px){.mb{display:grid}header nav a:not(.nav-learn){display:none!important}header nav{gap:12px!important}}
+@media(min-width:701px){.mm{display:none}}
 </style>
 </head>
 <body>
@@ -421,8 +434,10 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       <a class="hide-xs" href="/sponsor">Sponsor</a>
       <a class="hide-xs" href="/learn">Learn</a>
       <a class="nav-learn" href="/sponsor#contact">Contact us</a>
+      <button type="button" class="mb" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><i></i></button>
     </nav>
   </div>
+<div class="mm" id="mm" hidden><a href="/">Home<small>The team, the car and the results</small></a><a href="/learn">Learn<small>Try the physics on a real car</small></a><a href="/catalyst" aria-current="page">Catalyst<small>Free help from students who have raced</small></a><a href="/sponsor">Sponsor us<small>Put your brand on G-ORB!T</small></a></div>
 </header>
 
 <main id="main">
@@ -851,6 +866,16 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     var b=e.target.closest("button[data-m]"); if(!b||!m) return;
     role.value="student"; nitroStart(b.dataset.m);
   });
+})();
+</script>
+<script>
+/* phone menu */
+(function(){
+  var b=document.getElementById("mb"), m=document.getElementById("mm"); if(!b||!m) return;
+  function set(o){ m.hidden=!o; b.setAttribute("aria-expanded",String(o)); b.setAttribute("aria-label",o?"Close menu":"Open menu"); }
+  b.addEventListener("click",function(){ set(m.hidden); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!m.hidden){ set(false); b.focus(); } });
+  document.addEventListener("click",function(e){ if(!m.hidden&&!b.contains(e.target)&&(!m.contains(e.target)||e.target.closest("a"))) set(false); });
 })();
 </script>
 </body>
