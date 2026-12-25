@@ -445,35 +445,37 @@ p{margin:0}
 /* ============================================================
    PROCESS
    ============================================================ */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(40px,6vw,64px);
-  border-top:1px solid var(--line-2)}
-.step{position:relative;padding:clamp(26px,3vw,40px) clamp(18px,2vw,30px) clamp(30px,4vw,50px);
-  border-right:1px solid var(--line-2);transition:background .5s}
-.step:last-child{border-right:0}
-.step::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;
-  background:linear-gradient(90deg,var(--olo),var(--pink));transition:width 1s var(--ease) var(--d,0ms)}
-.in .step::before{width:100%}
-.step:hover{background:rgb(0 255 204 / .028)}
-.step-n{display:flex;align-items:center;justify-content:space-between;font-family:var(--fm);font-size:11px;letter-spacing:.2em;color:var(--pink)}
-.step-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;border:1px solid rgb(0 255 204 / .3);background:rgb(0 255 204 / .05);transition:transform .5s var(--ease),background .4s,border-color .4s}
-.step-ic svg{width:20px;height:20px;fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.step:hover .step-ic{transform:translateY(-4px) rotate(-6deg);background:rgb(0 255 204 / .12);border-color:var(--olo)}
-.step h3{margin:clamp(22px,3vw,40px) 0 12px;font-size:clamp(21px,1.9vw,27px);letter-spacing:-.03em}
-.steps-loop{position:relative;height:84px}
-.steps-loop svg{position:absolute;inset:0 0 14px;width:100%;height:70px;overflow:visible}
-.sl-path{fill:none;stroke:var(--olo);stroke-width:1.6;stroke-dasharray:6 7;vector-effect:non-scaling-stroke;opacity:.7;animation:slFlow 1.6s linear infinite}
-.sl-head{fill:none;stroke:var(--olo);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.sl-tag{position:absolute;left:62.5%;top:50px;transform:translate(-50%,-50%);padding:6px 14px;border:1px solid rgb(0 255 204 / .35);border-radius:999px;background:#05070d;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);white-space:nowrap}
-@keyframes slFlow{to{stroke-dashoffset:-26}}
-@media(max-width:900px){.steps-loop{display:none}}
-@media(prefers-reduced-motion:reduce){.sl-path{animation:none}}
-.step-loop{margin-left:10px;color:var(--olo)}
-.step p{font-size:15px;line-height:1.55;color:var(--mut)}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}
-  .step:nth-child(2n){border-right:0}
-  .step:nth-child(-n+2){border-bottom:1px solid var(--line-2)}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}
-  .step{border-right:0;border-bottom:1px solid var(--line-2)}}
+.lp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:clamp(32px,4vw,56px);border:1px solid var(--line-2);border-radius:26px;overflow:hidden;
+  background:radial-gradient(60% 70% at 32% 50%,rgb(34 52 116 / .5),transparent 75%),#050608}
+.lp-map{position:relative;align-self:center;margin:clamp(12px,2.4vw,36px)}
+.lp-map svg{display:block;width:100%;height:auto;overflow:visible}
+.lp-map path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lp-t .e{stroke:rgb(255 255 225 / .34);stroke-width:42}.lp-t .r{stroke:#14161d;stroke-width:38}
+.lp-t .d{stroke:rgb(255 255 225 / .2);stroke-width:2;stroke-dasharray:10 14}
+.lp-in,.lp-go{stroke:var(--olo);stroke-width:5;filter:drop-shadow(0 0 8px rgb(0 255 204 / .7))}
+.lp-l{font:500 17px var(--fm);letter-spacing:.3em;fill:var(--mut);text-anchor:middle}
+.lp-n{font:900 104px var(--fd);letter-spacing:-.06em;fill:none;stroke:var(--olo);stroke-width:2;text-anchor:middle}
+#lpD circle{fill:#050608;stroke:var(--ink);stroke-width:4}#lpD .on{fill:var(--olo);stroke:var(--olo)}
+.lp-map #lpC path{fill:var(--pink);filter:drop-shadow(0 0 10px rgb(240 79 106 / .9))}
+.lp-b{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 9px;border:1px solid rgb(255 255 225 / .24);border-radius:999px;background:#0a0b10;color:var(--ink);font:700 clamp(14px,1.25vw,17px)/1 var(--fd);letter-spacing:-.01em;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.lp-b i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgb(255 255 225 / .1);font-style:normal;font-size:13px}
+.lp-b:hover{border-color:var(--olo)}
+.lp-b[aria-pressed=true]{background:var(--olo);border-color:var(--olo);color:#000}.lp-b[aria-pressed=true] i{background:#000;color:var(--olo)}
+.lp-p{display:flex;flex-direction:column;gap:26px;padding:clamp(22px,3vw,44px);border-left:1px solid var(--line-2);background:rgb(0 0 0 / .35)}
+.lp-st{display:grid;flex:1}
+.lp-st article{grid-area:1 / 1;display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .6s var(--ease),visibility 0s .4s}
+.lp-st article.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.lp-st h3{margin:26px 0 12px;font-size:clamp(30px,3.2vw,50px);font-weight:900;letter-spacing:-.045em;line-height:.95;color:var(--olo)}
+.lp-st p{font-size:clamp(16px,1.2vw,18px);line-height:1.55;color:var(--mut)}
+.lp-st .lp-q{margin-top:20px;padding:14px 0 0 16px;border-left:3px solid var(--pink);padding-block:4px;color:var(--ink);font-weight:700;text-wrap:balance}
+.lp-q span{display:block;margin-bottom:4px;font-weight:400;font-size:14px;color:var(--mut)}
+.lp-play{align-self:flex-start;min-height:48px;padding:0 24px;border:1px solid rgb(0 255 204 / .5);border-radius:999px;background:none;color:var(--olo);font:700 16px/1 var(--fd);cursor:pointer;transition:background .3s,color .3s}
+.lp-play:hover,.lp-play[data-on]{background:var(--olo);color:#000}
+@media(max-width:900px){.lp{grid-template-columns:1fr}.lp-p{border-left:0;border-top:1px solid var(--line-2)}.lp-map{max-width:640px;width:calc(100% - 40px);margin-inline:auto}}
+@media(min-width:561px) and (max-width:900px){.lp-st article{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto auto 1fr;column-gap:34px}.lp-st .step-art{grid-row:1 / 4;align-self:center}.lp-st h3{margin-top:0}.lp-st .lp-q{align-self:start}}
+@media(max-width:560px){.lp-map{width:auto;margin:12px 8px;padding-block:28px}.lp-b{padding:0 11px 0 7px;gap:6px;font-size:13.5px}.lp-b i{width:22px;height:22px;font-size:12px}.lp-st h3{margin-top:18px}.lp-play{align-self:stretch}}
+@media(max-width:350px){.lp-b{padding:0 11px}.lp-b i{display:none}}
+@media(prefers-reduced-motion:reduce){.lp-st article{transition:none}}
 
 /* ============================================================
    TEAM
@@ -890,7 +892,6 @@ html{-webkit-tap-highlight-color:transparent}
   .line > span{transform:none!important;transition:none!important}
   .line{overflow:visible}
   .rise{opacity:1!important;transform:none!important;transition:none!important}
-  .step::before{width:100%!important;transition:none}
   .scroll-cue span::after{animation:none}
   .pre{display:none}
   .band-in{animation:none}
@@ -1320,10 +1321,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .step-art .sa-c{stroke:var(--pink);stroke-width:2px}
 .step-art .sa-s{stroke:var(--olo);stroke-width:2px}
 .step-art .sa-f{stroke:var(--vanilla);stroke-width:5px;stroke-dasharray:5 5;stroke-linecap:butt}
-.step h3{margin-top:clamp(18px,2vw,26px)}
-.step-art > *{opacity:0;transform:translateX(-40px);transition:opacity .8s ease,transform 1s var(--ease)}
-.steps.in .step-art > *{opacity:1;transform:none;transition-delay:calc(var(--d,0ms) * 2 + 150ms)}
-@media(prefers-reduced-motion:reduce){.step-art > *{opacity:1;transform:none;transition:none}}
+.lp .step-art{margin-top:0}
 
 /* phones: less scrolling, same content */
 @media(max-width:700px){
@@ -1334,9 +1332,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
   .next::-webkit-scrollbar,.bp-notes::-webkit-scrollbar{display:none}
   .next > *,.bp-notes > *{flex:0 0 82%;scroll-snap-align:start}
   .next > .rise,.bp-notes > .rise{opacity:1;transform:none}
-  .steps{display:flex;gap:12px;border:0;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gut));padding:4px var(--gut) 14px;scroll-padding-inline:var(--gut);scrollbar-width:none}
-  .steps::-webkit-scrollbar{display:none}
-  .step{flex:0 0 82%;scroll-snap-align:start;padding:22px;border:1px solid var(--line-2)!important;border-radius:20px;overflow:hidden}
   .sw-c{aspect-ratio:auto;height:112px}.sw .sw-aa{font-size:42px}
   .idv-o > div{grid-template-columns:1fr 1fr}
   .idv-o button{text-align:left;line-height:1.15;padding:0 10px;gap:8px;font-size:13.5px}.idv-o button code{font-size:11px}
@@ -1374,7 +1369,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
   body.is-locked{overflow:auto}
   .rise{opacity:1;transform:none}
   .line > span{transform:none}
-  .step::before{width:100%}
 </style></noscript>
 <script>
 /* team: highlight roles by area */
@@ -1684,19 +1678,30 @@ document.addEventListener("DOMContentLoaded", function(){
       <span class="line accent" style="--d:90ms"><span>to car.</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      Four stages, run as a loop. Nothing moves forward until the stage before it survives
-      being questioned — and what the track teaches us goes straight back into design.
+      It starts with research. Then it’s design, manufacture and test, round and round,
+      because what the track teaches us goes straight back into design.
     </p>
   </div>
-  <div class="steps">
-    <article class="step" style="--d:0ms"><div class="step-n">01<span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/></svg></span></div><svg class="step-art" viewBox="0 -60 1600 480" aria-hidden="true"><use href="#oLine" class="sa-g" x="0" y="-20" width="1600" height="400"/><text x="800" y="290" text-anchor="middle">?</text></svg><h3>Research</h3><p>The rulebook sets the boundaries. Last season’s race data sets the targets.</p></article>
-    <article class="step" style="--d:120ms"><div class="step-n">02<span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.2L16 5l3 3L8.2 18.8z"/><path d="M14 7l3 3"/></svg></span></div><svg class="step-art" viewBox="0 -60 1600 480" aria-hidden="true"><path class="sa-d" d="M26 -30H1578M26 -46V-14M1578 -46V-14M411 264V400M1301 264V400M411 392H1301"/><use href="#oLine" class="sa-l" x="0" y="-20" width="1600" height="400"/></svg><h3>Design</h3><p>Parametric CAD checked in CFD, so nothing is drawn twice. Change one constraint, the whole body follows.</p></article>
-    <article class="step" style="--d:240ms"><div class="step-n">03<span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span></div><svg class="step-art" viewBox="0 -60 1600 480" aria-hidden="true"><path class="sa-b" d="M60 40H1430V350H60Z"/><use href="#oBody"/><path class="sa-c" d="M700 -60V60M676 34L700 62L724 34"/></svg><h3>Manufacture</h3><p>CNC-machined foam and MJF-printed PA12 — where tolerances stop being theoretical.</p></article>
-    <article class="step" style="--d:360ms"><div class="step-n"><span>04 <span class="step-loop">↺ 02</span></span><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.5M10 3h4M17.8 7.2l1.6-1.6"/></svg></span></div><svg class="step-art" viewBox="-160 -100 1830 549" aria-hidden="true"><path class="sa-s" d="M-150 150H-20M-110 225H-30M-150 300H-10"/><image href="/img/orbitus.webp" width="1600" height="470"/><path class="sa-f" d="M1650 0V350"/></svg><h3>Test</h3><p>Smoke testing, then track runs. The model stays a hypothesis until the track agrees — then the loop starts again.</p></article>
-  </div>
-  <div class="steps-loop" aria-hidden="true">
-    <svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path class="sl-path" d="M875 0V30Q875 50 855 50H395Q375 50 375 30V6"/><path class="sl-head" d="M367 14L375 4L383 14"/></svg>
-    <span class="sl-tag">↺ What the track teaches goes straight back into design</span>
+  <div class="lp rise" id="lp" data-s="0">
+    <div class="lp-map">
+      <svg viewBox="0 0 800 520" aria-hidden="true">
+        <g class="lp-t"><path class="e" d="M130 425C100 300 110 100 250 100"/><path class="e" d="M250 100H560C680 100 730 165 700 240C675 300 595 275 560 330C525 390 510 420 430 420C330 420 345 325 275 300C175 265 165 100 250 100Z"/><path class="r" d="M130 425C100 300 110 100 250 100"/><path class="r" d="M250 100H560C680 100 730 165 700 240C675 300 595 275 560 330C525 390 510 420 430 420C330 420 345 325 275 300C175 265 165 100 250 100Z"/><path class="d" d="M130 425C100 300 110 100 250 100"/><path class="d" d="M250 100H560C680 100 730 165 700 240C675 300 595 275 560 330C525 390 510 420 430 420C330 420 345 325 275 300C175 265 165 100 250 100Z"/></g>
+        <path class="lp-in" id="lpIn" d="M130 425C100 300 110 100 250 100"/><path class="lp-go" id="lpGo" d="M250 100H560C680 100 730 165 700 240C675 300 595 275 560 330C525 390 510 420 430 420C330 420 345 325 275 300C175 265 165 100 250 100Z"/>
+        <text class="lp-l" x="440" y="196">LAP</text><text class="lp-n" id="lpN" x="440" y="282">1</text>
+        <g id="lpD"></g>
+        <g id="lpC"><path transform="rotate(90) scale(.82)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/></g>
+      </svg>
+      <div role="group" aria-label="Choose a stage"><button type="button" class="lp-b" style="left:16%;top:94%" aria-pressed="true"><i>1</i>Research</button><button type="button" class="lp-b" style="left:31%;top:8.5%" aria-pressed="false"><i>2</i>Design</button><button type="button" class="lp-b" style="left:72%;top:8.5%" aria-pressed="false"><i>3</i>Manufacture</button><button type="button" class="lp-b" style="left:54%;top:94%" aria-pressed="false"><i>4</i>Test</button></div>
+    </div>
+    <div class="lp-p">
+      <div class="lp-st">
+        <article class="on"><svg class="step-art" viewBox="0 -60 1600 480" aria-hidden="true"><use href="#oLine" class="sa-g" x="0" y="-20" width="1600" height="400"/><text x="800" y="290" text-anchor="middle">?</text></svg><h3>Research</h3><p>The rulebook sets the boundaries. Last season’s race data sets the targets.</p><p class="lp-q"><span>To move on</span>Is it allowed, and is it worth doing?</p></article>
+        <article><svg class="step-art" viewBox="0 -60 1600 480" aria-hidden="true"><path class="sa-d" d="M26 -30H1578M26 -46V-14M1578 -46V-14M411 264V400M1301 264V400M411 392H1301"/><use href="#oLine" class="sa-l" x="0" y="-20" width="1600" height="400"/></svg><h3>Design</h3><p>Parametric CAD checked in CFD, so nothing is drawn twice. Change one constraint, the whole body follows.</p><p class="lp-q"><span>To move on</span>Does it still work when the air reaches it?</p></article>
+        <article><svg class="step-art" viewBox="0 -60 1600 480" aria-hidden="true"><path class="sa-b" d="M60 40H1430V350H60Z"/><use href="#oBody"/><path class="sa-c" d="M700 -60V60M676 34L700 62L724 34"/></svg><h3>Manufacture</h3><p>CNC-machined foam and MJF-printed PA12, where tolerances stop being theoretical.</p><p class="lp-q"><span>To move on</span>Is the real part the one we drew?</p></article>
+        <article><svg class="step-art" viewBox="-160 -100 1830 549" aria-hidden="true"><path class="sa-s" d="M-150 150H-20M-110 225H-30M-150 300H-10"/><image href="/img/orbitus.webp" width="1600" height="470"/><path class="sa-f" d="M1650 0V350"/></svg><h3>Test</h3><p>Smoke testing, then track runs. The model stays a hypothesis until the track agrees. Then it’s back to design.</p><p class="lp-q"><span>To move on</span>Does the track agree with the model?</p></article>
+      </div>
+      <button type="button" class="lp-play" id="lpPlay" data-cur>Run the loop</button>
+    </div>
   </div>
 </section>
 
@@ -2167,7 +2172,7 @@ document.body.classList.add("js-tl");
       if(e.isIntersecting){ e.target.classList.add("in"); settle(e.target); io.unobserve(e.target); }
     });
   },{threshold:.14, rootMargin:"0px 0px -6% 0px"});
-  $$(".sec, .rise, .steps, .hero h1").forEach(function(el){ io.observe(el); });
+  $$(".sec, .rise, .hero h1").forEach(function(el){ io.observe(el); });
 
   /* ---------- COUNTERS ---------- */
   function runCount(el){
@@ -2635,6 +2640,47 @@ document.body.classList.add("js-tl");
 })();
 </script>
 <script>
+/* process: one lap of the design loop. Research joins it once; test leads back to design */
+(function(){
+  var r=document.getElementById("lp"); if(!r) return;
+  var RM=matchMedia("(prefers-reduced-motion: reduce)").matches, ip=document.getElementById("lpIn"), gp=document.getElementById("lpGo"), car=document.getElementById("lpC"),
+      b=r.querySelectorAll(".lp-b"), ar=r.querySelectorAll("article"), play=document.getElementById("lpPlay"), num=document.getElementById("lpN"), LI=ip.getTotalLength(), LG=gp.getTotalLength();
+  function near(x,y){ var m=1e9,f=0; for(var i=0;i<=400;i++){ var q=gp.getPointAtLength(LG*i/400), d=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y); if(d<m){ m=d; f=LG*i/400; } } return f; }
+  /* one distance line: 0 to LI is the way in, then the loop */
+  var AT=[0,LI,LI+near(575,101),LI+near(430,420)], pos=0, lap=1, cur=0, raf=0, wait=0, on=false, seen=false;
+  var dots=AT.map(function(a){ var q=pt(a), c=document.createElementNS("http://www.w3.org/2000/svg","circle"); c.setAttribute("cx",q.x); c.setAttribute("cy",q.y); c.setAttribute("r",11); document.getElementById("lpD").append(c); return c; });
+  ip.style.strokeDasharray=LI+" "+LI; gp.style.strokeDasharray=LG+" "+LG;
+  function pt(a){ return a<LI?ip.getPointAtLength(a):gp.getPointAtLength((a-LI)%LG); }
+  function place(a){
+    pos=a; var q=pt(a), n=pt(a+2), w=a<2&&a>=0?pt(a+4):n;
+    car.setAttribute("transform","translate("+q.x.toFixed(1)+" "+q.y.toFixed(1)+") rotate("+(Math.atan2(w.y-q.y,w.x-q.x)*180/Math.PI).toFixed(1)+")");
+    ip.style.strokeDashoffset=Math.max(0,LI-a); ip.style.opacity=a<1?0:1;
+    var g=Math.max(0,a-LI); gp.style.strokeDashoffset=LG-Math.min(LG,g); gp.style.opacity=g<1?0:1;
+  }
+  function show(i){
+    cur=i; b.forEach(function(x,k){ x.setAttribute("aria-pressed",String(k===i)); }); ar.forEach(function(x,k){ x.classList.toggle("on",k===i); }); dots.forEach(function(x,k){ x.setAttribute("class",k===i?"on":""); });
+  }
+  function drive(i,then){
+    cancelAnimationFrame(raf); var to=AT[i];
+    if(i===0){ place(0); lap=1; num.textContent=1; show(0); if(then) then(); return; }
+    if(to<=pos+1 && i!==cur) to+=LG;
+    var from=pos, d=to-from, t0=0, ms=RM?0:Math.min(2200,500+d*2.2);
+    function end(){ if(to>=LI+LG-1){ lap++; num.textContent=lap; to-=LG; } place(to); show(i); if(then) then(); }
+    if(!ms||d<2) return end();
+    raf=requestAnimationFrame(function f(t){ t0=t0||t; var k=Math.min(1,(t-t0)/ms), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; if(k<1){ place(from+d*e); raf=requestAnimationFrame(f); } else end(); });
+  }
+  function next(){ wait=setTimeout(function(){ if(on) drive(cur===3?1:cur+1,next); },3400); }
+  function set(v){ on=v; clearTimeout(wait); cancelAnimationFrame(raf); play.textContent=v?"Pause":"Run the loop"; play.toggleAttribute("data-on",v); }
+  play.addEventListener("click",function(){ seen=true; if(on) set(false); else { set(true); drive(cur===3?1:cur+1,next); } });
+  b.forEach(function(x,i){ x.addEventListener("click",function(){ seen=true; set(false); drive(i); }); });
+  place(0); show(0);
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting){ if(on) set(false); }
+    else if(!seen && !RM){ seen=true; set(true); wait=setTimeout(function(){ if(on) drive(1,next); },1800); }
+  },{threshold:.35}).observe(r.querySelector(".lp-map"));
+})();
+</script>
+<script>
 /* G-ORB!T stages: data-now marks where the car really is; tapping a stage shows it */
 (function(){
   var t=document.querySelector(".gtrack"); if(!t) return;
@@ -2843,7 +2889,7 @@ document.addEventListener("DOMContentLoaded", function(){
 </script>
 <script>
 /* swipe rows on phones can be reached and scrolled with a keyboard */
-addEventListener("load",function(){ [["#roster","The team"],["#process .steps","Our process"]].forEach(function(x){ var r=document.querySelector(x[0]); if(r&&r.scrollWidth>r.clientWidth+4){ r.tabIndex=0; r.setAttribute("role","group"); r.setAttribute("aria-label",x[1]); } }); });
+addEventListener("load",function(){ [["#roster","The team"]].forEach(function(x){ var r=document.querySelector(x[0]); if(r&&r.scrollWidth>r.clientWidth+4){ r.tabIndex=0; r.setAttribute("role","group"); r.setAttribute("aria-label",x[1]); } }); });
 </script>
 <script>
 /* about: play the predicted run in real time, once when seen and again on request */
