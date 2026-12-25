@@ -540,62 +540,73 @@ p{margin:0}
 @media(max-width:800px){.award{grid-template-columns:1fr}}
 
 /* ============================================================
-   TIMELINE — as a track
+   TIMELINE: one stage, eight moments, a season line to move along
    ============================================================ */
-.track{position:relative;margin-top:clamp(40px,6vw,64px);padding-left:clamp(26px,4vw,54px)}
-.track::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line-2)}
-.track-fill{position:absolute;left:5px;top:6px;width:1px;height:0;
-  background:linear-gradient(180deg,var(--olo),var(--pink))}
-.lap{position:relative;padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--line-2);
-  display:grid;grid-template-columns:150px 1fr;gap:clamp(14px,2.6vw,36px);align-items:baseline}
-.lap:last-child{border-bottom:0}
-.lap::before{content:"";position:absolute;left:calc(-1 * clamp(26px,4vw,54px) + 1px);top:calc(clamp(20px,2.4vw,30px) + 7px);
-  width:9px;height:9px;border-radius:50%;background:#000;border:1px solid var(--line);
-  transition:background .5s,border-color .5s,box-shadow .5s}
-.lap.lit::before{background:var(--olo);border-color:var(--olo);box-shadow:0 0 18px var(--olo)}
-.lap time{font-family:var(--fm);font-size:11px;letter-spacing:.14em;color:var(--olo);white-space:nowrap}
-.lap h3{font-size:clamp(19px,1.8vw,26px);letter-spacing:-.03em;margin-bottom:8px}
-.lap p{font-size:15px;line-height:1.55;color:var(--mut)}
-@media(max-width:700px){.lap{grid-template-columns:1fr;gap:8px}}
-@media(min-width:701px){
-  body:not(.tl-h) .track{padding-left:0}
-  body:not(.tl-h) .track::before,body:not(.tl-h) .track-fill{left:50%}
-  body:not(.tl-h) .lap{display:block;width:50%;padding:26px 48px 26px 0;border-bottom:0;text-align:right}
-  body:not(.tl-h) .lap:nth-of-type(even){margin-left:50%;padding:26px 0 26px 48px;text-align:left}
-  /* interlock the two columns so the track isn't twice as tall */
-  body:not(.tl-h) .lap + .lap{margin-top:-56px}
-  body:not(.tl-h) .lap::before{left:auto;right:-5px;top:33px}
-  body:not(.tl-h) .lap:nth-of-type(even)::before{right:auto;left:-4px}
-  body:not(.tl-h) .lap time{display:block;margin-bottom:10px}
-  body:not(.tl-h) .lap h3{font-size:clamp(21px,2.6vw,28px)}
-  body:not(.tl-h) .lap p{font-size:16px}
+.track{position:relative;margin-top:clamp(28px,4vw,44px)}
+.lap{padding:26px 0;border-bottom:1px solid var(--line-2)}
+.lap time{display:block;margin-bottom:14px;font-family:var(--fm);font-size:13px;letter-spacing:.14em;color:var(--olo)}
+.lap h3{font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:-.045em;text-wrap:balance}
+.lap p{margin-top:16px;max-width:34ch;font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:var(--mut)}
+.lap-next h3{color:var(--olo)}
+.lap-b{display:inline-block;margin:0 6px 14px 0;padding:5px 12px;border-radius:999px;border:1px solid rgb(240 79 106 / .55);background:rgb(240 79 106 / .1);font-family:var(--fm);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.lap-b-olo{border-color:rgb(0 255 204 / .5);background:rgb(0 255 204 / .08);color:var(--olo)}
+.la{display:block;width:100%;margin-top:24px}
+svg.la{height:auto;overflow:visible}
+.la *{vector-effect:non-scaling-stroke}
+.la path,.la use,.la circle{fill:none;stroke:var(--olo);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.la-five *{fill:rgb(0 255 204 / .1)!important}
+.la-car use{stroke-width:6}
+.la-m text{font-family:var(--fd);font-size:15px;font-weight:600;fill:var(--ink);text-anchor:end}
+.la-m .lm-n{font-size:20px;font-weight:900;fill:var(--olo);text-anchor:start}
+.la-m path{stroke:rgb(0 255 204 / .6)}.la-m circle{fill:var(--olo)}
+.la-id img{display:block;width:min(100%,440px);height:auto;margin-inline:auto}
+.la-id span{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(20px,3vw,36px)}
+.la-id i{height:clamp(44px,6vw,84px);border-radius:14px;background:var(--c);border:1px solid rgb(255 255 225 / .2)}
+.la-d{display:grid;grid-template-columns:repeat(var(--k),1fr);gap:clamp(4px,.7vw,10px)}
+.la-d i{aspect-ratio:1;border-radius:50%;background:rgb(255 255 225 / .16)}
+.la-d i.me{background:var(--pink);box-shadow:0 0 0 4px rgb(240 79 106 / .22),0 0 22px var(--pink)}
+.la-w{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.la-w span{display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:18px;border:1px solid var(--line-2);border-radius:18px;background:rgb(255 255 225 / .03);font-size:clamp(15px,1.3vw,18px);font-weight:700;color:var(--ink)}
+.la-w svg{width:44px;height:32px;fill:none;stroke:var(--olo);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.la-r img{display:block;width:100%;height:auto;margin-top:clamp(14px,2vw,26px)}
+.tl-map,.tl-ctl{display:none}
+.js-tl .tl-map,.js-tl .tl-ctl{display:block}
+.js-tl .track{display:grid;border:1px solid var(--line-2);border-radius:26px;overflow:hidden;background:radial-gradient(60rem 34rem at 88% 110%,rgb(34 52 116 / .75),transparent 70%),var(--glass);touch-action:pan-y}
+.js-tl .lap{grid-area:1/1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,84px);align-items:center;min-height:min(56vh,540px);padding:clamp(26px,4.4vw,68px);border:0;visibility:hidden;opacity:0;transform:translateX(calc(var(--way,1) * 26px));transition:opacity .3s,transform .45s var(--ease),visibility 0s .3s}
+.js-tl .lap.key{background:radial-gradient(44rem 26rem at 0 0,rgb(240 79 106 / .2),transparent 70%)}
+.js-tl .lap.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.js-tl .lap .la{margin-top:0}
+.js-tl .lap.on .la{animation:laIn .9s var(--ease) both}
+@keyframes laIn{from{clip-path:inset(-20% 100% -20% -4%)}to{clip-path:inset(-20% -4% -20% -4%)}}
+.tl-map{margin-top:14px;padding:16px clamp(16px,2vw,26px) 12px;border:1px solid var(--line-2);border-radius:20px;background:var(--glass)}
+.tm-months{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));padding-top:16px;font-family:var(--fm);font-size:12px;color:var(--mut)}
+.tm-months span{position:relative;padding-left:5px;border-left:1px solid var(--line-2);line-height:1.2}
+.tm-months em{position:absolute;left:5px;top:-17px;font-style:normal;color:var(--olo)}
+.tm-months .tm-now{color:var(--olo);border-left:1px dashed rgb(0 255 204 / .5)}
+.tm-line{position:relative;height:44px;margin-top:6px;cursor:pointer;touch-action:none}
+.tm-line::before,.tm-fill{content:"";position:absolute;left:0;right:0;top:21px;height:2px;border-radius:2px;background:var(--line-2)}
+.tm-fill{right:auto;width:0;background:linear-gradient(90deg,var(--olo),var(--pink));transition:width .5s var(--ease)}
+.tm-range{position:absolute;top:18px;height:8px;border-radius:4px;background:rgb(0 255 204 / .14);border:1px solid rgb(0 255 204 / .35)}
+.tm-pt{position:absolute;top:0;width:12px;height:44px;margin-left:-6px;padding:0;border:0;background:none;display:grid;place-items:center;pointer-events:none}
+.tm-pt i{width:12px;height:12px;border-radius:50%;background:#000;border:2px solid rgb(255 255 225 / .45);transition:transform .3s,background .3s,border-color .3s,box-shadow .3s}
+.tm-pt.key i{border-color:var(--pink)}.tm-pt.tm-nx i{border-style:dashed;border-color:var(--olo)}
+.tm-pt.lit i{background:var(--olo);border-color:var(--olo)}.tm-pt.key.lit i{background:var(--pink);border-color:var(--pink)}
+.tm-pt.here{z-index:2}.tm-pt.here i{transform:scale(1.5);box-shadow:0 0 0 5px rgb(0 255 204 / .2)}.tm-pt.key.here i{box-shadow:0 0 0 5px rgb(240 79 106 / .25)}
+.tm-pt:focus-visible{outline:none}.tm-pt:focus-visible i{outline:2px solid var(--ink);outline-offset:4px}
+.tl-ctl > div{display:flex;align-items:center;gap:10px;margin-top:14px}
+.tl-ctl button{min-height:50px;padding:0 20px;border:1px solid var(--line-2);border-radius:999px;background:var(--glass);color:var(--ink);font:600 16px/1.2 var(--fd);cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.tl-ctl button:hover:not(:disabled){border-color:var(--olo);color:var(--olo)}
+.tl-ctl button:disabled{opacity:.35;cursor:default}
+.tl-ctl #tlPlay{margin-right:auto}.tl-ctl #tlPlay[aria-pressed=true]{border-color:var(--olo);color:var(--olo)}
+.tl-ctl #tlPrev{flex:none;width:50px;padding:0}
+.tl-ctl #tlNext{background:var(--olo);border-color:var(--olo);color:#000}.tl-ctl #tlNext:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#000}
+@media(max-width:760px){
+  .js-tl .lap{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px;min-height:0;padding:24px 20px 28px}
+  .la-five,.la-m{max-width:320px}.la-w span{padding:14px;gap:14px}.la-w svg{width:36px;height:26px}
+  .tl-map{padding-inline:14px}.tm-months{font-size:11px}.tm-months span{padding-left:3px}.tm-months em{left:3px}.tm-months .tm-now{font-size:0}.tm-months .tm-now::after{content:"→";font-size:12px}
+  .tl-ctl button{padding:0 16px;font-size:15px}
 }
-/* wide screens: the timeline is a sideways strip you swipe, drag or step through with the arrows */
-.tl-nav{display:none}
-.tl-h .tl-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:clamp(28px,4vw,44px)}
-.tl-nav button{width:48px;height:48px;border:1px solid var(--line-2);border-radius:50%;background:var(--glass);color:var(--ink);
-  font-size:18px;line-height:1;cursor:pointer;transition:border-color .25s,color .25s,opacity .25s}
-.tl-nav button:hover:not(:disabled){border-color:var(--olo);color:var(--olo)}
-.tl-nav button:disabled{opacity:.3;cursor:default}
-.tl-h .tl-sticky{--tl-pad:max(var(--gut), calc((100vw - var(--maxw)) / 2 + var(--gut)));
-  width:100vw;margin-left:calc(50% - 50vw);margin-top:20px;padding-block:8px 6px;overflow-x:auto;overflow-y:hidden;
-  scroll-snap-type:x proximity;scroll-padding-left:var(--tl-pad);overscroll-behavior-x:contain;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--tl-pad),#000 calc(100% - var(--tl-pad)),transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 var(--tl-pad),#000 calc(100% - var(--tl-pad)),transparent)}
-.tl-h .tl-sticky::-webkit-scrollbar{display:none}
-.tl-h .tl-sticky.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
-/* line the first card up with the page's content edge, even past --maxw */
-.tl-h .track{display:flex;width:max-content;margin:0;padding:0 var(--tl-pad)}
-.tl-h .track::before{left:var(--tl-pad);right:var(--tl-pad);top:5px;bottom:auto;width:auto;height:1px}
-.tl-h .track-fill{left:var(--tl-pad);top:5px;height:1px;width:0;transition:width .35s var(--ease);
-  background:linear-gradient(90deg,var(--olo),var(--pink))}
-.tl-h .lap{display:block;width:clamp(280px,26vw,380px);padding:44px 48px 0 0;border-bottom:0;scroll-snap-align:start}
-.tl-h .lap:last-of-type{padding-right:0;width:clamp(232px,calc(26vw - 48px),332px)}
-.tl-h .lap h3{font-size:clamp(24px,2.3vw,36px);margin-bottom:12px}
-.tl-h .lap p{font-size:16px}
-.tl-h .lap::before{left:0;top:1px}
-.tl-h .lap time{display:block;margin-bottom:22px}
+@media(prefers-reduced-motion:reduce){.js-tl .lap,.tm-fill{transition:none}.js-tl .lap.on .la{animation:none}}
 
 /* ============================================================
    COLOURS
@@ -635,7 +646,7 @@ p{margin:0}
 html{-webkit-tap-highlight-color:transparent}
 .menu{-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5)}
 .menu a:active{transform:scale(.97)}
-.btn:active,.hdr-cta:active,.tl-nav button:active:not(:disabled),.burger:active,.dl button:active{transform:scale(.96);transition-duration:.1s}
+.btn:active,.hdr-cta:active,.burger:active,.dl button:active{transform:scale(.96);transition-duration:.1s}
 .dl[open]{animation:dlPop .26s var(--ease)}
 .dl[open]::backdrop{animation:dlFade .26s ease}
 @keyframes dlPop{from{opacity:0;transform:scale(.96)}}
@@ -1013,19 +1024,6 @@ html{-webkit-tap-highlight-color:transparent}
 @media(max-width:900px){.ftr-top{grid-template-columns:1fr}}
 @media(max-width:520px){.ftr-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ===== timeline: key moments and what's next ===== */
-.lap-b{display:inline-block;margin:0 6px 10px 0;padding:4px 10px;border-radius:999px;border:1px solid rgb(240 79 106 / .55);
-  background:rgb(240 79 106 / .1);font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
-.lap-b-olo{border-color:rgb(0 255 204 / .5);background:rgb(0 255 204 / .08);color:var(--olo)}
-.lap.key h3{font-size:clamp(24px,2.9vw,34px)}
-.lap.key.lit::before{background:var(--pink);border-color:var(--pink);box-shadow:0 0 0 5px rgb(240 79 106 / .18),0 0 22px var(--pink);width:13px;height:13px}
-body:not(.tl-h) .lap.key.lit::before{right:-7px;top:31px}
-body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:-6px;right:auto}
-@media(max-width:700px){.lap.key.lit::before{margin:-2px 0 0 -2px}}
-.lap-next::before{border-style:dashed!important;background:#000!important;box-shadow:none!important;border-color:var(--olo)!important}
-.lap-next h3{color:var(--olo)}
-.lap{transition:opacity .6s}
-.js-tl .lap:not(.lit){opacity:.42}
 /* ===== G-ORB!T concept drawing ===== */
 .next-head .line > span{white-space:nowrap}
 @media(max-width:1180px){.next-head{grid-template-columns:1fr}}
@@ -1196,41 +1194,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .mem-s i:last-of-type{margin-right:6px}
 @media(prefers-reduced-motion:reduce){.rmix.in .rmix-bar i{animation:none}}
 
-/* timeline: season at a glance (sticky mini map) */
-.tl-map{position:sticky;top:84px;z-index:6;margin-top:clamp(32px,5vw,52px);padding:14px 18px 16px;border:1px solid var(--line-2);border-radius:18px;background:rgb(5 6 8 / .82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.tm-in{position:relative;--cols:13}
-.tm-months{display:grid;grid-template-columns:repeat(12,1fr) 1fr;font-family:var(--fm);font-size:10px;letter-spacing:.12em;color:var(--mut)}
-.tm-months span{position:relative;padding-left:4px;border-left:1px solid var(--line-2);line-height:1.2}
-.tm-months span em{position:absolute;left:4px;top:-13px;font-style:normal;font-size:9px;color:var(--olo);letter-spacing:.14em}
-.tm-months .tm-now{color:var(--olo);border-left:1px dashed rgb(0 255 204 / .5)}
-.tm-in:has(em:not(:empty)){padding-top:12px}
-.tm-line{position:relative;height:56px;margin-top:8px}
-.tm-line::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;border-radius:2px;background:var(--line-2)}
-.tm-fill{position:absolute;left:0;top:16px;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--olo),var(--pink));box-shadow:0 0 12px rgb(0 255 204 / .5);transition:width .5s var(--ease)}
-.tm-range{position:absolute;top:13px;height:8px;border-radius:4px;background:rgb(0 255 204 / .14);border:1px solid rgb(0 255 204 / .35)}
-.tm-pt{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;padding:0;border:0;background:none;color:var(--mut);font:inherit;cursor:pointer}
-.tm-pt{width:18px}
-.tm-pt i{flex:none;width:12px;height:12px;margin-top:11px;border-radius:50%;background:#000;border:2px solid rgb(255 255 225 / .35);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
-.tm-pt b{position:absolute;top:32px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:9.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;width:max-content;opacity:0;pointer-events:none;padding:4px 8px;border-radius:6px;background:#000;border:1px solid var(--line-2);color:var(--ink);transition:opacity .2s}
-.tm-pt:hover b,.tm-pt:focus-visible b,.tm-pt.here b{opacity:1}
-.tm-pt:hover i,.tm-pt:focus-visible i{transform:scale(1.25)}
-.tm-pt:focus-visible{outline:none}
-.tm-pt.nx b{transform:translateX(-88%)}
-.tm-pt:first-of-type b{transform:translateX(-12%)}
-.tm-pt.lit i{background:var(--olo);border-color:var(--olo)}
-.tm-pt.key i{width:16px;height:16px;margin-top:9px;border-color:rgb(240 79 106 / .6)}
-.tm-pt.key.lit i{background:var(--pink);border-color:var(--pink);box-shadow:0 0 14px var(--pink)}
-.tm-pt.nx i{border-style:dashed;border-color:var(--olo)}
-.tm-pt.here i{box-shadow:0 0 0 5px rgb(0 255 204 / .18),0 0 16px var(--olo)}
-.tm-pt.key.here i{box-shadow:0 0 0 5px rgb(240 79 106 / .2),0 0 18px var(--pink)}
-@media(max-width:700px){.tl-map{top:72px;padding:10px 12px 12px;border-radius:14px}.tm-months{font-size:9px;letter-spacing:0}.tm-months span{padding-left:2px}.tm-months .tm-now{font-size:0}.tm-months .tm-now::after{content:"→";font-size:10px}.tm-pt b{font-size:8.5px}}
-/* the two big results stand out as cards */
-.lap.key > div{padding:clamp(18px,2vw,24px) clamp(18px,2.2vw,26px);border:1px solid rgb(240 79 106 / .38);border-radius:18px;background:radial-gradient(22rem 12rem at 0% 0%,rgb(240 79 106 / .12),transparent 70%),var(--glass)}
-body:not(.tl-h) .lap.key:nth-of-type(odd) > div{background:radial-gradient(22rem 12rem at 100% 0%,rgb(240 79 106 / .12),transparent 70%),var(--glass)}
-.lap-next > div{padding:clamp(18px,2vw,24px) clamp(18px,2.2vw,26px);border:1px dashed rgb(0 255 204 / .45);border-radius:18px;background:rgb(0 255 204 / .04)}
-.js-tl .lap:not(.lit){opacity:.5}
-.lap{scroll-margin-top:200px}
-
 /* identity: try the palette */
 .idv{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-top:14px;border:1px solid var(--line-2);border-radius:18px;overflow:hidden}
 .idv-s{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(20px,3vw,40px);background:var(--bg);color:var(--tx);transition:background .45s,color .45s}
@@ -1247,7 +1210,6 @@ body:not(.tl-h) .lap.key:nth-of-type(odd) > div{background:radial-gradient(22rem
 @media(max-width:800px){.idv{grid-template-columns:1fr}}
 /* small phones and touch targets */
 .aw-sw{flex-wrap:wrap}.aw-sw a{padding:14px 0}
-.tm-pt{height:44px}
 @media(max-width:380px){.award-t{font-size:34px}.award{padding-inline:20px}.aw-sw a{margin-left:0}}
 
 /* car section: drawing traced from ORB!TUS, exploded view cut from its picture */
@@ -1304,24 +1266,6 @@ body:not(.tl-h) .lap.key:nth-of-type(odd) > div{background:radial-gradient(22rem
   .roster > .mem.rise{opacity:1;transform:none}
 }
 
-/* timeline: a picture for the moments that have one */
-.la{display:block;margin-top:18px;overflow:visible}
-svg.la{width:min(100%,340px);height:auto}
-.la *{vector-effect:non-scaling-stroke}
-.la path,.la use,.la circle{fill:none;stroke:var(--olo);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
-svg.la-five{width:170px}
-.la-five *{fill:rgb(0 255 204 / .1)!important}
-.la-car use{stroke-width:7}
-.la-id{display:flex;align-items:center;gap:10px}
-.la-id img{height:38px;width:auto;margin-right:8px}
-.la-id i{width:20px;height:20px;border-radius:50%;background:var(--c);border:1px solid rgb(255 255 225 / .3)}
-.la-m text{font-family:var(--fd);font-size:15px;font-weight:600;fill:var(--mut);text-anchor:end}
-.la-m .lm-n{font-size:19px;font-weight:900;fill:var(--olo);text-anchor:start}
-.la-m path{stroke:rgb(0 255 204 / .55)}.la-m circle{fill:var(--olo)}
-.la-f{position:relative;height:22px;background:repeating-linear-gradient(90deg,rgb(255 255 225 / .2) 0 calc(60% / var(--n)),transparent calc(60% / var(--n)) calc(100% / var(--n)))}
-.la-f b{position:absolute;top:-4px;bottom:-4px;left:calc(100% / var(--n) * (var(--r) - 1));width:max(4px,calc(60% / var(--n)));border-radius:2px;background:var(--pink);box-shadow:0 0 14px var(--pink)}
-@media(min-width:701px){body:not(.tl-h) .lap:nth-of-type(odd) svg.la{margin-left:auto}body:not(.tl-h) .lap:nth-of-type(odd) .la-id{justify-content:flex-end}}
-@media(max-width:700px){.la{margin-top:14px}svg.la{width:min(100%,250px)}svg.la-five{width:140px}.la-id img{height:30px}}
 
 /* what's next: G-ORB!T on the test stage */
 .gstage{position:relative;margin-top:clamp(32px,4vw,56px);border:1px solid var(--line-2);border-radius:26px;overflow:hidden;
@@ -1402,7 +1346,6 @@ svg.la-five{width:170px}
   .sp-nums div{flex-direction:column;align-items:flex-start;gap:10px;padding:0;border-top:0}
   .sp-nums div > span{font-size:11px;letter-spacing:.1em}
   .aw-sw a{margin-left:0}
-  body:not(.tl-h) .lap.key:nth-of-type(even).lit::before{left:calc(-1 * clamp(26px,4vw,54px) + 1px)}
 }
 
 /* real car: labelled parts */
@@ -1849,24 +1792,26 @@ document.addEventListener("DOMContentLoaded", function(){
       Eleven months from first meeting to the National Finals.
     </p>
   </div>
-  <div class="tl-map rise" id="tlMap" role="navigation" aria-label="Season at a glance">
+  <div class="track" id="track">
+    <div class="lap" data-m="0.3" data-s="Team forms"><div><time>SEP 2025</time><h3>Team N!TRO forms</h3><p>Five people, a rulebook and a deadline. Roles assigned in the first week.</p></div><svg class="la la-five" viewBox="0 0 240 46" aria-hidden="true"><circle cx="22" cy="13" r="9"/><path d="M6 44C6 24 38 24 38 44Z"/><circle cx="71" cy="13" r="9"/><path d="M55 44C55 24 87 24 87 44Z"/><circle cx="120" cy="13" r="9"/><path d="M104 44C104 24 136 24 136 44Z"/><circle cx="169" cy="13" r="9"/><path d="M153 44C153 24 185 24 185 44Z"/><circle cx="218" cy="13" r="9"/><path d="M202 44C202 24 234 24 234 44Z"/></svg></div>
+    <div class="lap" data-m="1.4" data-s="Identity"><div><time>OCT 2025</time><h3>Identity goes live</h3><p>Name, palette, logo and website — the identity that would later win an award at Nationals.</p></div><span class="la la-id" aria-hidden="true"><img src="/logo-team-nitro-md.webp" width="480" height="159" alt="" loading="lazy" decoding="async"><span><i style="--c:#00ffcc"></i><i style="--c:#f04f6a"></i><i style="--c:#223474"></i><i style="--c:#ffffe1"></i></span></span></div>
+    <div class="lap" data-m="3.4" data-s="ORB!TUS"><div><time>DEC 2025</time><h3>ORB!TUS begins</h3><p>Research closes and the first parametric model opens. The car stops being an idea.</p></div><svg class="la la-car" viewBox="0 -20 1600 400" aria-hidden="true"><use href="#oLine" x="0" y="-20" width="1600" height="400"/></svg></div>
+    <div class="lap key" data-m="8.3" data-s="P3 Regionals"><div><time>10 MAY 2026</time><span class="lap-b">P3 · of 57</span><h3>Regional Finals</h3><p>3rd of 57, first time out. Enough to reach the National Finals.</p></div><span class="la la-d" style="--k:12" aria-hidden="true"><i></i><i></i><i class="me"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="lap" data-m="8.5" data-e="10.9" data-s="Development"><div><time>MAY–JUL 2026</time><h3>Nationals development</h3><p>Everything rebuilt for a bigger stage: car, portfolios, pit display, presentation.</p></div><span class="la la-w" aria-hidden="true"><span><svg viewBox="0 0 44 32"><path d="M2 22V14L12 12L18 7H28L42 16V22ZM8 22a4 4 0 1 0 8 0M28 22a4 4 0 1 0 8 0"/></svg>Car</span><span><svg viewBox="0 0 44 32"><path d="M8 3H28L36 11V29H8ZM28 3V11H36M14 17H30M14 23H26"/></svg>Portfolios</span><span><svg viewBox="0 0 44 32"><path d="M4 29V5H40V29M4 11H40M12 29V19H32V29"/></svg>Pit display</span><span><svg viewBox="0 0 44 32"><path d="M4 4H40V22H4ZM22 22V29M14 29H30M12 16L19 11L25 14L32 8"/></svg>Presentation</span></span></div>
+    <div class="lap key" data-m="11" data-s="P10 + award"><div><time>31 JUL–2 AUG 2026</time><span class="lap-b">P10 · of 93</span><span class="lap-b lap-b-olo">Award winner</span><h3>National Finals</h3><p>10th of 93. Team Identity Award won, nominated for Best Pit Display.</p></div><span class="la la-r" aria-hidden="true"><span class="la-d" style="--k:24"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><img src="/img/orbitus.webp" alt="" loading="lazy" decoding="async"></span></div>
+    <div class="lap" data-m="11.6" data-s="Merger"><div><time>AUG 2026</time><h3>Three become one</h3><p>N!TRO, Energise and Radeon become one team.</p></div><svg class="la la-m" viewBox="0 0 340 96" aria-hidden="true"><path d="M86 16H130C180 16 170 48 220 48M86 48H252M86 80H130C180 80 170 48 220 48"/><circle cx="258" cy="48" r="6"/><text x="78" y="21">N!TRO</text><text x="78" y="53">Energise</text><text x="78" y="85">Radeon</text><text class="lm-n" x="274" y="54">N!TRO</text></svg></div>
+    <div class="lap lap-next" data-m="12.9" data-s="G-ORB!T"><div><time>NEXT</time><span class="lap-b lap-b-olo">In testing</span><h3>G-ORB!T</h3><p>A new car, a merged team, and a result of our own to beat.</p></div><svg class="la la-car la-g" viewBox="40 40 920 246" aria-hidden="true"><path d="M76 185Q76 178 83 177L194 160Q201 159 208 159L402 159Q409 159 409 152L410 138Q410 131 417 129L448 123Q455 121 458 115L463 106Q466 100 473 100L585 100Q592 100 599 99L732 90Q739 89 746 89L917 97Q924 97 924 104L924 198Q924 203 920 203L920 203Q915 203 915 207L914 268Q914 275 907 275L764 275Q757 275 757 268L756 210Q756 203 749 203L699 203Q696 203 696 200L696 200Q695 198 692 198L690 198Q685 198 685 203L684 268Q684 275 677 275L341 275Q334 275 334 268L333 228Q333 221 329 216L329 216Q325 210 318 210L189 210Q185 210 184 206L184 206Q184 202 180 202L117 202Q113 202 112 206L112 206Q112 210 108 210L83 210Q76 210 76 203Z"/><path d="M279 209L284 206Q288 204 288 199L291 166Q292 160 298 160L423 159Q427 159 430 156L430 156Q433 153 437 153L481 153Q484 153 484 156L484 156Q485 159 488 159L810 159Q816 159 822 161L914 187"/><path d="M52 254C80 246 150 244 214 248C150 256 80 259 52 254ZM60 196H96Q104 196 104 204V268H60Q54 268 54 262V202Q54 196 60 196Z"/><path d="M836 62L946 52V70L836 80ZM884 80L880 95M928 74L926 93"/><path d="M465 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0M421 220a18 18 0 1 1-36 0a18 18 0 1 1 36 0M897 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0M853 220a18 18 0 1 1-36 0a18 18 0 1 1 36 0"/></svg></div>
+  </div>
+  <div class="tl-map rise" id="tlMap">
     <div class="tm-in">
-      <div class="tm-months" aria-hidden="true"><span class="yr">S<em>2025</em></span><span>O<em></em></span><span>N<em></em></span><span>D<em></em></span><span class="yr">J<em>2026</em></span><span>F<em></em></span><span>M<em></em></span><span>A<em></em></span><span>M<em></em></span><span>J<em></em></span><span>J<em></em></span><span>A<em></em></span><span class="tm-now">Now</span></div>
-      <div class="tm-line" id="tmLine"><i class="tm-fill" id="tmFill"></i></div>
+      <div class="tm-months" aria-hidden="true"><span class="yr">S<em>2025</em></span><span>O</span><span>N</span><span>D</span><span class="yr">J<em>2026</em></span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span class="tm-now">Now</span></div>
+      <div class="tm-line" id="tmLine" role="tablist" aria-label="Moments in the season"><i class="tm-fill" id="tmFill"></i></div>
     </div>
   </div>
-  <div class="tl-pin" id="tlPin"><div class="tl-sticky" id="tlScroll">
-  <div class="track" id="track">
-    <div class="track-fill" id="trackFill"></div>
-    <article class="lap" data-m="0.3" data-s="Team forms"><time>SEP 2025</time><div><h3>Team N!TRO forms</h3><p>Five people, a rulebook and a deadline. Roles assigned in the first week.</p><svg class="la la-five" viewBox="0 0 240 46" aria-hidden="true"><circle cx="22" cy="13" r="9"/><path d="M6 44C6 24 38 24 38 44Z"/><circle cx="71" cy="13" r="9"/><path d="M55 44C55 24 87 24 87 44Z"/><circle cx="120" cy="13" r="9"/><path d="M104 44C104 24 136 24 136 44Z"/><circle cx="169" cy="13" r="9"/><path d="M153 44C153 24 185 24 185 44Z"/><circle cx="218" cy="13" r="9"/><path d="M202 44C202 24 234 24 234 44Z"/></svg></div></article>
-    <article class="lap" data-m="1.4" data-s="Identity"><time>OCT 2025</time><div><h3>Identity goes live</h3><p>Name, palette, logo and website — the identity that would later win an award at Nationals.</p><span class="la la-id" aria-hidden="true"><img src="/logo-team-nitro-md.webp" width="480" height="159" alt="" loading="lazy" decoding="async"><i style="--c:#00ffcc"></i><i style="--c:#f04f6a"></i><i style="--c:#223474"></i><i style="--c:#ffffe1"></i></span></div></article>
-    <article class="lap" data-m="3.4" data-s="ORB!TUS"><time>DEC 2025</time><div><h3>ORB!TUS begins</h3><p>Research closes and the first parametric model opens. The car stops being an idea.</p><svg class="la la-car" viewBox="0 -20 1600 400" aria-hidden="true"><use href="#oLine" x="0" y="-20" width="1600" height="400"/></svg></div></article>
-    <article class="lap key" data-m="8.3" data-s="P3 Regionals"><time>10 MAY 2026</time><div><span class="lap-b">P3 · of 57</span><h3>Regional Finals</h3><p>3rd of 57, first time out. Enough to reach the National Finals.</p><span class="la la-f" style="--n:57;--r:3" aria-hidden="true"><b></b></span></div></article>
-    <article class="lap" data-m="8.5" data-e="10.9" data-s="Development"><time>MAY–JUL 2026</time><div><h3>Nationals development</h3><p>Everything rebuilt for a bigger stage: car, portfolios, pit display, presentation.</p></div></article>
-    <article class="lap key" data-m="11" data-s="P10 + award"><time>31 JUL–2 AUG 2026</time><div><span class="lap-b">P10 · of 93</span><span class="lap-b lap-b-olo">Award winner</span><h3>National Finals</h3><p>10th of 93. Team Identity Award won, nominated for Best Pit Display.</p><span class="la la-f" style="--n:93;--r:10" aria-hidden="true"><b></b></span></div></article>
-    <article class="lap" data-m="11.6" data-s="Merger"><time>AUG 2026</time><div><h3>Three become one</h3><p>N!TRO, Energise and Radeon become one team.</p><svg class="la la-m" viewBox="0 0 340 96" aria-hidden="true"><path d="M86 16H130C180 16 170 48 220 48M86 48H252M86 80H130C180 80 170 48 220 48"/><circle cx="258" cy="48" r="6"/><text x="78" y="21">N!TRO</text><text x="78" y="53">Energise</text><text x="78" y="85">Radeon</text><text class="lm-n" x="274" y="54">N!TRO</text></svg></div></article>
-    <article class="lap lap-next" data-m="12.9" data-s="G-ORB!T"><time>NEXT</time><div><span class="lap-b lap-b-olo">In testing</span><h3>G-ORB!T</h3><p>A new car, a merged team, and a result of our own to beat.</p><svg class="la la-car la-g" viewBox="40 40 920 246" aria-hidden="true"><path d="M76 185Q76 178 83 177L194 160Q201 159 208 159L402 159Q409 159 409 152L410 138Q410 131 417 129L448 123Q455 121 458 115L463 106Q466 100 473 100L585 100Q592 100 599 99L732 90Q739 89 746 89L917 97Q924 97 924 104L924 198Q924 203 920 203L920 203Q915 203 915 207L914 268Q914 275 907 275L764 275Q757 275 757 268L756 210Q756 203 749 203L699 203Q696 203 696 200L696 200Q695 198 692 198L690 198Q685 198 685 203L684 268Q684 275 677 275L341 275Q334 275 334 268L333 228Q333 221 329 216L329 216Q325 210 318 210L189 210Q185 210 184 206L184 206Q184 202 180 202L117 202Q113 202 112 206L112 206Q112 210 108 210L83 210Q76 210 76 203Z"/><path d="M279 209L284 206Q288 204 288 199L291 166Q292 160 298 160L423 159Q427 159 430 156L430 156Q433 153 437 153L481 153Q484 153 484 156L484 156Q485 159 488 159L810 159Q816 159 822 161L914 187"/><path d="M52 254C80 246 150 244 214 248C150 256 80 259 52 254ZM60 196H96Q104 196 104 204V268H60Q54 268 54 262V202Q54 196 60 196Z"/><path d="M836 62L946 52V70L836 80ZM884 80L880 95M928 74L926 93"/><path d="M465 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0M421 220a18 18 0 1 1-36 0a18 18 0 1 1 36 0M897 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0M853 220a18 18 0 1 1-36 0a18 18 0 1 1 36 0"/></svg></div></article>
-  </div>
+  <div class="tl-ctl"><div>
+    <button type="button" id="tlPlay" aria-label="Play the season" aria-pressed="false">Play</button>
+    <button type="button" id="tlPrev" aria-label="Previous moment">←</button>
+    <button type="button" id="tlNext">Next</button>
   </div></div>
 </section>
 
@@ -2225,10 +2170,6 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
   var hdr = $("#hdr"), prog = $("#prog"),
       railFill = $("#railFill"), railDot = $("#railDot"), railPct = $("#railPct"),
       teleIdx = $("#teleIdx"), teleName = $("#teleName"),
-      trackEl = $("#track"), trackFill = $("#trackFill"), tlPin = $("#tlPin"),
-      tlScroll = $("#tlScroll"), tlPrev = $("#tlPrev"), tlNext = $("#tlNext"),
-      tlWide = { matches: false }, tlH = false,   /* sideways strip retired: the timeline is vertical on every screen */ tlPad = 0, tlLine = 0, lapLefts = [],
-      laps = $$(".lap"),
       secs = $$("main section[id]"),
       navLinks = $$("#nav a"),
       ticking = false;
@@ -2245,11 +2186,6 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
     secs.forEach(function(s){
       if(s.getBoundingClientRect().top + y <= mid) cur = s;
     });
-    var trackRect = null, lapTops = null;
-    if(!tlH && trackEl && trackFill){
-      trackRect = trackEl.getBoundingClientRect();
-      lapTops = laps.map(function(l){ return l.getBoundingClientRect().top; });
-    }
 
     /* ---- writes ---- */
     if(prog) prog.style.transform = "scaleX(" + p + ")";
@@ -2267,84 +2203,11 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
         a.classList.toggle("on", a.getAttribute("href") === "#" + id);
       });
     }
-    if(tlH){
-      /* sideways mode is driven by its own scroller, see paintTimeline */
-    }else if(trackRect){
-      var done = Math.max(0, Math.min(1, (vh * 0.68 - trackRect.top) / trackRect.height));
-      trackFill.style.height = (done * 100) + "%";
-      laps.forEach(function(l, k){ l.classList.toggle("lit", lapTops[k] < vh * 0.72); });
-    }
     ticking = false;
   }
-  /* sideways mode: the line fills and dots light up as the strip is scrolled */
-  function paintTimeline(){
-    if(!tlH || !tlScroll) return;
-    var x = tlScroll.scrollLeft, w = tlScroll.clientWidth, max = tlScroll.scrollWidth - w,
-        t = max > 0 ? Math.min(1, x / max) : 1,
-        head = x + w * (0.3 + 0.7 * t);                 /* reaches the far edge on the last card */
-    trackFill.style.width = Math.max(0, Math.min(tlLine, head - tlPad)) + "px";
-    laps.forEach(function(l, k){ l.classList.toggle("lit", lapLefts[k] <= head); });
-    if(tlPrev) tlPrev.disabled = x < 4;
-    if(tlNext) tlNext.disabled = x > max - 4;
-  }
-  function layoutTimeline(){
-    if(!trackEl || !tlScroll) return;
-    tlH = tlWide.matches;
-    document.body.classList.toggle("tl-h", tlH);
-    trackEl.style.transform = "";
-    if(tlPin) tlPin.style.height = "";
-    if(tlH){
-      trackFill.style.height = "";
-      tlPad = parseFloat(getComputedStyle(trackEl).paddingLeft) || 0;
-      tlLine = trackEl.scrollWidth - tlPad * 2;
-      lapLefts = laps.map(function(l){ return l.offsetLeft; });
-      paintTimeline();
-    }else{
-      trackFill.style.width = "";
-    }
-  }
-  if(tlScroll){
-    var tlTick = false;
-    tlScroll.addEventListener("scroll", function(){
-      if(tlTick) return; tlTick = true;
-      requestAnimationFrame(function(){ tlTick = false; paintTimeline(); });
-    }, {passive:true});
-    /* sideways swipes belong to the strip, not to the page's smooth scrolling */
-    tlScroll.addEventListener("wheel", function(e){
-      if(tlH && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation();
-    }, {passive:true});
-    var step = function(dir){
-      var card = laps[0] ? laps[0].offsetWidth : 320;
-      tlScroll.scrollBy({left: dir * card * (window.innerWidth > 1300 ? 2 : 1), behavior: RM ? "auto" : "smooth"});
-    };
-    if(tlPrev) tlPrev.addEventListener("click", function(){ step(-1); });
-    if(tlNext) tlNext.addEventListener("click", function(){ step(1); });
-    tlScroll.addEventListener("keydown", function(e){
-      if(!tlH) return;
-      if(e.key === "ArrowRight"){ e.preventDefault(); step(1); }
-      if(e.key === "ArrowLeft"){ e.preventDefault(); step(-1); }
-    });
-    /* drag with a mouse */
-    var dragX = null, dragFrom = 0, dragged = false;
-    tlScroll.addEventListener("pointerdown", function(e){
-      if(!tlH || e.pointerType !== "mouse" || e.button) return;
-      dragX = e.clientX; dragFrom = tlScroll.scrollLeft; dragged = false;
-    });
-    window.addEventListener("pointermove", function(e){
-      if(dragX === null) return;
-      if(!dragged && Math.abs(e.clientX - dragX) > 4){ dragged = true; tlScroll.classList.add("drag"); }
-      if(dragged) tlScroll.scrollLeft = dragFrom - (e.clientX - dragX);
-    });
-    window.addEventListener("pointerup", function(){
-      if(dragX === null) return;
-      dragX = null; tlScroll.classList.remove("drag");
-    });
-  }
-  layoutTimeline();
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layoutTimeline(); req(); });
   function req(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }
   window.addEventListener("scroll", req, {passive:true});
-  window.addEventListener("resize", function(){ layoutTimeline(); req(); });
+  window.addEventListener("resize", req);
   onScroll();
 
   /* ---------- MOBILE MENU ---------- */
@@ -2858,33 +2721,46 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 <script>
-/* timeline: build the mini map from the laps, keep it in step while scrolling */
+/* timeline: one moment at a time. Move along the season line, use the buttons, swipe, or press play */
 document.addEventListener("DOMContentLoaded", function(){
-  var line = document.getElementById("tmLine"), fill = document.getElementById("tmFill");
-  if(!line) return;
-  var laps = [].slice.call(document.querySelectorAll("#track .lap[data-m]")), SPAN = 13, pts = [];
-  function pc(m){ return Math.min(100, m / SPAN * 100); }
-  laps.forEach(function(l){
-    var m = parseFloat(l.getAttribute("data-m")), e = l.getAttribute("data-e");
-    if(e){ var r = document.createElement("span"); r.className = "tm-range"; r.style.left = pc(m) + "%"; r.style.width = (pc(parseFloat(e)) - pc(m)) + "%"; line.appendChild(r); }
-    var b = document.createElement("button"); b.type = "button";
-    b.className = "tm-pt" + (l.classList.contains("key") ? " key" : "") + (l.classList.contains("lap-next") ? " nx" : "");
-    b.style.left = pc(e ? (m + parseFloat(e)) / 2 : m) + "%";
-    b.innerHTML = "<i></i><b></b>"; b.querySelector("b").textContent = l.getAttribute("data-s");
+  var $ = function(i){ return document.getElementById(i); }, line = $("tmLine"), track = $("track"); if(!line || !track) return;
+  var laps = [].slice.call(track.querySelectorAll(".lap")), SPAN = 13, pts = [], pos = [], cur = -1, timer = 0, down = false;
+  laps.forEach(function(l, k){
+    var m = +l.dataset.m, e = l.dataset.e, r, b = document.createElement("button");
+    if(e){ r = document.createElement("span"); r.className = "tm-range"; r.style.left = m / SPAN * 100 + "%"; r.style.width = (e - m) / SPAN * 100 + "%"; line.appendChild(r); m = (m + +e) / 2; }
+    pos.push(m / SPAN); l.id = "lap" + k; l.setAttribute("role", "tabpanel"); l.setAttribute("aria-label", l.querySelector("h3").textContent);
+    b.type = "button"; b.className = "tm-pt" + (l.classList.contains("key") ? " key" : "") + (l.classList.contains("lap-next") ? " tm-nx" : ""); b.innerHTML = "<i></i>";
+    b.style.left = pos[k] * 100 + "%"; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", l.id);
     b.setAttribute("aria-label", l.querySelector("time").textContent + ": " + l.querySelector("h3").textContent);
-    b.addEventListener("click", function(){ l.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"}); });
-    line.appendChild(b); pts.push(b);
+    b.addEventListener("click", function(){ stop(); go(k); }); line.appendChild(b); pts.push(b);
   });
-  var tick = false;
-  function paint(){
-    tick = false; var cur = -1, near = 1e9;
-    laps.forEach(function(l, k){ var r = l.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - innerHeight / 2 - 100); /* the pinned strip pushes the focus 100px down */
-      pts[k].classList.toggle("lit", l.classList.contains("lit")); if(l.classList.contains("lit") && d < near){ near = d; cur = k; } });
-    pts.forEach(function(p, k){ p.classList.toggle("here", k === cur); });
-    fill.style.width = cur < 0 ? "0" : pts[cur].style.left;
+  function go(k){
+    k = Math.max(0, Math.min(laps.length - 1, k)); if(k === cur) return;
+    track.style.setProperty("--way", k < cur ? -1 : 1); cur = k;
+    laps.forEach(function(l, i){ l.classList.toggle("on", i === k); });
+    pts.forEach(function(b, i){ b.classList.toggle("here", i === k); b.classList.toggle("lit", i <= k); b.setAttribute("aria-selected", String(i === k)); b.tabIndex = i === k ? 0 : -1; });
+    $("tmFill").style.width = pos[k] * 100 + "%"; $("tlPrev").disabled = !k;
+    var n = laps[k + 1]; $("tlNext").textContent = n ? "Next: " + n.dataset.s + " →" : "Back to the start"; if(!n) stop();
   }
-  var late; addEventListener("scroll", function(){ if(!tick){ tick = true; requestAnimationFrame(paint); } clearTimeout(late); late = setTimeout(paint, 140); }, {passive:true});
-  paint();
+  function stop(){ clearInterval(timer); timer = 0; $("tlPlay").textContent = "Play"; $("tlPlay").setAttribute("aria-pressed", "false"); }
+  $("tlPlay").addEventListener("click", function(){
+    if(timer) return stop(); if(cur === laps.length - 1) go(0); else go(cur + 1);
+    timer = setInterval(function(){ go(cur + 1); }, 3400); this.textContent = "Pause"; this.setAttribute("aria-pressed", "true");
+  });
+  $("tlPrev").addEventListener("click", function(){ stop(); go(cur - 1); });
+  $("tlNext").addEventListener("click", function(){ stop(); go(cur === laps.length - 1 ? 0 : cur + 1); });
+  function at(e){ var r = line.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, b = 0; pos.forEach(function(p, i){ if(Math.abs(p - x) < Math.abs(pos[b] - x)) b = i; }); stop(); go(b); }
+  line.addEventListener("pointerdown", function(e){ if(e.button) return; down = true; line.setPointerCapture(e.pointerId); at(e); });
+  line.addEventListener("pointermove", function(e){ if(down) at(e); });
+  ["pointerup", "pointercancel"].forEach(function(t){ line.addEventListener(t, function(){ down = false; }); });
+  line.addEventListener("keydown", function(e){
+    var k = {ArrowRight: cur + 1, ArrowDown: cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, Home: 0, End: laps.length - 1}[e.key];
+    if(k === undefined) return; e.preventDefault(); stop(); go(k); pts[cur].focus();
+  });
+  var sx = 0, sy = 0;
+  track.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  track.addEventListener("touchend", function(e){ var x = e.changedTouches[0].clientX - sx, y = e.changedTouches[0].clientY - sy; if(Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.5){ stop(); go(cur + (x < 0 ? 1 : -1)); } }, {passive:true});
+  go(0);
 });
 </script>
 <script>
