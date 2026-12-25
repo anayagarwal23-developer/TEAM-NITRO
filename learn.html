@@ -483,6 +483,20 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .dd-g path.v{stroke:var(--pink);stroke-dasharray:5 5}.dd-g circle.v{fill:var(--pink);filter:drop-shadow(0 0 8px var(--pink))}
 .dd-g path.h{stroke:var(--ink);stroke-opacity:.5;stroke-dasharray:3 5}.dd-g circle.h{fill:var(--ink)}
 @media(max-width:560px){.dd-g text{font-size:21px}}
+.dd-g .gz{stroke:var(--ink);stroke-opacity:.5;stroke-width:2;stroke-dasharray:3 6}
+.topic .dd-n{margin:8px 0 0;font-size:14px}
+.topic .pr-q{margin:6px 0 16px;color:var(--ink);font-size:clamp(17px,1.6vw,20px);font-weight:600;line-height:1.4}
+.pr .pr-f{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.pr-f label{display:block;margin-bottom:8px;font-size:15px;color:var(--mut)}
+.pr-f div{display:flex;gap:10px;max-width:420px}
+.pr .pr-f input{flex:1 1 0;width:auto;margin:0;min-width:0;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#05070b;color:var(--ink);font:500 18px var(--fm)}
+.pr-f input:focus-visible{outline:2px solid var(--olo);outline-offset:1px}
+.pr .pr-f .button{flex:none;width:auto;margin:0}
+.pr-w{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.pr-w li{padding:10px 14px;border-left:2px solid var(--olo);border-radius:0 8px 8px 0;background:rgb(0 255 204 / .06);font:500 15px/1.5 var(--fm);color:var(--ink);overflow-wrap:anywhere}
+.pr-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:15px;color:var(--mut)}
+.pr-b button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:15px;cursor:pointer}
+.pr-b button:hover{border-color:var(--olo)}
 .topic .dd-out{margin:12px 0 0;font-size:15px}
 .dd-out b{font-family:var(--fm);color:var(--olo)}
 
@@ -740,6 +754,13 @@ sub{font-size:.72em;line-height:0}
           <div class="box"><h4>Worked example: momentum</h4><span class="eq">p = m × v = 0.055 kg × 16 m/s = 0.88 kg·m/s</span></div>
         
         </div>
+        <div class="dragdemo pr" id="pr" hidden><p class="quiz-h"><span>Your turn</span></p>
+          <p class="pr-q" id="prQ" aria-live="polite"></p>
+          <form class="pr-f" id="prF" novalidate><label for="prA">Your answer, in <span id="prU"></span></label><div><input id="prA" type="text" inputmode="decimal" autocomplete="off" maxlength="12"><button type="submit" class="button primary">Check</button></div></form>
+          <p class="quiz-f" id="prR" aria-live="polite"></p>
+          <ol class="pr-w" id="prW" hidden></ol>
+          <div class="pr-b"><button type="button" id="prS">Show the working</button><button type="button" id="prN">New question</button><span id="prC"></span></div>
+        </div>
         <div class="nitro"><span class="mono">Our car</span><span class="eq">v = 20 m ÷ 1.088 s = 18.4 m/s ≈ 66 km/h</span><span class="eq">p = 0.051 kg × 18.4 m/s ≈ 0.94 kg·m/s</span><p>Average speed and momentum for ORB!TUS’s predicted run.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus.webp" x="90" y="44" width="570" height="167"/><path d="M10 90H84M34 128H96M0 164H76"/><path class="q" d="M10 222H664"/><text x="340" y="254" text-anchor="middle">18.4 m/s average</text></svg></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">A car covers 20 m in 1.6 s. What is its average speed?</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: v = s ÷ t = 20 m ÷ 1.6 s = 12.5 m/s.">12.5 m/s</button><button type="button" data-ok="0" data-why="That’s 20 × 1.6. Speed is distance divided by time.">32 m/s</button><button type="button" data-ok="0" data-why="That’s 1.6 ÷ 20, the wrong way round. Distance goes on top.">0.08 m/s</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
@@ -768,9 +789,14 @@ sub{font-size:.72em;line-height:0}
         <figure class="viz"><svg viewBox="0 0 640 190" role="img" aria-label="An 8 gram cartridge of carbon dioxide becomes about 4.4 litres of gas, roughly four and a half one-litre bottles"><rect x="20" y="70" width="70" height="30" rx="15" class="vz-cart2"/><text x="55" y="126" text-anchor="middle" class="vz-t">8 g CO₂</text><path d="M100 85H136" class="vz-ar vz-olo" marker-end="url(#vzA3)"/><defs><marker id="vzA3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00ffcc"/></marker></defs><path d="M164 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB0"><path d="M164 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="150" y="60" width="48" height="96" clip-path="url(#vzB0)" class="vz-gasf" style="--d:300ms"/><text x="174" y="176" text-anchor="middle" class="vz-k">1 L</text><path d="M256 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB1"><path d="M256 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="242" y="60" width="48" height="96" clip-path="url(#vzB1)" class="vz-gasf" style="--d:440ms"/><text x="266" y="176" text-anchor="middle" class="vz-k">1 L</text><path d="M348 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB2"><path d="M348 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="334" y="60" width="48" height="96" clip-path="url(#vzB2)" class="vz-gasf" style="--d:580ms"/><text x="358" y="176" text-anchor="middle" class="vz-k">1 L</text><path d="M440 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB3"><path d="M440 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="426" y="60" width="48" height="96" clip-path="url(#vzB3)" class="vz-gasf" style="--d:720ms"/><text x="450" y="176" text-anchor="middle" class="vz-k">1 L</text><path d="M532 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z" class="vz-bot"/><clipPath id="vzB4"><path d="M532 40h20v12l10 12v84q0 8-8 8h-24q-8 0-8-8V64l10-12Z"/></clipPath><rect x="518" y="118" width="48" height="38" clip-path="url(#vzB4)" class="vz-gasf" style="--d:860ms"/><text x="542" y="176" text-anchor="middle" class="vz-k">1 L</text><text x="620" y="30" text-anchor="end" class="vz-t vz-olo-t">≈ 4.4 litres of gas</text></svg><figcaption>At 20 °C and normal pressure, 8 g of CO₂ fills about four and a half litre bottles.</figcaption></figure>
         <div class="cols">
           <div class="box"><h4>Worked example</h4><p>Molar mass of CO₂ = 44.0 g/mol, so n = 8 ÷ 44.0 = <b>0.18 mol</b>.</p><p>At 20 °C (293 K) and normal pressure (101 325 Pa):</p><span class="eq">V = nRT ÷ p = 0.18 × 8.314 × 293 ÷ 101 325 ≈ 0.0044 m³</span><p>That is about <b>4.4 litres</b> of gas from 8 grams.</p></div>
-          <div class="box"><h4>Why temperature matters</h4><p>Pressure rises with temperature (p ∝ T at a fixed volume). A cartridge left in a warm pit area holds a higher pressure than one kept cool, so keep them at the same temperature for fair tests.</p></div>
+          <div class="box"><h4>Why temperature matters</h4><p>The cartridge holds liquid and gas together. Warm it and more liquid turns to gas, so the pressure climbs much faster than it would for a gas on its own. Keep every cartridge at the same temperature for fair tests.</p></div>
         
         </div>
+        <div class="dragdemo"><p class="quiz-h"><span>Try it</span></p>
+          <label for="co2T">Cartridge temperature <b id="co2V">10 °C</b></label><input id="co2T" type="range" min="0" max="20" step="1" value="10">
+          <svg class="dd-g" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230.0H610"/><text x="52" y="235.0" text-anchor="end">0</text><path class="g" d="M60 163.3H610"/><text x="52" y="168.3" text-anchor="end">20</text><path class="g" d="M60 96.7H610"/><text x="52" y="101.7" text-anchor="end">40</text><path class="g" d="M60 30.0H610"/><text x="52" y="35.0" text-anchor="end">60</text><text x="60" y="254" text-anchor="middle">0</text><text x="197.5" y="254" text-anchor="middle">5</text><text x="335" y="254" text-anchor="middle">10</text><text x="472.5" y="254" text-anchor="middle">15</text><text x="638" y="254" text-anchor="end">20 °C</text><text x="66" y="20">pressure, bar</text><path class="gz" d="M60 113.8L610 105.3"/><path class="c" d="M60 113.8 115 107.6 170 101.0 225 94.3 280 87.2 335 79.9 390 72.3 445 64.5 500 56.3 555 47.8 610 39.0"/><text class="gt" x="604" y="123.8" text-anchor="end">gas on its own</text><path class="v" id="co2L"/><circle class="v" id="co2D" r="9"/></svg>
+          <p class="dd-out"><b id="co2P">45 bar</b> inside, while some CO₂ is still liquid. <span id="co2C"></span></p>
+          <p class="dd-n">Calculated values for pure CO₂. This is for understanding, not a method: never heat a cartridge, and follow your event’s safety rules.</p></div>
         <div class="nitro"><span class="mono">Our car</span><p>The 8 g of CO₂ is about <b>16%</b> of ORB!TUS’s 51 g, and it leaves the car during the launch, so the car is lighter for the rest of the run.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus.webp" x="70" y="8" width="540" height="159"/><rect x="40" y="186" width="94" height="30" rx="6" fill="#f04f6a"/><rect x="140" y="186" width="504" height="30" rx="6" fill="rgb(255 255 225 / .16)"/><text class="p" x="40" y="250">8 g CO₂</text><text class="q" x="644" y="250" text-anchor="end">51 g car</text></svg></div>
               <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">How many moles of CO₂ are in a 12 g cartridge? (M = 44 g/mol)</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: n = m ÷ M = 12 ÷ 44 ≈ 0.27 mol.">0.27 mol</button><button type="button" data-ok="0" data-why="That’s 44 ÷ 12, the wrong way round. Mass goes on top.">3.7 mol</button><button type="button" data-ok="0" data-why="That multiplies. Moles = mass ÷ molar mass.">528 mol</button></div><p class="quiz-f" aria-live="polite"></p></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-runs">Get three checks and a mentor →</a></p>
@@ -956,6 +982,54 @@ document.querySelectorAll(".quiz").forEach(function(q){
     document.getElementById("ddCmp").textContent = v>0 ? "At half the speed ("+h+" m/s) it would be "+Fh.toFixed(3)+" N, a quarter as much." : "";
   }
   r.addEventListener("input",upd); upd();
+})();
+</script>
+<script>
+/* cartridge pressure: CO2 saturation pressure in bar, every 2 degrees from 0 to 20 */
+(function(){
+  var r=document.getElementById("co2T"), P=[34.85,36.73,38.69,40.72,42.83,45.02,47.3,49.66,52.11,54.65,57.29]; if(!r) return;
+  function at(t){ var i=Math.min(9,Math.floor(t/2)); return P[i]+(P[i+1]-P[i])*(t/2-i); }
+  function upd(){
+    var t=+r.value, p=at(t), x=60+t*27.5, y=230-p/60*200, d=document.getElementById("co2D");
+    document.getElementById("co2V").textContent=t+" °C"; r.setAttribute("aria-valuetext",t+" degrees, "+Math.round(p)+" bar");
+    document.getElementById("co2P").textContent=Math.round(p)+" bar";
+    document.getElementById("co2L").setAttribute("d","M60 "+y+"H"+x+"V230"); d.setAttribute("cx",x); d.setAttribute("cy",y);
+    document.getElementById("co2C").textContent=t ? "That’s "+Math.round((p/P[0]-1)*100)+"% more than at 0 °C. Gas on its own would rise only "+Math.round(t/273.15*100)+"%." : "Slide it up to see how fast it climbs.";
+  }
+  r.addEventListener("input",upd); upd();
+})();
+/* substitution practice: fresh numbers each time, with a hint for the usual slips */
+(function(){
+  var w=document.getElementById("pr"); if(!w) return;
+  var $=function(i){ return document.getElementById(i); }, q, last=-1, right=0, done=false;
+  function rnd(a,b,s){ return +(a+Math.round(Math.random()*(b-a)/s)*s).toFixed(4); }
+  function sig(x){ return x.toPrecision(3); }
+  var kinds=[
+    function(){ var t=rnd(1.05,1.6,.05), a=20/t; return {q:"A car covers 20 m in "+t+" s. What is its average speed?",u:"m/s",a:a,
+      w:["v = s ÷ t","v = 20 m ÷ "+t+" s"],slips:[[20*t,"That multiplies. Speed is distance divided by time."],[t/20,"That’s upside down. Distance goes on top."]]}; },
+    function(){ var m=rnd(50,70,1), v=rnd(12,20,1), a=m/1000*v; return {q:"A "+m+" g car moves at "+v+" m/s. What is its momentum?",u:"kg·m/s",a:a,
+      w:["p = m × v","p = "+m/1000+" kg × "+v+" m/s"],slips:[[m*v,"The mass is still in grams. Divide it by 1000 to get kilograms first."]]}; },
+    function(){ var m=rnd(50,70,2), v=rnd(10,20,1), k=m/1000, a=.5*k*v*v; return {q:"A "+m+" g car moves at "+v+" m/s. What is its kinetic energy?",u:"J",a:a,
+      w:["E = ½ × m × v²","E = ½ × "+k+" kg × ("+v+" m/s)²"],slips:[[.5*m*v*v,"The mass is still in grams. Divide it by 1000 to get kilograms first."],[k*v*v,"You’re one step away: multiply by the ½."],[.5*k*v,"The speed needs squaring: multiply it by itself."],[.5*m*v,"Two things: put the mass in kilograms, and square the speed."]]}; },
+    function(){ var m=rnd(50,70,1), a=m/1000*9.81; return {q:"What is the weight of a "+m+" g car? (g = 9.81 m/s²)",u:"N",a:a,
+      w:["W = m × g","W = "+m/1000+" kg × 9.81 m/s²"],slips:[[m*9.81,"The mass is still in grams. Divide it by 1000 to get kilograms first."],[m/1000,"That’s the mass in kilograms. Multiply it by 9.81 to get the weight."]]}; },
+    function(){ var v=rnd(13,19,1), a=20/v; return {q:"A car averages "+v+" m/s over 20 m. How long does the run take?",u:"s",a:a,
+      w:["t = s ÷ v","t = 20 m ÷ "+v+" m/s"],slips:[[v/20,"That’s upside down. Distance goes on top."],[20*v,"That multiplies. Time is distance divided by speed."]]}; }
+  ];
+  function near(x,y){ return Math.abs(x-y)<=Math.abs(y)*.015; }
+  function say(t,c){ $("prR").textContent=t; $("prR").className="quiz-f"+(c?" "+c:""); }
+  function work(){ var o=$("prW"); o.textContent=""; q.w.concat([q.w[0].charAt(0)+" = "+sig(q.a)+" "+q.u]).forEach(function(t){ var l=document.createElement("li"); l.textContent=t; o.append(l); }); o.hidden=false; }
+  function next(){ var i; do{ i=Math.floor(Math.random()*kinds.length); }while(i===last); last=i; q=kinds[i](); done=false;
+    $("prQ").textContent=q.q; $("prU").textContent=q.u; $("prA").value=""; $("prW").hidden=true; say(""); }
+  $("prF").addEventListener("submit",function(e){ e.preventDefault();
+    var x=parseFloat($("prA").value.trim().replace(",",".")); if(!isFinite(x)){ say("Type a number first.","no"); return; }
+    if(near(x,q.a)){ say("Right: "+sig(q.a)+" "+q.u+".","ok"); if(!done){ right++; $("prC").textContent=right+" right so far"; } done=true; work(); return; }
+    var s=q.slips.find(function(p){ return near(x,p[0]); });
+    say(s?s[1]:"Not quite. Check the units, then try again or look at the working.","no");
+  });
+  $("prS").addEventListener("click",function(){ done=true; work(); });
+  $("prN").addEventListener("click",function(){ next(); $("prA").focus(); });
+  next(); w.hidden=false;
 })();
 </script>
 <script>
