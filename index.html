@@ -901,25 +901,9 @@ html{-webkit-tap-highlight-color:transparent}
 .bp[data-hl=body] .bp-draw > [data-part=body],.bp[data-hl=printed] .bp-draw > [data-part=printed],.bp[data-hl=wheels] .bp-draw > [data-part=wheels],.bp[data-hl=bearings] .bp-draw > [data-part=bearings]{opacity:1}
 .bp[data-hl] .bp-draw > [data-part]{transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .35s,filter .35s}
 .bp[data-hl=body] .bp-draw > [data-part=body],.bp[data-hl=printed] .bp-draw > [data-part=printed],.bp[data-hl=wheels] .bp-draw > [data-part=wheels],.bp[data-hl=bearings] .bp-draw > [data-part=bearings]{filter:drop-shadow(0 0 3px #f04f6a) drop-shadow(0 0 14px rgb(240 79 106 / .7))}
-.bp-notes article{transition:border-color .25s,background .25s,transform .25s}
-.bp-notes article.hl,.bp-notes article:focus-visible{border-color:var(--pink);background:linear-gradient(140deg,rgb(240 79 106 / .1),transparent 70%),var(--glass);outline:none}
-.bp-list{display:none}
-.bp-stats{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px;margin-top:14px}
-.bp-stats > div{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--glass)}
-.bp-stats b{font-family:var(--fm);font-size:clamp(30px,3.6vw,50px);line-height:1;color:var(--ink)}
-.bp-stats b em{font-style:normal;font-size:.5em;color:var(--olo);margin-left:2px}
-.bp-stats > div > span{font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.bp-stats .bp-quote{border-color:rgb(0 255 204 / .4);background:linear-gradient(120deg,rgb(0 255 204 / .1),transparent 70%)}
-.bp-stats .bp-quote b{font-family:var(--fd);font-size:clamp(22px,2.3vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
-.bp-stats .bp-quote > span{font-family:var(--fd);font-size:15px;letter-spacing:0;text-transform:none;line-height:1.65;max-width:52ch}
 @media(max-width:760px){
   .bp-xl{display:none}
   .bp-tog{position:relative;left:auto;top:auto;width:fit-content;margin:0 0 14px}.bp-tog button{padding:8px 12px;font-size:11px}
-  .bp-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding:0;list-style:none}
-  .bp-list li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid rgb(240 79 106 / .35);border-radius:12px;font-size:14px;color:var(--mut)}
-  .bp-list b{font-family:var(--fm);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;color:var(--pink)}
-  .bp-stats{grid-template-columns:1fr 1fr}
-  .bp-stats .bp-quote{grid-column:1 / -1}
 }
 @media(prefers-reduced-motion:reduce){.bp-draw{opacity:1;transform:none;transition:none}.bp-draw g{transition:none!important}}
 /* ---------- team: cards ---------- */
@@ -943,12 +927,6 @@ html{-webkit-tap-highlight-color:transparent}
 #process::before{background:radial-gradient(55% 60% at 22% 62%,rgb(34 52 116 / .55),transparent 72%),radial-gradient(40% 45% at 85% 30%,rgb(34 52 116 / .25),transparent 75%)}
 #results::before{background:radial-gradient(45% 55% at 85% 25%,rgb(240 79 106 / .1),transparent 72%)}
 #catalyst::before{background:radial-gradient(50% 55% at 88% 80%,rgb(0 255 204 / .06),transparent 72%)}
-.bp-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.bp-notes article{padding:clamp(20px,2.2vw,26px);border:1px solid var(--line);border-radius:18px;background:var(--glass)}
-.bp-notes b{font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--pink)}
-.bp-notes p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mut)}
-@media(max-width:1000px){.bp-notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.bp-notes{grid-template-columns:1fr}}
 
 /* ===== award medal ===== */
 .award{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
@@ -1092,6 +1070,29 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .aw-sw i{width:26px;height:26px;border-radius:8px;background:var(--c);box-shadow:0 0 0 1px rgb(255 255 225 / .15)}
 .aw-sw a{margin-left:10px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);text-decoration:none;white-space:nowrap}
 @media(max-width:800px){.award.aw2{grid-template-columns:1fr}}
+
+/* the car stays put while its parts scroll past, and it comes apart to match */
+.bpw{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,48px)}
+.bpw .bp{position:sticky;top:max(92px,calc(50vh - 290px));display:flex;flex-direction:column;justify-content:center;height:min(580px,calc(100vh - 124px));margin:0;padding:clamp(16px,2vw,28px);overflow:hidden}
+.bpw .bp-tog{position:absolute;left:clamp(14px,2vw,22px);top:clamp(14px,2vw,22px);margin:0}.bpw .bp-xl,.bpw .bp-pins text,.bpw .bp-pins path{display:none}
+.bpw .bp-photo{left:clamp(16px,2vw,28px);right:auto;width:calc(100% - 2 * clamp(16px,2vw,28px))}
+.bpw .bp.ex .bp-draw{transform:scale(.9)}
+.bp.ex[data-hl=bearings] :is(.bp-b1,.bp-b2){transform:translate(185px,150px) scale(4.4)}
+.bpw-s article{display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,62vh,600px)}
+.bpw-s article:first-child{min-height:min(580px,calc(100vh - 124px))}
+.bpw-s h3{font-size:clamp(34px,3.7vw,60px);font-weight:900;letter-spacing:-.045em;word-spacing:.05em;line-height:.95;color:rgb(255 255 225 / .55);transition:color .4s}
+.bpw-s .on h3{color:var(--olo)}
+.bpw-s p{margin-top:16px;max-width:36ch;font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:var(--mut)}
+.bpw-s .k{color:var(--ink);font-weight:700}.bpw-s .k + p{margin-top:8px}
+.bpw-s dl{display:flex;flex-wrap:wrap;gap:22px 36px;margin-top:28px}.bpw-s div{display:flex;flex-direction:column-reverse}
+.bpw-s dd{margin:0;font-size:clamp(40px,4.2vw,66px);font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}.bpw-s dd em{margin-left:3px;font-style:normal;font-size:.45em;color:var(--olo)}
+.bpw-s dt{margin-top:6px;font-size:15px;color:var(--mut)}
+@media(max-width:900px){
+  .bpw{grid-template-columns:1fr}
+  .bpw .bp{top:72px;z-index:3;height:auto;margin-inline:calc(-1 * var(--gut));padding:14px var(--gut);border-width:1px 0;border-radius:0;background:radial-gradient(90% 120% at 60% 100%,#121b40,transparent 75%),#04060d}
+  .bpw .bp-photo{left:var(--gut);width:calc(100% - 2 * var(--gut))}.bpw .bp-tog{display:none}
+  .bpw-s article,.bpw-s article:first-child{min-height:min(44vh,380px)}
+}
 
 /* catalyst: the problems people bring, and the way into Learn */
 .hc2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr auto;margin-top:clamp(32px,4vw,56px);border:1px solid var(--line-2);border-radius:26px;overflow:hidden;background:var(--glass)}
@@ -1300,10 +1301,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 /* phones: less scrolling, same content */
 @media(max-width:700px){
   .sec{padding-block:64px}
-  .bp-notes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gut));padding:4px var(--gut) 14px;scroll-padding-inline:var(--gut);scrollbar-width:none}
-  .bp-notes::-webkit-scrollbar{display:none}
-  .bp-notes > *{flex:0 0 82%;scroll-snap-align:start}
-  .bp-notes > .rise{opacity:1;transform:none}
   .sw-c{aspect-ratio:auto;height:112px}.sw .sw-aa{font-size:42px}
   .idv-o > div{grid-template-columns:1fr 1fr}
   .idv-o button{text-align:left;line-height:1.15;padding:0 10px;gap:8px;font-size:13.5px}.idv-o button code{font-size:11px}
@@ -1362,30 +1359,26 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 <script>
-/* blueprint: exploded view toggle and part highlighting */
+/* ORB!TUS comes apart as you scroll through its parts */
 document.addEventListener("DOMContentLoaded", function(){
   var bp = document.getElementById("bp"); if(!bp) return;
-  var tog = bp.querySelectorAll(".bp-tog button"), notes = document.querySelectorAll(".bp-notes article[data-part]");
-  Array.prototype.forEach.call(tog, function(b){ b.addEventListener("click", function(){
-    var v = b.getAttribute("data-v");
-    bp.classList.toggle("ex", v === "1");
-    bp.classList.toggle("ph", v === "2");
-    Array.prototype.forEach.call(tog, function(o){ o.setAttribute("aria-pressed", String(o === b)); });
-  }); });
-  function hl(part){
-    if(part) bp.setAttribute("data-hl", part); else bp.removeAttribute("data-hl");
-    Array.prototype.forEach.call(notes, function(n){ n.classList.toggle("hl", n.getAttribute("data-part") === part); });
+  var tog = [].slice.call(bp.querySelectorAll(".bp-tog button")), steps = [].slice.call(document.querySelectorAll(".bpw-s article")), cur = 0, raf = 0;
+  function view(v){ bp.classList.toggle("ex", v === "1"); bp.classList.toggle("ph", v === "2"); tog.forEach(function(o){ o.setAttribute("aria-pressed", String(o.dataset.v === v)); }); }
+  function hl(p){ if(p) bp.setAttribute("data-hl", p); else bp.removeAttribute("data-hl"); }
+  tog.forEach(function(b){ b.addEventListener("click", function(){ hl(""); view(b.dataset.v); }); });
+  [].forEach.call(bp.querySelectorAll(".bp-draw [data-part]"), function(g){
+    g.addEventListener("mouseenter", function(){ hl(g.dataset.part); });
+    g.addEventListener("mouseleave", function(){ hl(steps[cur].dataset.part); });
+  });
+  /* the step nearest the middle of the free space decides what the car shows */
+  function pick(){
+    raf = 0; var r = bp.getBoundingClientRect(), m = innerWidth <= 900 ? (r.bottom + innerHeight) / 2 : innerHeight / 2, best = 0, d = 1e9;
+    steps.forEach(function(s, i){ var q = s.getBoundingClientRect(), e = Math.abs((q.top + q.bottom) / 2 - m); if(e < d){ d = e; best = i; } });
+    if(best === cur) return; cur = best;
+    steps.forEach(function(s, i){ s.classList.toggle("on", i === cur); }); view(cur ? "1" : "2"); hl(steps[cur].dataset.part);
   }
-  Array.prototype.forEach.call(bp.querySelectorAll(".bp-draw [data-part]"), function(g){
-    g.addEventListener("mouseenter", function(){ hl(g.getAttribute("data-part")); });
-    g.addEventListener("mouseleave", function(){ hl(null); });
-  });
-  Array.prototype.forEach.call(notes, function(n){
-    n.addEventListener("mouseenter", function(){ hl(n.getAttribute("data-part")); });
-    n.addEventListener("mouseleave", function(){ hl(null); });
-    n.addEventListener("focus", function(){ hl(n.getAttribute("data-part")); });
-    n.addEventListener("blur", function(){ hl(null); });
-  });
+  function ask(){ if(!raf) raf = requestAnimationFrame(pick); }
+  addEventListener("scroll", ask, {passive:true}); addEventListener("resize", ask); ask();
 });
 </script>
 <script>
@@ -1597,10 +1590,11 @@ document.addEventListener("DOMContentLoaded", function(){
     </h2>
     <p class="body rise" style="--d:160ms">
       ORB!TUS was our former car: the one that took us from a first-season unknown to 10th in the country.
-      Our car now is <a class="inl" href="#next">G-ORB!T</a>. Here is what ORB!TUS was made of, and what carries forward into it.
+      Our car now is <a class="inl" href="#next">G-ORB!T</a>. Scroll to take ORB!TUS apart.
     </p>
   </div>
 
+  <div class="bpw" id="bpw">
   <figure class="bp ph rise" id="bp" aria-label="ORB!TUS side view with its main parts labelled">
     <div class="bp-tog" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="2">Real car</button><button type="button" aria-pressed="false" data-v="0">Drawing</button><button type="button" aria-pressed="false" data-v="1">Exploded</button></div>
     <svg class="bp-svg" viewBox="0 -93 1600 600" aria-hidden="true">
@@ -1631,16 +1625,13 @@ document.addEventListener("DOMContentLoaded", function(){
     <img class="bp-photo" src="/img/orbitus.webp" width="1600" height="470" alt="ORB!TUS, the real car, side view" loading="lazy" decoding="async">
     <svg class="bp-photo bp-pins" viewBox="0 0 1600 470" aria-hidden="true"><g data-p="body"><circle class="pr" cx="640" cy="190" r="30"/><circle cx="640" cy="190" r="10"/><path d="M640 180V0"/><text x="656" y="-6" text-anchor="start"><tspan class="t">BODY</tspan><tspan x="656" dy="25">Polyurethane foam, CNC machined</tspan></text></g><g data-p="printed"><circle class="pr" cx="232" cy="60" r="30"/><circle cx="232" cy="60" r="10"/><circle class="pr" cx="1470" cy="262" r="30"/><circle cx="1470" cy="262" r="10"/><path d="M1470 252V70"/><text x="1580" y="24" text-anchor="end"><tspan class="t">PRINTED PARTS</tspan><tspan x="1580" dy="25">MJF PA12 nylon</tspan></text></g><g data-p="wheels"><circle class="pr" cx="410" cy="175" r="30"/><circle cx="410" cy="175" r="10"/><circle class="pr" cx="1303" cy="175" r="30"/><circle cx="1303" cy="175" r="10"/><path d="M410 185V215M410 315V430"/><text x="430" y="425" text-anchor="start"><tspan class="t">WHEELS</tspan><tspan x="430" dy="25">6-spoke SLS nylon</tspan></text></g><g data-p="bearings"><circle class="pr" cx="410" cy="264" r="30"/><circle cx="410" cy="264" r="10"/><circle class="pr" cx="1303" cy="264" r="30"/><circle cx="1303" cy="264" r="10"/><path d="M1303 274V430"/><text x="1283" y="425" text-anchor="end"><tspan class="t">BEARINGS</tspan><tspan x="1283" dy="25">BOCA hybrid ceramic</tspan></text></g></svg>
   </figure>
-  <div class="bp-notes">
-    <article class="rise" data-part="body" style="--d:0ms" tabindex="0"><b>Body</b><p>Machined from polyurethane foam on a CNC router, then sanded and finished. Light, stiff, and quick to remake when the design moves on.</p></article>
-    <article class="rise" data-part="printed" style="--d:70ms" tabindex="0"><b>Printed parts</b><p>Made in PA12 nylon by MJF printing: strong, precise and the same from one part to the next.</p></article>
-    <article class="rise" data-part="wheels" style="--d:140ms" tabindex="0"><b>Wheels</b><p>Six spokes printed in SLS nylon, cutting weight where the wheel doesn’t need it.</p></article>
-    <article class="rise" data-part="bearings" style="--d:210ms" tabindex="0"><b>Bearings</b><p>BOCA hybrids: ceramic balls in steel races, harder, rounder and lighter than steel on steel.</p></article>
+  <div class="bpw-s">
+    <article class="on" data-part=""><h3>The whole car</h3><p>Every part is there to do one job over twenty metres.</p><dl><div><dt>Final mass</dt><dd><span class="count" data-to="51">0</span><em>g</em></dd></div><div><dt>Predicted time</dt><dd><span class="count" data-to="1.088" data-dec="3">0</span><em>s</em></dd></div></dl></article>
+    <article data-part="body"><h3>Body</h3><p class="k">Polyurethane foam, CNC machined</p><p>Cut on a router, then sanded and finished. Light, stiff, and quick to remake when the design moves on.</p></article>
+    <article data-part="printed"><h3>Printed parts</h3><p class="k">PA12 nylon, MJF printed</p><p>Strong, precise and the same from one part to the next.</p></article>
+    <article data-part="wheels"><h3>Wheels</h3><p class="k">Six spokes, SLS nylon</p><p>Printed to cut weight where the wheel doesn’t need it.</p></article>
+    <article data-part="bearings"><h3>Bearings</h3><p class="k">BOCA hybrid ceramic</p><p>Ceramic balls in steel races: harder, rounder and lighter than steel on steel. The gain on one run is small. Across a full round of heats, it makes a fast car a consistent one.</p></article>
   </div>
-  <div class="bp-stats rise" style="--d:120ms">
-    <div><b><span class="count" data-to="51">0</span><em>g</em></b><span>Final mass</span></div>
-    <div><b><span class="count" data-to="1.088" data-dec="3">0</span><em>s</em></b><span>Predicted time</span></div>
-    <div class="bp-quote"><b>The race is won in the bearings.</b><span>Less friction to lose as heat. The gain on any single run is small; across a full round of heats, it is the difference between a fast car and a consistent one.</span></div>
   </div>
 </section>
 </div>
