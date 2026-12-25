@@ -288,7 +288,7 @@ canvas{display:block;width:100%;height:auto;margin-top:16px;border-radius:12px;b
 .topic ul{padding-left:20px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
 @media(max-width:800px){.cols{grid-template-columns:1fr}}
-@media(max-width:480px){.topic{padding:22px 16px}.topic .box,.topic .nitro{padding:14px}.topic .quiz,.topic .dragdemo{padding:16px 14px}.seg button{flex:1 1 100%;min-height:44px}.run-row{display:grid;grid-template-columns:1fr;gap:10px}.run-row .button{width:100%;padding-left:8px;padding-right:8px}}
+@media(max-width:480px){.topic{padding:22px 16px}.topic .box,.topic .nitro{padding:14px}.topic .dragdemo{padding:16px 14px}.seg button{flex:1 1 100%;min-height:44px}.run-row{display:grid;grid-template-columns:1fr;gap:10px}.run-row .button{width:100%;padding-left:8px;padding-right:8px}}
 .box{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgb(0 0 0 / .25)}
 .box h4{margin:0 0 8px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);font-weight:400}
 .eq{display:block;margin:10px 0;padding:10px 14px;border-left:2px solid var(--olo);border-radius:8px;background:rgb(0 255 204 / .06);font-family:var(--fm);font-size:15px;color:var(--ink);overflow-x:auto}
@@ -336,12 +336,6 @@ details p{margin:10px 0 0}
 .vz-bot{fill:none;stroke:rgb(255 255 225 / .45);stroke-width:1.5}
 .vz-gasf{fill:rgb(0 255 204 / .35);transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
 .viz.on .vz-gasf{transform:none}
-.three{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
-.three li{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:12px;background:rgb(255 255 225 / .03);border:1px solid var(--line)}
-.three li:last-child{border-color:var(--olo);background:rgb(0 255 204 / .06)}
-.three span{font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--olo)}
-.three code{font-family:var(--fm);font-size:15px;color:var(--ink)}
-@media(max-width:700px){.three{grid-template-columns:1fr}}
 .vz-dot{fill:var(--vanilla);transition:opacity .4s}
 .vz-dot.vz-out{fill:var(--pink);cursor:pointer;filter:drop-shadow(0 0 8px var(--pink))}
 .vz-data.ex .vz-out{opacity:.25;filter:none}
@@ -459,19 +453,10 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 ::-webkit-scrollbar-thumb:hover{background:rgb(0 255 204 / .6)}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 
-/* quick-check quizzes and the drag demo */
-.quiz,.dragdemo{margin-top:18px;padding:20px 22px;border:1px dashed rgb(0 255 204 / .35);border-radius:16px;background:rgb(0 255 204 / .03)}
-.quiz-h{margin:0 0 8px}
-.quiz-h span{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--olo);color:#000;font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.topic .quiz-q{margin:6px 0 14px;color:var(--ink);font-size:16.5px;font-weight:600}
-.quiz-o{display:flex;flex-wrap:wrap;gap:8px}
-.quiz-o button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 225 / .03);color:var(--ink);font-size:15px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
-.quiz-o button:hover{border-color:rgb(0 255 204 / .5)}
-.quiz-o button:active{transform:scale(.97)}
-.quiz-o button.right{border-color:var(--olo);background:rgb(0 255 204 / .14);color:var(--olo)}
-.quiz-o button.wrong{border-color:var(--pink);background:rgb(240 79 106 / .12);color:var(--pink)}
-.topic .quiz-f{min-height:1.4em;margin:12px 0 0;font-size:15px}
-.quiz-f.ok{color:var(--olo)}.quiz-f.no{color:var(--pink)}
+/* try-it panels */
+.dragdemo{margin-top:18px;padding:20px 22px;border:1px dashed rgb(0 255 204 / .35);border-radius:16px;background:rgb(0 255 204 / .03)}
+.try-h{margin:0 0 8px}
+.try-h span{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--olo);color:#000;font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .dragdemo label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
 .dragdemo label b{font-family:var(--fm);color:var(--ink)}
 .dragdemo input{width:100%;margin-top:10px;accent-color:var(--olo)}
@@ -482,41 +467,36 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .dd-g .c{stroke:var(--olo);stroke-width:3;stroke-linecap:round}
 .dd-g path.v{stroke:var(--pink);stroke-dasharray:5 5}.dd-g circle.v{fill:var(--pink);filter:drop-shadow(0 0 8px var(--pink))}
 .dd-g path.h{stroke:var(--ink);stroke-opacity:.5;stroke-dasharray:3 5}.dd-g circle.h{fill:var(--ink)}
-@media(max-width:560px){.dd-g text{font-size:21px}}
+@media(max-width:560px){.dd-g text{font-size:28px}.dd-g{margin-top:26px}}
 .dd-g .gz{stroke:var(--ink);stroke-opacity:.5;stroke-width:2;stroke-dasharray:3 6}
 .topic .dd-n{margin:8px 0 0;font-size:14px}
-.topic .pr-q{margin:6px 0 16px;color:var(--ink);font-size:clamp(17px,1.6vw,20px);font-weight:600;line-height:1.4}
-.pr .pr-f{margin:0;padding:0;border:0;background:none;box-shadow:none}
-.pr-f label{display:block;margin-bottom:8px;font-size:15px;color:var(--mut)}
-.pr-f div{display:flex;gap:10px;max-width:420px}
-.pr .pr-f input{flex:1 1 0;width:auto;margin:0;min-width:0;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#05070b;color:var(--ink);font:500 18px var(--fm)}
-.pr-f input:focus-visible{outline:2px solid var(--olo);outline-offset:1px}
-.pr .pr-f .button{flex:none;width:auto;margin:0}
-.pr-w{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.pr-w li{padding:10px 14px;border-left:2px solid var(--olo);border-radius:0 8px 8px 0;background:rgb(0 255 204 / .06);font:500 15px/1.5 var(--fm);color:var(--ink);overflow-wrap:anywhere}
-.pr-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:15px;color:var(--mut)}
-.pr-b button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:15px;cursor:pointer}
-.pr-b button:hover{border-color:var(--olo)}
+.fr{margin-top:20px}.fr i{width:var(--w,0);transition:width .25s}.fr small{white-space:nowrap;font-family:var(--fm);font-size:12.5px;color:var(--mut)}
+.n3{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.n3 label{display:flex;justify-content:space-between;font-size:15px;color:var(--mut)}.n3 label b{font-family:var(--fm);color:var(--ink)}
+.n3 input{width:100%;height:44px;margin:0;accent-color:var(--olo)}
+.n3-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic .n3-r p{display:flex;flex-direction:column;gap:2px;margin:0;padding:12px 16px;border-radius:12px;background:rgb(255 255 225 / .04);font-size:14.5px}
+.n3-r b{font-family:var(--fm);font-size:clamp(20px,2vw,26px)}.n3-r .o{color:var(--olo)}.n3-r .p{color:var(--pink)}
+.sb [hidden]{display:none}
+.sb-g{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(18px,3vw,40px);margin-top:20px;align-items:center}
+.sb-s{display:grid;gap:18px}.topic .sb-s p{margin:0;font-size:15px}
+.sb-l{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.sb-l li{padding:12px 16px;border-radius:12px;background:rgb(255 255 225 / .04)}
+.sb-l span{display:block;font-size:13.5px;color:var(--mut)}
+.sb-l code{font:500 clamp(15px,1.5vw,19px)/1.45 var(--fm);color:var(--ink)}
+.sb-l .a{background:rgb(0 255 204 / .1)}.sb-l .a code{color:var(--olo);font-size:clamp(20px,2.2vw,28px);font-weight:700}
+.im-s{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}
+.dd-g .im-a{fill:rgb(0 255 204 / .16);stroke:none}.dd-g .im-t{font-family:var(--fd);font-size:19px;font-weight:700;fill:var(--olo)}
+@media(max-width:760px){.sb-g,.im-s{grid-template-columns:1fr}.dd-g .im-t{font-size:32px}.sb .seg{display:grid;grid-template-columns:1fr 1fr}.sb .seg button{min-height:44px}}
 .topic .dd-out{margin:12px 0 0;font-size:15px}
 .dd-out b{font-family:var(--fm);color:var(--olo)}
 
-/* quick-check progress */
-.qprog{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:-10px 0 22px;font-size:14px;color:var(--mut)}
-.qprog b{font-family:var(--fm);color:var(--olo)}
-.qprog-bar{flex:1;min-width:140px;max-width:320px;height:6px;border-radius:4px;background:rgb(255 255 225 / .08);overflow:hidden}
-.qprog-bar i{display:block;height:100%;width:0;background:var(--olo);box-shadow:0 0 10px var(--olo);transition:width .6s var(--ease)}
-.qprog button{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mut);font-size:12px;cursor:pointer}
-.qprog button:hover{color:var(--ink);border-color:rgb(0 255 204 / .5)}
-.qprog.all .qprog-n{color:var(--olo)}
-.tnav a.done::after{content:"✓";margin-left:2px;color:var(--olo);font-weight:700}
-.tnav a.on.done::after{color:#000}
 /* bench presets */
 .presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px}
 .presets span{margin-right:4px;font-size:13px;color:var(--mut)}
 .presets button{min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13.5px;cursor:pointer;transition:border-color .2s,background .2s}
 .presets button:hover{border-color:rgb(0 255 204 / .5);background:rgb(0 255 204 / .06)}
 
-.topic .quiz-f:empty{min-height:0;margin:0}
 .cols>*{min-width:0}
 @media(max-width:360px){.topic .box table{font-size:12px}.topic .box td{padding-inline:3px}}
 
@@ -682,7 +662,6 @@ sub{font-size:.72em;line-height:0}
       </div>
       <p>Each topic explains one idea with real numbers, then shows it on our own car.</p>
     </div>
-    <div class="qprog" id="qprog"><span class="qprog-n"><b id="qpN">0</b> of 7 quick checks right</span><span class="qprog-bar"><i id="qpBar"></i></span><button type="button" id="qpReset" hidden>Reset</button></div>
     <nav class="tnav" id="tnav" aria-label="Topics"><div class="tnav-in"><a href="#t1"><em>01</em>Bearings &amp; friction</a><a href="#t2"><em>02</em>Newton’s third law</a><a href="#t3"><em>03</em>Drag maths</a><a href="#t4"><em>04</em>Substitution</a><a href="#t5"><em>05</em>Launch energy</a><a href="#t6"><em>06</em>The CO₂ cartridge</a><a href="#t7"><em>07</em>Race data</a></div><i class="tnav-bar" id="tnavBar"></i></nav>
     <div class="topics">
 
@@ -691,7 +670,10 @@ sub{font-size:.72em;line-height:0}
         <h3>Bearings &amp; friction</h3>
         <p>Once the cartridge is empty, the car coasts, and every bit of friction steals speed. Rolling resistance at the axles is roughly a constant force, <b>μ·m·g</b>, so a heavier car and dirtier bearings both lose more. Cleaning bearings with isopropyl alcohol (IPA) removes old grease and dust; ceramic balls are lighter and harder than steel, so they roll with less resistance.</p>
         <span class="eq">F<sub>roll</sub> = μ · m · g</span>
-        <figure class="viz"><div class="hbars" role="img" aria-label="Rolling force for a 55 g car: dusty steel 0.0119 N, cleaned steel 0.0065 N, cleaned ceramic 0.0032 N"><div class="hb"><span class="hb-n">Steel · dusty</span><span class="hb-t"><i class="vz-bar" style="--w:100%;--c:#f04f6a;--d:0ms"></i><b>0.0119 N</b></span></div><div class="hb"><span class="hb-n">Steel · cleaned</span><span class="hb-t"><i class="vz-bar" style="--w:54.6%;--c:#ffffe1;--d:150ms"></i><b>0.0065 N</b></span></div><div class="hb"><span class="hb-n">Ceramic · cleaned</span><span class="hb-t"><i class="vz-bar" style="--w:26.9%;--c:#00ffcc;--d:300ms"></i><b>0.0032 N</b></span></div></div><figcaption>Rolling force on a 55 g car. Cleaning and ceramic balls cut it to about a quarter.</figcaption></figure>
+        <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
+          <label for="frM">Car mass <b id="frV">55 g</b></label><input id="frM" type="range" min="40" max="90" step="1" value="55">
+          <div class="hbars fr" id="frB"><div class="hb"><span class="hb-n">Steel · dusty <small>μ 0.022</small></span><span class="hb-t"><i data-mu="0.022" style="--c:#f04f6a"></i><b></b></span></div><div class="hb"><span class="hb-n">Steel · cleaned <small>μ 0.012</small></span><span class="hb-t"><i data-mu="0.012" style="--c:#ffffe1"></i><b></b></span></div><div class="hb"><span class="hb-n">Ceramic · cleaned <small>μ 0.006</small></span><span class="hb-t"><i data-mu="0.006" style="--c:#00ffcc"></i><b></b></span></div></div>
+          <p class="dd-out" id="frO"></p></div>
         <div class="cols">
           <div class="box"><h4>Worked example</h4><p>A 55 g car (0.055 kg), g = 9.81 m/s².</p>
             <table><tr><th>Bearings</th><th style="text-transform:none">μ</th><th>Force</th></tr>
@@ -701,7 +683,6 @@ sub{font-size:.72em;line-height:0}
           <div class="box"><h4>Spin-down test</h4><p>Spin a wheel by hand and time how long it takes to stop. Repeat five times for each bearing and compare the averages. Longer spin = less friction. Change only one thing between tests.</p><div class="spin" id="spin"><p class="spin-h">Your five spins, in seconds</p><div class="spin-i"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 1"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 2"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 3"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 4"><input type="number" min="0" step="0.1" inputmode="decimal" aria-label="Spin 5"></div><p class="spin-o" aria-live="polite">Type your times to get the mean and range.</p></div></div>
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS runs <b>BOCA hybrid ceramic bearings</b> on a <b>51 g</b> car. With ceramic bearings (μ ≈ 0.006) the rolling force is 0.006 × 0.051 × 9.81 ≈ <b>0.0030 N</b>, against about 0.0110 N with dusty steel bearings: roughly a quarter of the friction.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus-wheel-r.webp" x="70" y="18" width="222" height="209"/><circle cx="470" cy="122" r="82" fill="#c3c7cf"/><circle cx="470" cy="122" r="64" fill="#1d2027"/><circle cx="470" cy="122" r="48" fill="none" stroke="#f4f5f0" stroke-width="25" stroke-linecap="round" stroke-dasharray="0 37.7"/><circle cx="470" cy="122" r="30" fill="#c3c7cf"/><circle cx="470" cy="122" r="16" fill="#14161c"/><path d="M50 60A130 130 0 0 1 120 6M120 6l-22 2M120 6l-10 20"/><path class="q" d="M306 122H374"/><text x="470" y="244" text-anchor="middle">ceramic balls</text></svg></div>
-              <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">A 60 g car has bearings with μ = 0.01. What is the rolling force? (g = 9.81 m/s²)</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: 0.01 × 0.060 kg × 9.81 ≈ 0.0059 N. Remember to turn grams into kilograms first.">0.0059 N</button><button type="button" data-ok="0" data-why="Close, but check the mass: 60 g is 0.060 kg, so the answer is ten times smaller.">0.059 N</button><button type="button" data-ok="0" data-why="That uses 60 instead of 0.060 kg. Always convert grams to kilograms.">5.9 N</button></div><p class="quiz-f" aria-live="polite"></p></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-wheels">Get three checks and a mentor →</a></p>
       </article>
 
@@ -709,14 +690,14 @@ sub{font-size:.72em;line-height:0}
         <header><span class="code">02 · PHYSICS</span></header>
         <h3>Newton’s third law</h3>
         <p>Forces always come in pairs: if A pushes B, B pushes A back with the same size force in the opposite direction. The key is that the two forces act on <b>different objects</b>, so they never cancel each other out.</p>
-        <figure class="viz"><svg class="vz-n3" viewBox="0 0 640 210" role="img" aria-label="ORB!TUS at launch: the gas pushes the car forwards and the car pushes the gas backwards, with equal force"><path d="M20 166H620" class="vz-ax"/><g class="vz-gas"><circle cx="196" cy="92" r="6"/><circle cx="168" cy="88" r="9"/><circle cx="132" cy="95" r="12"/><circle cx="90" cy="89" r="15"/></g><image href="/img/orbitus.webp" x="200" y="48" width="400" height="117.5"/><path d="M330 34H470" class="vz-ar vz-olo" marker-end="url(#vzA1)"/><text x="330" y="22" class="vz-t vz-olo-t">gas pushes the car</text><path d="M190 128H50" class="vz-ar vz-pk" marker-end="url(#vzA2)"/><text x="20" y="194" class="vz-t vz-pk-t">car pushes the gas</text><text x="20" y="22" class="vz-k">direction of travel →</text><defs><marker id="vzA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00ffcc"/></marker><marker id="vzA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f04f6a"/></marker></defs></svg><figcaption>One pair: same size, opposite directions, acting on <b>different objects</b>.</figcaption></figure>
+        <figure class="viz"><svg class="vz-n3" viewBox="0 0 640 210" role="img" aria-label="ORB!TUS at launch: the gas pushes the car forwards and the car pushes the gas backwards, with equal force"><path d="M20 166H620" class="vz-ax"/><g class="vz-gas"><circle cx="196" cy="92" r="6"/><circle cx="168" cy="88" r="9"/><circle cx="132" cy="95" r="12"/><circle cx="90" cy="89" r="15"/></g><image href="/img/orbitus.webp" x="200" y="48" width="400" height="117.5"/><path id="n3a" d="M330 34H470" class="vz-ar vz-olo" marker-end="url(#vzA1)"/><text x="330" y="22" class="vz-t vz-olo-t">gas pushes the car</text><path id="n3b" d="M190 128H50" class="vz-ar vz-pk" marker-end="url(#vzA2)"/><text x="20" y="194" class="vz-t vz-pk-t">car pushes the gas</text><text x="20" y="22" class="vz-k">direction of travel →</text><defs><marker id="vzA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00ffcc"/></marker><marker id="vzA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f04f6a"/></marker></defs></svg><figcaption>One pair: same size, opposite directions, acting on <b>different objects</b>.</figcaption>
+          <div class="n3"><label for="n3F"><span>Size of the push</span><b id="n3V"></b></label><input id="n3F" type="range" min="1" max="6" step="0.5" value="4"><div class="n3-r"><p><span>Gas pushes the car</span><b class="o" id="n3A"></b></p><p><span>Car pushes the gas</span><b class="p" id="n3B"></b></p></div><p class="dd-out" id="n3O"></p></div></figure>
         <div class="cols">
           <div class="box"><h4>At the launch</h4><p>The car pushes the gas backwards out of the cartridge; the gas pushes the car forwards. That forward push on the car is the thrust.</p></div>
           <div class="box"><h4>At the stop</h4><p>The car hits the catch and pushes on it; the catch pushes back on the car with an equal force, which stops it.</p></div>
         </div>
         <p><b>The common mistake:</b> drawing both forces of a pair on the same object. Draw each arrow on the object it acts on.</p>
         <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS weighs <b>51 g</b>, so the Earth pulls it down with 0.051 × 9.81 ≈ <b>0.50 N</b>, and ORB!TUS pulls the Earth up with the same 0.50 N. The track pushing up on the car is a separate pair.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M20 214Q340 176 660 214"/><image href="/img/orbitus.webp" x="40" y="34" width="600" height="176"/><path d="M340 60V176M340 176l-14-18M340 176l14-18"/><path class="p" d="M340 262V214M340 214l-14 18M340 214l14 18"/><text x="360" y="34">0.50 N</text><text class="p" x="362" y="258">0.50 N</text></svg></div>
-              <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">The gas pushes the car forwards. What is the other force in that pair?</p><div class="quiz-o"><button type="button" data-ok="0" data-why="That’s a real force, but it pairs with the car pushing down on the track.">The track pushes the car up</button><button type="button" data-ok="1" data-why="Right: same size, opposite direction, acting on the other object (the gas).">The car pushes the gas backwards</button><button type="button" data-ok="0" data-why="Drag acts on the car too. A pair always acts on two different objects.">Drag pushes the car backwards</button></div><p class="quiz-f" aria-live="polite"></p></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-speed">Get three checks and a mentor →</a></p>
       </article>
 
@@ -731,38 +712,28 @@ sub{font-size:.72em;line-height:0}
         
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C<sub>d</sub> 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M660 84C560 60 480 56 400 62C280 70 200 34 60 22M660 116C600 100 560 92 520 84"/><image href="/img/orbitus.webp" x="20" y="48" width="600" height="176"/><path class="p" d="M664 160H616M616 160l16-12M616 160l16 12"/><text class="p" x="660" y="206" text-anchor="end">0.16 N</text></svg></div>
-              <div class="dragdemo"><p class="quiz-h"><span>Try it</span></p>
+              <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
           <label for="dragV">Speed <b id="dvv">20 m/s</b></label><input id="dragV" type="range" min="0" max="25" step="0.5" value="20">
           <svg class="dd-g" id="ddG" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230H610"/><text x="52" y="235" text-anchor="end">0.0</text><path class="g" d="M60 163H610"/><text x="52" y="168" text-anchor="end">0.1</text><path class="g" d="M60 97H610"/><text x="52" y="102" text-anchor="end">0.2</text><path class="g" d="M60 30H610"/><text x="52" y="35" text-anchor="end">0.3</text><text x="60" y="254" text-anchor="middle">0</text><text x="170" y="254" text-anchor="middle">5</text><text x="280" y="254" text-anchor="middle">10</text><text x="390" y="254" text-anchor="middle">15</text><text x="500" y="254" text-anchor="middle">20</text><text x="638" y="254" text-anchor="end">25 m/s</text><text x="66" y="20">drag, N</text>
             <path class="c" d="M60.0 230.0 71.0 229.9 82.0 229.7 93.0 229.3 104.0 228.8 115.0 228.1 126.0 227.2 137.0 226.2 148.0 225.0 159.0 223.7 170.0 222.2 181.0 220.6 192.0 218.8 203.0 216.8 214.0 214.7 225.0 212.4 236.0 210.0 247.0 207.5 258.0 204.7 269.0 201.8 280.0 198.8 291.0 195.6 302.0 192.2 313.0 188.7 324.0 185.1 335.0 181.2 346.0 177.3 357.0 173.1 368.0 168.8 379.0 164.4 390.0 159.8 401.0 155.0 412.0 150.1 423.0 145.1 434.0 139.8 445.0 134.4 456.0 128.9 467.0 123.2 478.0 117.4 489.0 111.4 500.0 105.2 511.0 98.9 522.0 92.4 533.0 85.8 544.0 79.0 555.0 72.0 566.0 65.0 577.0 57.7 588.0 50.3 599.0 42.7 610.0 35.0"/><path class="h" id="ddH"/><path class="v" id="ddV"/><circle class="h" id="ddHd" r="6"/><circle class="v" id="ddVd" r="9"/></svg>
           <p class="dd-out"><b id="ddF">0.187 N</b> of drag with C<sub>d</sub> 0.6 and 13 cm². <span id="ddCmp"></span></p></div>
-        <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">If the car goes three times as fast, the drag force becomes…</p><div class="quiz-o"><button type="button" data-ok="0" data-why="Drag grows with the square of speed, not in step with it.">3 times bigger</button><button type="button" data-ok="0" data-why="Not quite: square the 3, don’t double it.">6 times bigger</button><button type="button" data-ok="1" data-why="Right: drag ∝ v², and 3² = 9.">9 times bigger</button></div><p class="quiz-f" aria-live="polite"></p></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-drag">Get three checks and a mentor →</a></p>
       </article>
 
       <article class="topic" id="t4">
         <header><span class="code">04 · MATHS</span></header>
-        <h3>Substitution practice</h3>
+        <h3>Putting numbers into a formula</h3>
         <p>Before changing the car, check the idea on paper. Write the formula, put in the numbers <b>with units</b>, then work it out. Three lines, every time.</p>
-        <ol class="viz three">
-          <li><span>1 · Formula</span><code>v = s ÷ t</code></li>
-          <li><span>2 · Numbers, with units</span><code>v = 20 m ÷ 1.25 s</code></li>
-          <li><span>3 · Answer, with units</span><code>v = 16 m/s</code></li>
-        </ol>
+        <div class="dragdemo sb" id="sb"><p class="try-h"><span>Try it</span></p>
+          <div class="seg" id="sbT" role="group" aria-label="Formula"><button type="button" aria-pressed="true">Average speed</button><button type="button" aria-pressed="false">Momentum</button><button type="button" aria-pressed="false">Kinetic energy</button><button type="button" aria-pressed="false">Weight</button></div>
+          <div class="sb-g"><div class="sb-s"><div><label for="sbX"><span id="sbXn"></span> <b id="sbXv"></b></label><input id="sbX" type="range"></div><div id="sbYw"><label for="sbY"><span id="sbYn"></span> <b id="sbYv"></b></label><input id="sbY" type="range"></div><p id="sbN"></p></div>
+          <ol class="sb-l"><li><span>1 · Formula</span><code id="sb1"></code></li><li><span>2 · Numbers, with units</span><code id="sb2"></code></li><li class="a"><span>3 · Answer, with units</span><code id="sb3"></code></li></ol></div></div>
         <div class="cols">
           <div class="box"><h4>Worked example: average speed</h4><span class="eq">v = s ÷ t = 20 m ÷ 1.25 s = 16 m/s</span></div>
           <div class="box"><h4>Worked example: momentum</h4><span class="eq">p = m × v = 0.055 kg × 16 m/s = 0.88 kg·m/s</span></div>
         
         </div>
-        <div class="dragdemo pr" id="pr" hidden><p class="quiz-h"><span>Your turn</span></p>
-          <p class="pr-q" id="prQ" aria-live="polite"></p>
-          <form class="pr-f" id="prF" novalidate><label for="prA">Your answer, in <span id="prU"></span></label><div><input id="prA" type="text" inputmode="decimal" autocomplete="off" maxlength="12"><button type="submit" class="button primary">Check</button></div></form>
-          <p class="quiz-f" id="prR" aria-live="polite"></p>
-          <ol class="pr-w" id="prW" hidden></ol>
-          <div class="pr-b"><button type="button" id="prS">Show the working</button><button type="button" id="prN">New question</button><span id="prC"></span></div>
-        </div>
         <div class="nitro"><span class="mono">Our car</span><span class="eq">v = 20 m ÷ 1.088 s = 18.4 m/s ≈ 66 km/h</span><span class="eq">p = 0.051 kg × 18.4 m/s ≈ 0.94 kg·m/s</span><p>Average speed and momentum for ORB!TUS’s predicted run.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus.webp" x="90" y="44" width="570" height="167"/><path d="M10 90H84M34 128H96M0 164H76"/><path class="q" d="M10 222H664"/><text x="340" y="254" text-anchor="middle">18.4 m/s average</text></svg></div>
-              <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">A car covers 20 m in 1.6 s. What is its average speed?</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: v = s ÷ t = 20 m ÷ 1.6 s = 12.5 m/s.">12.5 m/s</button><button type="button" data-ok="0" data-why="That’s 20 × 1.6. Speed is distance divided by time.">32 m/s</button><button type="button" data-ok="0" data-why="That’s 1.6 ÷ 20, the wrong way round. Distance goes on top.">0.08 m/s</button></div><p class="quiz-f" aria-live="polite"></p></div>
       </article>
 
       <article class="topic" id="t5">
@@ -770,14 +741,16 @@ sub{font-size:.72em;line-height:0}
         <h3>Launch: energy, momentum &amp; impulse</h3>
         <p>The cartridge gives the car a short, strong push. The total push is the <b>impulse</b>: force multiplied by time, or the area under the force–time graph. Impulse equals the change in momentum.</p>
         <span class="eq">Impulse = F × t = Δp = m × Δv</span>
-        <figure class="viz"><svg viewBox="0 0 640 216" role="img" aria-label="Thrust starts at 6 newtons and fades over about a second; the shaded area under the curve is the impulse, about 1.5 newton seconds"><path d="M60.0 30.0 L65.2 36.1 L70.4 42.0 L75.6 47.6 L80.8 53.1 L86.0 58.3 L91.2 63.3 L96.4 68.1 L101.6 72.7 L106.8 77.2 L112.0 81.4 L117.2 85.5 L122.4 89.5 L127.6 93.3 L132.8 96.9 L138.0 100.4 L143.2 103.7 L148.4 107.0 L153.6 110.1 L158.8 113.0 L164.0 115.9 L169.2 118.7 L174.4 121.3 L179.6 123.8 L184.8 126.3 L190.0 128.6 L195.2 130.9 L200.4 133.0 L205.6 135.1 L210.8 137.1 L216.0 139.0 L221.2 140.9 L226.4 142.6 L231.6 144.3 L236.8 146.0 L242.0 147.5 L247.2 149.0 L252.4 150.5 L257.6 151.9 L262.8 153.2 L268.0 154.5 L273.2 155.7 L278.4 156.9 L283.6 158.1 L288.8 159.2 L294.0 160.2 L299.2 161.2 L304.4 162.2 L309.6 163.1 L314.8 164.0 L320.0 164.9 L325.2 165.7 L330.4 166.5 L335.6 167.3 L340.8 168.0 L346.0 168.7 L351.2 169.4 L356.4 170.0 L361.6 170.7 L366.8 171.3 L372.0 171.8 L377.2 172.4 L382.4 172.9 L387.6 173.4 L392.8 173.9 L398.0 174.4 L403.2 174.9 L408.4 175.3 L413.6 175.7 L418.8 176.1 L424.0 176.5 L429.2 176.9 L434.4 177.2 L439.6 177.6 L444.8 177.9 L450.0 178.2 L455.2 178.5 L460.4 178.8 L465.6 179.1 L470.8 179.4 L476.0 179.6 L481.2 179.9 L486.4 180.1 L491.6 180.4 L496.8 180.6 L502.0 180.8 L507.2 181.0 L512.4 181.2 L517.6 181.4 L522.8 181.6 L528.0 181.7 L533.2 181.9 L538.4 182.1 L543.6 182.2 L548.8 182.4 L554.0 182.5 L559.2 182.6 L564.4 182.8 L569.6 182.9 L574.8 183.0 L580.0 183.1 L580.0 186.0 L60.0 186.0Z" class="vz-area"/><path d="M60.0 30.0 L65.2 36.1 L70.4 42.0 L75.6 47.6 L80.8 53.1 L86.0 58.3 L91.2 63.3 L96.4 68.1 L101.6 72.7 L106.8 77.2 L112.0 81.4 L117.2 85.5 L122.4 89.5 L127.6 93.3 L132.8 96.9 L138.0 100.4 L143.2 103.7 L148.4 107.0 L153.6 110.1 L158.8 113.0 L164.0 115.9 L169.2 118.7 L174.4 121.3 L179.6 123.8 L184.8 126.3 L190.0 128.6 L195.2 130.9 L200.4 133.0 L205.6 135.1 L210.8 137.1 L216.0 139.0 L221.2 140.9 L226.4 142.6 L231.6 144.3 L236.8 146.0 L242.0 147.5 L247.2 149.0 L252.4 150.5 L257.6 151.9 L262.8 153.2 L268.0 154.5 L273.2 155.7 L278.4 156.9 L283.6 158.1 L288.8 159.2 L294.0 160.2 L299.2 161.2 L304.4 162.2 L309.6 163.1 L314.8 164.0 L320.0 164.9 L325.2 165.7 L330.4 166.5 L335.6 167.3 L340.8 168.0 L346.0 168.7 L351.2 169.4 L356.4 170.0 L361.6 170.7 L366.8 171.3 L372.0 171.8 L377.2 172.4 L382.4 172.9 L387.6 173.4 L392.8 173.9 L398.0 174.4 L403.2 174.9 L408.4 175.3 L413.6 175.7 L418.8 176.1 L424.0 176.5 L429.2 176.9 L434.4 177.2 L439.6 177.6 L444.8 177.9 L450.0 178.2 L455.2 178.5 L460.4 178.8 L465.6 179.1 L470.8 179.4 L476.0 179.6 L481.2 179.9 L486.4 180.1 L491.6 180.4 L496.8 180.6 L502.0 180.8 L507.2 181.0 L512.4 181.2 L517.6 181.4 L522.8 181.6 L528.0 181.7 L533.2 181.9 L538.4 182.1 L543.6 182.2 L548.8 182.4 L554.0 182.5 L559.2 182.6 L564.4 182.8 L569.6 182.9 L574.8 183.0 L580.0 183.1" class="vz-curve"/><path d="M60 20V186H590" class="vz-ax"/><path d="M60 186v5" class="vz-ax"/><text x="60" y="205" text-anchor="middle" class="vz-k">0 s</text><path d="M190 186v5" class="vz-ax"/><text x="190" y="205" text-anchor="middle" class="vz-k">0.25 s</text><path d="M320 186v5" class="vz-ax"/><text x="320" y="205" text-anchor="middle" class="vz-k">0.5 s</text><path d="M450 186v5" class="vz-ax"/><text x="450" y="205" text-anchor="middle" class="vz-k">0.75 s</text><path d="M580 186v5" class="vz-ax"/><text x="580" y="205" text-anchor="middle" class="vz-k">1 s</text><path d="M55 186h5" class="vz-ax"/><text x="48" y="190" text-anchor="end" class="vz-k">0 N</text><path d="M55 134h5" class="vz-ax"/><text x="48" y="138" text-anchor="end" class="vz-k">2 N</text><path d="M55 82h5" class="vz-ax"/><text x="48" y="86" text-anchor="end" class="vz-k">4 N</text><path d="M55 30h5" class="vz-ax"/><text x="48" y="34" text-anchor="end" class="vz-k">6 N</text><text x="91" y="24" class="vz-t vz-olo-t">6 N at the start</text><text x="600" y="144" text-anchor="end" class="vz-t">shaded area = impulse ≈ 1.5 N·s</text></svg><figcaption>Force against time for the launch. The area under the curve is the impulse.</figcaption></figure>
+        <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
+          <div class="im-s"><div><label for="imF">Push at the start <b id="imFv"></b></label><input id="imF" type="range" min="3" max="8" step="0.5" value="6"></div><div><label for="imT">How long it lasts (τ) <b id="imTv"></b></label><input id="imT" type="range" min="0.1" max="0.3" step="0.01" value="0.25"></div></div>
+          <svg class="dd-g" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230H610"/><text x="52" y="235" text-anchor="end">0</text><path class="g" d="M60 180H610"/><text x="52" y="185" text-anchor="end">2</text><path class="g" d="M60 130H610"/><text x="52" y="135" text-anchor="end">4</text><path class="g" d="M60 80H610"/><text x="52" y="85" text-anchor="end">6</text><path class="g" d="M60 30H610"/><text x="52" y="35" text-anchor="end">8</text><text x="60" y="254" text-anchor="middle">0</text><text x="197.5" y="254" text-anchor="middle">0.25</text><text x="335" y="254" text-anchor="middle">0.5</text><text x="472.5" y="254" text-anchor="middle">0.75</text><text x="638" y="254" text-anchor="end">1 s</text><text x="66" y="20">push, N</text><path class="im-a" id="imA"/><path class="c" id="imC"/><text class="im-t" id="imL" x="600" y="70" text-anchor="end"></text></svg>
+          <p class="dd-out" id="imO"></p></div>
         <div class="cols">
           <div class="box"><h4>Worked example</h4><p>Thrust starting at 6 N and fading with τ = 0.25 s gives an impulse of 6 × 0.25 = <b>1.5 N·s</b>.</p><p>For a 55 g car with no losses: Δv = 1.5 ÷ 0.055 ≈ <b>27 m/s</b>, and kinetic energy ½mv² ≈ 20.5 J.</p></div>
           <div class="box"><h4>Where the energy goes</h4><p>Real cars finish far slower because drag and rolling resistance take energy away the whole run. Use the race bench above: it shows the energy lost to drag for your settings.</p></div>
         
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>For ORB!TUS (51 g), the same 1.5 N·s with no losses gives 1.5 ÷ 0.051 ≈ <b>29.4 m/s</b> and ½ × 0.051 × 29.4² ≈ <b>22 J</b>. Its predicted 1.088 s run averages 18.4 m/s, so drag and friction take a large share of that energy over 20 m.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><g fill="#fff" fill-opacity=".22"><circle cx="66" cy="104" r="12"/><circle cx="36" cy="96" r="17"/><circle cx="14" cy="120" r="12"/></g><image href="/img/orbitus.webp" x="80" y="48" width="580" height="170"/><path d="M250 24H440M440 24l-20-14M440 24l-20 14"/><text x="250" y="66">1.5 N·s</text></svg></div>
-              <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">An impulse of 1.5 N·s acts on a 60 g car with no losses. What speed does it reach?</p><div class="quiz-o"><button type="button" data-ok="0" data-why="Check the units: 60 g is 0.060 kg, not 0.6 kg.">2.5 m/s</button><button type="button" data-ok="1" data-why="Right: Δv = impulse ÷ mass = 1.5 ÷ 0.060 = 25 m/s.">25 m/s</button><button type="button" data-ok="0" data-why="That multiplies instead of dividing. Δv = impulse ÷ mass.">90 m/s</button></div><p class="quiz-f" aria-live="polite"></p></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-speed">Get three checks and a mentor →</a></p>
       </article>
 
@@ -792,13 +765,12 @@ sub{font-size:.72em;line-height:0}
           <div class="box"><h4>Why temperature matters</h4><p>The cartridge holds liquid and gas together. Warm it and more liquid turns to gas, so the pressure climbs much faster than it would for a gas on its own. Keep every cartridge at the same temperature for fair tests.</p></div>
         
         </div>
-        <div class="dragdemo"><p class="quiz-h"><span>Try it</span></p>
+        <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
           <label for="co2T">Cartridge temperature <b id="co2V">10 °C</b></label><input id="co2T" type="range" min="0" max="20" step="1" value="10">
-          <svg class="dd-g" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230.0H610"/><text x="52" y="235.0" text-anchor="end">0</text><path class="g" d="M60 163.3H610"/><text x="52" y="168.3" text-anchor="end">20</text><path class="g" d="M60 96.7H610"/><text x="52" y="101.7" text-anchor="end">40</text><path class="g" d="M60 30.0H610"/><text x="52" y="35.0" text-anchor="end">60</text><text x="60" y="254" text-anchor="middle">0</text><text x="197.5" y="254" text-anchor="middle">5</text><text x="335" y="254" text-anchor="middle">10</text><text x="472.5" y="254" text-anchor="middle">15</text><text x="638" y="254" text-anchor="end">20 °C</text><text x="66" y="20">pressure, bar</text><path class="gz" d="M60 113.8L610 105.3"/><path class="c" d="M60 113.8 115 107.6 170 101.0 225 94.3 280 87.2 335 79.9 390 72.3 445 64.5 500 56.3 555 47.8 610 39.0"/><text class="gt" x="604" y="123.8" text-anchor="end">gas on its own</text><path class="v" id="co2L"/><circle class="v" id="co2D" r="9"/></svg>
+          <svg class="dd-g" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230.0H610"/><text x="52" y="235.0" text-anchor="end">0</text><path class="g" d="M60 163.3H610"/><text x="52" y="168.3" text-anchor="end">20</text><path class="g" d="M60 96.7H610"/><text x="52" y="101.7" text-anchor="end">40</text><path class="g" d="M60 30.0H610"/><text x="52" y="35.0" text-anchor="end">60</text><text x="60" y="254" text-anchor="middle">0</text><text x="197.5" y="254" text-anchor="middle">5</text><text x="335" y="254" text-anchor="middle">10</text><text x="472.5" y="254" text-anchor="middle">15</text><text x="638" y="254" text-anchor="end">20 °C</text><text x="66" y="20">pressure, bar</text><path class="gz" d="M60 113.8L610 105.3"/><path class="c" d="M60 113.8 115 107.6 170 101.0 225 94.3 280 87.2 335 79.9 390 72.3 445 64.5 500 56.3 555 47.8 610 39.0"/><text class="gt" x="604" y="146" text-anchor="end">gas on its own</text><path class="v" id="co2L"/><circle class="v" id="co2D" r="9"/></svg>
           <p class="dd-out"><b id="co2P">45 bar</b> inside, while some CO₂ is still liquid. <span id="co2C"></span></p>
           <p class="dd-n">Calculated values for pure CO₂. This is for understanding, not a method: never heat a cartridge, and follow your event’s safety rules.</p></div>
         <div class="nitro"><span class="mono">Our car</span><p>The 8 g of CO₂ is about <b>16%</b> of ORB!TUS’s 51 g, and it leaves the car during the launch, so the car is lighter for the rest of the run.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus.webp" x="70" y="8" width="540" height="159"/><rect x="40" y="186" width="94" height="30" rx="6" fill="#f04f6a"/><rect x="140" y="186" width="504" height="30" rx="6" fill="rgb(255 255 225 / .16)"/><text class="p" x="40" y="250">8 g CO₂</text><text class="q" x="644" y="250" text-anchor="end">51 g car</text></svg></div>
-              <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">How many moles of CO₂ are in a 12 g cartridge? (M = 44 g/mol)</p><div class="quiz-o"><button type="button" data-ok="1" data-why="Right: n = m ÷ M = 12 ÷ 44 ≈ 0.27 mol.">0.27 mol</button><button type="button" data-ok="0" data-why="That’s 44 ÷ 12, the wrong way round. Mass goes on top.">3.7 mol</button><button type="button" data-ok="0" data-why="That multiplies. Moles = mass ÷ molar mass.">528 mol</button></div><p class="quiz-f" aria-live="polite"></p></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-runs">Get three checks and a mentor →</a></p>
       </article>
 
@@ -815,7 +787,6 @@ sub{font-size:.72em;line-height:0}
         
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>Compare every run with the prediction. ORB!TUS was predicted at <b>1.088 s</b>, so a run of, say, 1.12 s would be (1.12 − 1.088) ÷ 1.088 ≈ <b>2.9%</b> slower than predicted: worth checking the launch or the bearings.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M20 16V214M20 214H664"/><rect x="20" y="40" width="560" height="44" rx="8" fill="rgb(0 255 204 / .28)"/><rect x="20" y="130" width="576" height="44" rx="8" fill="rgb(240 79 106 / .32)"/><path d="M580 26V98"/><path class="p" d="M596 116V188"/><text x="40" y="71">predicted 1.088 s</text><text class="p" x="40" y="161" style="fill:#ffb3bf">this run 1.12 s</text><text class="p" x="664" y="250" text-anchor="end">2.9% slower</text></svg></div>
-              <div class="quiz"><p class="quiz-h"><span>Quick check</span></p><p class="quiz-q">Five runs: 1.10, 1.12, 1.11, 1.45 and 1.13 s. What is the mean once you take out the run that doesn’t fit?</p><div class="quiz-o"><button type="button" data-ok="0" data-why="That’s the mean of all five. The 1.45 s run is far from the rest, so check it and leave it out.">1.18 s</button><button type="button" data-ok="1" data-why="Right: leave out 1.45 s, then (1.10 + 1.12 + 1.11 + 1.13) ÷ 4 = 1.115 s.">1.115 s</button><button type="button" data-ok="0" data-why="Close, but that’s the middle value (the median), not the mean.">1.12 s</button></div><p class="quiz-f" aria-live="polite"></p></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-runs">Get three checks and a mentor →</a></p>
       </article>
     </div>
@@ -958,16 +929,6 @@ sub{font-size:.72em;line-height:0}
 <script>window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
-/* quick checks: one try shows the answer and why */
-document.querySelectorAll(".quiz").forEach(function(q){
-  var f=q.querySelector(".quiz-f"), bs=[].slice.call(q.querySelectorAll("button"));
-  bs.forEach(function(b){ b.addEventListener("click",function(){
-    bs.forEach(function(x){ x.classList.remove("right","wrong"); });
-    var ok=b.dataset.ok==="1"; b.classList.add(ok?"right":"wrong");
-    if(!ok) bs.forEach(function(x){ if(x.dataset.ok==="1") x.classList.add("right"); });
-    f.textContent=b.dataset.why; f.className="quiz-f "+(ok?"ok":"no");
-  }); });
-});
 /* drag demo: F = ½·ρ·v²·Cd·A with the example shape */
 (function(){
   var r=document.getElementById("dragV"); if(!r) return;
@@ -985,6 +946,44 @@ document.querySelectorAll(".quiz").forEach(function(q){
 })();
 </script>
 <script>
+/* live panels: friction, third law, substitution, impulse */
+(function(){
+  function $(i){ return document.getElementById(i); }
+  function on(ids,f){ ids.forEach(function(i){ $(i).addEventListener("input",f); }); f(); }
+  function s3(x){ return x.toPrecision(3); }
+  on(["frM"],function(){
+    var m=+$("frM").value; $("frV").textContent=m+" g"; var F={};
+    $("frB").querySelectorAll("i").forEach(function(b){ var f=+b.dataset.mu*m/1000*9.81; F[b.dataset.mu]=f; b.style.setProperty("--w",(f/.0195*78)+"%"); b.nextElementSibling.textContent=f.toFixed(4)+" N"; });
+    $("frO").textContent="Swapping dusty steel for clean ceramic saves "+(F["0.022"]-F["0.006"]).toFixed(4)+" N on this car. A lighter car rubs less on every bearing.";
+  });
+  on(["n3F"],function(){
+    var F=+$("n3F").value, L=36*F; $("n3V").textContent=F.toFixed(1)+" N";
+    $("n3a").setAttribute("d","M330 34H"+(330+L)); $("n3b").setAttribute("d","M190 128H"+(190-L*.72));
+    $("n3A").textContent=F.toFixed(1)+" N →"; $("n3B").textContent="← "+F.toFixed(1)+" N";
+    $("n3O").textContent="Always the same size, however hard the push. With only this force on it, a 51 g car would speed up by "+Math.round(F/.051)+" m/s every second.";
+  });
+  var K=[
+    {x:["Distance",5,20,1,20,"m"],y:["Time",.8,2,.05,1.25,"s"],f:"v = s ÷ t",n:function(x,y){return "v = "+x+" m ÷ "+y+" s";},a:function(x,y){return "v = "+s3(x/y)+" m/s";},t:"Distance on top, time underneath. Same distance in less time means a bigger answer."},
+    {x:["Mass",40,90,1,55,"g"],y:["Speed",1,25,1,16,"m/s"],f:"p = m × v",n:function(x,y){return "p = "+x/1000+" kg × "+y+" m/s";},a:function(x,y){return "p = "+s3(x/1000*y)+" kg·m/s";},t:"Grams become kilograms first: divide by 1000."},
+    {x:["Mass",40,90,1,55,"g"],y:["Speed",1,25,1,16,"m/s"],f:"E = ½ × m × v²",n:function(x,y){return "E = ½ × "+x/1000+" kg × ("+y+" m/s)²";},a:function(x,y){return "E = "+s3(.5*x/1000*y*y)+" J";},t:"Only the speed is squared, so doubling it gives four times the energy."},
+    {x:["Mass",40,90,1,55,"g"],f:"W = m × g",n:function(x){return "W = "+x/1000+" kg × 9.81 m/s²";},a:function(x){return "W = "+s3(x/1000*9.81)+" N";},t:"g is 9.81 m/s² on Earth. Weight is a force, so the answer is in newtons."}
+  ], k=0, bs=[].slice.call($("sbT").querySelectorAll("button"));
+  function set(id,d){ var e=$(id); e.min=d[1]; e.max=d[2]; e.step=d[3]; e.value=d[4]; $(id+"n").textContent=d[0]; }
+  function calc(){ var q=K[k], x=+$("sbX").value, y=+$("sbY").value;
+    $("sbXv").textContent=x+" "+q.x[5]; if(q.y) $("sbYv").textContent=y+" "+q.y[5];
+    $("sb1").textContent=q.f; $("sb2").textContent=q.n(x,y); $("sb3").textContent=q.a(x,y); $("sbN").textContent=q.t; }
+  function pick(i){ k=i; bs.forEach(function(b,j){ b.setAttribute("aria-pressed",String(i===j)); }); set("sbX",K[i].x); $("sbYw").hidden=!K[i].y; if(K[i].y) set("sbY",K[i].y); calc(); }
+  bs.forEach(function(b,i){ b.addEventListener("click",function(){ pick(i); }); });
+  $("sbX").addEventListener("input",calc); $("sbY").addEventListener("input",calc); pick(0);
+  on(["imF","imT"],function(){
+    var F=+$("imF").value, T=+$("imT").value, d="", I=F*T, v=I/.051;
+    for(var i=0;i<=80;i++) d+=(i?"L":"M")+(60+i*6.875).toFixed(1)+" "+(230-F*Math.exp(-i/80/T)*25).toFixed(1);
+    $("imC").setAttribute("d",d); $("imA").setAttribute("d",d+"V230H60Z");
+    $("imFv").textContent=F.toFixed(1)+" N"; $("imTv").textContent=T.toFixed(2)+" s";
+    $("imL").textContent="impulse = "+I.toFixed(2)+" N·s";
+    $("imO").textContent="The area under the whole curve is the impulse: "+F.toFixed(1)+" × "+T.toFixed(2)+" = "+I.toFixed(2)+" N·s. With no losses it would take a 51 g car to "+v.toFixed(1)+" m/s.";
+  });
+})();
 /* cartridge pressure: CO2 saturation pressure in bar, every 2 degrees from 0 to 20 */
 (function(){
   var r=document.getElementById("co2T"), P=[34.85,36.73,38.69,40.72,42.83,45.02,47.3,49.66,52.11,54.65,57.29]; if(!r) return;
@@ -998,59 +997,8 @@ document.querySelectorAll(".quiz").forEach(function(q){
   }
   r.addEventListener("input",upd); upd();
 })();
-/* substitution practice: fresh numbers each time, with a hint for the usual slips */
-(function(){
-  var w=document.getElementById("pr"); if(!w) return;
-  var $=function(i){ return document.getElementById(i); }, q, last=-1, right=0, done=false;
-  function rnd(a,b,s){ return +(a+Math.round(Math.random()*(b-a)/s)*s).toFixed(4); }
-  function sig(x){ return x.toPrecision(3); }
-  var kinds=[
-    function(){ var t=rnd(1.05,1.6,.05), a=20/t; return {q:"A car covers 20 m in "+t+" s. What is its average speed?",u:"m/s",a:a,
-      w:["v = s ÷ t","v = 20 m ÷ "+t+" s"],slips:[[20*t,"That multiplies. Speed is distance divided by time."],[t/20,"That’s upside down. Distance goes on top."]]}; },
-    function(){ var m=rnd(50,70,1), v=rnd(12,20,1), a=m/1000*v; return {q:"A "+m+" g car moves at "+v+" m/s. What is its momentum?",u:"kg·m/s",a:a,
-      w:["p = m × v","p = "+m/1000+" kg × "+v+" m/s"],slips:[[m*v,"The mass is still in grams. Divide it by 1000 to get kilograms first."]]}; },
-    function(){ var m=rnd(50,70,2), v=rnd(10,20,1), k=m/1000, a=.5*k*v*v; return {q:"A "+m+" g car moves at "+v+" m/s. What is its kinetic energy?",u:"J",a:a,
-      w:["E = ½ × m × v²","E = ½ × "+k+" kg × ("+v+" m/s)²"],slips:[[.5*m*v*v,"The mass is still in grams. Divide it by 1000 to get kilograms first."],[k*v*v,"You’re one step away: multiply by the ½."],[.5*k*v,"The speed needs squaring: multiply it by itself."],[.5*m*v,"Two things: put the mass in kilograms, and square the speed."]]}; },
-    function(){ var m=rnd(50,70,1), a=m/1000*9.81; return {q:"What is the weight of a "+m+" g car? (g = 9.81 m/s²)",u:"N",a:a,
-      w:["W = m × g","W = "+m/1000+" kg × 9.81 m/s²"],slips:[[m*9.81,"The mass is still in grams. Divide it by 1000 to get kilograms first."],[m/1000,"That’s the mass in kilograms. Multiply it by 9.81 to get the weight."]]}; },
-    function(){ var v=rnd(13,19,1), a=20/v; return {q:"A car averages "+v+" m/s over 20 m. How long does the run take?",u:"s",a:a,
-      w:["t = s ÷ v","t = 20 m ÷ "+v+" m/s"],slips:[[v/20,"That’s upside down. Distance goes on top."],[20*v,"That multiplies. Time is distance divided by speed."]]}; }
-  ];
-  function near(x,y){ return Math.abs(x-y)<=Math.abs(y)*.015; }
-  function say(t,c){ $("prR").textContent=t; $("prR").className="quiz-f"+(c?" "+c:""); }
-  function work(){ var o=$("prW"); o.textContent=""; q.w.concat([q.w[0].charAt(0)+" = "+sig(q.a)+" "+q.u]).forEach(function(t){ var l=document.createElement("li"); l.textContent=t; o.append(l); }); o.hidden=false; }
-  function next(){ var i; do{ i=Math.floor(Math.random()*kinds.length); }while(i===last); last=i; q=kinds[i](); done=false;
-    $("prQ").textContent=q.q; $("prU").textContent=q.u; $("prA").value=""; $("prW").hidden=true; say(""); }
-  $("prF").addEventListener("submit",function(e){ e.preventDefault();
-    var x=parseFloat($("prA").value.trim().replace(",",".")); if(!isFinite(x)){ say("Type a number first.","no"); return; }
-    if(near(x,q.a)){ say("Right: "+sig(q.a)+" "+q.u+".","ok"); if(!done){ right++; $("prC").textContent=right+" right so far"; } done=true; work(); return; }
-    var s=q.slips.find(function(p){ return near(x,p[0]); });
-    say(s?s[1]:"Not quite. Check the units, then try again or look at the working.","no");
-  });
-  $("prS").addEventListener("click",function(){ done=true; work(); });
-  $("prN").addEventListener("click",function(){ next(); $("prA").focus(); });
-  next(); w.hidden=false;
-})();
 </script>
 <script>
-/* quick-check progress, remembered on this device */
-(function(){
-  var KEY="nitroLearnChecks", done={};
-  try{ done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(_){}
-  var qp=document.getElementById("qprog"), n=document.getElementById("qpN"), bar=document.getElementById("qpBar"), reset=document.getElementById("qpReset");
-  function show(){
-    var c=Object.keys(done).length;
-    n.textContent=c; bar.style.width=(c/7*100)+"%"; reset.hidden=!c; qp.classList.toggle("all",c===7);
-    document.querySelectorAll(".tnav a").forEach(function(a){ a.classList.toggle("done",!!done[a.getAttribute("href").slice(1)]); });
-  }
-  document.querySelectorAll(".topic").forEach(function(t){
-    t.querySelectorAll(".quiz-o button").forEach(function(b){ b.addEventListener("click",function(){
-      if(b.dataset.ok==="1"){ done[t.id]=1; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(_){} show(); }
-    }); });
-  });
-  reset.addEventListener("click",function(){ done={}; try{ localStorage.removeItem(KEY); }catch(_){} show(); });
-  show();
-})();
 /* race bench presets: set the sliders, then run */
 (function(){
   var P={base:{m:51,cd:.6,a:13,mu:"0.006"},heavy:{m:70,cd:.6,a:13,mu:"0.006"},blunt:{m:51,cd:1.0,a:18,mu:"0.006"},dusty:{m:51,cd:.6,a:13,mu:"0.022"}};
