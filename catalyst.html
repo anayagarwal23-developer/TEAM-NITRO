@@ -302,31 +302,51 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .faq-i p{margin:0;padding:0 22px 20px;color:var(--mut);font-size:15.5px;max-width:62ch}
 
 /* card visuals */
-.pv{position:relative;margin:-6px 0 22px;border:1px solid var(--line);border-radius:14px;background:#030405;overflow:hidden}
-.pv-lane{height:112px;padding:0 18px;display:grid;grid-template-rows:1fr 1fr;background:repeating-linear-gradient(90deg,transparent 0 46px,rgb(255 255 225 / .04) 46px 47px),#030405}
-.pv-lane .ln{position:relative;display:block}
-.pv-lane .ln:first-child{border-bottom:1px dashed rgb(255 255 225 / .14)}
-.pv-lane em{position:absolute;left:0;top:10px;font-style:normal;font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.pv-lane .you + em{color:var(--olo)}
-.pv-lane .dot{position:absolute;left:0;bottom:-3px;width:104px;height:auto;margin:0;background:none;border-radius:0;box-shadow:none}
-.pv-lane .base{opacity:.55;animation:lane 4s cubic-bezier(.4,0,.4,1) infinite}
-.pv-lane .you{animation:laneFast 4s cubic-bezier(.4,0,.4,1) infinite}
-.pv-lane .fin{position:absolute;right:18px;top:0;bottom:0;width:10px;background:repeating-conic-gradient(var(--ink) 0 25%,#000 0 50%) 0 0/10px 10px;opacity:.8}
-@keyframes lane{0%,14%{left:0}72%,100%{left:calc(100% - 120px)}}
-@keyframes laneFast{0%,14%{left:0}58%,100%{left:calc(100% - 120px)}}
-.pv-chat{display:grid;gap:8px;padding:34px 16px 16px;background:radial-gradient(20rem 10rem at 100% 0%,rgb(34 52 116 / .5),transparent 70%),#030405}
-.pv-chat small{position:absolute;left:16px;top:11px;font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.pv-chat span{max-width:84%;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;line-height:1.4;background:rgb(255 255 225 / .09);color:var(--ink)}
-.pv-chat .me{justify-self:end;border-radius:16px 16px 4px 16px;background:var(--olo);color:#000}
-.pv-topics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px;background:#030405}
-.pv-topics a{display:flex;flex-direction:column;gap:6px;min-height:72px;padding:9px 8px;border-radius:10px;border:1px solid var(--line);font-size:11px;line-height:1.25;color:var(--mut);text-decoration:none;transition:border-color .3s,color .3s,transform .3s}
-.pv-topics a b{font-family:var(--fm);font-size:11px;letter-spacing:.1em;color:var(--olo)}
-.pv-topics a:nth-child(even) b{color:var(--pink)}
-.path:hover .pv-topics a{animation:tpk 1.6s ease both}
-.pv-topics a:nth-child(2){animation-delay:.08s!important}.pv-topics a:nth-child(3){animation-delay:.16s!important}.pv-topics a:nth-child(4){animation-delay:.24s!important}.pv-topics a:nth-child(5){animation-delay:.32s!important}.pv-topics a:nth-child(6){animation-delay:.4s!important}.pv-topics a:nth-child(7){animation-delay:.48s!important}
-@keyframes tpk{0%,100%{transform:none}30%{transform:translateY(-4px);border-color:rgb(0 255 204 / .5);color:var(--ink)}}
-@media(max-width:1100px){.pv-topics{grid-template-columns:repeat(4,minmax(0,1fr))}.pv-topics a{min-height:58px}}
-@media(max-width:420px){.pv-topics{grid-template-columns:repeat(3,minmax(0,1fr))}.pv-topics a:nth-child(7){grid-column:span 3;min-height:0}}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);border:1px solid var(--line-olo);border-radius:22px;overflow:hidden;background:var(--card)}
+.qr-l{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,2.6vw,38px)}
+.qr h3,.tp h3{margin:0;font-size:clamp(25px,2.3vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+.qr-t{display:grid;gap:8px;width:100%;margin:24px 0 20px}
+.qr-t button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:#050608;color:var(--ink);font:inherit;font-size:17px;text-align:left;cursor:pointer;transition:border-color .25s,background .25s}
+.qr-t button:hover{border-color:var(--olo)}.qr-t span{font-size:15px;color:var(--mut);white-space:nowrap}
+.qr-t [aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#000}.qr-t [aria-pressed=true] span{color:#000;font-weight:700}
+.qr-n{margin:0 0 20px;font-size:14px;line-height:1.5;color:var(--mut)}.qr-l .button{margin-top:auto}
+.qr-r{display:flex;flex-direction:column;min-width:0;background:radial-gradient(90% 80% at 70% 100%,rgb(34 52 116 / .8),transparent 75%),#030405}
+.qr-s{position:relative;flex:1;display:grid;grid-template-rows:1fr 1fr;min-height:clamp(260px,25vw,380px);overflow:hidden}
+.qr-s > i{position:absolute;top:0;bottom:0;width:1px;background:rgb(255 255 225 / .08)}.qr-s > i:nth-child(1){left:25%}.qr-s > i:nth-child(2){left:50%}.qr-s > i:nth-child(3){left:75%}
+.qr-w{position:relative;border-bottom:1px solid rgb(255 255 225 / .16)}
+.qr-w em{position:absolute;left:20px;top:16px;font-style:normal;font-size:15px;font-weight:700;color:var(--mut)}.qr-w + .qr-w em{color:var(--pink)}
+.qr-w img{position:absolute;left:0;bottom:-2px;width:clamp(96px,27%,250px);height:auto;margin:0;background:none;border-radius:0;box-shadow:none;will-change:transform}
+.qr-f{position:absolute;right:26px;top:0;bottom:0;width:16px;background:repeating-conic-gradient(var(--ink) 0 25%,#000 0 50%) 0 0/16px 16px;opacity:.85}
+.qr-o{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:20px clamp(18px,2.4vw,32px) 22px}
+.qr-o p{margin:0}.qr-o p b{display:block;font-size:clamp(34px,3.6vw,54px);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--pink);font-variant-numeric:tabular-nums}.qr-o p b.z{color:var(--olo)}.qr-o p span{display:block;margin-top:6px;font-size:15.5px;color:var(--mut)}
+.tp{margin-top:clamp(40px,4.4vw,60px)}.tp-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.tp-g a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .25s,background .25s}
+.tp-g a:nth-child(7){grid-column:span 2}
+.tp-g i{grid-row:1 / 3;font-style:normal;font-size:38px;font-weight:900;letter-spacing:-.05em;line-height:.95;color:var(--olo)}
+.tp-g b{font-size:17px;letter-spacing:-.02em;line-height:1.2}.tp-g span{margin-top:4px;font-size:14.5px;line-height:1.4;color:var(--mut)}
+.tp-g a:hover,.tp-g a:focus-visible{border-color:var(--olo);background:rgb(0 255 204 / .06)}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--line-olo);border-radius:22px;overflow:hidden;background:var(--card)}
+.cv-l{padding:clamp(20px,2.6vw,38px)}.cv-l button{font:inherit;cursor:pointer}
+.cv-s{display:grid;gap:10px}
+.cv-s button{padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--ink);text-align:left;transition:background .25s,border-color .25s,color .25s}
+.cv-s b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.05}.cv-s span{display:block;margin-top:8px;font-size:15.5px;line-height:1.45;color:var(--mut)}
+.cv-s button:hover,.cv-t button:hover{border-color:var(--olo)}.cv-s [aria-pressed=true]{background:var(--olo);border-color:var(--olo);color:#000}.cv-s [aria-pressed=true] span{color:rgb(0 0 0 / .78)}
+.cv-h{margin:26px 0 12px;font-weight:700}.cv-t{display:flex;flex-wrap:wrap;gap:8px}
+.cv-t button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:15px;transition:border-color .25s,background .25s}
+.cv-t [aria-pressed=true]{border-color:var(--olo);background:rgb(0 255 204 / .14)}
+.cv-r{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0;padding:clamp(20px,2.6vw,38px);background:radial-gradient(90% 80% at 100% 0%,rgb(34 52 116 / .7),transparent 75%),#030405}
+.cv-e{margin:0;font-size:14px;color:var(--mut)}
+.cv-c{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;width:100%;min-height:270px}
+.cv-c p{display:flex;flex-direction:column;align-items:flex-start;max-width:88%;margin:0}.cv-c small{margin:0 4px 6px;font-size:13.5px;color:var(--mut)}
+.cv-c span{padding:16px 20px;border-radius:20px 20px 20px 5px;background:rgb(255 255 225 / .1);font-size:clamp(17px,1.5vw,21px);line-height:1.4}
+.cv[data-side=ask] .q,.cv[data-side=give] .a{align-self:flex-end;align-items:flex-end}
+.cv[data-side=ask] .q span,.cv[data-side=give] .a span{border-radius:20px 20px 5px 20px;background:var(--olo);color:#000}
+.cv-c.go p{animation:cvIn .45s var(--ease) both}.cv-c.go .a{animation-delay:.18s}@keyframes cvIn{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:1000px){.qr,.cv{grid-template-columns:1fr}.tp-g{grid-template-columns:repeat(2,minmax(0,1fr))}.qr-l{display:contents}.qr-l > *{margin-inline:clamp(18px,3vw,30px)!important}.qr h3{margin-block:26px 0}.qr-t{width:auto;margin-block:18px 20px}.qr-n{order:2;margin-block:20px 16px}.qr-l .button{order:3;justify-self:start;margin-block:0 26px}}
+@media(min-width:561px) and (max-width:1000px){.qr-t{grid-template-columns:repeat(3,1fr)}.qr-t button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding-block:12px}}
+@media(min-width:561px) and (max-width:1000px){.cv-s{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tp-g{grid-template-columns:1fr;gap:0}.tp-g a,.tp-g a:nth-child(7){grid-column:auto;padding:14px 0;border-width:1px 0 0;border-radius:0;background:none}.tp-g i{width:26px;font-size:30px}.qr-s{min-height:220px}.qr-f{right:14px}.qr-w em{left:16px;top:12px}.cv-c{min-height:250px}.cv-c p{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.cv-c.go p{animation:none}}
 .pv-ic{position:absolute;right:26px;top:26px;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid rgb(0 255 204 / .35);background:rgb(0 255 204 / .06)}
 .pv-ic svg{width:22px;height:22px;fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .faq-ppl{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:12px 18px 12px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font-size:14px;text-decoration:none;transition:border-color .3s}
@@ -336,7 +356,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .faq-ppl .stk i{display:grid;place-items:center;width:34px;height:34px;margin-left:-6px;border-radius:50%;border:2px solid #000;font-style:normal;font-size:11px;font-weight:900;color:#000;background:linear-gradient(135deg,var(--olo),#00b894)}
 .faq-ppl .stk i:first-child{margin-left:0}
 .faq-ppl .stk i:nth-child(even){background:linear-gradient(135deg,var(--pink),#c8324d);color:#fff}
-@media(prefers-reduced-motion:reduce){.pv-lane .dot{animation:none;left:calc(100% - 120px)}.pv-lane .base{left:calc(100% - 170px)}.path:hover .pv-topics a{animation:none}}
 
 /* first message builder */
 .fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
@@ -402,7 +421,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .sk-m .button{width:100%;padding-inline:14px}
 @media(min-width:1001px){.sk-tabs{position:sticky;top:96px}.sk.js .sk-p{min-height:560px}}
 @media(max-width:1000px){.sk{grid-template-columns:1fr}.sk-tabs{display:flex;flex-wrap:wrap}.sk-art{min-height:210px}.sk-tabs button{min-height:46px;padding:10px 16px;border-radius:999px;font-size:14.5px}}
-@media(max-width:760px){.sk-p{grid-template-columns:1fr}.sk-r{flex-direction:column}.sk-art{min-height:140px;flex:none}#learn .tags,#mentorship .tags{display:none}#learn .textlink,#mentorship .textlink{margin-top:14px}.sectionhead + .sk{margin-top:26px}}
+@media(max-width:760px){.sk-p{grid-template-columns:1fr}.sk-r{flex-direction:column}.sk-art{min-height:140px;flex:none}.sectionhead + .sk{margin-top:26px}}
 @media(prefers-reduced-motion:reduce){.sk.js .sk-p:not([hidden]){animation:none}}
 .mentor:last-child:nth-child(odd){grid-column:1 / -1}
 /* checks you can tick off */
@@ -589,26 +608,29 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="eyebrow">Learn with N!TRO</div>
         <h2>The physics of<br><em>twenty metres.</em></h2>
       </div>
-      <p>A race simulator with sliders and seven worked topics, from bearings and drag to the CO₂ cartridge and race data. Free for every team.</p>
+      <p>A race simulator and seven worked topics. Free for every team.</p>
     </div>
-    <div class="paths">
-      <article class="path">
-        <div class="pv pv-lane" aria-hidden="true"><span class="ln"><img class="dot base" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"><em>ORB!TUS</em></span><span class="ln"><img class="dot you" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"><em>Your car</em></span><b class="fin"></b></div>
-        <div class="num">RACE BENCH</div>
-        <h3>Change the car, watch the run.</h3>
-        <p>Set the mass, drag, frontal area and bearings, then race your car against ORB!TUS’s starting setup and see what one change is worth.</p>
-        <div class="tags"><span>Simulator</span><span>Finish time</span><span>Energy</span></div>
-        <a class="textlink" href="/learn#bench">Open the race bench →</a>
-      </article>
-      <article class="path">
-        <div class="pv pv-topics" aria-hidden="true"><a href="/learn#t1" tabindex="-1"><b>01</b>Bearings &amp; friction</a><a href="/learn#t2" tabindex="-1"><b>02</b>Newton’s third law</a><a href="/learn#t3" tabindex="-1"><b>03</b>Drag maths</a><a href="/learn#t4" tabindex="-1"><b>04</b>Sub&shy;stitution</a><a href="/learn#t5" tabindex="-1"><b>05</b>Launch energy</a><a href="/learn#t6" tabindex="-1"><b>06</b>The CO₂ cartridge</a><a href="/learn#t7" tabindex="-1"><b>07</b>Race data</a></div>
-        <div class="num">SEVEN TOPICS</div>
-        <h3>How a STEM Racing car works.</h3>
-        <p>Friction, forces, drag, launch energy, the CO₂ cartridge and race data, explained with real numbers.</p>
-        <div class="tags"><span>Physics</span><span>Chemistry</span><span>Maths</span></div>
-        <a class="textlink" href="/learn#topics">Start learning →</a>
-      </article>
+    <div class="qr" id="qr">
+      <div class="qr-l">
+        <h3>Spoil the car. See what it costs.</h3>
+        <div class="qr-t" role="group" aria-label="Changes to your car">
+          <button type="button" aria-pressed="true" data-c="m"><b>Add 10 g</b><span></span></button>
+          <button type="button" aria-pressed="false" data-c="c"><b>Blunter shape</b><span></span></button>
+          <button type="button" aria-pressed="false" data-c="b"><b>Dusty bearings</b><span></span></button>
+        </div>
+        <p class="qr-n">Worked out with the same example model as our Learn page. It is not a race prediction.</p>
+        <a class="button" href="/learn#bench">Try every setting <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="qr-r">
+        <div class="qr-s" aria-hidden="true"><i></i><i></i><i></i>
+          <div class="qr-w"><em>ORB!TUS</em><img id="qrA" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
+          <div class="qr-w"><em>Your car</em><img id="qrB" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
+          <b class="qr-f"></b>
+        </div>
+        <div class="qr-o"><p role="status"><b id="qrG"></b><span id="qrX"></span></p><button type="button" class="button primary" id="qrGo">Race again</button></div>
+      </div>
     </div>
+    <div class="tp"><h3>Seven topics, explained with real numbers</h3><div class="tp-g"><a href="/learn#t1"><i>1</i><b>Bearings &amp; friction</b><span>What slows the wheels</span></a><a href="/learn#t2"><i>2</i><b>Newton’s third law</b><span>Why gas out means car forward</span></a><a href="/learn#t3"><i>3</i><b>Drag maths</b><span>Why twice the speed is four times the drag</span></a><a href="/learn#t4"><i>4</i><b>Substitution</b><span>Putting numbers into a formula</span></a><a href="/learn#t5"><i>5</i><b>Launch energy</b><span>Where the push goes</span></a><a href="/learn#t6"><i>6</i><b>The CO₂ cartridge</b><span>Why it goes cold</span></a><a href="/learn#t7"><i>7</i><b>Race data</b><span>Runs, averages and odd results</span></a></div></div>
   </section>
 
   <section id="mentorship">
@@ -619,21 +641,20 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       </div>
       <p>Catalyst starts with a conversation. Ask a question, share what you know, or contact N!TRO about the guidance you need.</p>
     </div>
-    <div class="paths">
-      <article class="path">
-        <div class="pv pv-chat"><small>Example chat</small><span class="me">Our back wheels rub after every run. Where do we start?</span><span>Spin each one by hand first. Does it touch the body?</span></div><div class="num">01 / SEEK GUIDANCE</div>
-        <h3>Bring your next challenge.</h3>
-        <p>Working on a car, a portfolio or a team idea? Introduce yourself in the mentorship community and tell us what you would like help with.</p>
-        <div class="tags"><span>Design &amp; engineering</span><span>Manufacturing</span><span>Enterprise &amp; portfolios</span></div>
-        <a class="textlink" href="#contact" data-role="student">Prepare your introduction ↓</a>
-      </article>
-      <article class="path">
-        <div class="pv pv-chat"><small>Example chat</small><span>Here’s our portfolio page. Is it too much text?</span><span class="me">Lead with the picture and one number. The rest can shrink.</span></div><div class="num">02 / SHARE YOUR EXPERIENCE</div>
-        <h3>Be someone’s catalyst.</h3>
-        <p>Have experience to share? Connect with N!TRO about mentoring, giving feedback or helping students think through their next step.</p>
-        <div class="tags"><span>Technical feedback</span><span>Team development</span><span>Ideas &amp; collaboration</span></div>
-        <a class="textlink" href="#contact" data-role="mentor">Introduce yourself as a mentor ↓</a>
-      </article>
+    <div class="cv" id="cv" data-side="ask">
+      <div class="cv-l">
+        <div class="cv-s" role="group" aria-label="Which side are you on?">
+          <button type="button" aria-pressed="true" data-side="ask"><b>I need help</b><span>Bring a question about your car, portfolio or team.</span></button>
+          <button type="button" aria-pressed="false" data-side="give"><b>I can help</b><span>Give feedback or mentor another team.</span></button>
+        </div>
+        <p class="cv-h">With what?</p>
+        <div class="cv-t" role="group" aria-label="Topic"><button type="button" aria-pressed="true">Car speed</button><button type="button" aria-pressed="false">Design &amp; aero</button><button type="button" aria-pressed="false">Manufacturing</button><button type="button" aria-pressed="false">Portfolio</button><button type="button" aria-pressed="false">Sponsorship</button></div>
+      </div>
+      <div class="cv-r">
+        <p class="cv-e">Example chat</p>
+        <div class="cv-c" aria-live="polite"><p class="q"><small></small><span></span></p><p class="a"><small></small><span></span></p></div>
+        <button type="button" class="button primary" id="cvGo">Start your message <span aria-hidden="true">↓</span></button>
+      </div>
     </div>
   </section>
 
@@ -912,6 +933,55 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     var b=e.target.closest("button[data-m]"); if(!b||!m) return;
     role.value="student"; nitroStart(b.dataset.m);
   });
+})();
+</script>
+<script>
+/* quick race: the model from the Learn page (F = 6e^(-t/0.25) N, 20 m), with three ways to spoil the car */
+(function(){
+  var w=document.getElementById("qr"); if(!w) return;
+  var $=function(i){ return document.getElementById(i); }, bs=[].slice.call(w.querySelectorAll(".qr-t button")), A=$("qrA"), B=$("qrB"), still=matchMedia("(prefers-reduced-motion: reduce)").matches, raf=0, seen=false;
+  function sim(m,c,b){ var g=(m?61:51)/1000, cd=c?.9:.6, mu=b?.022:.006, t=0, x=0, v=0, d=.0005, o=[0]; while(x<20&&t<6){ v=Math.max(0,v+(6*Math.exp(-t/.25)-.6*v*v*cd*.0013-mu*g*9.81-.02)/g*d); x+=v*d; t+=d; o.push(x); } return {t:t,x:o,d:d}; }
+  function at(r,t){ return Math.min(20,r.x[Math.min(r.x.length-1,Math.round(t/r.d))]); }
+  var base=sim(0,0,0), you;
+  bs.forEach(function(b){ var c=b.dataset.c; b.lastChild.textContent="+"+(sim(c==="m",c==="c",c==="b").t-base.t).toFixed(3)+" s"; });
+  function place(t){ var L=A.parentNode.clientWidth, end=L-A.clientWidth-(innerWidth<=560?14:26); A.style.transform="translateX("+(end*at(base,t)/20).toFixed(1)+"px)"; B.style.transform="translateX("+(end*at(you,t)/20).toFixed(1)+"px)"; }
+  function race(){
+    cancelAnimationFrame(raf); var s=0; if(still){ place(base.t); return; }
+    raf=requestAnimationFrame(function f(n){ s=s||n; var t=(n-s)/2200; place(Math.min(t,base.t)); if(t<base.t) raf=requestAnimationFrame(f); });
+  }
+  function set(){
+    var on=bs.map(function(b){ return b.getAttribute("aria-pressed")==="true"; }), d; you=sim(on[0],on[1],on[2]); d=you.t-base.t;
+    $("qrG").textContent=d<.0005?"Level":"+"+d.toFixed(3)+" s"; $("qrG").className=d<.0005?"z":"";
+    $("qrX").textContent=d<.0005?"Same car, same time. Spoil something.":(20-at(you,base.t)).toFixed(1)+" m behind when ORB!TUS finishes";
+  }
+  bs.forEach(function(b){ b.addEventListener("click",function(){ b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true")); set(); race(); }); });
+  $("qrGo").addEventListener("click",race); addEventListener("resize",function(){ cancelAnimationFrame(raf); place(base.t); }); set(); place(still?base.t:0);
+  if(!still&&"IntersectionObserver" in window) new IntersectionObserver(function(e,o){ if(e[0].isIntersecting&&!seen){ seen=true; o.disconnect(); setTimeout(race,400); } },{threshold:.5}).observe(w.querySelector(".qr-s")); else place(base.t);
+})();
+</script>
+<script>
+/* one conversation, seen from either side; the button starts the matching message in the form */
+(function(){
+  var w=document.getElementById("cv"); if(!w) return;
+  var C=[["Our car is slower than we expected. Where do we look first?","Weigh it, then spin every wheel by hand. Did either one surprise you?"],
+    ["We want less drag. Should we change the nose or the wings?","Change one thing, test it, then change the next. What does the car look like from the front?"],
+    ["Our back wheels rub after every run. Where do we start?","Spin each one by hand first. Does it touch the body?"],
+    ["Here’s our portfolio page. Is it too much text?","Lead with the picture and one number. The rest can shrink."],
+    ["We’re writing to our first sponsor. What goes in?","Who you are, what you need, and what they get back. Keep it short."]];
+  var sb=[].slice.call(w.querySelectorAll(".cv-s button")), tb=[].slice.call(w.querySelectorAll(".cv-t button")), c=w.querySelector(".cv-c"), q=c.children[0], a=c.children[1], side="ask", k=0;
+  function draw(){
+    w.dataset.side=side; sb.forEach(function(b){ b.setAttribute("aria-pressed",String(b.dataset.side===side)); }); tb.forEach(function(b,i){ b.setAttribute("aria-pressed",String(i===k)); });
+    q.lastChild.textContent=C[k][0]; a.lastChild.textContent=C[k][1];
+    q.firstChild.textContent=side==="ask"?"You":"Another team"; a.firstChild.textContent=side==="ask"?"A mentor":"You";
+    c.classList.remove("go"); void c.offsetWidth; c.classList.add("go");
+  }
+  sb.forEach(function(b){ b.addEventListener("click",function(){ side=b.dataset.side; draw(); }); });
+  tb.forEach(function(b,i){ b.addEventListener("click",function(){ k=i; draw(); }); });
+  document.getElementById("cvGo").addEventListener("click",function(){
+    document.getElementById("role").value=side==="ask"?"student":"mentor";
+    if(side==="ask") document.querySelectorAll(".starts button")[k].click(); else nitroStart("I can help with: "+tb[k].textContent.toLowerCase()+"|My experience: |When I am free: ");
+  });
+  draw();
 })();
 </script>
 <script>
