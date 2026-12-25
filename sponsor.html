@@ -29,7 +29,7 @@
 :root{
   --olo:#00ffcc;--pink:#f04f6a;--laser:#223474;--vanilla:#ffffe1;
   --ink:var(--vanilla);--mut:rgb(255 255 225 / .62);--line:rgb(0 255 204 / .18);--line-2:rgb(255 255 225 / .1);
-  --glass:rgb(255 255 225 / .03);--gut:clamp(20px,4vw,64px);--maxw:1180px;
+  --glass:rgb(255 255 225 / .03);--gut:clamp(20px,4vw,64px);--maxw:1440px;
   --fd:"Archivo","Archivo F",-apple-system,"Segoe UI",sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -154,7 +154,7 @@ h2 span{color:var(--olo)}
 .st-seg{display:flex;gap:8px;flex-wrap:wrap}
 .st-seg button{flex:1;min-height:44px;padding:10px 12px;font:inherit;font-size:14px;color:var(--mut);background:#05070b;border:1px solid rgb(255 255 225 / .12);border-radius:12px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .st-seg button:hover{color:var(--ink)}
-.st-seg button[aria-checked=true]{color:var(--olo);border-color:var(--olo);background:rgb(0 255 204 / .07)}
+.st-seg button[aria-checked=true],.st-seg button[aria-pressed=true]{color:var(--olo);border-color:var(--olo);background:rgb(0 255 204 / .07)}
 .st-sw button{flex:0 0 auto;width:52px;display:grid;place-items:center}
 .st-sw i{display:block;width:22px;height:22px;border-radius:50%}
 .st-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
@@ -414,12 +414,10 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   .sh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
   .sh h2{margin-bottom:0}
   .sh p{padding-bottom:4px}
-  .studio{grid-template-columns:1fr;gap:14px}
-  .st-stage{position:relative;top:auto}
-  .st-ctl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,.8fr);gap:clamp(24px,3vw,44px);align-items:start}
-  .st-g:nth-child(2) .st-h:first-child{margin-top:0}
-  .st-g > label:first-child{margin-top:0}
-  .st-act{grid-template-columns:1fr;margin-top:0;align-self:center}
+  .studio{grid-template-columns:minmax(0,1fr) clamp(300px,29vw,400px);gap:16px;align-items:stretch}
+  .st-stage{position:relative;top:auto;display:flex;flex-direction:column}
+  .st-stage svg{margin-block:auto}
+  .st-act{grid-template-columns:1fr;margin-top:auto;padding-top:24px}
 }
 .lv{padding-top:clamp(48px,6vw,84px)}
 .lv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:18px}
@@ -436,6 +434,31 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   .gets svg{grid-row:1 / span 2}.gets b{margin-top:0;font-size:17px}.gets p{margin-top:3px}
   .lv{padding-top:28px}
 }
+/* studio stage */
+.st-stage{overflow:hidden;background:radial-gradient(60% 60% at 55% 70%,rgb(34 52 116 / .7),transparent 75%),radial-gradient(36% 40% at 88% 30%,rgb(240 79 106 / .16),transparent 70%),#050608}
+.st-stage svg{overflow:visible;border-radius:0}
+.st-stage .st-bg,.st-stage #stTag{opacity:0}
+.st-big{display:none;margin:0;align-self:center;white-space:nowrap;font-weight:900;line-height:1;letter-spacing:-.05em;font-variation-settings:"wdth" 108;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgb(0 255 204 / .5);transition:opacity .4s}
+.st-stage.close .st-big{opacity:0}
+@media(min-width:901px){.st-big{display:grid;place-items:center;height:clamp(110px,12vw,180px);margin-top:12px}.st-stage svg{margin-block:-10px auto!important}}
+.st-bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px 6px 4px}
+.st-bar p{font-size:17px;font-weight:600;color:var(--ink)}
+.st-bar div{display:flex;gap:8px}
+.st-bar button{min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:rgb(0 0 0 / .4);color:var(--ink);font:600 15.5px var(--fd);cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.st-bar button:hover:not(:disabled),.st-bar button[aria-pressed=true]{border-color:var(--olo);color:var(--olo)}
+.st-bar #stRace{border-color:var(--olo);background:var(--olo);color:#000}.st-bar #stRace:hover:not(:disabled){background:var(--ink);color:#000}
+.st-bar button:disabled{opacity:.5;cursor:default}
+.st-stage figcaption{font-size:14px;margin:8px 6px 4px}
+.st-note{font-size:14px}
+.st-h{letter-spacing:.12em;font-size:12px}.st-h span{letter-spacing:0;text-transform:none;font-family:var(--fd);font-size:14px;margin-left:6px}
+.st-seg button{font-size:15px}.st-seg.st-sw{flex-wrap:nowrap}.st-sw button{flex:1 1 0;width:auto;min-width:0;padding:10px 0}
+.st-none{background:linear-gradient(135deg,transparent 46%,var(--pink) 46% 54%,transparent 54%);border:1px solid rgb(255 255 225 / .4)}
+@media(max-width:900px){.st-bar{padding:8px 4px 4px}.st-bar p{font-size:15px;flex:1 1 100%}.st-bar div{width:100%}.st-bar button{flex:1}}
+.st-stage{padding:0}
+.st-stage svg{position:relative;box-sizing:border-box;padding-inline:clamp(8px,1.4vw,16px)}
+.st-bar,.st-stage figcaption{position:relative;z-index:1;background:#07090d}
+.st-bar{padding:14px clamp(14px,1.8vw,24px);border-top:1px solid var(--line-2)}
+.st-stage figcaption{margin:0;padding:0 clamp(14px,1.8vw,24px) 16px}
 /* menu for phones and small tablets */
 .mb{display:none;flex:none;width:46px;height:46px;padding:0;place-items:center;border:1px solid rgb(255 255 225 / .2);border-radius:50%;background:rgb(255 255 225 / .05);cursor:pointer}
 .mb i,.mb i::before,.mb i::after{display:block;width:18px;height:2px;border-radius:2px;background:#ffffe1;transition:transform .25s,background .25s}
@@ -546,13 +569,15 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 
     <section id="studio">
       <div class="eyebrow">Try it on the car</div>
-      <div class="sh"><h2>See your brand<br><span>on G-ORB!T.</span></h2><p>Type your name or add your logo, pick a spot, and see it on a drawing of the car.</p></div>
+      <div class="sh"><h2>See your brand<br><span>on G-ORB!T.</span></h2><p>Type your name or add your logo, pick your spots, and race it on a drawing of the car.</p></div>
       <div class="studio">
         <figure class="st-stage">
+          <p class="st-big" id="stBig" aria-hidden="true">Your brand</p>
           <svg id="stSvg" viewBox="0 0 1000 330" role="img" aria-labelledby="stCap">
-            <rect width="1000" height="330" fill="#050608"/>
+            <rect class="st-bg" width="1000" height="330" fill="#050608"/>
             <path d="M0 290H1000" stroke="rgba(255,255,225,.18)" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
-            <g id="stCar" transform="translate(0 8)"><defs>
+            <g id="stFx" stroke="#00ffcc" stroke-width="3" stroke-linecap="round" opacity="0"><path d="M60 70H300M420 40H560M700 58H980M20 130H140M560 24H640"/></g>
+            <g id="stRide"><g id="stCar" transform="translate(0 8)"><defs>
 <linearGradient id="stbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a70cc"/><stop offset=".3" stop-color="#2a3d88"/><stop offset=".75" stop-color="#16214f"/><stop offset="1" stop-color="#080c22"/></linearGradient>
 <linearGradient id="stpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8aa0"/><stop offset=".5" stop-color="#f04f6a"/><stop offset="1" stop-color="#9e1f37"/></linearGradient>
 <linearGradient id="stnyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf2"/><stop offset=".55" stop-color="#e4e1d4"/><stop offset="1" stop-color="#a9a598"/></linearGradient>
@@ -566,9 +591,10 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 <clipPath id="sttc"><path d="M380 160L410 131L473 96L600 98L746 86L924 95V160Z"/></clipPath><linearGradient id="sttg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs><ellipse cx="500" cy="283" rx="450" ry="10" fill="url(#stsh)"/><path d="M882 80L876 96H886L892 80ZM926 74L922 94H932L936 74Z" fill="url(#stpa)"/><path d="M836 62L946 52V70L836 80Z" fill="url(#stpa)"/><path d="M836 62L946 52V70L836 80Z" fill="none" stroke="#f04f6a" stroke-width="1.8"/><path d="M76 185Q76 178 83 177L194 160Q201 159 208 159L402 159Q409 159 409 152L410 138Q410 131 417 129L448 123Q455 121 458 115L463 106Q466 100 473 100L585 100Q592 100 599 99L732 90Q739 89 746 89L917 97Q924 97 924 104L924 198Q924 203 920 203L920 203Q915 203 915 207L914 268Q914 275 907 275L764 275Q757 275 757 268L756 210Q756 203 749 203L699 203Q696 203 696 200L696 200Q695 198 692 198L690 198Q685 198 685 203L684 268Q684 275 677 275L341 275Q334 275 334 268L333 228Q333 221 329 216L329 216Q325 210 318 210L189 210Q185 210 184 206L184 206Q184 202 180 202L117 202Q113 202 112 206L112 206Q112 210 108 210L83 210Q76 210 76 203Z" fill="url(#stbd)"/><g clip-path="url(#stcl)"><path d="M0 205H1000V300H0Z" fill="#000" opacity=".38"/><g clip-path="url(#sttc)"><path d="M380 86H930V162H380Z" fill="url(#sttg)"/></g><path d="M180 196L420 190L760 186L930 184V192L760 194L420 198L180 204Z" fill="url(#stpk)"/><path d="M180 204L420 198L760 194L930 192" fill="none" stroke="#00ffcc" stroke-width="1.6"/></g><path d="M279 209L284 206Q288 204 288 199L291 166Q292 160 298 160L423 159Q427 159 430 156L430 156Q433 153 437 153L481 153Q484 153 484 156L484 156Q485 159 488 159L810 159Q816 159 822 161L914 187" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.4"/><path d="M86 178L200 160L404 160M476 102L590 101L740 91L912 98" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/><path d="M916 100V200" stroke="#000" stroke-opacity=".3" stroke-width="1.2"/><path d="M52 254C80 246 150 244 214 248C150 256 80 259 52 254Z" fill="url(#stpa)"/><path d="M60 196H96Q104 196 104 204V268H60Q54 268 54 262V202Q54 196 60 196Z" fill="url(#stpa)"/><path d="M60 196H96Q104 196 104 204V268H60Q54 268 54 262V202Q54 196 60 196Z" fill="none" stroke="#f04f6a" stroke-width="1.8"/><g><ellipse cx="403" cy="281" rx="40" ry="4" fill="#000" opacity=".7" filter="url(#stb2)"/><path d="M465 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0ZM454 220a51 51 0 1 0-102 0a51 51 0 1 0 102 0Z" fill="url(#stnyl)" fill-rule="evenodd"/><path d="M397.7 201.7L396.3 168.4L409.7 168.4L408.3 201.7ZM414.0 204.5L439.1 182.6L447.5 193.1L420.6 212.7ZM422.0 218.9L454.8 224.9L451.8 238.0L419.6 229.2ZM415.7 234.2L431.4 263.5L419.3 269.4L406.2 238.7ZM399.8 238.7L386.7 269.4L374.6 263.5L390.3 234.2ZM386.4 229.2L354.2 238.0L351.2 224.9L384.0 218.9ZM385.4 212.7L358.5 193.1L366.9 182.6L392.0 204.5Z" fill="url(#stnyl)"/><circle cx="403" cy="220" r="20" fill="url(#stnyl)"/><path d="M465 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0ZM463.5 220a60.5 60.5 0 1 0-121.0 0a60.5 60.5 0 1 0 121.0 0Z" fill="#fff" opacity=".5" fill-rule="evenodd"/><path d="M455 220a52 52 0 1 1-104 0a52 52 0 1 1 104 0ZM453 220a50 50 0 1 0-100 0a50 50 0 1 0 100 0Z" fill="#000" opacity=".22" fill-rule="evenodd"/><path d="M359 186A55 55 0 0 1 425 168" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="403" cy="220" r="9" fill="url(#ststl)"/><circle cx="403" cy="220" r="3" fill="#f04f6a"/></g><g><ellipse cx="835" cy="281" rx="40" ry="4" fill="#000" opacity=".7" filter="url(#stb2)"/><path d="M897 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0ZM886 220a51 51 0 1 0-102 0a51 51 0 1 0 102 0Z" fill="url(#stnyl)" fill-rule="evenodd"/><path d="M829.7 201.7L828.3 168.4L841.7 168.4L840.3 201.7ZM846.0 204.5L871.1 182.6L879.5 193.1L852.6 212.7ZM854.0 218.9L886.8 224.9L883.8 238.0L851.6 229.2ZM847.7 234.2L863.4 263.5L851.3 269.4L838.2 238.7ZM831.8 238.7L818.7 269.4L806.6 263.5L822.3 234.2ZM818.4 229.2L786.2 238.0L783.2 224.9L816.0 218.9ZM817.4 212.7L790.5 193.1L798.9 182.6L824.0 204.5Z" fill="url(#stnyl)"/><circle cx="835" cy="220" r="20" fill="url(#stnyl)"/><path d="M897 220a62 62 0 1 1-124 0a62 62 0 1 1 124 0ZM895.5 220a60.5 60.5 0 1 0-121.0 0a60.5 60.5 0 1 0 121.0 0Z" fill="#fff" opacity=".5" fill-rule="evenodd"/><path d="M887 220a52 52 0 1 1-104 0a52 52 0 1 1 104 0ZM885 220a50 50 0 1 0-100 0a50 50 0 1 0 100 0Z" fill="#000" opacity=".22" fill-rule="evenodd"/><path d="M791 186A55 55 0 0 1 857 168" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="835" cy="220" r="9" fill="url(#ststl)"/><circle cx="835" cy="220" r="3" fill="#f04f6a"/></g></g>
             <g class="st-spot" data-spot="side" transform="rotate(-1.5 745 136)"><rect class="st-plate" x="622" y="118" width="246" height="36" rx="8"/><g class="st-art"></g></g>
             <g class="st-spot" data-spot="wing" transform="rotate(-5.2 891 74)"><rect class="st-plate" x="846" y="65" width="90" height="18" rx="5"/><g class="st-art"></g></g>
-            <g class="st-spot" data-spot="nose" transform="rotate(-2 290 184)"><rect class="st-plate" x="222" y="174" width="136" height="20" rx="4"/><g class="st-art"></g></g>
+            <g class="st-spot" data-spot="nose" transform="rotate(-2 290 184)"><rect class="st-plate" x="222" y="174" width="136" height="20" rx="4"/><g class="st-art"></g></g></g>
             <text id="stTag" x="40" y="44" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" letter-spacing="3" fill="rgba(255,255,225,.55)">G-ORB!T · 2026–27</text>
           </svg>
+          <div class="st-bar"><p id="stSay" aria-live="polite"></p><div><button type="button" id="stZoom" aria-pressed="false">Close up</button><button type="button" id="stRace">Race it</button></div></div>
           <figcaption id="stCap">A preview of your brand on G-ORB!T. Placement and size on the real car are agreed together.</figcaption>
         </figure>
         <div class="st-ctl">
@@ -583,11 +609,11 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <p class="st-note" id="stNote">PNG, JPG, SVG or WebP. Your file stays on your device; nothing is uploaded.</p>
           </div>
           <div class="st-g">
-          <p class="st-h">Placement</p>
-          <div class="st-seg" id="stPlace" role="radiogroup" aria-label="Placement">
-            <button type="button" role="radio" aria-checked="true" data-v="side">Side</button>
-            <button type="button" role="radio" aria-checked="false" data-v="wing">Rear wing</button>
-            <button type="button" role="radio" aria-checked="false" data-v="nose">Nose</button>
+          <p class="st-h">Where it goes <span>pick one, two or all three</span></p>
+          <div class="st-seg" id="stPlace" role="group" aria-label="Where it goes">
+            <button type="button" aria-pressed="true" data-v="side">Side</button>
+            <button type="button" aria-pressed="false" data-v="wing">Rear wing</button>
+            <button type="button" aria-pressed="false" data-v="nose">Nose</button>
           </div>
           <p class="st-h">Decal</p>
           <div class="st-seg st-sw" id="stPlate" role="radiogroup" aria-label="Decal colour">
@@ -595,6 +621,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
             <button type="button" role="radio" aria-checked="false" data-v="#ffffe1" data-fg="#000000" aria-label="Vanilla"><i style="background:#ffffe1"></i></button>
             <button type="button" role="radio" aria-checked="false" data-v="#00ffcc" data-fg="#000000" aria-label="Olo"><i style="background:#00ffcc"></i></button>
             <button type="button" role="radio" aria-checked="false" data-v="#000000" data-fg="#ffffff" aria-label="Black"><i style="background:#000;border:1px solid rgb(255 255 225 / .4)"></i></button>
+            <button type="button" role="radio" aria-checked="false" data-v="none" data-fg="#ffffe1" aria-label="No background"><i class="st-none"></i></button>
           </div>
           </div>
           <div class="st-act">
@@ -755,13 +782,18 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
   var nameIn = document.getElementById("stName"), fileIn = document.getElementById("stFile"),
       clearB = document.getElementById("stClear"), note = document.getElementById("stNote"),
       noteTxt = note.textContent;
-  var st = { spot: "side", plate: "#f04f6a", fg: "#ffffff", img: null, ratio: 1 };
+  var st = { spots: ["side"], last: "side", plate: "#f04f6a", fg: "#ffffff", img: null, ratio: 1 };
   var spots = Array.prototype.slice.call(svg.querySelectorAll(".st-spot"));
 
+  var big = document.getElementById("stBig"), stage = big.parentNode;
+  function fit(){ big.style.fontSize = "100px"; var r = document.createRange(); r.selectNodeContents(big); var w = r.getBoundingClientRect().width; if(w) big.style.fontSize = Math.min(150, big.clientHeight, (stage.clientWidth - 60) / w * 100).toFixed(1) + "px"; }
+  addEventListener("resize", fit);
+  /* the saved picture carries its own font, so it matches the page */
+  var face = ""; function font(){ return face ? Promise.resolve() : fetch("/fonts/archivo-latin.woff2").then(function(r){ return r.blob(); }).then(function(b){ return new Promise(function(ok){ var f = new FileReader(); f.onload = function(){ face = '@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(' + f.result + ')}'; ok(); }; f.readAsDataURL(b); }); }).catch(function(){}); }
   function render(){
     var name = nameIn.value.trim();
     spots.forEach(function(g){
-      var on = g.getAttribute("data-spot") === st.spot, r = g.querySelector(".st-plate"), art = g.querySelector(".st-art");
+      var on = st.spots.indexOf(g.getAttribute("data-spot")) > -1, r = g.querySelector(".st-plate"), art = g.querySelector(".st-art");
       g.classList.toggle("on", on);
       r.setAttribute("fill", on ? st.plate : "none");
       while(art.firstChild) art.removeChild(art.firstChild);
@@ -791,11 +823,14 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
     });
     document.getElementById("stTag").textContent = (name ? name.toUpperCase() + "  ×  " : "") + "G-ORB!T · 2026–27";
     /* the first screen shows the same car */
-    var art = document.getElementById("hbArt"), on = svg.querySelector(".st-spot.on");
-    if(art && on) art.replaceChildren(on.cloneNode(true));
-    var hw = document.getElementById("howArt"); if(hw && on) hw.replaceChildren(on.cloneNode(true));
+    ["hbArt", "howArt"].forEach(function(id){ var a = document.getElementById(id); if(a) a.replaceChildren.apply(a, [].map.call(svg.querySelectorAll(".st-spot.on"), function(g){ return g.cloneNode(true); })); });
+    big.textContent = name || "Your brand"; fit();
+    document.getElementById("stSay").textContent = (name || "Your brand") + " on " + where() + ".";
     var hb = document.querySelector("[data-brand]"); if(hb) hb.textContent = name || "your brand";
   }
+
+  var W = { side: "the side", wing: "the rear wing", nose: "the nose" };
+  function where(){ var a = ["side", "wing", "nose"].filter(function(k){ return st.spots.indexOf(k) > -1; }).map(function(k){ return W[k]; }); return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]; }
 
   function radio(id, fn){
     var group = document.getElementById(id), bs = Array.prototype.slice.call(group.querySelectorAll("button"));
@@ -810,12 +845,39 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
     });
     return bs;
   }
-  var placeBs = radio("stPlace", function(b){ st.spot = b.getAttribute("data-v"); });
+  /* spots: any mix, but always at least one */
+  var placeBs = [].slice.call(document.querySelectorAll("#stPlace button"));
+  function spot(v, only){
+    var i = st.spots.indexOf(v);
+    if(only) st.spots = [v]; else if(i < 0) st.spots.push(v); else if(st.spots.length > 1) st.spots.splice(i, 1);
+    st.last = st.spots.indexOf(v) > -1 ? v : st.spots[st.spots.length - 1];
+    placeBs.forEach(function(b){ b.setAttribute("aria-pressed", String(st.spots.indexOf(b.dataset.v) > -1)); });
+    render(); if(zoomed) view(CLOSE[st.last]);
+  }
+  placeBs.forEach(function(b){ b.addEventListener("click", function(){ spot(b.dataset.v); }); });
+  document.addEventListener("spot", function(e){ spot(e.detail, true); });
   radio("stPlate", function(b){ st.plate = b.getAttribute("data-v"); st.fg = b.getAttribute("data-fg"); });
-  spots.forEach(function(g){ g.addEventListener("click", function(){
-    var v = g.getAttribute("data-spot");
-    placeBs.forEach(function(b){ if(b.getAttribute("data-v") === v) b.click(); });
-  }); });
+  spots.forEach(function(g){ g.addEventListener("click", function(){ spot(g.getAttribute("data-spot")); }); });
+
+  /* close up: glide the view to the spot chosen last, and back */
+  var FULL = [0, 0, 1000, 330], CLOSE = { side: [560, 68, 400, 132], wing: [770, 34, 230, 76], nose: [150, 132, 300, 99] }, box = FULL.slice(), zoomed = false, frame = 0,
+      zoomB = document.getElementById("stZoom"), raceB = document.getElementById("stRace"), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function view(to){
+    var from = box.slice(), t0 = performance.now(); cancelAnimationFrame(frame);
+    (function step(t){ var k = RM ? 1 : Math.min(1, Math.max(0, t - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+      box = from.map(function(v, i){ return v + (to[i] - v) * e; }); svg.setAttribute("viewBox", box.map(function(v){ return v.toFixed(2); }).join(" ")); if(k < 1) frame = requestAnimationFrame(step); })(t0);
+  }
+  function zoom(on){ zoomed = on; stage.classList.toggle("close", on); zoomB.setAttribute("aria-pressed", String(on)); zoomB.textContent = on ? "Whole car" : "Close up"; view(on ? CLOSE[st.last] : FULL); }
+  zoomB.addEventListener("click", function(){ zoom(!zoomed); });
+  /* race it: launch off the left, come back in from the right */
+  if(RM || !svg.animate) raceB.hidden = true;
+  raceB.addEventListener("click", function(){
+    if(zoomed) zoom(false); raceB.disabled = true;
+    var ride = document.getElementById("stRide"), fx = document.getElementById("stFx");
+    ride.animate([{ transform: "translateX(0)", easing: "cubic-bezier(.3,0,.9,.5)" }, { transform: "translateX(26px)", offset: .14, easing: "cubic-bezier(.6,0,.9,.6)" }, { transform: "translateX(-1120px)", offset: .5, easing: "steps(1,end)" }, { transform: "translateX(1120px)", offset: .52, easing: "cubic-bezier(.1,.6,.2,1)" }, { transform: "translateX(0)" }], { duration: 2300 })
+      .onfinish = function(){ raceB.disabled = false; };
+    fx.animate([{ opacity: 0, transform: "translateX(-300px)" }, { opacity: .55, offset: .3 }, { opacity: .55, offset: .65 }, { opacity: 0, transform: "translateX(900px)" }], { duration: 2300 });
+  });
 
   var heroIn = document.getElementById("hbName");
   nameIn.addEventListener("input", function(){ heroIn.value = nameIn.value; render(); });
@@ -831,10 +893,11 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
   });
   clearB.addEventListener("click", function(){ st.img = null; fileIn.value = ""; clearB.hidden = true; note.textContent = noteTxt; render(); });
 
-  document.getElementById("stSave").addEventListener("click", function(){
+  document.getElementById("stSave").addEventListener("click", function(){ font().then(function(){
     var clone = svg.cloneNode(true);
-    clone.setAttribute("xmlns", NS); clone.setAttribute("width", "2000"); clone.setAttribute("height", "660");
+    clone.setAttribute("xmlns", NS); clone.setAttribute("viewBox", "0 0 1000 330"); clone.setAttribute("width", "2000"); clone.setAttribute("height", "660");
     Array.prototype.forEach.call(clone.querySelectorAll(".st-spot:not(.on)"), function(g){ g.parentNode.removeChild(g); });
+    var sty = document.createElementNS(NS, "style"); sty.textContent = face; clone.insertBefore(sty, clone.firstChild);
     var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml" }));
     var img = new Image();
     img.onload = function(){
@@ -848,12 +911,11 @@ document.querySelectorAll(".rank[data-n]").forEach(function(f){
     };
     img.onerror = function(){ URL.revokeObjectURL(url); note.textContent = "Saving didn't work in this browser. A screenshot works too."; note.classList.add("err"); };
     img.src = url;
-  });
+  }); });
 
   document.getElementById("stSend").addEventListener("click", function(){
     var name = nameIn.value.trim(), msg = document.getElementById("message"), org = document.querySelector('#sponsorForm [name="organisation"], #sponsorForm #org');
-    var where = { side: "the side", wing: "the rear wing", nose: "the nose" }[st.spot];
-    if(msg && !msg.value.trim()) msg.value = "Hi Team N!TRO, we'd like to see " + (name || "our brand") + " on " + where + " of G-ORB!T. ";
+    if(msg && !msg.value.trim()) msg.value = "Hi Team N!TRO, we'd like to see " + (name || "our brand") + " on " + where() + " of G-ORB!T. ";
     if(org && name && !org.value) org.value = name;
     setTimeout(function(){ if(msg) msg.focus({ preventScroll: true }); }, 700);
   });
@@ -880,7 +942,7 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   if(!fab) return;
   function upd(){
     var past=hero.getBoundingClientRect().bottom<0, near=contact.getBoundingClientRect().top<innerHeight*0.9 && foot.getBoundingClientRect().top>0 || foot.getBoundingClientRect().top<innerHeight;
-    var on=past && !near; fab.classList.toggle("show",on); fab.setAttribute("aria-hidden",on?"false":"true"); fab.tabIndex=on?0:-1;
+    var sb=document.querySelector(".studio").getBoundingClientRect(), on=past && !near && !(sb.top<innerHeight*.8 && sb.bottom>innerHeight*.4); fab.classList.toggle("show",on); fab.setAttribute("aria-hidden",on?"false":"true"); fab.tabIndex=on?0:-1;
   }
   addEventListener("scroll",function(){ requestAnimationFrame(upd); },{passive:true}); upd();
 })();
@@ -892,7 +954,7 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   var items=lv.querySelectorAll("[data-v]");
   function pick(v,go){
     Array.prototype.forEach.call(items,function(b){b.classList.toggle("on",b.getAttribute("data-v")===v);});
-    var sb=document.querySelector('#stPlace [data-v="'+v+'"]'); if(sb) sb.click();
+    document.dispatchEvent(new CustomEvent("spot",{detail:v}));
     if(go){var st=document.getElementById("studio"); if(st) st.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
   }
   Array.prototype.forEach.call(items,function(b){
