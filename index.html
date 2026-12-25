@@ -1341,6 +1341,28 @@ svg.la-five{width:170px}
 @media(max-width:350px){.hdr-cta{padding-inline:14px!important;letter-spacing:.08em!important}}
 @media(max-width:560px){.hero-cta{gap:8px}.hero-cta .btn{flex:1 1 auto;justify-content:center;text-align:center;padding-inline:12px;letter-spacing:.06em;white-space:nowrap}}
 
+/* about: one race at real speed */
+.rt{grid-column:1/-1;margin-top:clamp(36px,5vw,64px);padding:clamp(18px,2.6vw,36px);border:1px solid var(--line-2);border-radius:24px;background:radial-gradient(60% 80% at 50% 100%,rgb(34 52 116 / .6),transparent 75%),#030405}
+.rt-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.rt-h p{margin:0;font-size:clamp(16px,1.4vw,20px);color:var(--mut)}.rt-h b{color:var(--ink)}
+.rt-b{min-height:44px;padding:0 20px;border:1px solid rgb(0 255 204 / .5);border-radius:999px;background:none;color:var(--olo);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+.rt-b:hover{background:var(--olo);color:#000}
+.rt-t{--cw:24%;position:relative;margin-top:22px;height:clamp(84px,9.4vw,136px);border-bottom:2px solid rgb(0 255 204 / .45);overflow:hidden}
+.rt-t img{position:absolute;left:0;bottom:-7.6%;width:var(--cw);height:auto;transform:translateX(316.6%)}
+.rt-l{position:absolute;inset:0;display:flex;justify-content:space-between}
+.rt-l i{width:1px;background:linear-gradient(transparent,rgb(255 255 225 / .16))}
+.rt-f{position:absolute;right:0;top:0;bottom:0;width:12px;background:repeating-conic-gradient(var(--vanilla) 0 25%,#000 0 50%) 0 0/12px 12px}
+.rt-k{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--fm);font-size:12.5px;color:var(--mut)}
+.rt-r{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4vw,64px);margin-top:clamp(20px,2.6vw,34px)}
+.rt-n{margin:0;display:flex;flex-direction:column;color:var(--mut);font-size:15px}
+.rt-n b{min-width:5ch;font-family:var(--fm);font-size:clamp(46px,5.4vw,84px);font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--olo);font-variant-numeric:tabular-nums}
+.rt-n span{margin-top:8px}
+.rt ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.rt li{font-size:15.5px;line-height:1.5;color:var(--mut)}.rt li b{display:block;margin-bottom:4px;font-size:17px;color:var(--ink)}
+@media(max-width:900px){.rt-r{grid-template-columns:1fr}.rt ul{gap:14px}}
+@media(max-width:640px){.rt-t{--cw:38%;height:92px}.rt-t img{transform:translateX(163.1%)}.rt ul{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rt-b{display:none}}
+
 /* process: the car takes shape, stage by stage */
 .step-art{display:block;width:100%;height:auto;margin-top:26px;overflow:visible}
 .step-art use,.step-art path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -1638,6 +1660,17 @@ document.addEventListener("DOMContentLoaded", function(){
         <span class="accent">every detail must have a reason.</span>
       </p>
     </div>
+  </div>
+  <div class="rt rise" id="rt">
+    <div class="rt-h"><p><b>This is one whole race.</b> ORB!TUS’s predicted 20 metres, at real speed.</p><button type="button" class="rt-b" id="rtB">Run it again</button></div>
+    <div class="rt-t" aria-hidden="true">
+      <span class="rt-l"><i></i><i></i><i></i><i></i><i></i></span>
+      <img id="rtC" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async">
+      <span class="rt-f"></span>
+    </div>
+    <div class="rt-k" aria-hidden="true"><span>Start</span><span>5 m</span><span>10 m</span><span>15 m</span><span>20 m</span></div>
+    <div class="rt-r"><p class="rt-n"><b id="rtN">1.088</b><span>seconds, predicted</span></p>
+      <ul><li><b>Starts as foam</b>A solid block, machined into a car.</li><li><b>One CO₂ cartridge</b>The only power it gets, all in one push.</li><li><b>Speed isn’t all of it</b>Judges question the design and the decisions behind it.</li></ul></div>
   </div>
 </section>
 
@@ -2880,6 +2913,23 @@ document.addEventListener("DOMContentLoaded", function(){
 <script>
 /* swipe rows on phones can be reached and scrolled with a keyboard */
 addEventListener("load",function(){ [["#next .next","What G-ORB!T changes"],["#roster","The team"],["#process .steps","Our process"]].forEach(function(x){ var r=document.querySelector(x[0]); if(r&&r.scrollWidth>r.clientWidth+4){ r.tabIndex=0; r.setAttribute("role","group"); r.setAttribute("aria-label",x[1]); } }); });
+</script>
+<script>
+/* about: play the predicted run in real time, once when seen and again on request */
+(function(){
+  var w=document.getElementById("rt"), c=document.getElementById("rtC"), n=document.getElementById("rtN"), T=1088, id=0;
+  if(!w||!c.animate||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function go(){
+    var me=++id, a, end=(c.parentNode.clientWidth/c.offsetWidth-1)*100;
+    c.getAnimations().forEach(function(x){ x.cancel(); });
+    n.textContent="0.000";
+    a=c.animate([{transform:"translateX(0)"},{transform:"translateX("+end+"%)"}],{duration:T,delay:700,fill:"backwards",easing:"cubic-bezier(.4,.05,.75,.78)"});
+    (function tick(){ if(me!==id) return; var t=Math.max(0,Math.min(T,(a.currentTime||0)-700)); if(a.playState==="finished") t=T;
+      n.textContent=(t/1000).toFixed(3); if(t<T) requestAnimationFrame(tick); })();
+  }
+  document.getElementById("rtB").addEventListener("click",go);
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){ o.disconnect(); go(); } },{threshold:.6}).observe(c.parentNode);
+})();
 </script>
 </body>
 </html>
