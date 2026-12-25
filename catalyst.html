@@ -68,7 +68,10 @@ nav a.home{color:var(--ink)}
 main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:30px;min-height:640px;padding:72px 0}
+.hero{padding:clamp(34px,4vw,56px) 0 34px}
+.hero-t{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,60px)}
+.hero-t h1{margin-bottom:0}
+.hero-t .actions{margin-top:22px}
 .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--fm);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--olo)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
 h1,h2,h3{font-weight:900;font-variation-settings:"wdth" 108;margin:0}
@@ -86,29 +89,38 @@ h1 em{font-style:normal;color:var(--olo);text-shadow:0 0 60px rgb(0 255 204 / .3
 .button:active{transform:translateY(0) scale(.98)}
 .micro{font-size:12px;color:var(--mut);margin-top:16px}
 
-/* 3D hero visual */
-.visual{position:relative;aspect-ratio:1;overflow:hidden;perspective:950px}
-.scene{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .3s ease}
-.orbit{position:absolute;width:85%;height:85%;border:1px solid rgb(255 255 225 / .2);border-radius:50%;transform-style:preserve-3d}
-.orbit.one{animation:orbX 26s linear infinite}
-.orbit.two{width:62%;height:62%;border-style:dashed;border-color:rgb(0 255 204 / .4);animation:orbY 34s linear infinite reverse}
-.orbit.three{width:100%;height:34%;border-color:rgb(240 79 106 / .45);animation:orbTilt 14s ease-in-out infinite alternate;
-  box-shadow:inset 0 0 50px -20px rgb(240 79 106 / .3)}
-.core{position:relative;font-size:clamp(120px,18vw,240px);font-weight:900;color:var(--pink);line-height:1;
-  animation:coreFloat 7s ease-in-out infinite;filter:drop-shadow(0 0 38px rgb(240 79 106 / .4)) drop-shadow(0 26px 26px #0009)}
-.node{position:absolute;padding:9px 17px;border:1px solid var(--line);border-radius:999px;background:#05070f;
-  font-family:var(--fm);font-size:11px;letter-spacing:.14em;box-shadow:0 16px 34px -18px #000d;animation:bob 6s ease-in-out infinite}
-.n1{top:12%;left:14%;color:var(--olo)}
-.n2{right:7%;top:47%;animation-delay:1.6s}
-.n3{bottom:10%;left:12%;color:var(--pink);animation-delay:3.1s}
-.dot{position:absolute;right:18%;bottom:21%;width:14px;height:14px;border-radius:50%;background:var(--olo);
-  box-shadow:0 0 18px var(--olo);animation:pulse 3.4s ease-in-out infinite}
-@keyframes orbX{from{transform:rotateX(68deg) rotate(0)}to{transform:rotateX(68deg) rotate(360deg)}}
-@keyframes orbY{from{transform:rotateY(58deg) rotate(0)}to{transform:rotateY(58deg) rotate(360deg)}}
-@keyframes orbTilt{from{transform:rotate(-35deg) rotateY(-14deg)}to{transform:rotate(-35deg) rotateY(14deg)}}
-@keyframes coreFloat{0%,100%{transform:rotate(-10deg) translateZ(70px) translateY(0) rotateY(-6deg)}50%{transform:rotate(-10deg) translateZ(70px) translateY(-14px) rotateY(6deg)}}
-@keyframes bob{0%,100%{transform:translateZ(48px) translateY(0)}50%{transform:translateZ(48px) translateY(-9px)}}
-@keyframes pulse{0%,100%{transform:translateZ(36px) scale(1)}50%{transform:translateZ(36px) scale(1.5)}}
+/* hero: tap the part of the car that is giving you trouble */
+.hc{position:relative;margin-top:clamp(26px,3vw,44px);border:1px solid var(--line-olo);border-radius:24px;overflow:hidden;background:radial-gradient(60% 90% at 50% 100%,rgb(34 52 116 / .75),transparent 75%),#030405}
+.hc svg{display:block;width:100%;height:auto}
+.hc .ld{fill:none;stroke:rgb(255 255 225 / .38);stroke-width:1.5;transition:stroke .25s}
+.hc .gr{stroke:rgb(0 255 204 / .28);stroke-width:2}
+.hc g circle{fill:#000;stroke:var(--olo);stroke-width:3;transition:fill .25s}
+.hc g text{fill:var(--olo);font:700 21px var(--fm);text-anchor:middle;transition:fill .25s}
+.hc g.on circle{fill:var(--olo)}.hc g.on text{fill:#000}.hc g.on .ld{stroke:var(--olo)}
+.hc ul{margin:0;padding:0;list-style:none}
+.hc a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgb(0 255 204 / .4);border-radius:999px;background:#000;color:var(--ink);font-size:15.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.hc a b{font:700 13px var(--fm);color:var(--olo);transition:color .25s}
+.hc a:hover,.hc a.on{background:var(--olo);border-color:var(--olo);color:#000}
+.hc a:hover b,.hc a.on b{color:#000}
+.hc-cap{margin:0;font-size:clamp(17px,1.5vw,21px);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+@media(min-width:861px){
+  .hc li{position:absolute;transform:translateX(-50%)}
+  .hc li:nth-child(1){left:2.2%;top:5.5%;transform:none}
+  .hc li:nth-child(2){left:42.5%;top:5.5%}
+  .hc li:nth-child(3){left:auto;right:2.2%;top:5.5%;transform:none}
+  .hc li:nth-child(4){left:26.8%;bottom:5.5%}
+  .hc li:nth-child(5){left:61.9%;bottom:5.5%}
+  .hc-cap{position:absolute;right:2.4%;bottom:5.5%;min-height:44px;display:flex;align-items:center;max-width:22%;text-wrap:balance;text-align:right;line-height:1.2}
+}
+@media(max-width:860px){
+  .hero-t{grid-template-columns:1fr;gap:20px}
+  .hc svg{margin:-3% 0 -5%}
+  .hc .ld{display:none}
+  .hc g circle{r:44px;stroke-width:5}.hc g text{font-size:50px}.hc g .t{transform:translateY(10px)}
+  .hc-cap{padding:0 18px 14px}
+  .hc ul{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 20px}
+  .hc a{font-size:15px;padding:0 15px}
+}
 @keyframes coin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 
 /* scroll reveal + tilt (applied by JS) */
@@ -126,9 +138,6 @@ h1 em{font-style:normal;color:var(--olo);text-shadow:0 0 60px rgb(0 255 204 / .3
 .fact span{font-size:14.5px;line-height:1.5;color:var(--mut)}
 @media(max-width:860px){.facts{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.fact{padding:20px 16px}.fact span{font-size:13.5px}}
-.strip{display:flex;justify-content:space-between;gap:16px;padding:19px 0;border-block:1px solid var(--line);
-  font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.strip span:last-child{color:var(--olo)}
 section{padding:88px 0;border-bottom:1px solid var(--line)}
 .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:36px}
 h2{font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.045em;margin:18px 0 0}
@@ -144,10 +153,6 @@ h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.035em;line-height:1.1;margin:
 .textlink{display:inline-block;padding:8px 0;text-decoration:none;font-family:var(--fm);font-size:11px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--olo);border-bottom:1px solid rgb(0 255 204 / .4)}
 .textlink:hover{border-color:var(--olo)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.step{position:relative;padding-top:20px;border-top:1px solid var(--line)}
-.step::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:1px;background:linear-gradient(90deg,var(--olo),var(--pink))}
-.step p{color:var(--mut);font-size:15px}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:64px;perspective:1400px;align-items:start}
 .contact > div > p{color:var(--mut)}
 .email{display:block;margin:18px 0;text-decoration:none;overflow-wrap:anywhere;font-size:clamp(15px,1.7vw,22px);font-weight:600}
@@ -177,13 +182,10 @@ footer a{color:var(--olo);text-decoration:none;padding-block:10px}
 @media(max-width:760px){
   nav{gap:16px}
   nav a.hide-sm{display:none}
-  .hero{grid-template-columns:1fr;gap:10px;min-height:0;padding:52px 0 24px}
-  .visual{width:100%;max-width:380px;margin:auto}
-  .core{font-size:160px}
+  .hero{padding:34px 0 24px}
   .sectionhead{display:block}
-  .paths,.contact,.steps{grid-template-columns:1fr}
+  .paths,.contact{grid-template-columns:1fr}
   .contact{gap:30px}
-  .strip{flex-wrap:wrap;font-size:11px;letter-spacing:.1em}
   section{padding:56px 0}
   .path{padding:24px}
   footer{flex-direction:column;align-items:flex-start}
@@ -236,7 +238,6 @@ footer.sf p{margin:0}
 .mentor-tx small{font-family:var(--fm);font-size:11px;color:var(--mut);white-space:nowrap}
 .mentor-go{margin-left:auto;color:var(--olo)}
 /* steps: bigger numbers with a glow */
-.step .num{display:inline-block;font-size:clamp(34px,3.4vw,48px);font-weight:900;font-family:var(--fd);letter-spacing:-.05em;line-height:1;
   color:transparent;-webkit-text-stroke:1.2px var(--olo);margin-bottom:6px}
 /* path cards: glow on hover */
 .path{position:relative;overflow:hidden}
@@ -269,8 +270,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer
   background:#05070f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300ffcc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center}
 input:hover,select:hover,textarea:hover{border-color:rgb(255 255 225 / .34)}
 @media(max-width:760px){
-  .n2{right:2%}
-  .strip{flex-direction:column;align-items:flex-start;gap:8px}
 }
 
 /* smooth fade between pages, and scrollbars in team colours */
@@ -364,19 +363,9 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .starts button[aria-pressed=true]{border-color:var(--olo);background:rgb(0 255 204 / .1)}
 
 /* steps on a race line */
-.steps{position:relative;padding-top:40px;gap:16px}
-.steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:repeating-linear-gradient(90deg,rgb(0 255 204 / .35) 0 10px,transparent 10px 18px)}
-.step{padding:clamp(22px,2.4vw,30px);border:1px solid var(--line);border-radius:20px;background:var(--card)}
-.step::before{left:clamp(22px,2.4vw,30px);top:-33px;width:16px;height:16px;border-radius:50%;background:var(--olo);box-shadow:0 0 16px rgb(0 255 204 / .7)}
-.step:last-child::before{background:var(--pink);box-shadow:0 0 16px rgb(240 79 106 / .7)}
 @media(max-width:900px){
-  .steps{padding:0 0 0 32px;gap:12px}
-  .steps::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgb(0 255 204 / .35) 0 10px,transparent 10px 18px)}
-  .step{padding:20px}.step::before{left:-33px;top:26px}
 }
 @media(max-width:700px){
-  .step{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}
-  .step .num{grid-row:1 / span 2;font-size:34px}.step{grid-template-rows:auto 1fr}.step h3{margin:4px 0 8px}.step p{margin:0}
   .path .pv-ic + .num,.path .pv-ic ~ h3{padding-right:58px}
 }
 @media(max-width:360px){header .nav{gap:10px;padding-inline:16px}header nav{gap:12px!important}header .brand img{height:28px;width:auto}header nav a.nav-learn{padding:10px 12px;letter-spacing:.06em}}
@@ -413,7 +402,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .sk-m .button{width:100%;padding-inline:14px}
 @media(min-width:1001px){.sk-tabs{position:sticky;top:96px}.sk.js .sk-p{min-height:560px}}
 @media(max-width:1000px){.sk{grid-template-columns:1fr}.sk-tabs{display:flex;flex-wrap:wrap}.sk-art{min-height:210px}.sk-tabs button{min-height:46px;padding:10px 16px;border-radius:999px;font-size:14.5px}}
-@media(max-width:760px){.sk-p{grid-template-columns:1fr}.sk-r{flex-direction:column}.sk-art{min-height:140px;flex:none}.strip,#learn .tags,#mentorship .tags{display:none}#learn .textlink,#mentorship .textlink{margin-top:14px}.sectionhead + .sk{margin-top:26px}}
+@media(max-width:760px){.sk-p{grid-template-columns:1fr}.sk-r{flex-direction:column}.sk-art{min-height:140px;flex:none}#learn .tags,#mentorship .tags{display:none}#learn .textlink,#mentorship .textlink{margin-top:14px}.sectionhead + .sk{margin-top:26px}}
 @media(prefers-reduced-motion:reduce){.sk.js .sk-p:not([hidden]){animation:none}}
 .mentor:last-child:nth-child(odd){grid-column:1 / -1}
 </style>
@@ -438,28 +427,27 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 
 <main id="main">
   <div class="hero">
-    <div>
-      <div class="eyebrow">A mentorship initiative by Team N!TRO</div>
-      <h1>Good ideas.<br>Great people.<br><em>More momentum.</em></h1>
-      <p class="lead">Mentors, teams and free lessons for STEM Racing students.</p>
-      <div class="actions">
-        <a class="button primary" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Join the mentorship community <span aria-hidden="true">↗</span></a>
-        <a class="button" href="#stuck">I’m stuck on something <span aria-hidden="true">↓</span></a>
-        <a class="button learn-btn" href="/learn">Learn <span aria-hidden="true">→</span></a>
+    <div class="hero-t">
+      <div>
+        <div class="eyebrow">A mentorship initiative by Team N!TRO</div>
+        <h1>Good ideas.<br>Great people.<br><em>More momentum.</em></h1>
       </div>
-      <p class="micro">Join via WhatsApp · Reach out directly by email</p>
+      <div>
+        <p class="lead">Mentors, teams and free lessons for STEM Racing students.</p>
+        <div class="actions">
+          <a class="button primary" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Join the mentorship community <span aria-hidden="true">↗</span></a>
+          <a class="button" href="/learn">Start learning <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="micro">Join via WhatsApp · Reach out directly by email</p>
+      </div>
     </div>
-    <div class="visual" role="img" aria-label="Students, mentors and N!TRO connected around the Catalyst spark">
-      <div class="scene">
-        <div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div>
-        <div class="core">!</div>
-        <span class="node n1">STUDENTS</span><span class="node n2">MENTORS</span><span class="node n3">N!TRO</span>
-        <i class="dot"></i>
-      </div>
+    <div class="hc">
+      <svg viewBox="-40 -110 1680 660" aria-hidden="true"><path class="gr" d="M-40 362H1640"/><image href="/img/orbitus.webp" width="1600" height="470"/><g data-k="runs"><path class="ld" d="M40 160V-60"/><circle cx="40" cy="160" r="22"/><text class="t" x="40" y="167">1</text></g><g data-k="speed"><path class="ld" d="M680 150V-60"/><circle cx="680" cy="150" r="22"/><text class="t" x="680" y="157">2</text></g><g data-k="drag"><path class="ld" d="M1490 262V-60"/><circle cx="1490" cy="262" r="22"/><text class="t" x="1490" y="269">3</text></g><g data-k="wheels"><path class="ld" d="M411 263V485"/><circle cx="411" cy="263" r="22"/><text class="t" x="411" y="270">4</text></g><g data-k="sponsors"><path class="ld" d="M1000 290V485"/><circle cx="1000" cy="290" r="22"/><text class="t" x="1000" y="297">5</text></g></svg>
+      <p class="hc-cap">Which part is giving you trouble?</p>
+      <ul><li><a href="#stuck-runs" data-k="runs"><b aria-hidden="true">1</b>Every run is different</a></li><li><a href="#stuck-speed" data-k="speed"><b aria-hidden="true">2</b>Our car is slow</a></li><li><a href="#stuck-drag" data-k="drag"><b aria-hidden="true">3</b>Cutting drag</a></li><li><a href="#stuck-wheels" data-k="wheels"><b aria-hidden="true">4</b>Wheels rub or wobble</a></li><li><a href="#stuck-sponsors" data-k="sponsors"><b aria-hidden="true">5</b>Finding sponsors</a></li></ul>
     </div>
   </div>
 
-  <div class="strip"><span>Curiosity starts the conversation</span><span>Knowledge moves it forward</span><span>Together we are N!TRO</span></div>
   <div class="facts">
     <a class="fact" href="#contact"><b>Free</b><span>No cost to join, ask or learn.</span></a>
     <a class="fact" href="/learn"><b>7</b><span>Worked topics with real numbers, plus a race simulator.</span></a>
@@ -755,7 +743,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   /* 3D motion: respects reduced-motion; pointer tilt on fine pointers only */
   var motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(motionOK && "IntersectionObserver" in window){
-    var targets = document.querySelectorAll(".sectionhead,.path,.step,.contact > div,form");
+    var targets = document.querySelectorAll(".sectionhead,.path,.contact > div,form");
     targets.forEach(function(el){ el.classList.add("reveal"); });
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
@@ -768,14 +756,6 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     addEventListener("scroll", function(){ requestAnimationFrame(sweep); }, {passive:true}); addEventListener("hashchange", sweep);
   }
   if(motionOK && matchMedia("(hover: hover) and (pointer: fine)").matches){
-    var visual = document.querySelector(".visual"), scene = document.querySelector(".scene");
-    if(visual && scene){
-      visual.addEventListener("mousemove", function(e){
-        var r = visual.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        scene.style.transform = "rotateX(" + ((0.5 - y) * 16).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 20).toFixed(2) + "deg)";
-      });
-      visual.addEventListener("mouseleave", function(){ scene.style.transform = ""; });
-    }
     document.querySelectorAll(".path,#intro").forEach(function(card){
       card.classList.add("tilt");
       card.addEventListener("mousemove", function(e){
@@ -785,6 +765,19 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
     });
   }
+})();
+</script>
+<script>
+/* hero car: a part opens the matching help below */
+(function(){
+  document.querySelectorAll(".hc a").forEach(function(a){
+    var k=a.getAttribute("data-k"), g=document.querySelector('.hc g[data-k="'+k+'"]'), tab=document.getElementById("sk-b-"+k);
+    function lit(on){ g.classList.toggle("on",on); a.classList.toggle("on",on); }
+    function go(e){ if(!tab) return; e.preventDefault(); tab.click(); tab.focus({preventScroll:true}); document.getElementById("stuck").scrollIntoView(); }
+    a.addEventListener("click",go); g.addEventListener("click",go); g.style.cursor="pointer";
+    [a,g].forEach(function(n){ n.addEventListener("pointerenter",function(){ lit(true); }); n.addEventListener("pointerleave",function(){ lit(false); }); });
+    a.addEventListener("focus",function(){ lit(true); }); a.addEventListener("blur",function(){ lit(false); });
+  });
 })();
 </script>
 <script>
