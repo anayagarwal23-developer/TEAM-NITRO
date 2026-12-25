@@ -565,23 +565,61 @@ sub{font-size:.72em;line-height:0}
 .fs-p{min-height:46px;padding:0 22px;border:1px solid var(--line-olo);border-radius:999px;background:transparent;color:var(--ink);font:500 14.5px var(--fd);cursor:pointer}
 .fs-p:hover{border-color:var(--olo);color:var(--olo)}
 .fs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line-olo);border-radius:20px;overflow:hidden;background:rgb(255 255 225 / .1);gap:1px}
-.fs-g a{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2px 16px;align-items:baseline;padding:18px 22px;background:#060707;color:var(--ink);text-decoration:none;transition:background .25s}
-.fs-g a:hover{background:#07120f}
+.fs-g > button{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2px 16px;align-items:baseline;padding:18px 22px;background:#060707;color:var(--ink);text-decoration:none;transition:background .25s}
+.fs-g > button:hover{background:#07120f}
 .fs-g span{font-weight:600;font-size:15.5px}
 .fs-g b{font-family:var(--fm);font-weight:500;font-size:16px;color:var(--olo)}
 .fs-g small{grid-column:2;font-size:13.5px;color:var(--mut)}
-@media(max-width:800px){.fs-g{grid-template-columns:1fr}.fs-g a{padding:14px 16px}}
-@media(max-width:420px){.fs-g a{grid-template-columns:1fr}.fs-g small{grid-column:1}}
+@media(max-width:800px){.fs-g{grid-template-columns:1fr}.fs-g > button{padding:14px 16px}}
+@media(max-width:420px){.fs-g > button{grid-template-columns:1fr}.fs-g small{grid-column:1}}
 @page{margin:15mm}
 @media print{
   html,body{background:#fff!important}
   body.p-sheet > *:not(main),body.p-sheet main > *:not(#topics),body.p-sheet #topics > *:not(#formulas){display:none!important}
-  body.p-sheet .fsheet *{color:#000!important;background:#fff!important;border-color:#999!important;opacity:1!important}
+  body.p-sheet .fsheet *{color:#000!important;background:#fff!important;border-color:#999!important;opacity:1!important;transition:none!important;box-shadow:none!important}
   body.p-sheet .fsheet,body.p-sheet main,body.p-sheet #topics{margin:0!important;padding:0!important;border:0!important;min-height:0!important}
-  body.p-sheet .fs-g{display:block!important;overflow:visible!important;border-radius:0;border:1px solid #999}body.p-sheet .fs-g a{break-inside:avoid;padding:12px 16px}body.p-sheet .fs-g a{border-bottom:1px solid #ccc}body.p-sheet .fs-p{display:none!important}
+  body.p-sheet .fs-g{display:block!important;overflow:visible!important;border-radius:0;border:1px solid #999}body.p-sheet .fs-g > button{break-inside:avoid;padding:12px 16px}body.p-sheet .fs-g > button{border-bottom:1px solid #ccc}body.p-sheet .fs-p,body.p-sheet .fs-i,body.p-sheet .calc{display:none!important}body.p-sheet .fs-w{display:block!important}
 }
 @media(max-width:360px){header .nav{gap:10px;padding-inline:16px}header nav{gap:12px!important}header .brand img{height:28px;width:auto}header nav a.nav-learn{padding:10px 12px;letter-spacing:.06em}}
 .askm{grid-column:1/-1;margin:18px 0 0;font-size:15px;color:var(--mut)}.askm a{display:inline-block;padding:6px 0;color:var(--olo);text-decoration:underline;text-underline-offset:4px}
+/* wide screens: read on the left, try it on the right */
+.side{min-width:0}
+.side > *+*{margin-top:16px}
+@media(min-width:1120px){
+  .js .topic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:repeat(7,auto) 1fr auto auto;column-gap:clamp(30px,3.4vw,52px);align-items:start;padding:clamp(30px,2.8vw,42px)}
+  .js .topic > *{grid-column:1}
+  .js .topic > .side{grid-column:2;grid-row:1/9;position:sticky;top:calc(var(--hdr,76px) + 74px);margin-top:0}
+  .js .topic .side > :first-child{margin-top:0}
+  .js .topic .cols{grid-template-columns:minmax(0,1fr)}
+  .js .topic > .nitro{grid-column:1/-1;grid-row:9;margin-top:22px}.js .topic > .askm{grid-column:1/-1;grid-row:10}
+  .js .topic .hb{grid-template-columns:minmax(0,200px) 1fr}
+}
+/* formula sheet: every row opens in the calculator */
+.fs-i{margin:-8px 0 20px;font-size:17px;color:var(--mut)}
+.fs-g > button{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
+.fs-g > button[aria-expanded=true]{background:#07201a;box-shadow:inset 4px 0 0 var(--olo)}
+.fs-g > button:focus-visible{outline:2px solid var(--olo);outline-offset:-3px}
+.calc{min-width:0;padding:clamp(20px,2.4vw,34px);background:radial-gradient(34rem 22rem at 100% 100%,rgb(34 52 116 / .7),transparent 75%),#060908;border:1px solid rgb(0 255 204 / .4);border-radius:20px}
+.fs-g > .calc{border-width:0;border-radius:0}
+.calc h3{margin:0;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em}
+.calc .cf{margin:6px 0 18px;font-family:var(--fm);font-size:17px;color:var(--olo)}
+.calc .cl{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.cq{display:flex;flex-wrap:wrap;gap:8px}
+.cq button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 15px var(--fd);cursor:pointer}
+.cq button[aria-pressed=true]{border-color:var(--olo);background:var(--olo);color:#000}
+.cv{display:grid;gap:14px;margin:22px 0}
+.cv > div{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:2px 16px;align-items:center}
+.cv label{font-size:16px;color:var(--ink)}
+.cv span{position:relative;display:block}
+.cv input[type=number]{width:100%;min-height:44px;margin:0;padding:0 58px 0 14px;border:1px solid var(--line);border-radius:12px;background:#000;color:var(--ink);font:500 16px var(--fm);appearance:textfield;-moz-appearance:textfield}
+.cv input[type=number]::-webkit-inner-spin-button{display:none}
+.cv span i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:400 14px var(--fm);color:var(--mut);pointer-events:none}
+.cv input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:var(--olo)}
+.co{padding:18px 20px;border-radius:16px;background:rgb(0 255 204 / .08)}
+.co p{margin:0;font-family:var(--fm);font-size:16px;color:var(--ink);overflow-wrap:anywhere}.co p+p{margin-top:6px}
+.co .ca{font-size:clamp(28px,3vw,42px);font-weight:700;line-height:1.15;color:var(--olo)}
+.calc .ct{display:inline-block;margin-top:14px;padding:8px 0;font-size:16px;color:var(--olo);text-underline-offset:4px}
+@media(min-width:760px){.js .fs-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.js .fs-g{grid-template-columns:1fr}.calc{position:sticky;top:calc(var(--hdr,76px) + 74px)}}
 /* menu for phones and small tablets */
 .mb{display:none;flex:none;width:46px;height:46px;padding:0;place-items:center;border:1px solid rgb(255 255 225 / .2);border-radius:50%;background:rgb(255 255 225 / .05);cursor:pointer}
 .mb i,.mb i::before,.mb i::after{display:block;width:18px;height:2px;border-radius:2px;background:#ffffe1;transition:transform .25s,background .25s}
@@ -746,7 +784,7 @@ sub{font-size:.72em;line-height:0}
         <h3>Bearings &amp; friction</h3>
         <p>Once the cartridge is empty, the car coasts, and every bit of friction steals speed. Rolling resistance at the axles is roughly a constant force, <b>μ·m·g</b>, so a heavier car and dirtier bearings both lose more. Cleaning bearings with isopropyl alcohol (IPA) removes old grease and dust; ceramic balls are lighter and harder than steel, so they roll with less resistance.</p>
         <span class="eq">F<sub>roll</sub> = μ · m · g</span>
-        <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
+        <div class="side dragdemo"><p class="try-h"><span>Try it</span></p>
           <label for="frM">Car mass <b id="frV">55 g</b></label><input id="frM" type="range" min="40" max="90" step="1" value="55">
           <div class="hbars fr" id="frB"><div class="hb"><span class="hb-n">Steel · dusty <small>μ 0.022</small></span><span class="hb-t"><i data-mu="0.022" style="--c:#f04f6a"></i><b></b></span></div><div class="hb"><span class="hb-n">Steel · cleaned <small>μ 0.012</small></span><span class="hb-t"><i data-mu="0.012" style="--c:#ffffe1"></i><b></b></span></div><div class="hb"><span class="hb-n">Ceramic · cleaned <small>μ 0.006</small></span><span class="hb-t"><i data-mu="0.006" style="--c:#00ffcc"></i><b></b></span></div></div>
           <p class="dd-out" id="frO"></p>
@@ -768,7 +806,7 @@ sub{font-size:.72em;line-height:0}
         <header><span class="code">02 · PHYSICS</span></header>
         <h3>Newton’s third law</h3>
         <p>Forces always come in pairs: if A pushes B, B pushes A back with the same size force in the opposite direction. The key is that the two forces act on <b>different objects</b>, so they never cancel each other out.</p>
-        <figure class="viz"><svg class="vz-n3" viewBox="0 0 640 210" role="img" aria-label="ORB!TUS at launch: the gas pushes the car forwards and the car pushes the gas backwards, with equal force"><path d="M20 166H620" class="vz-ax"/><g class="vz-gas"><circle cx="196" cy="92" r="6"/><circle cx="168" cy="88" r="9"/><circle cx="132" cy="95" r="12"/><circle cx="90" cy="89" r="15"/></g><image href="/img/orbitus.webp" x="200" y="48" width="400" height="117.5"/><path id="n3a" d="M330 34H470" class="vz-ar vz-olo" marker-end="url(#vzA1)"/><text x="330" y="22" class="vz-t vz-olo-t">gas pushes the car</text><path id="n3b" d="M190 128H50" class="vz-ar vz-pk" marker-end="url(#vzA2)"/><text x="20" y="194" class="vz-t vz-pk-t">car pushes the gas</text><text x="20" y="22" class="vz-k">direction of travel →</text><defs><marker id="vzA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00ffcc"/></marker><marker id="vzA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f04f6a"/></marker></defs></svg><figcaption>One pair: same size, opposite directions, acting on <b>different objects</b>.</figcaption>
+        <figure class="side viz"><svg class="vz-n3" viewBox="0 0 640 210" role="img" aria-label="ORB!TUS at launch: the gas pushes the car forwards and the car pushes the gas backwards, with equal force"><path d="M20 166H620" class="vz-ax"/><g class="vz-gas"><circle cx="196" cy="92" r="6"/><circle cx="168" cy="88" r="9"/><circle cx="132" cy="95" r="12"/><circle cx="90" cy="89" r="15"/></g><image href="/img/orbitus.webp" x="200" y="48" width="400" height="117.5"/><path id="n3a" d="M330 34H470" class="vz-ar vz-olo" marker-end="url(#vzA1)"/><text x="330" y="22" class="vz-t vz-olo-t">gas pushes the car</text><path id="n3b" d="M190 128H50" class="vz-ar vz-pk" marker-end="url(#vzA2)"/><text x="20" y="194" class="vz-t vz-pk-t">car pushes the gas</text><text x="20" y="22" class="vz-k">direction of travel →</text><defs><marker id="vzA1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00ffcc"/></marker><marker id="vzA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f04f6a"/></marker></defs></svg><figcaption>One pair: same size, opposite directions, acting on <b>different objects</b>.</figcaption>
           <div class="n3"><label for="n3F"><span>Size of the push</span><b id="n3V"></b></label><input id="n3F" type="range" min="1" max="6" step="0.5" value="4"><div class="n3-r"><p><span>Gas pushes the car</span><b class="o" id="n3A"></b></p><p><span>Car pushes the gas</span><b class="p" id="n3B"></b></p></div><p class="dd-out" id="n3O"></p></div></figure>
         <div class="cols">
           <div class="box"><h4>At the launch</h4><p>The car pushes the gas backwards out of the cartridge; the gas pushes the car forwards. That forward push on the car is the thrust.</p></div>
@@ -790,7 +828,7 @@ sub{font-size:.72em;line-height:0}
         
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C<sub>d</sub> 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M660 84C560 60 480 56 400 62C280 70 200 34 60 22M660 116C600 100 560 92 520 84"/><image href="/img/orbitus.webp" x="20" y="48" width="600" height="176"/><path class="p" d="M664 160H616M616 160l16-12M616 160l16 12"/><text class="p" x="660" y="206" text-anchor="end">0.16 N</text></svg></div>
-              <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
+              <div class="side dragdemo"><p class="try-h"><span>Try it</span></p>
           <div class="im-s im-3"><div><label for="dragV">Speed <b id="dvv"></b></label><input id="dragV" type="range" min="0" max="25" step="0.5" value="20"></div><div><label for="dragC"><span>Shape (C<sub>d</sub>)</span> <b id="dvc"></b></label><input id="dragC" type="range" min="0.3" max="1" step="0.05" value="0.6"></div><div><label for="dragA">Frontal area <b id="dva"></b></label><input id="dragA" type="range" min="8" max="20" step="1" value="13"></div></div>
           <svg class="dd-g" id="ddG" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230H610"/><text x="52" y="235" text-anchor="end">0</text><path class="g" d="M60 180H610"/><text x="52" y="185" text-anchor="end">0.2</text><path class="g" d="M60 130H610"/><text x="52" y="135" text-anchor="end">0.4</text><path class="g" d="M60 80H610"/><text x="52" y="85" text-anchor="end">0.6</text><path class="g" d="M60 30H610"/><text x="52" y="35" text-anchor="end">0.8</text><text x="60" y="254" text-anchor="middle">0</text><text x="170" y="254" text-anchor="middle">5</text><text x="280" y="254" text-anchor="middle">10</text><text x="390" y="254" text-anchor="middle">15</text><text x="500" y="254" text-anchor="middle">20</text><text x="638" y="254" text-anchor="end">25 m/s</text><text x="66" y="20">drag, N</text><path class="gz" id="ddB"/><path class="c" id="ddC"/><path class="h" id="ddH"/><path class="v" id="ddV"/><circle class="h" id="ddHd" r="6"/><circle class="v" id="ddVd" r="9"/></svg>
           <p class="dd-out"><b id="ddF"></b> of drag. <span id="ddCmp"></span></p></div>
@@ -801,7 +839,7 @@ sub{font-size:.72em;line-height:0}
         <header><span class="code">04 · MATHS</span></header>
         <h3>Putting numbers into a formula</h3>
         <p>Before changing the car, check the idea on paper. Write the formula, put in the numbers <b>with units</b>, then work it out. Three lines, every time.</p>
-        <div class="dragdemo sb" id="sb"><p class="try-h"><span>Try it</span></p>
+        <div class="side dragdemo sb" id="sb"><p class="try-h"><span>Try it</span></p>
           <div class="seg" id="sbT" role="group" aria-label="Formula"><button type="button" aria-pressed="true">Average speed</button><button type="button" aria-pressed="false">Momentum</button><button type="button" aria-pressed="false">Kinetic energy</button><button type="button" aria-pressed="false">Weight</button></div>
           <div class="sb-g"><div class="sb-s"><div><label for="sbX"><span id="sbXn"></span> <b id="sbXv"></b></label><input id="sbX" type="range"></div><div id="sbYw"><label for="sbY"><span id="sbYn"></span> <b id="sbYv"></b></label><input id="sbY" type="range"></div><p id="sbN"></p></div>
           <ol class="sb-l"><li><span>1 · Formula</span><code id="sb1"></code></li><li><span>2 · Numbers, with units</span><code id="sb2"></code></li><li class="a"><span>3 · Answer, with units</span><code id="sb3"></code></li></ol></div></div>
@@ -818,7 +856,7 @@ sub{font-size:.72em;line-height:0}
         <h3>Launch: energy, momentum &amp; impulse</h3>
         <p>The cartridge gives the car a short, strong push. The total push is the <b>impulse</b>: force multiplied by time, or the area under the force–time graph. Impulse equals the change in momentum.</p>
         <span class="eq">Impulse = F × t = Δp = m × Δv</span>
-        <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
+        <div class="side dragdemo"><p class="try-h"><span>Try it</span></p>
           <div class="im-s"><div><label for="imF">Push at the start <b id="imFv"></b></label><input id="imF" type="range" min="3" max="8" step="0.5" value="6"></div><div><label for="imT">How long it lasts (τ) <b id="imTv"></b></label><input id="imT" type="range" min="0.1" max="0.3" step="0.01" value="0.25"></div></div>
           <svg class="dd-g" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230H610"/><text x="52" y="235" text-anchor="end">0</text><path class="g" d="M60 180H610"/><text x="52" y="185" text-anchor="end">2</text><path class="g" d="M60 130H610"/><text x="52" y="135" text-anchor="end">4</text><path class="g" d="M60 80H610"/><text x="52" y="85" text-anchor="end">6</text><path class="g" d="M60 30H610"/><text x="52" y="35" text-anchor="end">8</text><text x="60" y="254" text-anchor="middle">0</text><text x="197.5" y="254" text-anchor="middle">0.25</text><text x="335" y="254" text-anchor="middle">0.5</text><text x="472.5" y="254" text-anchor="middle">0.75</text><text x="638" y="254" text-anchor="end">1 s</text><text x="66" y="20">push, N</text><path class="im-a" id="imA"/><path class="c" id="imC"/><text class="im-t" id="imL" x="600" y="70" text-anchor="end"></text></svg>
           <p class="dd-out" id="imO"></p></div>
@@ -836,21 +874,21 @@ sub{font-size:.72em;line-height:0}
         <h3>The CO₂ cartridge: moles, gas &amp; pressure</h3>
         <p>An 8 g cartridge holds liquid carbon dioxide under high pressure. When it is pierced, the liquid turns into gas and expands to hundreds of times its volume in a fraction of a second.</p>
         <span class="eq">n = m ÷ M<span style="display:inline-block;width:2.5em"></span>pV = nRT</span>
-        <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
+        <div class="side"><div class="dragdemo"><p class="try-h"><span>Try it</span></p>
           <label for="gaM">CO₂ in the cartridge <b id="gaV"></b></label><input id="gaM" type="range" min="4" max="16" step="0.5" value="8">
           <svg class="ga" id="gaS" viewBox="0 0 900 210" aria-hidden="true"></svg>
           <div class="n3-r"><p><span>Amount of gas</span><b class="o" id="gaN"></b></p><p><span>Space it fills at 20 °C</span><b class="p" id="gaL"></b></p></div>
-          <p class="dd-out" id="gaO"></p></div>
+          <p class="dd-out" id="gaO"></p></div><div class="dragdemo"><p class="try-h"><span>Try it</span></p>
+          <label for="co2T">Cartridge temperature <b id="co2V">10 °C</b></label><input id="co2T" type="range" min="0" max="20" step="1" value="10">
+          <svg class="dd-g" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230.0H610"/><text x="52" y="235.0" text-anchor="end">0</text><path class="g" d="M60 163.3H610"/><text x="52" y="168.3" text-anchor="end">20</text><path class="g" d="M60 96.7H610"/><text x="52" y="101.7" text-anchor="end">40</text><path class="g" d="M60 30.0H610"/><text x="52" y="35.0" text-anchor="end">60</text><text x="60" y="254" text-anchor="middle">0</text><text x="197.5" y="254" text-anchor="middle">5</text><text x="335" y="254" text-anchor="middle">10</text><text x="472.5" y="254" text-anchor="middle">15</text><text x="638" y="254" text-anchor="end">20 °C</text><text x="66" y="20">pressure, bar</text><path class="gz" d="M60 113.8L610 105.3"/><path class="c" d="M60 113.8 115 107.6 170 101.0 225 94.3 280 87.2 335 79.9 390 72.3 445 64.5 500 56.3 555 47.8 610 39.0"/><text class="gt" x="604" y="146" text-anchor="end">gas on its own</text><path class="v" id="co2L"/><circle class="v" id="co2D" r="9"/></svg>
+          <p class="dd-out"><b id="co2P">45 bar</b> inside, while some CO₂ is still liquid. <span id="co2C"></span></p>
+          <p class="dd-n">Calculated values for pure CO₂. This is for understanding, not a method: never heat a cartridge, and follow your event’s safety rules.</p></div></div>
         <div class="cols">
           <div class="box"><h4>Worked example</h4><p>Molar mass of CO₂ = 44.0 g/mol, so n = 8 ÷ 44.0 = <b>0.18 mol</b>.</p><p>At 20 °C (293 K) and normal pressure (101 325 Pa):</p><span class="eq">V = nRT ÷ p = 0.18 × 8.314 × 293 ÷ 101 325 ≈ 0.0044 m³</span><p>That is about <b>4.4 litres</b> of gas from 8 grams.</p></div>
           <div class="box"><h4>Why temperature matters</h4><p>The cartridge holds liquid and gas together. Warm it and more liquid turns to gas, so the pressure climbs much faster than it would for a gas on its own. Keep every cartridge at the same temperature for fair tests.</p></div>
         
         </div>
-        <div class="dragdemo"><p class="try-h"><span>Try it</span></p>
-          <label for="co2T">Cartridge temperature <b id="co2V">10 °C</b></label><input id="co2T" type="range" min="0" max="20" step="1" value="10">
-          <svg class="dd-g" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230.0H610"/><text x="52" y="235.0" text-anchor="end">0</text><path class="g" d="M60 163.3H610"/><text x="52" y="168.3" text-anchor="end">20</text><path class="g" d="M60 96.7H610"/><text x="52" y="101.7" text-anchor="end">40</text><path class="g" d="M60 30.0H610"/><text x="52" y="35.0" text-anchor="end">60</text><text x="60" y="254" text-anchor="middle">0</text><text x="197.5" y="254" text-anchor="middle">5</text><text x="335" y="254" text-anchor="middle">10</text><text x="472.5" y="254" text-anchor="middle">15</text><text x="638" y="254" text-anchor="end">20 °C</text><text x="66" y="20">pressure, bar</text><path class="gz" d="M60 113.8L610 105.3"/><path class="c" d="M60 113.8 115 107.6 170 101.0 225 94.3 280 87.2 335 79.9 390 72.3 445 64.5 500 56.3 555 47.8 610 39.0"/><text class="gt" x="604" y="146" text-anchor="end">gas on its own</text><path class="v" id="co2L"/><circle class="v" id="co2D" r="9"/></svg>
-          <p class="dd-out"><b id="co2P">45 bar</b> inside, while some CO₂ is still liquid. <span id="co2C"></span></p>
-          <p class="dd-n">Calculated values for pure CO₂. This is for understanding, not a method: never heat a cartridge, and follow your event’s safety rules.</p></div>
+        
         <div class="nitro"><span class="mono">Our car</span><p>The 8 g of CO₂ is about <b>16%</b> of ORB!TUS’s 51 g, and it leaves the car during the launch, so the car is lighter for the rest of the run.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><image href="/img/orbitus.webp" x="70" y="8" width="540" height="159"/><rect x="40" y="186" width="94" height="30" rx="6" fill="#f04f6a"/><rect x="140" y="186" width="504" height="30" rx="6" fill="rgb(255 255 225 / .16)"/><text class="p" x="40" y="250">8 g CO₂</text><text class="q" x="644" y="250" text-anchor="end">51 g car</text></svg></div>
         <p class="askm">Working on this for your car? <a href="/catalyst#stuck-runs">Get three checks and a mentor →</a></p>
       </article>
@@ -859,17 +897,17 @@ sub{font-size:.72em;line-height:0}
         <header><span class="code">07 · MATHS · DATA</span></header>
         <h3>Race data &amp; graphs</h3>
         <p>One run proves nothing. Run several times, find the mean and the range, and look for results that don’t fit. Then decide if a change really helped.</p>
-        <div class="dragdemo rd"><p class="try-h"><span>Try it</span></p>
+        <div class="side"><div class="dragdemo rd"><p class="try-h"><span>Try it</span></p>
           <p class="rd-i">Drag any run left or right. Each dot is one run time.</p>
           <svg id="rdS" viewBox="0 0 1000 250" role="group" aria-label="Six run times you can move"></svg>
           <div class="n3-r rd-r"><p><span>Mean</span><b class="o" id="rdM"></b></p><p><span>Range</span><b id="rdG"></b></p></div>
           <p class="dd-out" id="rdO"></p>
-          <div class="rd-b"><button type="button" id="rdX" aria-pressed="false">Leave out the odd run</button><button type="button" id="rdZ">Start again</button></div></div>
+          <div class="rd-b"><button type="button" id="rdX" aria-pressed="false">Leave out the odd run</button><button type="button" id="rdZ">Start again</button></div></div><figure class="viz dt" id="dtg"><svg viewBox="0 0 640 260" role="img" aria-label="Distance against time for the race bench car: flat at the start, then steeper, reaching 20 metres in just under a second"><g id="dtAx"></g><path id="dtC" class="vz-dtc"/><path id="dtT" class="vz-ar vz-pk"/><circle id="dtP" r="7" class="vz-dtp"/></svg><label class="dt-l" for="dtR"><span>Move along the run</span><b id="dtO"></b></label><input type="range" id="dtR" min="0" max="100" value="35"><figcaption>The pink line is the gradient at that moment. Steeper means faster. From the race bench model with ORB!TUS’s 51 g and example shape values.</figcaption></figure></div>
         <div class="cols">
           <div class="box"><h4>Worked example: six runs (s)</h4><table><tr><td>1.21</td><td>1.18</td><td>1.24</td><td>1.19</td><td style="color:var(--pink)">1.62</td><td>1.20</td></tr></table>
             <p>Mean of all six = 1.27 s. The 1.62 s run is far from the others (maybe a bad launch), so check what happened. Without it: mean = <b>1.20 s</b>, range = 1.24 − 1.18 = <b>0.06 s</b>.</p></div>
           <div class="box"><h4>Distance–time graphs</h4><p>Plot distance against time using split timings. The gradient (slope) is the speed: flat at first because the car starts from rest, quickly steeper while the cartridge pushes, then easing off slightly as drag and friction slow the car.</p></div>
-          <figure class="viz dt" id="dtg"><svg viewBox="0 0 640 260" role="img" aria-label="Distance against time for the race bench car: flat at the start, then steeper, reaching 20 metres in just under a second"><g id="dtAx"></g><path id="dtC" class="vz-dtc"/><path id="dtT" class="vz-ar vz-pk"/><circle id="dtP" r="7" class="vz-dtp"/></svg><label class="dt-l" for="dtR"><span>Move along the run</span><b id="dtO"></b></label><input type="range" id="dtR" min="0" max="100" value="35"><figcaption>The pink line is the gradient at that moment. Steeper means faster. From the race bench model with ORB!TUS’s 51 g and example shape values.</figcaption></figure>
+          
         
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>Compare every run with the prediction. ORB!TUS was predicted at <b>1.088 s</b>, so a run of, say, 1.12 s would be (1.12 − 1.088) ÷ 1.088 ≈ <b>2.9%</b> slower than predicted: worth checking the launch or the bearings.</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M20 16V214M20 214H664"/><rect x="20" y="40" width="560" height="44" rx="8" fill="rgb(0 255 204 / .28)"/><rect x="20" y="130" width="576" height="44" rx="8" fill="rgb(240 79 106 / .32)"/><path d="M580 26V98"/><path class="p" d="M596 116V188"/><text x="40" y="71">predicted 1.088 s</text><text class="p" x="40" y="161" style="fill:#ffb3bf">this run 1.12 s</text><text class="p" x="664" y="250" text-anchor="end">2.9% slower</text></svg></div>
@@ -877,7 +915,8 @@ sub{font-size:.72em;line-height:0}
       </article>
     </div>
     <p class="rules">These are learning numbers and simplified models. Always check your own event’s current rules for cartridge, mass, dimensions and safety, and test changes with repeated runs.</p>
-    <div class="fsheet" id="formulas"><div class="fs-h"><h2>Every formula,<br><em>one sheet.</em></h2><button type="button" class="fs-p" id="fsP">Print the sheet</button></div><div class="fs-g"><a href="#t1"><span>Rolling resistance</span><b>F<sub>roll</sub> = μ · m · g</b><small>friction coefficient × mass (kg) × 9.81</small></a><a href="#t2"><span>Weight</span><b>W = m · g</b><small>mass (kg) × 9.81, in newtons</small></a><a href="#t3"><span>Drag force</span><b>F<sub>drag</sub> = ½ · ρ · v² · C<sub>d</sub> · A</b><small>air density, speed squared, shape, frontal area (m²)</small></a><a href="#t4"><span>Average speed</span><b>v = s ÷ t</b><small>distance (m) ÷ time (s)</small></a><a href="#t4"><span>Momentum</span><b>p = m · v</b><small>mass (kg) × speed (m/s)</small></a><a href="#t5"><span>Impulse</span><b>F · t = m · Δv</b><small>force × time = change in momentum</small></a><a href="#t5"><span>Kinetic energy</span><b>E = ½ · m · v²</b><small>in joules</small></a><a href="#t6"><span>Moles</span><b>n = m ÷ M</b><small>mass (g) ÷ molar mass (g/mol)</small></a><a href="#t6"><span>Gas law</span><b>p · V = n · R · T</b><small>R = 8.314, temperature in kelvin</small></a><a href="#t7"><span>Mean and range</span><b>mean = sum ÷ count</b><small>range = slowest − fastest</small></a></div></div>
+    <div class="fsheet" id="formulas"><div class="fs-h"><h2>Every formula,<br><em>one sheet.</em></h2><button type="button" class="fs-p" id="fsP">Print the sheet</button></div><p class="fs-i">Pick a formula, choose what to find, then change the numbers.</p>
+      <div class="fs-w"><div class="fs-g"><button type="button" data-f="roll" aria-expanded="false" aria-controls="calc"><span>Rolling resistance</span><b>F<sub>roll</sub> = μ · m · g</b><small>friction coefficient × mass (kg) × 9.81</small></button><button type="button" data-f="weight" aria-expanded="false" aria-controls="calc"><span>Weight</span><b>W = m · g</b><small>mass (kg) × 9.81, in newtons</small></button><button type="button" data-f="drag" aria-expanded="false" aria-controls="calc"><span>Drag force</span><b>F<sub>drag</sub> = ½ · ρ · v² · C<sub>d</sub> · A</b><small>air density, speed squared, shape, frontal area (m²)</small></button><button type="button" data-f="speed" aria-expanded="false" aria-controls="calc"><span>Average speed</span><b>v = s ÷ t</b><small>distance (m) ÷ time (s)</small></button><button type="button" data-f="mom" aria-expanded="false" aria-controls="calc"><span>Momentum</span><b>p = m · v</b><small>mass (kg) × speed (m/s)</small></button><button type="button" data-f="imp" aria-expanded="false" aria-controls="calc"><span>Impulse</span><b>F · t = m · Δv</b><small>force × time = change in momentum</small></button><button type="button" data-f="ke" aria-expanded="false" aria-controls="calc"><span>Kinetic energy</span><b>E = ½ · m · v²</b><small>in joules</small></button><button type="button" data-f="mol" aria-expanded="false" aria-controls="calc"><span>Moles</span><b>n = m ÷ M</b><small>mass (g) ÷ molar mass (g/mol)</small></button><button type="button" data-f="gas" aria-expanded="false" aria-controls="calc"><span>Gas law</span><b>p · V = n · R · T</b><small>R = 8.314, temperature in kelvin</small></button><button type="button" data-f="mean" aria-expanded="false" aria-controls="calc"><span>Mean and range</span><b>mean = sum ÷ count</b><small>range = slowest − fastest</small></button></div><div class="calc" id="calc" role="group" aria-label="Formula calculator" hidden></div></div></div>
     <h2 class="next-h">Done the seven?<br><em>Here’s where to go next.</em></h2>
     <div class="next">
       <a href="/catalyst"><span class="mono">Ask a mentor</span><b>Stuck on something? Bring it to Catalyst.</b><p>Free mentorship from students and mentors who have built and raced a car.</p><span>Join Catalyst →</span></a>
@@ -1104,9 +1143,9 @@ sub{font-size:.72em;line-height:0}
 })();
 /* race data: six runs to drag, one row each; mean and range follow */
 (function(){
-  var $=function(i){ return document.getElementById(i); }, svg=$("rdS"), NS="http://www.w3.org/2000/svg", start=[1.21,1.18,1.24,1.19,1.62,1.20], v=start.slice(), out=false, lo=1.0, hi=1.7, nar=matchMedia("(max-width:700px)"), W, L, R, X, runs, row=46, bot=46+6*46;
+  var $=function(i){ return document.getElementById(i); }, svg=$("rdS"), NS="http://www.w3.org/2000/svg", start=[1.21,1.18,1.24,1.19,1.62,1.20], v=start.slice(), out=false, lo=1.0, hi=1.7, nar=matchMedia("(max-width:700px)"), w0=0, W, L, R, X, runs, row=46, bot=46+6*46;
   function build(){
-    W=nar.matches?440:1000; L=nar.matches?78:100; R=W-24; X=function(t){ return L+(t-lo)/(hi-lo)*(R-L); };
+    w0=svg.clientWidth; W=nar.matches?440:w0&&w0<760?620:1000; L=nar.matches?78:100; R=W-24; X=function(t){ return L+(t-lo)/(hi-lo)*(R-L); };
     svg.setAttribute("viewBox","0 0 "+W+" "+(bot+44));
     var g='<rect class="bd" id="rdB" y="36" height="'+(bot-36)+'"/>', t, i;
     for(i=0;i<6;i++) g+='<path class="rw" d="M'+L+' '+(36+row*(i+.5))+'H'+R+'"/><text x="0" y="'+(42+row*(i+.5))+'">Run '+(i+1)+'</text>';
@@ -1136,7 +1175,7 @@ sub{font-size:.72em;line-height:0}
   }
   $("rdX").addEventListener("click",function(){ out=!out; this.setAttribute("aria-pressed",String(out)); draw(); });
   $("rdZ").addEventListener("click",function(){ v=start.slice(); out=false; $("rdX").setAttribute("aria-pressed","false"); draw(); });
-  nar.addEventListener("change",build); build();
+  addEventListener("resize",function(){ if(Math.abs(svg.clientWidth-w0)>40) build(); }); build();
 })();
 /* live panels: friction, third law, substitution, impulse */
 (function(){
@@ -1264,6 +1303,59 @@ sub{font-size:.72em;line-height:0}
   var p=document.getElementById("fsP");
   if(p) p.addEventListener("click",function(){ document.body.classList.add("p-sheet"); print(); });
   addEventListener("afterprint",function(){ document.body.classList.remove("p-sheet"); });
+})();
+</script>
+<script>
+/* formula calculator: every formula here multiplies powers together, so one rule solves for any letter */
+(function(){
+  var box=document.getElementById("calc"), rows=[].slice.call(document.querySelectorAll(".fs-g [data-f]")); if(!box) return;
+  /* letter: [name, unit, slider min, max, step, start, size of one unit in SI, power in the formula] ; f: how to work out each letter */
+  var F={
+    roll:{t:1,c:9.81,v:{F:["Friction","N",.001,.05,.0005,.0030,1,-1],"μ":["Friction coefficient, μ","",.002,.05,.001,.006,1,1],m:["Mass","g",40,90,1,51,.001,1]},f:{F:"μ × m × g","μ":"F ÷ (m × g)",m:"F ÷ (μ × g)"}},
+    weight:{t:2,c:9.81,v:{W:["Weight","N",.1,2,.01,.5,1,-1],m:["Mass","g",40,90,1,51,.001,1]},f:{W:"m × g",m:"W ÷ g"}},
+    drag:{t:3,c:.5,v:{F:["Drag force","N",.01,1,.005,.16,1,-1],"ρ":["Air density, ρ","kg/m³",1,1.4,.01,1.2,1,1],v:["Speed","m/s",1,30,.1,18.4,1,2],C:["Drag coefficient","",.2,1.2,.01,.6,1,1],A:["Frontal area","cm²",5,25,.5,13,1e-4,1]},f:{F:"½ × ρ × v² × C × A","ρ":"2 × F ÷ (v² × C × A)",v:"√(2 × F ÷ (ρ × C × A))",C:"2 × F ÷ (ρ × v² × A)",A:"2 × F ÷ (ρ × v² × C)"}},
+    speed:{t:4,c:1,v:{v:["Average speed","m/s",1,30,.1,18.4,1,-1],s:["Distance","m",1,30,.5,20,1,1],t:["Time","s",.5,3,.001,1.088,1,-1]},f:{v:"s ÷ t",s:"v × t",t:"s ÷ v"}},
+    mom:{t:4,c:1,v:{p:["Momentum","kg·m/s",.1,3,.01,.94,1,-1],m:["Mass","g",40,90,1,51,.001,1],v:["Speed","m/s",1,30,.1,18.4,1,1]},f:{p:"m × v",m:"p ÷ v",v:"p ÷ m"}},
+    imp:{t:5,c:1,v:{F:["Average force","N",.5,12,.1,6,1,-1],t:["Time","s",.05,1,.01,.25,1,-1],m:["Mass","g",40,90,1,51,.001,1],"Δv":["Change in speed","m/s",1,40,.1,29.4,1,1]},f:{F:"m × Δv ÷ t",t:"m × Δv ÷ F",m:"F × t ÷ Δv","Δv":"F × t ÷ m"}},
+    ke:{t:5,c:.5,v:{E:["Kinetic energy","J",.5,40,.1,22,1,-1],m:["Mass","g",40,90,1,51,.001,1],v:["Speed","m/s",1,40,.1,18.4,1,2]},f:{E:"½ × m × v²",m:"2 × E ÷ v²",v:"√(2 × E ÷ m)"}},
+    mol:{t:6,c:1,v:{n:["Amount of gas","mol",.01,1,.01,.18,1,-1],m:["Mass","g",1,30,.1,8,1,1],M:["Molar mass","g/mol",2,60,.1,44,1,-1]},f:{n:"m ÷ M",m:"n × M",M:"m ÷ n"}},
+    gas:{t:6,c:8.314,v:{V:["Volume","L",.5,20,.1,4.4,.001,-1],p:["Pressure","kPa",50,400,.5,101.3,1000,-1],n:["Amount of gas","mol",.01,1,.01,.18,1,1],T:["Temperature","K",250,350,1,293,1,1]},f:{V:"n × R × T ÷ p",p:"n × R × T ÷ V",n:"p × V ÷ (R × T)",T:"p × V ÷ (n × R)"}},
+    mean:{t:7,c:1,v:{x:["Mean","s",.5,3,.001,1.2,1,-1],S:["Sum of the runs","s",1,30,.01,6.02,1,1],N:["Number of runs","",1,20,1,5,1,-1]},f:{x:"S ÷ N",S:"x × N",N:"S ÷ x"}}
+  }, K={g:9.81,R:8.314}, now={}, cur="", ask="";
+  function nice(x){ var a=Math.abs(x); if(!isFinite(x)) return "?"; if(a>=1e6||a<1e-6) return x.toExponential(2); return String(+x.toPrecision(a>=1000?5:4)); }
+  function solve(d,q){ var r=d.c, k; for(k in d.v) if(k!==q) r*=Math.pow(now[k]*d.v[k][6],d.v[k][7]); return Math.pow(r,-1/d.v[q][7])/d.v[q][6]; }
+  function work(d,q){ return d.f[q].replace(/Δv|[A-Za-zμρ]/g,function(k){ return k in K?K[k]:nice(now[k]*d.v[k][6]); }); }
+  function out(){
+    var d=F[cur], q=d.v[ask], bad=Object.keys(d.v).some(function(k){ return k!==ask&&!(now[k]>0); }), o=box.querySelector(".co"), si={g:"kg","cm²":"m²",L:"m³",kPa:"Pa"}[q[1]];
+    if(cur==="mol") si="";
+    if(bad){ o.innerHTML="<p>Type a number above zero in every box.</p>"; return; }
+    var x=solve(d,ask); o.innerHTML="<p></p><p></p><p class=ca></p>"; var p=o.children;
+    p[0].innerHTML=(ask+" = "+d.f[ask]).replace(/C/g,"C<sub>d</sub>"); p[1].textContent="= "+work(d,ask)+(si?" = "+nice(x*q[6])+" "+si:""); p[2].textContent=nice(x)+(q[1]?" "+q[1]:"");
+  }
+  function inputs(){
+    var d=F[cur], h=box.querySelector(".cv"); h.innerHTML="";
+    Object.keys(d.v).forEach(function(k,i){ if(k===ask) return; var q=d.v[k], w=document.createElement("div");
+      w.innerHTML='<label for="cn'+i+'"></label><span><input type="number" id="cn'+i+'" inputmode="decimal" min="0" step="any"><i></i></span><input type="range" min="'+q[2]+'" max="'+q[3]+'" step="'+q[4]+'">';
+      var n=w.querySelector("[type=number]"), r=w.querySelector("[type=range]"); w.querySelector("label").textContent=q[0]; w.querySelector("i").textContent=q[1]; r.setAttribute("aria-label",q[0]+" slider"); n.value=r.value=now[k];
+      n.addEventListener("input",function(){ now[k]=+n.value; r.value=now[k]; out(); }); r.addEventListener("input",function(){ now[k]=+r.value; n.value=now[k]; out(); }); h.append(w); });
+    out();
+  }
+  function open(id){
+    cur=id; var d=F[id], b=rows.filter(function(x){ return x.dataset.f===id; })[0], ks=Object.keys(d.v); ask=ks[0]; now={}; ks.forEach(function(k){ now[k]=d.v[k][5]; });
+    rows.forEach(function(x){ x.setAttribute("aria-expanded",String(x===b)); });
+    box.innerHTML='<h3></h3><p class="cf"></p><p class="cl">What do you want to find?</p><div class="cq"></div><div class="cv"></div><div class="co" aria-live="polite"></div><a class="ct" href="#t'+d.t+'">Read topic '+d.t+' →</a>';
+    box.querySelector("h3").textContent=b.querySelector("span").textContent; box.querySelector(".cf").innerHTML=b.querySelector("b").innerHTML;
+    ks.forEach(function(k){ var c=document.createElement("button"); c.type="button"; c.textContent=d.v[k][0]; c.setAttribute("aria-pressed",String(k===ask));
+      c.addEventListener("click",function(){ if(k===ask) return; var x=solve(d,ask); if(isFinite(x)&&x>0) now[ask]=+x.toPrecision(4); ask=k; [].forEach.call(c.parentNode.children,function(e){ e.setAttribute("aria-pressed",String(e===c)); }); inputs(); }); box.querySelector(".cq").append(c); });
+    inputs(); box.hidden=false; place();
+  }
+  var wide=matchMedia("(min-width:760px)");
+  function place(){ var b=rows.filter(function(x){ return x.dataset.f===cur; })[0]; if(wide.matches) document.querySelector(".fs-w").append(box); else if(b) b.after(box); }
+  rows.forEach(function(b){ b.addEventListener("click",function(){
+    if(cur===b.dataset.f&&!wide.matches){ box.hidden=true; cur=""; b.setAttribute("aria-expanded","false"); return; }
+    open(b.dataset.f); if(!wide.matches){ var t=b.getBoundingClientRect().top; if(t<90||t>innerHeight*.6) b.scrollIntoView({block:"start"}); } }); });
+  wide.addEventListener("change",function(){ if(!cur&&wide.matches) open("drag"); else place(); });
+  if(wide.matches) open("drag"); 
 })();
 </script>
 <script>
