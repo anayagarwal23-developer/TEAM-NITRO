@@ -778,14 +778,6 @@ html{-webkit-tap-highlight-color:transparent}
 .gtrack-steps .done i{background:var(--olo);border-color:var(--olo)}
 .gtrack-steps .done b,.gtrack-steps .now b,.gtrack-steps [aria-pressed=true] b{color:var(--ink)}
 .gtrack-steps .now i{border-color:var(--pink);background:var(--pink);box-shadow:0 0 0 5px rgb(240 79 106 / .2),0 0 20px rgb(240 79 106 / .7)}
-.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(40px,6vw,64px)}
-.nx{padding:clamp(24px,2.6vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--glass);
-  min-height:220px;display:flex;flex-direction:column;
-  transition:border-color .45s,transform .5s var(--ease)}
-.nx:hover{border-color:rgb(0 255 204 / .45);transform:translateY(-6px)}
-.nx b{margin-top:auto;font-size:clamp(20px,1.9vw,26px);font-weight:900;letter-spacing:-.035em;color:var(--olo)}
-.nx p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mut)}
-@media(max-width:900px){.next{grid-template-columns:1fr}}
 /* ============================================================
    REACTION GAME
    ============================================================ */
@@ -973,18 +965,6 @@ html{-webkit-tap-highlight-color:transparent}
 @media(max-width:800px){.award{grid-template-columns:1fr}.award .mono{grid-column:auto}
   .medal{grid-column:auto;grid-row:auto;justify-self:start;width:170px;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.medal-ring{animation:none}}
-/* ===== catalyst cards as links ===== */
-.nx-link{position:relative;min-height:260px;overflow:hidden}
-.nx-link::before{content:"";position:absolute;inset:0;background:radial-gradient(24rem 14rem at 0% 0%,rgb(0 255 204 / .12),transparent 70%);opacity:0;transition:opacity .45s}
-.nx-link:hover::before{opacity:1}
-.nx-link > *{position:relative}
-.nx-top{display:flex;align-items:center;justify-content:space-between}
-.nx-top .mono{color:var(--mut)}
-.nx-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid rgb(0 255 204 / .35);background:rgb(0 255 204 / .06)}
-.nx-ic svg{width:22px;height:22px;fill:none;stroke:var(--olo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.nx-go{margin-top:22px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);
-  opacity:.65;transition:opacity .3s,transform .4s var(--ease)}
-.nx-link:hover .nx-go{opacity:1;transform:translateX(6px)}
 /* ===== footer ===== */
 .ftr{display:block;overflow:hidden;padding:clamp(56px,8vw,96px) var(--gut) 0;max-width:none;
   background:radial-gradient(50rem 26rem at 50% 115%,rgb(34 52 116 / .55),transparent 70%)}
@@ -1012,15 +992,9 @@ html{-webkit-tap-highlight-color:transparent}
 @media(max-width:1180px){.next-head{grid-template-columns:1fr}}
 .inl{color:var(--olo);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .inl:hover{color:var(--pink)}
-.nx-link b{margin-top:30px}
-.nx-link p{margin-bottom:auto}
 
 /* ===== detail polish ===== */
-@media(max-width:900px){.nx-link{min-height:0}.nx b{margin-top:26px}}
 @media(max-width:700px){
-  .nx-link{min-height:0}
-  
-  .nx b{margin-top:26px}
   .sw-m{flex-direction:column;align-items:flex-start;gap:4px}
   .ftr-cols a,.ftr-cols .ftr-btn{padding:10px 0}
   .medal{justify-self:center}
@@ -1119,28 +1093,27 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .aw-sw a{margin-left:10px;font-family:var(--fm);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--olo);text-decoration:none;white-space:nowrap}
 @media(max-width:800px){.award.aw2{grid-template-columns:1fr}}
 
-/* small drawings on the Catalyst and What's next cards */
-.nx-art{display:block;width:100%;height:auto;max-height:96px;margin:18px 0 4px;overflow:visible}
-.nx-art text{font-family:var(--fm);font-size:11px;fill:var(--ink);letter-spacing:.04em}
-.nx-art .b1{fill:rgb(0 255 204 / .1);stroke:rgb(0 255 204 / .5)}
-.nx-art .b2{fill:rgb(240 79 106 / .12);stroke:rgb(240 79 106 / .5)}
-.nx-art .t1,.nx-art .t2,.nx-art .t3{fill:var(--pink);animation:nxTy 1.2s infinite}
-.nx-art .t2{animation-delay:.15s}.nx-art .t3{animation-delay:.3s}
-@keyframes nxTy{0%,60%,100%{opacity:.3}30%{opacity:1}}
-.nx-art .ln{fill:none;stroke:rgb(0 255 204 / .35);stroke-width:1.5;stroke-dasharray:4 5;animation:nxDash 3s linear infinite}
-.nx-art .n{fill:var(--olo);filter:drop-shadow(0 0 6px rgb(0 255 204 / .6))}
-.nx-art .n.p{fill:var(--pink);filter:drop-shadow(0 0 6px rgb(240 79 106 / .6))}
-@keyframes nxDash{to{stroke-dashoffset:-36}}
-.nx-art .lane{stroke:rgb(255 255 225 / .14);stroke-dasharray:4 6}
-.nx-art .fin{stroke:var(--ink);stroke-width:5;stroke-dasharray:5 5;opacity:.6}
-.nx-art .car{fill:rgb(255 255 225 / .4)}
-.nx-art .c1{opacity:.55}
-.nx-art .c1{animation:nxRunA 3.4s cubic-bezier(.5,0,.3,1) infinite}
-.nx-art .c2{animation:nxRunB 3.4s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes nxRunA{0%,12%{transform:none}80%,100%{transform:translateX(188px)}}
-@keyframes nxRunB{0%,12%{transform:none}66%,100%{transform:translateX(188px)}}
-.nx-art + b{margin-top:14px}
-@media(prefers-reduced-motion:reduce){.nx-art *{animation:none!important}}
+/* catalyst: the problems people bring, and the way into Learn */
+.hc2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr auto;margin-top:clamp(32px,4vw,56px);border:1px solid var(--line-2);border-radius:26px;overflow:hidden;background:var(--glass)}
+.hc2 h3{font-size:clamp(17px,1.4vw,20px);font-weight:700;letter-spacing:-.02em;color:var(--mut)}
+.hc2-l{grid-row:1 / 3;padding:clamp(22px,2.6vw,38px) 0 0}.hc2-l h3{padding-inline:clamp(20px,2.8vw,40px)}
+.hc2-l ul{list-style:none;margin:14px 0 0;padding:0}
+.hc2-l a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:20px;padding:clamp(14px,1.35vw,20px) clamp(20px,2.8vw,40px);border-top:1px solid var(--line-2);transition:background .2s,color .2s}
+.hc2-l b{font-size:clamp(23px,2.3vw,36px);font-weight:900;letter-spacing:-.035em;word-spacing:.06em;line-height:1.05}
+.hc2-l span{grid-row:2;margin-top:5px;font-size:clamp(15px,1.1vw,17px);line-height:1.4;color:var(--mut);transition:color .2s}
+.hc2-l i{grid-row:1 / 3;grid-column:2;font-style:normal;font-size:26px;color:var(--olo);transition:transform .35s var(--ease),color .2s}
+.hc2-l a:hover,.hc2-l a:focus-visible{background:var(--olo);color:#000}.hc2-l a:hover :is(span,i),.hc2-l a:focus-visible :is(span,i){color:#000}.hc2-l a:hover i{transform:translateX(8px)}
+.hc2-p,.hc2-m{display:flex;flex-direction:column;border-left:1px solid var(--line-2);padding:clamp(22px,2.6vw,38px)}
+.hc2-p{justify-content:flex-end;overflow:hidden;background:radial-gradient(100% 70% at 60% 30%,rgb(34 52 116 / .95),transparent 80%),#030405}
+.hc2-w{flex:1;display:flex;align-items:center;min-height:180px;margin:0 calc(-1 * clamp(22px,2.6vw,38px)) 20px 0}
+.hc2-w img{display:block;width:128%;max-width:none;height:auto;transition:transform .9s var(--ease)}.hc2-p:hover img{transform:translateX(-16%)}
+.hc2-p b,.hc2-m b{word-spacing:.06em;font-size:clamp(27px,2.6vw,40px);font-weight:900;letter-spacing:-.045em;line-height:1}
+.hc2-p b + span,.hc2-m span{margin-top:12px;font-size:clamp(16px,1.15vw,18px);line-height:1.5;color:var(--mut);max-width:34ch}
+.hc2 em{margin-top:18px;font-style:normal;font-weight:700;font-size:16.5px;color:var(--olo)}.hc2 a:hover em{text-decoration:underline;text-underline-offset:5px}
+.hc2-m{border-top:1px solid var(--line-2)}.hc2-m b{font-size:clamp(23px,2vw,30px)}
+@media(max-width:900px){.hc2{grid-template-columns:1fr}.hc2-l{grid-row:auto}.hc2-p,.hc2-m{border-left:0;border-top:1px solid var(--line-2)}.hc2-w{min-height:0}.hc2-w img{width:112%}}
+@media(min-width:561px) and (max-width:900px){.hc2-w img{width:92%;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.hc2-w img,.hc2-l i{transition:none}}
 
 /* team: every role as one block, grouped by area */
 .rmix{margin-top:18px}
@@ -1327,12 +1300,10 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 /* phones: less scrolling, same content */
 @media(max-width:700px){
   .sec{padding-block:64px}
-  .nx-top{display:none}
-  .nx .nx-art{margin-top:0}
-  .next,.bp-notes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gut));padding:4px var(--gut) 14px;scroll-padding-inline:var(--gut);scrollbar-width:none}
-  .next::-webkit-scrollbar,.bp-notes::-webkit-scrollbar{display:none}
-  .next > *,.bp-notes > *{flex:0 0 82%;scroll-snap-align:start}
-  .next > .rise,.bp-notes > .rise{opacity:1;transform:none}
+  .bp-notes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gut));padding:4px var(--gut) 14px;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .bp-notes::-webkit-scrollbar{display:none}
+  .bp-notes > *{flex:0 0 82%;scroll-snap-align:start}
+  .bp-notes > .rise{opacity:1;transform:none}
   .sw-c{aspect-ratio:auto;height:112px}.sw .sw-aa{font-size:42px}
   .idv-o > div{grid-template-columns:1fr 1fr}
   .idv-o button{text-align:left;line-height:1.15;padding:0 10px;gap:8px;font-size:13.5px}.idv-o button code{font-size:11px}
@@ -1916,14 +1887,10 @@ document.addEventListener("DOMContentLoaded", function(){
       <b style="color:var(--ink);font-weight:500">N!TRO Catalyst</b>: our mentorship community for STEM Racing teams, plus free lessons on the physics of the car.
   </p>
   </div>
-  <div class="next">
-    <a class="nx nx-link rise" style="--d:0ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg></span><span class="mono">01</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><rect class="b1" x="20" y="14" width="196" height="32" rx="16"/><text x="36" y="35">“How do I cut drag?”</text><rect class="b2" x="130" y="52" width="150" height="26" rx="13"/><circle class="t1" cx="248" cy="65" r="3"/><circle class="t2" cx="260" cy="65" r="3"/><circle class="t3" cx="272" cy="65" r="3"/></svg><b>Seek guidance</b><p>Bring one specific question about your car, portfolio or team.</p><span class="nx-go">Join the community →</span></a>
-    <a class="nx nx-link rise" style="--d:90ms" href="/catalyst#mentorship" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10.5 9.5l4 4M3 20c0-3 2-5 5-5"/></svg></span><span class="mono">02</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="ln" d="M40 45L110 22L190 60L260 30M110 22L190 60M40 45L190 60"/><circle class="n" cx="40" cy="45" r="7"/><circle class="n p" cx="110" cy="22" r="7"/><circle class="n" cx="190" cy="60" r="9"/><circle class="n p" cx="260" cy="30" r="7"/></svg><b>Share experience</b><p>Mentors give feedback and a second pair of eyes.</p><span class="nx-go">Become a mentor →</span></a>
-    <a class="nx nx-link rise" style="--d:180ms" href="/learn" data-cur><span class="nx-top"><span class="nx-ic"><svg viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18c2-8 5-12 7-12s5 4 7 12"/><circle cx="12" cy="6" r="1.5"/></svg></span><span class="mono">03</span></span><svg class="nx-art" viewBox="0 0 300 90" aria-hidden="true"><path class="lane" d="M16 34H284M16 64H284"/><path class="fin" d="M276 22V76"/><image class="car c1" href="/img/orbitus.webp" x="16" y="19" width="66" height="19.4"/><image class="car c2" href="/img/orbitus.webp" x="16" y="49" width="66" height="19.4"/></svg><b>Learn the physics</b><p>A race simulator and seven worked topics, free for every team.</p><span class="nx-go">Open Learn →</span></a>
-  </div>
-  <div class="contact rise" style="--d:120ms">
-    <a class="btn" href="/catalyst" data-cur>Explore Catalyst →</a>
-    <a class="btn btn-ghost" href="/learn" data-cur>Open Learn →</a>
+  <div class="hc2 rise" style="--d:80ms">
+    <div class="hc2-l"><h3>Stuck? Start here.</h3><ul><li><a href="/catalyst#stuck-speed" data-cur><b>Our car is slow</b><span>Spin every wheel by hand first.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-wheels" data-cur><b>Our wheels rub or wobble</b><span>Check that both axles are parallel.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-drag" data-cur><b>We want less drag</b><span>Look straight at the nose. That is what the air hits.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-runs" data-cur><b>Every run is different</b><span>Repeat one setup at least five times.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-portfolio" data-cur><b>Our portfolio needs work</b><span>Write one line for each page.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-sponsors" data-cur><b>We need sponsors</b><span>Start with people you know.</span><i aria-hidden="true">→</i></a></li></ul></div>
+    <a class="hc2-p" href="/learn" data-cur><span class="hc2-w" aria-hidden="true"><img src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></span><b>Learn how the car works</b><span>A race simulator and seven topics with real numbers. Free for every team.</span><em>Open Learn →</em></a>
+    <a class="hc2-m" href="/catalyst?side=give#mentorship" data-cur><b>Raced before?</b><span>Help the next team with what you know.</span><em>Become a mentor →</em></a>
   </div>
 </section>
 

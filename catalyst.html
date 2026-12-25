@@ -968,7 +968,7 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     ["Our back wheels rub after every run. Where do we start?","Spin each one by hand first. Does it touch the body?"],
     ["Here’s our portfolio page. Is it too much text?","Lead with the picture and one number. The rest can shrink."],
     ["We’re writing to our first sponsor. What goes in?","Who you are, what you need, and what they get back. Keep it short."]];
-  var sb=[].slice.call(w.querySelectorAll(".cv-s button")), tb=[].slice.call(w.querySelectorAll(".cv-t button")), c=w.querySelector(".cv-c"), q=c.children[0], a=c.children[1], side="ask", k=0;
+  var sb=[].slice.call(w.querySelectorAll(".cv-s button")), tb=[].slice.call(w.querySelectorAll(".cv-t button")), c=w.querySelector(".cv-c"), q=c.children[0], a=c.children[1], side=/side=give/.test(location.search)?"give":"ask", k=0;
   function draw(){
     w.dataset.side=side; sb.forEach(function(b){ b.setAttribute("aria-pressed",String(b.dataset.side===side)); }); tb.forEach(function(b,i){ b.setAttribute("aria-pressed",String(i===k)); });
     q.lastChild.textContent=C[k][0]; a.lastChild.textContent=C[k][1];
