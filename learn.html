@@ -1383,7 +1383,9 @@ sub{font-size:.72em;line-height:0}
   });
   document.addEventListener("click",function(e){ var a=e.target.closest('a[href^="#t"]'); if(a) openHash(a.getAttribute("href")); },true);
   addEventListener("hashchange",function(){ openHash(location.hash); });
-  var t=openHash(location.hash); if(t) t.scrollIntoView();
+  /* arriving by a link: land at once, so a quick tap on another topic is not lost to a long glide */
+  var t=openHash(location.hash), de=document.documentElement;
+  if(t){ de.style.scrollBehavior="auto"; document.querySelector(location.hash).scrollIntoView(); addEventListener("load",function(){ setTimeout(function(){ de.style.scrollBehavior=""; },60); }); }
   addEventListener("beforeprint",function(){ if(!document.body.classList.contains("p-sheet")) ts.forEach(function(x){ set(x,false); }); });
   var p=document.getElementById("fsP");
   if(p) p.addEventListener("click",function(){ document.body.classList.add("p-sheet"); print(); });
