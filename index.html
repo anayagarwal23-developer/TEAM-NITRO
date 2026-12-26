@@ -435,7 +435,8 @@ p{margin:0}
    AERO CANVAS SECTION
    ============================================================ */
 .aero-wrap{position:relative}
-#aero{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.8}
+#aero{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:-1;opacity:.8;pointer-events:none}
+@media(max-width:900px){#aero{opacity:.45}}
 
 /* ============================================================
    PROCESS
@@ -2346,10 +2347,11 @@ document.body.classList.add("js-tl");
   /* ---------- CANVAS 2: aerodynamic flow field ---------- */
   function aeroCanvas(){
     var c = $("#aero"); if(!c || RM) return;
-    var ctx = c.getContext("2d"), W=0, H=0, DPR=Math.min(devicePixelRatio||1, 2),
+    var ctx = c.getContext("2d"), W=0, H=0, DPR=Math.min(devicePixelRatio||1, innerWidth < 900 ? 1.25 : 1.5),
         pts = [], live = false, t = 0;
     function size(){
       var r = c.getBoundingClientRect();
+      if(r.width === W && r.height === H) return;
       W = r.width; H = r.height;
       if(W === 0 || H === 0) return;
       c.width = W*DPR; c.height = H*DPR;
