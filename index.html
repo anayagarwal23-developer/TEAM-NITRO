@@ -219,8 +219,9 @@ a{color:inherit;text-decoration:none}
    ============================================================ */
 .rail{position:fixed;top:50%;right:26px;transform:translateY(-50%);z-index:55;
   display:flex;flex-direction:column;align-items:center;gap:12px}
+.off,.off::before,.off::after,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 .rail-line{position:relative;width:1px;height:min(42vh,320px);background:var(--line-2)}
-.rail-fill{position:absolute;inset:0 auto auto 0;width:100%;height:0;
+.rail-fill{position:absolute;inset:0;transform:scaleY(0);transform-origin:50% 0;
   background:linear-gradient(180deg,var(--olo),var(--pink))}
 .rail-dot{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;
   border-radius:50%;background:var(--olo);box-shadow:0 0 16px var(--olo)}
@@ -1388,7 +1389,9 @@ document.addEventListener("DOMContentLoaded", function(){
     if(best === cur) return; cur = best; if(own){ own = false; ask(); }
     steps.forEach(function(s, i){ s.classList.toggle("on", i === cur); }); view(cur ? "1" : "2"); hl(steps[cur].dataset.part);
   }
-  function ask(){ if(!raf) raf = requestAnimationFrame(pick); }
+  var near = true;
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if(near) ask(); }, {rootMargin:"60% 0px"}).observe(bp.parentNode);
+  function ask(){ if(!raf && near) raf = requestAnimationFrame(pick); }
   addEventListener("scroll", ask, {passive:true}); addEventListener("resize", ask); ask();
 });
 </script>
@@ -2138,6 +2141,12 @@ document.body.classList.add("js-tl");
   },{threshold:.14, rootMargin:"0px 0px -6% 0px"});
   $$(".sec, .rise, .hero h1").forEach(function(el){ io.observe(el); });
 
+  /* ---------- REST: loops stop while their section is off screen ---------- */
+  var rest = new IntersectionObserver(function(en){
+    en.forEach(function(e){ e.target.classList.toggle("off", !e.isIntersecting); });
+  },{rootMargin:"150px 0px"});
+  $$("main section, main .band, .ftr").forEach(function(el){ rest.observe(el); });
+
   /* ---------- COUNTERS ---------- */
   function runCount(el){
     var to  = parseFloat(el.dataset.to),
@@ -2180,7 +2189,7 @@ document.body.classList.add("js-tl");
       railFill = $("#railFill"), railDot = $("#railDot"), railPct = $("#railPct"),
       secs = $$("main section[id]"),
       navLinks = $$("#nav a"),
-      ticking = false;
+      ticking = false, lastPc = -1, lastCur = null, railH = 0;
 
   /* every measurement happens before any write, so scrolling never forces a mid-frame layout */
   function onScroll(){
@@ -2190,6 +2199,7 @@ document.body.classList.add("js-tl");
         p   = max > 0 ? Math.min(y / max, 1) : 0;
 
     /* ---- reads ---- */
+    if(railFill && !railH) railH = railFill.parentNode.clientHeight;
     var mid = y + vh * 0.4, cur = secs[0];
     secs.forEach(function(s){
       if(s.getBoundingClientRect().top + y <= mid) cur = s;
@@ -2199,12 +2209,13 @@ document.body.classList.add("js-tl");
     if(prog) prog.style.transform = "scaleX(" + p + ")";
     if(hdr) hdr.classList.toggle("stuck", y > 40);
     if(railFill){
-      railFill.style.height = (p * 100) + "%";
-      railDot.style.top     = (p * 100) + "%";
-      railPct.textContent   = String(Math.round(p * 100)).padStart(2,"0") + "%";
+      railFill.style.transform = "scaleY(" + p + ")";
+      railDot.style.transform  = "translateY(" + (p * railH) + "px)";
+      var pc = Math.round(p * 100);
+      if(pc !== lastPc){ lastPc = pc; railPct.textContent = String(pc).padStart(2,"0") + "%"; }
     }
-    if(cur){
-      var id = cur.id;
+    if(cur && cur !== lastCur){
+      lastCur = cur; var id = cur.id;
       navLinks.forEach(function(a){
         a.classList.toggle("on", a.getAttribute("href") === "#" + id);
       });
@@ -2213,7 +2224,7 @@ document.body.classList.add("js-tl");
   }
   function req(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }
   window.addEventListener("scroll", req, {passive:true});
-  window.addEventListener("resize", req);
+  window.addEventListener("resize", function(){ railH = 0; req(); });
   onScroll();
 
   /* ---------- MOBILE MENU ---------- */
@@ -2787,7 +2798,7 @@ document.addEventListener("DOMContentLoaded", function(){
 /* timeline: scrolling drives the car down the road, and each moment lights up as it gets there */
 document.addEventListener("DOMContentLoaded", function(){
   var $ = function(i){ return document.getElementById(i); }, track = $("track"), rd = $("rd"); if(!track || !rd) return;
-  var laps = [].slice.call(track.querySelectorAll(".lap")), still = matchMedia("(prefers-reduced-motion: reduce)").matches, T = [], Y = [], H = 0, END = 0, W = 0, now = -1, raf = 0;
+  var laps = [].slice.call(track.querySelectorAll(".lap")), still = matchMedia("(prefers-reduced-motion: reduce)").matches, T = [], Y = [], H = 0, END = 0, W = 0, now = -1, raf = 0, near = true;
   function n(v){ return v.toFixed(1); }
   function build(){
     var phone = innerWidth <= 760, w = rd.clientWidth, h = track.clientHeight, rw = phone ? 30 : 54, amp = phone ? 7 : (w - rw) / 2 - 16, box = track.getBoundingClientRect().top, p = [], d, i, k, t;
@@ -2822,7 +2833,8 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   function want(){ return Math.max(34, Math.min(END, innerHeight * .56 - track.getBoundingClientRect().top)); }
   function step(){ var w = want(), d = w - now; now = Math.abs(d) < .5 || Math.abs(d) > innerHeight * 1.5 ? w : now + d * .16; put(now); raf = now === w ? 0 : requestAnimationFrame(step); }
-  function aim(){ if(!H) return; if(still){ now = END; put(now); return; } if(now < 0) now = want(); if(!raf) raf = requestAnimationFrame(step); }
+  function aim(){ if(!H || (!near && now >= 0)) return; if(still){ now = END; put(now); return; } if(now < 0) now = want(); if(!raf) raf = requestAnimationFrame(step); }
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if(near) aim(); }, {rootMargin:"60% 0px"}).observe(track);
   build(); addEventListener("scroll", aim, {passive:true}); addEventListener("load", build);
   if("ResizeObserver" in window) new ResizeObserver(build).observe(track); else addEventListener("resize", build);
 });
