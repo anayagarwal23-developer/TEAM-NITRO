@@ -112,6 +112,7 @@ a{color:inherit;text-decoration:none}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 6s steps(6) infinite;will-change:transform}
 @media(max-width:760px),(pointer:coarse){.grain{display:none}}
+.quiet .grain{display:none}
 @keyframes grain{
   0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}
   60%{transform:translate(-3%,-3%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}
@@ -1070,7 +1071,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .bpw .bp-tog{position:absolute;left:clamp(14px,2vw,22px);top:clamp(14px,2vw,22px);margin:0}.bpw .bp-xl,.bpw .bp-pins text,.bpw .bp-pins path{display:none}
 .bpw .bp-photo{left:clamp(16px,2vw,28px);right:auto;width:calc(100% - 2 * clamp(16px,2vw,28px))}
 .bpw .bp.ex .bp-draw{transform:scale(.9)}
-.bp.ex[data-hl=bearings] :is(.bp-b1,.bp-b2){transform:translate(185px,150px) scale(4.4)}
+.bp.ex[data-hl=bearings] :is(.bp-b1,.bp-b2){transform:translate(185px,150px) scale(4.4)}.bpw.fs .bp-draw > [data-part=bearings],.bpw.fs .bp-brg > g{transition-duration:.5s,.2s}
 .bpw-s article{display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,62vh,600px)}
 .bpw-s article:first-child{min-height:min(580px,calc(100vh - 124px))}
 .bpw-s h3{font-size:clamp(34px,3.7vw,60px);font-weight:900;letter-spacing:-.045em;word-spacing:.05em;line-height:.95;color:rgb(255 255 225 / .55);transition:color .4s}
@@ -1091,7 +1092,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .bpw-in{display:contents}.bpw-n{display:none}
 /* full screen: the car fills the top, the words sit under it, and every part gets its own stop */
 .bpw.fs{--w:min(100vw,calc((100vh - 72px - var(--tx)) * 2.6667));--tx:250px;--y:calc(72px + (100vh - 72px - var(--tx) - var(--w) * .375) / 2);
-  display:block;height:calc(var(--fh) + var(--d) * 5.4);margin:clamp(28px,4vw,48px) calc(50% - 50vw) 0}
+  display:block;height:calc(var(--fh) + var(--d) * 5.8);margin:clamp(28px,4vw,48px) calc(50% - 50vw) 0}
 .fs .bpw-in{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .bpw.fs .bp{position:absolute;inset:0;z-index:0;display:block;height:auto;margin:0;padding:0;border:0;border-radius:0;overflow:visible;transform:none;
   background:radial-gradient(70% 60% at 50% 46%,rgb(34 52 116 / .5),transparent 75%)}
@@ -1119,26 +1120,20 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 @media(min-width:901px) and (max-height:760px){.bpw.fs{--tx:200px}.fs .bpw-s h3{font-size:clamp(44px,5.4vw,80px)}.fs .bpw-s dd{font-size:44px}}
 
 /* catalyst: the problems people bring, and the way into Learn */
-.hc2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr auto;margin-top:clamp(32px,4vw,56px);border:1px solid var(--line-2);border-radius:26px;overflow:hidden;background:var(--glass)}
-.hc2 h3{font-size:clamp(17px,1.4vw,20px);font-weight:700;letter-spacing:-.02em;color:var(--mut)}
-.hc2-l{grid-row:1 / 3;padding:clamp(22px,2.6vw,38px) 0 0}.hc2-l h3{padding-inline:clamp(20px,2.8vw,40px)}
-.hc2-l ul{list-style:none;margin:14px 0 0;padding:0}
-.hc2-l a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:20px;padding:clamp(14px,1.35vw,20px) clamp(20px,2.8vw,40px);border-top:1px solid var(--line-2);transition:background .2s,color .2s}
-.hc2-l b{font-size:clamp(23px,2.3vw,36px);font-weight:900;letter-spacing:-.035em;word-spacing:.06em;line-height:1.05}
-.hc2-l span{grid-row:2;margin-top:5px;font-size:clamp(15px,1.1vw,17px);line-height:1.4;color:var(--mut);transition:color .2s}
-.hc2-l i{grid-row:1 / 3;grid-column:2;font-style:normal;font-size:26px;color:var(--olo);transition:transform .35s var(--ease),color .2s}
-.hc2-l a:hover,.hc2-l a:focus-visible{background:var(--olo);color:#000}.hc2-l a:hover :is(span,i),.hc2-l a:focus-visible :is(span,i){color:#000}.hc2-l a:hover i{transform:translateX(8px)}
-.hc2-p,.hc2-m{display:flex;flex-direction:column;border-left:1px solid var(--line-2);padding:clamp(22px,2.6vw,38px)}
-.hc2-p{justify-content:flex-end;overflow:hidden;background:radial-gradient(100% 70% at 60% 30%,rgb(34 52 116 / .95),transparent 80%),#030405}
-.hc2-w{flex:1;display:flex;align-items:center;min-height:180px;margin:0 calc(-1 * clamp(22px,2.6vw,38px)) 20px 0}
-.hc2-w img{display:block;width:128%;max-width:none;height:auto;transition:transform .9s var(--ease)}.hc2-p:hover img{transform:translateX(-16%)}
-.hc2-p b,.hc2-m b{word-spacing:.06em;font-size:clamp(27px,2.6vw,40px);font-weight:900;letter-spacing:-.045em;line-height:1}
-.hc2-p b + span,.hc2-m span{margin-top:12px;font-size:clamp(16px,1.15vw,18px);line-height:1.5;color:var(--mut);max-width:34ch}
-.hc2 em{margin-top:18px;font-style:normal;font-weight:700;font-size:16.5px;color:var(--olo)}.hc2 a:hover em{text-decoration:underline;text-underline-offset:5px}
-.hc2-m{border-top:1px solid var(--line-2)}.hc2-m b{font-size:clamp(23px,2vw,30px)}
-@media(max-width:900px){.hc2{grid-template-columns:1fr}.hc2-l{grid-row:auto}.hc2-p,.hc2-m{border-left:0;border-top:1px solid var(--line-2)}.hc2-w{min-height:0}.hc2-w img{width:112%}}
-@media(min-width:561px) and (max-width:900px){.hc2-w img{width:92%;margin-inline:auto}}
-@media(prefers-reduced-motion:reduce){.hc2-w img,.hc2-l i{transition:none}}
+.cx{margin-top:clamp(28px,3.6vw,52px);border:1px solid rgb(0 255 204 / .4);border-radius:26px;overflow:hidden;background:radial-gradient(90% 120% at 100% 0,rgb(34 52 116 / .75),transparent 70%),#04060a}
+.cx-t{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);padding:clamp(26px,4vw,60px)}
+.cx h3{font-size:clamp(34px,4vw,64px);font-weight:900;letter-spacing:-.045em;word-spacing:.05em;line-height:1}
+.cx-t p{margin-top:20px;max-width:46ch;font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--mut)}.cx-t p b{color:var(--ink);font-weight:600}
+.cx ul{list-style:none;margin:0;padding:0;align-self:center}
+.cx li{padding:18px 0;border-top:1px solid var(--line-2)}.cx li:first-child{border-top:0;padding-top:0}.cx li:last-child{padding-bottom:0}
+.cx li b{display:block;font-size:clamp(20px,1.7vw,26px);font-weight:800;letter-spacing:-.03em}.cx li span{display:block;margin-top:4px;font-size:clamp(16px,1.15vw,18px);line-height:1.45;color:var(--mut)}
+.cx-go{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(22px,2.7vw,38px) clamp(26px,4vw,60px);background:var(--olo);color:#000;box-shadow:0 0 70px rgb(0 255 204 / .28);transition:background .25s}
+.cx-go b{font-size:clamp(27px,4.3vw,68px);font-weight:900;letter-spacing:-.045em;word-spacing:.05em;line-height:1}
+.cx-go i{flex:none;font-style:normal;font-size:clamp(30px,4.3vw,64px);line-height:1;transition:transform .4s var(--ease)}
+.cx-go:hover,.cx-go:focus-visible{background:var(--vanilla,#ffffe1)}.cx-go:hover i{transform:translateX(12px)}.cx-go:focus-visible{outline:3px solid #000;outline-offset:-8px}
+.cx-l{margin-top:20px;font-size:clamp(16px,1.15vw,18px);color:var(--mut)}.cx-l a{display:inline-block;padding:8px 0;color:var(--olo);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:800px){.cx-t{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cx-go,.cx-go i{transition:none}}
 
 /* team: every role as one block, grouped by area */
 .rmix{margin-top:18px}
@@ -1416,8 +1411,9 @@ document.addEventListener("DOMContentLoaded", function(){
   /* full screen: the camera has a top speed, so a hard flick still shows every part */
   function run(t){
     raf = 0; var dt = Math.min(.12, (t - t0) / 1000 || .016), g, e; t0 = t; if(!fs()) return pick();
-    g = aim(); e = g - pos; if(!near) pos = g; else pos += Math.abs(e) < .002 ? e : clamp(e * 7, -1.9, 1.9) * dt;
+    g = aim(); e = g - pos; if(!near) pos = g; else pos += Math.abs(e) < .002 ? e : clamp(e * 8, -2.3, 2.3) * dt;
     if(Math.abs(g - pos) < .002) pos = g;
+    var q = box.getBoundingClientRect(); document.documentElement.classList.toggle("quiet", near && q.top < 1 && q.bottom > fh - 1);
     step(Math.round(pos)); if(!own) shoot(pos);
     nav.forEach(function(b, k){ b.style.setProperty("--f", clamp(pos - k + 1, 0, 1).toFixed(3)); });
     if(near && (pos !== g || performance.now() - moved < 200)) raf = requestAnimationFrame(run);
@@ -1441,9 +1437,11 @@ document.addEventListener("DOMContentLoaded", function(){
   /* mouse and trackpad: inside the section the page itself cannot race ahead (called by the smooth scroller) */
   window.nitroSlow = function(e, l){
     if(!fs() || !e.deltaY || !/wheel/.test(e.event.type)) return;
-    var a = box.getBoundingClientRect().top + scrollY, z = a + 5.4 * d, now = l.animatedScroll, to = l.targetScroll, v = e.deltaY, cap = fh * .3;
+    var a = box.getBoundingClientRect().top + scrollY, z = a + 5.8 * d, now = l.animatedScroll, to = l.targetScroll, v = e.deltaY, cap = fh * .3;
     if(v > 0 && now < z && to + v > a){ v = Math.min(v, Math.max(now < a ? a + .2 * d : now + cap, to) - to); }
     else if(v < 0 && now > a && to + v < z){ v = Math.max(v, Math.min(now > z ? z - .2 * d : now - cap, to) - to); }
+    /* the page does not leave until the last part has been reached */
+    if(v > 0 && now < z && now > a && pos < LAST - .1) v = Math.min(v, Math.max(0, a + (LAST + .2) * d - to));
     e.deltaY = v || .001 * Math.sign(e.deltaY);
   };
   if("IntersectionObserver" in window) new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if(near) ask(); else if(fs()) run(performance.now()); }, {rootMargin:"60% 0px"}).observe(box);
@@ -1923,15 +1921,17 @@ document.addEventListener("DOMContentLoaded", function(){
     <span class="line" style="--d:0ms"><span>Ideas move</span></span>
     <span class="line accent" style="--d:90ms"><span>faster together.</span></span>
   </h2>
-  <p class="body rise catalyst-intro" style="--d:160ms">
-      <b style="color:var(--ink);font-weight:500">N!TRO Catalyst</b>: our mentorship community for STEM Racing teams, plus free lessons on the physics of the car.
-  </p>
+  <p class="body rise catalyst-intro" style="--d:160ms">Building a car is easier when someone who has raced one can help.</p>
   </div>
-  <div class="hc2 rise" style="--d:80ms">
-    <div class="hc2-l"><h3>Stuck? Start here.</h3><ul><li><a href="/catalyst#stuck-speed" data-cur><b>Our car is slow</b><span>Spin every wheel by hand first.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-wheels" data-cur><b>Our wheels rub or wobble</b><span>Check that both axles are parallel.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-drag" data-cur><b>We want less drag</b><span>Look straight at the nose. That is what the air hits.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-runs" data-cur><b>Every run is different</b><span>Repeat one setup at least five times.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-portfolio" data-cur><b>Our portfolio needs work</b><span>Write one line for each page.</span><i aria-hidden="true">→</i></a></li><li><a href="/catalyst#stuck-sponsors" data-cur><b>We need sponsors</b><span>Start with people you know.</span><i aria-hidden="true">→</i></a></li></ul></div>
-    <a class="hc2-p" href="/learn" data-cur><span class="hc2-w" aria-hidden="true"><img src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></span><b>Learn how the car works</b><span>A race simulator and seven topics with real numbers. Free for every team.</span><em>Open Learn →</em></a>
-    <a class="hc2-m" href="/catalyst?side=give#mentorship" data-cur><b>Raced before?</b><span>Help the next team with what you know.</span><em>Become a mentor →</em></a>
+  <div class="cx rise" style="--d:80ms">
+    <div class="cx-t">
+      <div><h3>What is Catalyst?</h3>
+      <p><b>N!TRO Catalyst is our free mentorship community for STEM Racing teams.</b> We have raced a season ourselves. Catalyst is where we share what we learned, answer questions and connect teams with people who can help.</p></div>
+      <ul><li><b>Ask a mentor</b><span>Five people you can message directly about your car.</span></li><li><b>Join the community</b><span>Teams and mentors together in one WhatsApp group.</span></li><li><b>Fix a problem</b><span>Three things to try first, whether it is speed, drag or sponsors.</span></li></ul>
+    </div>
+    <a class="cx-go" href="/catalyst" data-cur><b>Go to N!TRO Catalyst</b><i aria-hidden="true">→</i></a>
   </div>
+  <p class="cx-l rise">Just want the physics? <a href="/learn" data-cur>Open our free lessons and race simulator</a></p>
 </section>
 
 <!-- ============ CLOSER ============ -->

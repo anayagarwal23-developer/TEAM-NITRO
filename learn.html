@@ -386,7 +386,7 @@ footer.sf p{margin:0}
 .tnav-bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--olo),var(--pink));box-shadow:0 0 10px rgb(0 255 204 / .5)}
 .topic{scroll-margin-top:calc(var(--hdr,76px) + 80px - 96px)}
 /* topics: a glow on the one you're reading */
-.topic{transition:border-color .4s,box-shadow .4s}
+.topic{transition:border-color .2s}
 .topic.on{border-color:rgb(0 255 204 / .45);box-shadow:0 30px 80px -50px rgb(0 255 204 / .45)}
 .topic h3{font-size:clamp(26px,3vw,40px)}
 /* hero: bigger and with a glow */
@@ -1186,7 +1186,7 @@ sub{font-size:.72em;line-height:0}
   if(calm){ put(end); document.getElementById("swB").hidden=true; return; }
   /* the page drives the clock: the flick as the wheels come up the screen, all three stopped by the middle */
   function goal(){ var q=w.getBoundingClientRect(), a=innerHeight*.9, b=innerHeight*.5-q.height/2; return end*Math.max(0,Math.min(1,(a-q.top)/(a-b))); }
-  function ease(){ var g=goal(); cur=Math.abs(g-cur)<.02?g:cur+(g-cur)*.18; put(cur); anim=cur===g?0:requestAnimationFrame(ease); }
+  function ease(){ var g=goal(); cur=Math.abs(g-cur)<.02?g:cur+(g-cur)*.42; put(cur); anim=cur===g?0:requestAnimationFrame(ease); }
   function follow(){ if(held){ var q=w.getBoundingClientRect(); if(q.bottom>0&&q.top<innerHeight) return; cancelAnimationFrame(anim); anim=0; held=false; } if(!anim&&goal()!==cur) anim=requestAnimationFrame(ease); }
   addEventListener("scroll",follow,{passive:true}); addEventListener("resize",follow); put(0); follow();
   document.getElementById("swB").addEventListener("click",function(){

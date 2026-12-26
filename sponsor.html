@@ -430,7 +430,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .lv{padding-top:clamp(48px,6vw,84px)}
 .lv-s,.lv-f{display:none}
 /* full screen: the camera goes to each logo spot as you scroll */
-.lv-z.fs{--tx:240px;--w:min(100vw,calc((100vh - 72px - var(--tx)) * 3.404));height:calc(var(--fh) + var(--d) * 3.4);margin-inline:calc(50% - 50vw);position:relative}
+.lv-z.fs{--tx:240px;--w:min(100vw,calc((100vh - 72px - var(--tx)) * 3.404));height:calc(var(--fh) + var(--d) * 3.8);margin-inline:calc(50% - 50vw);position:relative}
 .fs .lv-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,rgb(34 52 116 / .55),transparent 75%)}
 .fs .lv{position:static;padding:0;border:0;background:none;overflow:visible}.fs .lv::after,.fs figcaption{display:none}
 .fs .lv-car{position:absolute;left:calc(50% - var(--w) / 2);top:calc(72px + (100vh - 72px - var(--tx) - var(--w) * .29375) / 2);width:var(--w);will-change:transform}
@@ -1074,7 +1074,7 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     car.style.setProperty("--k",k.toFixed(3)); car.style.transform="translate("+((50-x)*k).toFixed(2)+"%,"+((50-y)*k).toFixed(2)+"%) scale("+k.toFixed(3)+")"; }
   function aim(){ var u=clamp(-z.getBoundingClientRect().top/d-.2,0,LAST), i=Math.floor(u); return performance.now()-moved>170?Math.round(u):i+clamp((u-i-.3)/.4,0,1); }
   function run(t){ raf=0; if(!fs()) return; var dt=Math.min(.12,(t-t0)/1000||.016), g=aim(), e=g-pos; t0=t;
-    pos=near?pos+(Math.abs(e)<.002?e:clamp(e*7,-1.7,1.7)*dt):g; if(Math.abs(g-pos)<.002) pos=g;
+    pos=near?pos+(Math.abs(e)<.002?e:clamp(e*8,-2.2,2.2)*dt):g; if(Math.abs(g-pos)<.002) pos=g;
     show(Math.round(pos)); shoot(pos); if(near&&(pos!==g||performance.now()-moved<200)) raf=requestAnimationFrame(run); }
   function ask(){ if(!raf&&near) raf=requestAnimationFrame(run); }
   function fit(){
@@ -1089,7 +1089,7 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   z.addEventListener("wheel",function(e){
     var q=z.getBoundingClientRect(); if(!fs()||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||q.top>1||q.bottom<innerHeight-1) return;
     e.preventDefault(); var n=performance.now(), v=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?fh:1); left=Math.min(fh*.3,left+(n-lt)/1000*fh*1.5); lt=n;
-    v=clamp(v,-left,left); left-=Math.abs(v); scrollBy({top:v,behavior:"instant"});
+    v=clamp(v,-left,left); if(v>0&&pos<LAST-.1) v=Math.min(v,Math.max(0,(LAST+.2)*d+q.top)); left-=Math.abs(v); scrollBy({top:v,behavior:"instant"});
   },{passive:false});
   if("IntersectionObserver" in window) new IntersectionObserver(function(e){ near=e[e.length-1].isIntersecting; if(near) ask(); else run(performance.now()); },{rootMargin:"60% 0px"}).observe(z);
   addEventListener("scroll",function(){ moved=performance.now(); ask(); },{passive:true}); addEventListener("resize",fit); fit();
