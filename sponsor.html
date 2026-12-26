@@ -267,22 +267,18 @@ header.top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:5
 html{scroll-padding-top:96px}
 /* where we finished in the whole field */
 .fld,.fld p{margin-top:0}
-.fld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);border:1px solid var(--line-2);border-radius:26px;overflow:hidden;
+.fld{display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:26px;overflow:hidden;
   background:radial-gradient(50% 80% at 80% 20%,rgb(34 52 116 / .55),transparent 75%),#050608}
-.fld-l{display:flex;flex-direction:column;gap:clamp(20px,2.4vw,34px);padding:clamp(22px,3vw,44px);border-right:1px solid var(--line-2)}
-.fld-t{display:flex;gap:4px;padding:4px;border:1px solid var(--line-2);border-radius:999px;width:max-content}
-.fld-t button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--ink);font:700 15px/1 var(--fd);cursor:pointer;transition:background .25s,color .25s}
-@media(min-width:701px) and (max-width:1000px){.fld-t button{padding:0 11px}}
-.fld-t button:hover{color:var(--olo)}
-.fld-t button[aria-pressed=true]{background:var(--olo);color:#000}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.fld-l{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:clamp(22px,2.6vw,38px) clamp(20px,2.6vw,38px) 0}
 .fld-n{display:flex;align-items:baseline;color:var(--pink);font-weight:900;letter-spacing:-.06em;line-height:.8}
-.fld-n b{font-size:clamp(96px,12vw,190px);font-weight:900}.fld-n span{font-size:clamp(38px,4.4vw,70px)}
-.fld-h{margin-top:22px;font-size:clamp(20px,1.8vw,26px);font-weight:800;letter-spacing:-.03em}
-.fld-s{margin-top:6px;font-size:15px;color:var(--mut)}
-.fld-c{display:flex;gap:32px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line-2)}
+.fld-n b{font-size:clamp(76px,9vw,150px);font-weight:900}.fld-n span{font-size:clamp(28px,3.2vw,52px)}
+.fld-h{margin:0;font-size:clamp(22px,2vw,32px);font-weight:800;letter-spacing:-.03em}
+.fld .fld-s{margin-top:6px;font-size:15px;color:var(--mut)}
+.fld-c{display:flex;gap:40px;padding:20px clamp(20px,2.6vw,38px) clamp(20px,2.2vw,30px);border-top:1px solid var(--line-2)}
 .fld-c b{display:block;font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}.fld-c span{display:block;margin-top:6px;font-size:14px;color:var(--mut)}
 .fld-c p:last-child b{color:var(--olo)}
-.fld-r{position:relative;min-height:clamp(300px,34vw,520px)}
+.fld-r{position:relative;flex:1;min-height:clamp(300px,27vw,420px)}
 .fld-r svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fc{transition:transform .9s var(--ease) calc(var(--k) * 5ms),opacity .5s calc(var(--k) * 5ms)}
 .fc path{fill:rgb(255 255 225 / .17)}.fc.a path{fill:rgb(255 255 225 / .62)}
@@ -290,9 +286,7 @@ html{scroll-padding-top:96px}
 .fc.us path{fill:var(--pink)}.fc.us{filter:drop-shadow(0 0 10px rgb(240 79 106 / .8))}
 .fc text{font:800 13px var(--fd);letter-spacing:-.02em;fill:var(--ink);text-anchor:middle}
 @media(prefers-reduced-motion:reduce){.fc{transition:none}}
-@media(max-width:700px){.fld{grid-template-columns:1fr}.fld-l{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;border-right:0;border-bottom:1px solid var(--line-2)}
-  .fld-t{grid-column:1 / -1;width:100%}.fld-t button{flex:1}.fld-c{flex-direction:column;gap:14px;margin:0;padding:0;border:0;text-align:right}
-  .fld-h{margin-top:16px}.fld-r{min-height:300px}}
+@media(max-width:700px){.flds{grid-template-columns:1fr}.fld-l{gap:8px}.fld-h{font-size:clamp(17px,5vw,24px);white-space:nowrap}.fld .fld-s{font-size:clamp(13px,3.7vw,15px);white-space:nowrap}.fld-n b{font-size:clamp(54px,17vw,96px)}.fld-n span{font-size:clamp(20px,6vw,34px)}.fld-r{min-height:250px}}
 /* hero: a soft glow behind the headline */
 .hero::before{content:"";position:absolute;z-index:-1;left:-10%;top:10%;width:70%;height:70%;background:radial-gradient(closest-side,rgb(0 255 204 / .1),transparent);pointer-events:none}
 /* how partnering works */
@@ -434,6 +428,28 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   .st-act{grid-template-columns:1fr;margin-top:auto;padding-top:24px}
 }
 .lv{padding-top:clamp(48px,6vw,84px)}
+.lv-s,.lv-f{display:none}
+/* full screen: the camera goes to each logo spot as you scroll */
+.lv-z.fs{--tx:240px;--w:min(100vw,calc((100vh - 72px - var(--tx)) * 3.404));height:calc(var(--fh) + var(--d) * 3.4);margin-inline:calc(50% - 50vw);position:relative}
+.fs .lv-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,rgb(34 52 116 / .55),transparent 75%)}
+.fs .lv{position:static;padding:0;border:0;background:none;overflow:visible}.fs .lv::after,.fs figcaption{display:none}
+.fs .lv-car{position:absolute;left:calc(50% - var(--w) / 2);top:calc(72px + (100vh - 72px - var(--tx) - var(--w) * .29375) / 2);width:var(--w);will-change:transform}
+.fs .lv-car img{filter:none}
+.fs .lv-pin{transition:opacity .3s}.fs[data-i]:not([data-i="0"]) .lv-pin{opacity:0;pointer-events:none}
+.fs .lv-f{display:block;position:absolute;opacity:0;transform:scale(1.12);transition:opacity .35s,transform .5s var(--ease);--b:calc(2.5px / var(--k,1));
+  background:linear-gradient(var(--olo) 0 0) 0 0/18% var(--b),linear-gradient(var(--olo) 0 0) 0 0/var(--b) 18%,linear-gradient(var(--olo) 0 0) 100% 0/18% var(--b),linear-gradient(var(--olo) 0 0) 100% 0/var(--b) 18%,linear-gradient(var(--olo) 0 0) 0 100%/18% var(--b),linear-gradient(var(--olo) 0 0) 0 100%/var(--b) 18%,linear-gradient(var(--olo) 0 0) 100% 100%/18% var(--b),linear-gradient(var(--olo) 0 0) 100% 100%/var(--b) 18%;background-repeat:no-repeat}
+.fs[data-i="1"] .lv-f:nth-of-type(1),.fs[data-i="2"] .lv-f:nth-of-type(2),.fs[data-i="3"] .lv-f:nth-of-type(3){opacity:1;transform:none}
+.fs .lv-s{display:block;position:absolute;inset:auto 0 0;height:calc(var(--tx) + 60px);background:linear-gradient(transparent,rgb(0 0 0 / .9) 50%);pointer-events:none}
+.fs .lv-s article{position:absolute;left:var(--gut);right:var(--gut);bottom:96px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:10px clamp(28px,5vw,90px);visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .25s,transform .45s var(--ease),visibility 0s .25s}
+.fs .lv-s article.on{visibility:visible;opacity:1;transform:none;transition-delay:.06s,.06s,0s}
+.lv-s h3{margin:0;font-size:clamp(48px,6.2vw,112px);font-weight:900;letter-spacing:-.045em;line-height:.95;color:var(--olo)}.lv-s p{margin:0;max-width:44ch;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:var(--mut)}
+.fs .lv-bar{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:22px;margin:0;flex-wrap:nowrap}
+.fs .lv-keys button{min-height:46px;background:rgb(0 0 0 / .5)}.fs .lv-keys button.on{background:var(--olo);border-color:var(--olo);color:#000;font-weight:700}
+.fs .lv-go{padding:12px 20px;border:1px solid var(--olo);border-radius:999px;white-space:nowrap}
+.lv-sn{position:absolute;left:0;top:0;width:1px;height:100vh;height:100svh;pointer-events:none;scroll-margin-top:0}
+@media(pointer:coarse){html{scroll-snap-type:y proximity}.lv-sn{scroll-snap-align:start;scroll-snap-stop:always}}
+@media(max-width:900px){.lv-z.fs{--tx:310px}.fs .lv-s article{grid-template-columns:1fr;bottom:150px}.fs .lv-bar{flex-direction:column;align-items:stretch;gap:10px}.fs .lv-keys{flex-wrap:nowrap}.fs .lv-keys button{flex:1;padding-inline:6px;font-size:15px}.fs .lv-go{text-align:center}.lv-s h3{font-size:clamp(42px,12.5vw,84px)}}
+@media(min-width:901px) and (max-height:760px){.lv-z.fs{--tx:190px}.lv-s h3{font-size:clamp(44px,5.4vw,80px)}}
 .lv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:18px}
 .lv-bar .lv-keys,.lv-bar .lv-go{margin-top:0}
 .gets{list-style:none;margin:clamp(24px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -546,15 +562,17 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     <section id="achievements">
       <div class="eyebrow">Achievements</div>
       <div class="sh"><h2>First season.<br><span>On the podium.</span></h2><p>Our first car took us from the Regional Finals to the National Finals in one season, with eight partners behind it.</p></div>
-  <div class="fld" id="fld">
-    <div class="fld-l">
-      <div class="fld-t" role="group" aria-label="Choose an event"><button type="button" aria-pressed="true">Regional</button><button type="button" aria-pressed="false">National</button></div>
-      <div aria-live="polite"><p class="fld-n"><b id="fldN">3</b><span id="fldO">rd</span></p>
-      <p class="fld-h" id="fldH">Regional Finals</p>
-      <p class="fld-s" id="fldS">Out of 57 teams · top 6%</p></div>
-      <div class="fld-c"><p><b id="fldA">2</b><span>ahead of us</span></p><p><b id="fldB">54</b><span>behind us</span></p></div>
-    </div>
-    <div class="fld-r"><svg id="fldG" role="img" aria-label="57 cars in finishing order, Team N!TRO third"></svg></div>
+  <div class="flds">
+    <article class="fld" style="--d:0ms" data-n="57" data-r="3">
+      <div class="fld-l"><div><h3 class="fld-h">Regional Finals</h3><p class="fld-s">Out of 57 teams · top 6%</p></div><p class="fld-n"><b>3</b><span>rd</span></p></div>
+      <div class="fld-r"><svg role="img" aria-label="57 cars in finishing order, Team N!TRO third"></svg></div>
+      <div class="fld-c"><p><b>2</b><span>ahead of us</span></p><p><b>54</b><span>behind us</span></p></div>
+    </article>
+    <article class="fld" style="--d:90ms" data-n="93" data-r="10">
+      <div class="fld-l"><div><h3 class="fld-h">National Finals</h3><p class="fld-s">Out of 93 teams · top 11%</p></div><p class="fld-n"><b>10</b><span>th</span></p></div>
+      <div class="fld-r"><svg role="img" aria-label="93 cars in finishing order, Team N!TRO tenth"></svg></div>
+      <div class="fld-c"><p><b>9</b><span>ahead of us</span></p><p><b>83</b><span>behind us</span></p></div>
+    </article>
   </div>
       <div class="rs-row">
   <article class="award aw2">
@@ -599,12 +617,14 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     <section id="livery">
       <div class="eyebrow">What partners get</div>
       <div class="sh"><h2>Your brand,<br><span>on track.</span></h2><p>This is <b>ORB!TUS</b>, our former car. Logos sat on the <b>rear wing</b>, the <b>side pods</b> and the <b>nose</b>. G-ORB!T has the same spots.</p></div>
+      <div class="lv-z" id="lvZ"><div class="lv-in">
       <figure class="lv">
           <div class="lv-car">
             <img src="/img/orbitus.webp" width="1600" height="470" alt="ORB!TUS, Team N!TRO’s former car, in its livery, side view" loading="lazy" decoding="async">
             <button type="button" class="lv-pin" data-v="wing" style="--x:12%;--y:17%" aria-label="Rear wing"><span>Rear wing</span></button>
             <button type="button" class="lv-pin" data-v="side" style="--x:10.5%;--y:57%" aria-label="Side pod"><span>Side pod</span></button>
             <button type="button" class="lv-pin" data-v="nose" style="--x:91%;--y:60%" aria-label="Nose"><span>Nose</span></button>
+            <i class="lv-f" style="left:3.6%;top:0;width:17.8%;height:53%" aria-hidden="true"></i><i class="lv-f" style="left:1.9%;top:37%;width:16.6%;height:40%" aria-hidden="true"></i><i class="lv-f" style="left:85.6%;top:39%;width:13.6%;height:38%" aria-hidden="true"></i>
           </div>
           <figcaption>ORB!TUS · our former car</figcaption>
         </figure>
@@ -614,6 +634,13 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         </div>
         <a class="lv-go" href="#studio">Try a spot on G-ORB!T ↓</a>
       </div>
+      <div class="lv-s">
+        <article class="on"><h3>Three spots</h3><p>Each one carried a logo on ORB!TUS. Scroll in to see them.</p></article>
+        <article><h3>Rear wing</h3><p>The highest part of the car. It stands above everything else.</p></article>
+        <article><h3>Side pod</h3><p>A flat panel on both sides, with room for a whole badge.</p></article>
+        <article><h3>Nose</h3><p>The front of the car. It crosses the line before anything else.</p></article>
+      </div>
+      </div></div>
       <label class="gt-n" for="gtName"><span>See each one with your name on it</span><input id="gtName" type="text" maxlength="28" placeholder="Type your brand" autocomplete="organization"></label>
       <ul class="gets">
         <li><div class="gt gt-1" aria-hidden="true"><svg viewBox="-20 -40 1040 400"><path class="hw-r" d="M-600 290H2000"/><use href="#stCar"/><g id="getArt"></g></svg></div><b>Your logo on the car</b><p>On the rear wing, side pod or nose of <span style="white-space:nowrap">G-ORB!T.</span></p></li>
@@ -816,37 +843,23 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 </script>
 <script>
 /* the whole field in finishing order, plus a gentle reveal that never leaves anything hidden */
-(function(){
-  var EV=[{n:57,r:3,o:"rd",h:"Regional Finals",p:"top 6%",w:"third"},{n:93,r:10,o:"th",h:"National Finals",p:"top 11%",w:"tenth"}];
-  var g=document.getElementById("fldG"), b=document.querySelectorAll(".fld-t button"), cur=0, h="", W=0;
+/* results: both whole fields in finishing order, ours in pink */
+document.querySelectorAll(".fld").forEach(function(f){
+  var N=+f.dataset.n, R=+f.dataset.r, g=f.querySelector(".fld-r svg"), bx=g.parentNode, h="", W=0;
   var D="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z";
-  for(var k=1;k<=93;k++) h+='<g class="fc" style="--k:'+k+'"><path d="'+D+'"/></g>';
+  for(var k=1;k<=N;k++) h+='<g class="fc'+(k===R?" us":k<R?" a":"")+'" style="--k:'+k+'"><path d="'+D+'"/></g>';
   g.innerHTML=h; var c=g.children;
-  function $(i){ return document.getElementById(i); }
   function draw(){
-    var e=EV[cur], bx=g.parentNode, w=bx.clientWidth, ht=bx.clientHeight, m=w<500?16:34;
-    if(!w) return;
+    var w=bx.clientWidth, ht=bx.clientHeight, m=w<500?20:34; if(!w) return;
     g.setAttribute("viewBox","0 0 "+w+" "+ht);
     var iw=w-2*m, ih=ht-2*m, best=0, cols=1;
-    for(var q=4;q<=40;q++){ var z=Math.min(iw/q/38, ih/Math.ceil(e.n/q)/76); if(z>best){ best=z; cols=q; } }
-    var rows=Math.ceil(e.n/cols), cw=iw/cols, ch=ih/rows;
-    for(var i=0;i<93;i++){
-      var j=Math.min(i,e.n-1), x=m+cw*(j%cols+.5), y=m+ch*(Math.floor(j/cols)+.5), us=i+1===e.r;
-      c[i].style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) scale("+(best*(us?1.18:.9)).toFixed(3)+")";
-      c[i].setAttribute("class","fc"+(us?" us":i+1<e.r?" a":"")+(i>=e.n?" off":""));
-    }
+    for(var q=4;q<=40;q++){ var z=Math.min(iw/q/38, ih/Math.ceil(N/q)/76); if(z>best){ best=z; cols=q; } }
+    var cw=iw/cols, ch=ih/Math.ceil(N/cols);
+    for(var i=0;i<N;i++) c[i].style.transform="translate("+(m+cw*(i%cols+.5)).toFixed(1)+"px,"+(m+ch*(Math.floor(i/cols)+.5)).toFixed(1)+"px) scale("+(best*(i+1===R?1.18:.9)).toFixed(3)+")";
   }
-  function pick(i){
-    cur=i; var e=EV[i];
-    b.forEach(function(x,k){ x.setAttribute("aria-pressed",String(k===i)); });
-    $("fldN").textContent=e.r; $("fldO").textContent=e.o; $("fldH").textContent=e.h; $("fldS").textContent="Out of "+e.n+" teams · "+e.p;
-    $("fldA").textContent=e.r-1; $("fldB").textContent=e.n-e.r;
-    g.setAttribute("aria-label",e.n+" cars in finishing order, Team N!TRO "+e.w); draw();
-  }
-  b.forEach(function(x,i){ x.addEventListener("click",function(){ pick(i); }); });
   draw();
-  if("ResizeObserver" in window) new ResizeObserver(function(){ var w=g.parentNode.clientWidth; if(w!==W){ W=w; draw(); } }).observe(g.parentNode);
-})();
+  if("ResizeObserver" in window) new ResizeObserver(function(){ if(bx.clientWidth!==W){ W=bx.clientWidth; draw(); } }).observe(bx);
+});
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   var els=[].slice.call(document.querySelectorAll(".award,.pit,.board,.how-s,.contact > div,#sponsorForm"));
@@ -1030,7 +1043,7 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   if(!fab) return;
   function upd(){
     var past=hero.getBoundingClientRect().bottom<0, near=contact.getBoundingClientRect().top<innerHeight*0.9 && foot.getBoundingClientRect().top>0 || foot.getBoundingClientRect().top<innerHeight;
-    var sb=document.querySelector(".studio").getBoundingClientRect(), on=past && !near && !(sb.top<innerHeight*.8 && sb.bottom>innerHeight*.4); fab.classList.toggle("show",on); fab.setAttribute("aria-hidden",on?"false":"true"); fab.tabIndex=on?0:-1;
+    var sb=document.querySelector(".studio").getBoundingClientRect(), lz=document.getElementById("lvZ").getBoundingClientRect(), on=past && !near && !(lz.top<innerHeight*.6 && lz.bottom>innerHeight*.5) && !(sb.top<innerHeight*.8 && sb.bottom>innerHeight*.4); fab.classList.toggle("show",on); fab.setAttribute("aria-hidden",on?"false":"true"); fab.tabIndex=on?0:-1;
   }
   addEventListener("scroll",function(){ requestAnimationFrame(upd); },{passive:true}); upd();
 })();
@@ -1046,10 +1059,40 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     if(go){var st=document.getElementById("studio"); if(st) st.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
   }
   Array.prototype.forEach.call(items,function(b){
-    b.addEventListener("mouseenter",function(){Array.prototype.forEach.call(items,function(x){x.classList.toggle("on",x.getAttribute("data-v")===b.getAttribute("data-v"));});});
+    b.addEventListener("mouseenter",function(){if(document.getElementById("lvZ").classList.contains("fs")) return; Array.prototype.forEach.call(items,function(x){x.classList.toggle("on",x.getAttribute("data-v")===b.getAttribute("data-v"));});});
     b.addEventListener("click",function(){pick(b.getAttribute("data-v"),b.classList.contains("lv-pin"));});
   });
   lv.querySelector(".lv-go").addEventListener("click",function(){var on=lv.querySelector(".lv-keys .on"); if(on) pick(on.getAttribute("data-v"),false);});
+  /* full screen: page position picks the spot, the camera has a top speed, and it settles on the nearest spot */
+  var z=document.getElementById("lvZ"), car=lv.querySelector(".lv-car"), art=[].slice.call(lv.querySelectorAll(".lv-s article")), V=["","wing","side","nose"], LAST=3,
+      cam=[[50,50,1,1],[12.5,27,1.8,3],[10.2,57,2.1,3.6],[92.6,57,2.1,3.6]], still=matchMedia("(prefers-reduced-motion: reduce)").matches, d=0, fh=0, w0=0, pos=0, cur=0, raf=0, t0=0, moved=0, near=true, left=0, lt=0;
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function fs(){ return z.classList.contains("fs"); }
+  function show(i){ if(i===cur&&z.dataset.i) return; cur=i; z.dataset.i=i; art.forEach(function(a,k){ a.classList.toggle("on",k===i); }); [].forEach.call(items,function(b){ b.classList.toggle("on",b.dataset.v===V[i]); }); }
+  function shoot(u){ var i=Math.min(LAST-1,Math.floor(u)), a=cam[i], b=cam[i+1], t=clamp(u-i,0,1), n=innerWidth<=900?3:2; t=t*t*(3-2*t);
+    var x=a[0]+(b[0]-a[0])*t, y=a[1]+(b[1]-a[1])*t, k=a[n]+(b[n]-a[n])*t; if(i) k*=1-.35*Math.sin(Math.PI*t)*(i===2?1:0);
+    car.style.setProperty("--k",k.toFixed(3)); car.style.transform="translate("+((50-x)*k).toFixed(2)+"%,"+((50-y)*k).toFixed(2)+"%) scale("+k.toFixed(3)+")"; }
+  function aim(){ var u=clamp(-z.getBoundingClientRect().top/d-.2,0,LAST), i=Math.floor(u); return performance.now()-moved>170?Math.round(u):i+clamp((u-i-.3)/.4,0,1); }
+  function run(t){ raf=0; if(!fs()) return; var dt=Math.min(.12,(t-t0)/1000||.016), g=aim(), e=g-pos; t0=t;
+    pos=near?pos+(Math.abs(e)<.002?e:clamp(e*7,-1.7,1.7)*dt):g; if(Math.abs(g-pos)<.002) pos=g;
+    show(Math.round(pos)); shoot(pos); if(near&&(pos!==g||performance.now()-moved<200)) raf=requestAnimationFrame(run); }
+  function ask(){ if(!raf&&near) raf=requestAnimationFrame(run); }
+  function fit(){
+    if(innerWidth===w0&&Math.abs(innerHeight-fh)<130) return ask(); w0=innerWidth; fh=innerHeight; d=Math.round(fh*(matchMedia("(pointer:coarse)").matches?.75:.95));
+    var on=!still&&fh>=540; z.classList.toggle("fs",on); [].forEach.call(z.querySelectorAll(".lv-sn"),function(x){ x.remove(); });
+    if(!on){ car.style.transform=""; return; }
+    z.style.setProperty("--d",d+"px"); z.style.setProperty("--fh",fh+"px"); var pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+    art.forEach(function(a,i){ var x=document.createElement("i"); x.className="lv-sn"; x.style.top=Math.round((i+.2)*d+pad)+"px"; z.append(x); }); ask();
+  }
+  [].forEach.call(lv.querySelectorAll(".lv-keys button"),function(b){ b.addEventListener("click",function(){ if(fs()) scrollTo({top:scrollY+z.getBoundingClientRect().top+(V.indexOf(b.dataset.v)+.2)*d,behavior:"smooth"}); }); });
+  /* mouse and trackpad: while the car is pinned, the page moves at a limited speed, so no spot can be jumped over */
+  z.addEventListener("wheel",function(e){
+    var q=z.getBoundingClientRect(); if(!fs()||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||q.top>1||q.bottom<innerHeight-1) return;
+    e.preventDefault(); var n=performance.now(), v=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?fh:1); left=Math.min(fh*.3,left+(n-lt)/1000*fh*1.5); lt=n;
+    v=clamp(v,-left,left); left-=Math.abs(v); scrollBy({top:v,behavior:"instant"});
+  },{passive:false});
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){ near=e[e.length-1].isIntersecting; if(near) ask(); else run(performance.now()); },{rootMargin:"60% 0px"}).observe(z);
+  addEventListener("scroll",function(){ moved=performance.now(); ask(); },{passive:true}); addEventListener("resize",fit); fit();
 })();
 </script>
 <script>
