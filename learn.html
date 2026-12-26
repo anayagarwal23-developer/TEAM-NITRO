@@ -562,12 +562,14 @@ sub{font-size:.72em;line-height:0}
 .dt-l b{font-family:var(--fm);font-weight:500;color:var(--ink)}
 .dt input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--olo)}
 
-/* phones: topics fold to a title and one line */
+/* phones: every topic shows its demo; worked examples fold away */
 .fold-b{display:none}
 @media(max-width:700px){
   .topic.shut > *{display:none}
-  .topic.shut > header,.topic.shut > h3{display:flex}.topic.shut > h3{display:block}
-  .topic.shut > h3 + p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .topic.shut > header{display:flex}.topic.shut > h3,.topic.shut > .side{display:block}.topic.shut > .eq{display:inline-block}
+  .topic.shut > .side > .box{display:none}
+  .dragdemo input[type=range]{margin-top:0}.im-s{gap:6px}
+  .topic.shut > h3 + p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
   .js .topic > .fold-b,.js .topic.shut > .fold-b{display:flex}
   .fold-b{align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:16px;border:1px solid var(--line-olo);border-radius:999px;background:transparent;color:var(--olo);font:500 14.5px var(--fd);cursor:pointer}
   .topic.shut .fold-b{background:rgb(0 255 204 / .08)}
@@ -824,7 +826,7 @@ sub{font-size:.72em;line-height:0}
           <div class="hbars fr" id="frB"><div class="hb"><span class="hb-n">Steel · dusty <small>μ 0.022</small></span><span class="hb-t"><i data-mu="0.022" style="--c:#f04f6a"></i><b></b></span></div><div class="hb"><span class="hb-n">Steel · cleaned <small>μ 0.012</small></span><span class="hb-t"><i data-mu="0.012" style="--c:#ffffe1"></i><b></b></span></div><div class="hb"><span class="hb-n">Ceramic · cleaned <small>μ 0.006</small></span><span class="hb-t"><i data-mu="0.006" style="--c:#00ffcc"></i><b></b></span></div></div>
           <p class="dd-out" id="frO"></p>
           <div class="sw" id="sw"><div><img src="/img/orbitus-wheel-r.webp" width="210" height="196" alt="" loading="lazy" decoding="async" data-t="2"><b>Steel · dusty</b><span></span></div><div><img src="/img/orbitus-wheel-r.webp" width="210" height="196" alt="" loading="lazy" decoding="async" data-t="3.67"><b>Steel · cleaned</b><span></span></div><div><img src="/img/orbitus-wheel-r.webp" width="210" height="196" alt="" loading="lazy" decoding="async" data-t="7.33"><b>Ceramic · cleaned</b><span></span></div></div>
-          <button type="button" class="button" id="swB">Spin all three</button><p class="dd-n">Same wheel, same flick. Less friction takes the spin away more slowly, so it lasts longer. A simple model: real wheels slow down a little differently.</p></div>
+          <button type="button" class="button" id="swB">Spin them in real time</button><p class="dd-n">Same wheel, same flick, and the page runs the clock as you scroll. Less friction takes the spin away more slowly, so it lasts longer. A simple model: real wheels slow down a little differently.</p></div>
         <div class="cols">
           <div class="box"><h4>Worked example</h4><p>A 55 g car (0.055 kg), g = 9.81 m/s².</p>
             <table><tr><th>Bearings</th><th style="text-transform:none">μ</th><th>Force</th></tr>
@@ -862,17 +864,17 @@ sub{font-size:.72em;line-height:0}
         <h3>Drag maths</h3>
         <p>Air resistance grows with the <b>square</b> of speed: double the speed and the drag is four times bigger. That is why shape and frontal area matter so much at 20 m/s.</p>
         <span class="eq">F<sub>drag</sub> = ½ · ρ · v² · C<sub>d</sub> · A</span>
+        <div class="side dragdemo"><p class="try-h"><span>Try it</span></p>
+          <div class="im-s im-3"><div><label for="dragV">Speed <b id="dvv"></b></label><input id="dragV" type="range" min="0" max="25" step="0.5" value="20"></div><div><label for="dragC"><span>Shape (C<sub>d</sub>)</span> <b id="dvc"></b></label><input id="dragC" type="range" min="0.3" max="1" step="0.05" value="0.6"></div><div><label for="dragA">Frontal area <b id="dva"></b></label><input id="dragA" type="range" min="8" max="20" step="1" value="13"></div></div>
+          <svg class="dd-g" id="ddG" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230H610"/><text x="52" y="235" text-anchor="end">0</text><path class="g" d="M60 180H610"/><text x="52" y="185" text-anchor="end">0.2</text><path class="g" d="M60 130H610"/><text x="52" y="135" text-anchor="end">0.4</text><path class="g" d="M60 80H610"/><text x="52" y="85" text-anchor="end">0.6</text><path class="g" d="M60 30H610"/><text x="52" y="35" text-anchor="end">0.8</text><text x="60" y="254" text-anchor="middle">0</text><text x="170" y="254" text-anchor="middle">5</text><text x="280" y="254" text-anchor="middle">10</text><text x="390" y="254" text-anchor="middle">15</text><text x="500" y="254" text-anchor="middle">20</text><text x="638" y="254" text-anchor="end">25 m/s</text><text x="66" y="20">drag, N</text><path class="gz" id="ddB"/><path class="c" id="ddC"/><path class="h" id="ddH"/><path class="v" id="ddV"/><circle class="h" id="ddHd" r="6"/><circle class="v" id="ddVd" r="9"/></svg>
+          <p class="dd-out"><b id="ddF"></b> of drag. <span id="ddCmp"></span></p></div>
         <div class="cols">
           <div class="box"><h4>The letters</h4><ul><li>ρ: air density, about 1.20 kg/m³</li><li>v: speed in m/s</li><li>C<sub>d</sub>: drag coefficient (shape)</li><li>A: frontal area in m² (13 cm² = 0.0013 m²)</li></ul></div>
           <div class="box"><h4>Worked example</h4><p>C<sub>d</sub> = 0.6, A = 0.0013 m², v = 20 m/s:</p><span class="eq">½ × 1.20 × 400 × 0.6 × 0.0013 = 0.187 N</span><p>At 10 m/s it is only 0.047 N, a quarter as much.</p></div>
         
         </div>
         <div class="nitro"><span class="mono">Our car</span><p>ORB!TUS’s predicted <b>1.088 s</b> means an average speed of 20 ÷ 1.088 ≈ <b>18.4 m/s</b>. At that speed, a car with the example shape above (C<sub>d</sub> 0.6, 13 cm²) would feel ½ × 1.20 × 18.4² × 0.6 × 0.0013 ≈ 0.16 N of drag. (The shape values are examples, not ORB!TUS measurements.)</p><svg class="nv" viewBox="0 0 680 266" aria-hidden="true"><path class="q" d="M660 84C560 60 480 56 400 62C280 70 200 34 60 22M660 116C600 100 560 92 520 84"/><image href="/img/orbitus.webp" x="20" y="48" width="600" height="176"/><path class="p" d="M664 160H616M616 160l16-12M616 160l16 12"/><text class="p" x="660" y="206" text-anchor="end">0.16 N</text></svg></div>
-              <div class="side dragdemo"><p class="try-h"><span>Try it</span></p>
-          <div class="im-s im-3"><div><label for="dragV">Speed <b id="dvv"></b></label><input id="dragV" type="range" min="0" max="25" step="0.5" value="20"></div><div><label for="dragC"><span>Shape (C<sub>d</sub>)</span> <b id="dvc"></b></label><input id="dragC" type="range" min="0.3" max="1" step="0.05" value="0.6"></div><div><label for="dragA">Frontal area <b id="dva"></b></label><input id="dragA" type="range" min="8" max="20" step="1" value="13"></div></div>
-          <svg class="dd-g" id="ddG" viewBox="0 0 640 262" aria-hidden="true"><path class="g" d="M60 230H610"/><text x="52" y="235" text-anchor="end">0</text><path class="g" d="M60 180H610"/><text x="52" y="185" text-anchor="end">0.2</text><path class="g" d="M60 130H610"/><text x="52" y="135" text-anchor="end">0.4</text><path class="g" d="M60 80H610"/><text x="52" y="85" text-anchor="end">0.6</text><path class="g" d="M60 30H610"/><text x="52" y="35" text-anchor="end">0.8</text><text x="60" y="254" text-anchor="middle">0</text><text x="170" y="254" text-anchor="middle">5</text><text x="280" y="254" text-anchor="middle">10</text><text x="390" y="254" text-anchor="middle">15</text><text x="500" y="254" text-anchor="middle">20</text><text x="638" y="254" text-anchor="end">25 m/s</text><text x="66" y="20">drag, N</text><path class="gz" id="ddB"/><path class="c" id="ddC"/><path class="h" id="ddH"/><path class="v" id="ddV"/><circle class="h" id="ddHd" r="6"/><circle class="v" id="ddVd" r="9"/></svg>
-          <p class="dd-out"><b id="ddF"></b> of drag. <span id="ddCmp"></span></p></div>
-        <p class="askm">Working on this for your car? <a href="/catalyst#stuck-drag">Get three checks and a mentor →</a></p>
+              <p class="askm">Working on this for your car? <a href="/catalyst#stuck-drag">Get three checks and a mentor →</a></p>
       </article>
 
       <article class="topic" id="t4">
@@ -1169,12 +1171,17 @@ sub{font-size:.72em;line-height:0}
 (function(){
   var w=document.getElementById("sw"), ims=[].slice.call(w.querySelectorAll("img")), anim=0, calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function label(im,t,d){ var T=+im.dataset.t; im.parentNode.querySelector("span").textContent = d ? t.toFixed(1)+" s"+(T>2?"\n"+(T/2).toFixed(1)+"× as long":"") : t.toFixed(1)+" s"; }
+  var end=Math.max.apply(0,ims.map(function(im){ return +im.dataset.t; })), cur=0, held=false;
+  function put(t){ ims.forEach(function(im){ var T=+im.dataset.t, q=Math.min(t,T); im.style.transform="rotate("+(900*(q-q*q/2/T)).toFixed(1)+"deg)"; label(im,q,t>=T); }); }
+  if(calm){ put(end); document.getElementById("swB").hidden=true; return; }
+  /* the page drives the clock: the flick as the wheels come up the screen, all three stopped by the middle */
+  function goal(){ var q=w.getBoundingClientRect(), a=innerHeight*.9, b=innerHeight*.5-q.height/2; return end*Math.max(0,Math.min(1,(a-q.top)/(a-b))); }
+  function ease(){ var g=goal(); cur=Math.abs(g-cur)<.02?g:cur+(g-cur)*.18; put(cur); anim=cur===g?0:requestAnimationFrame(ease); }
+  function follow(){ if(held){ var q=w.getBoundingClientRect(); if(q.bottom>0&&q.top<innerHeight) return; cancelAnimationFrame(anim); anim=0; held=false; } if(!anim&&goal()!==cur) anim=requestAnimationFrame(ease); }
+  addEventListener("scroll",follow,{passive:true}); addEventListener("resize",follow); put(0); follow();
   document.getElementById("swB").addEventListener("click",function(){
-    cancelAnimationFrame(anim); var t0=0;
-    if(calm){ ims.forEach(function(im){ label(im,+im.dataset.t,true); }); return; }
-    anim=requestAnimationFrame(function go(ts){ if(!t0) t0=ts; var t=(ts-t0)/1000, live=false;
-      ims.forEach(function(im){ var T=+im.dataset.t, q=Math.min(t,T); im.style.transform="rotate("+(900*(q-q*q/2/T)).toFixed(1)+"deg)"; label(im,q,t>=T); if(t<T) live=true; });
-      if(live) anim=requestAnimationFrame(go); });
+    cancelAnimationFrame(anim); held=true; var t0=0;
+    anim=requestAnimationFrame(function go(ts){ if(!t0) t0=ts; cur=Math.min(end,(ts-t0)/1000); put(cur); anim=cur<end?requestAnimationFrame(go):0; });
   });
 })();
 /* cartridge size: moles, and volume at 293 K and 101 325 Pa */
@@ -1359,17 +1366,18 @@ sub{font-size:.72em;line-height:0}
 })();
 </script>
 <script>
-/* phones: fold topics; any link to a topic opens it first */
+/* phones: fold the worked examples; a link to something inside a topic opens it first */
 (function(){
   var ts=[].slice.call(document.querySelectorAll(".topic")); if(!ts.length) return;
   document.documentElement.classList.add("js");
-  function set(t,shut){ t.classList.toggle("shut",shut); var b=t.querySelector(".fold-b"); b.setAttribute("aria-expanded",String(!shut)); b.textContent=shut?"Open this topic ↓":"Close this topic ↑"; }
-  function openHash(h){ var t=h&&h.length>1&&document.getElementById(h.slice(1)); t=t&&t.closest(".topic"); if(t) set(t,false); return t; }
+  var more={t1:"Worked example and spin test",t2:"The common mistake and ORB!TUS",t3:"Worked example and ORB!TUS",t4:"Worked examples and ORB!TUS",t5:"Worked example and energy graph",t6:"Worked example and temperature",t7:"Worked example and distance graph"};
+  function set(t,shut){ t.classList.toggle("shut",shut); var b=t.querySelector(".fold-b"); b.setAttribute("aria-expanded",String(!shut)); b.textContent=shut?more[t.id]+" ↓":"Show less ↑"; }
+  function openHash(h){ var t=h&&h.length>1&&document.getElementById(h.slice(1)); t=t&&t.closest(".topic"); if(t&&t.id!==h.slice(1)) set(t,false); return t; }
   ts.forEach(function(t,i){
-    var b=document.createElement("button"); b.type="button"; b.className="fold-b"; t.appendChild(b); set(t,i>0);
+    var b=document.createElement("button"); b.type="button"; b.className="fold-b"; t.appendChild(b); set(t,true);
     b.addEventListener("click",function(){
       var shut=!t.classList.contains("shut"); set(t,shut);
-      if(shut) t.scrollIntoView({block:"start",behavior:"instant"});
+      if(shut) b.scrollIntoView({block:"center",behavior:"instant"});
       dispatchEvent(new Event("scroll"));
     });
   });
