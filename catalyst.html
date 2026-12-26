@@ -314,6 +314,8 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .qr-s > i{position:absolute;top:0;bottom:0;width:1px;background:rgb(255 255 225 / .08)}.qr-s > i:nth-child(1){left:25%}.qr-s > i:nth-child(2){left:50%}.qr-s > i:nth-child(3){left:75%}
 .qr-w{position:relative;border-bottom:1px solid rgb(255 255 225 / .16)}
 .qr-w em{position:absolute;left:20px;top:16px;font-style:normal;font-size:15px;font-weight:700;color:var(--mut)}.qr-w + .qr-w em{color:var(--pink)}
+.qr-w em b{margin-left:8px;color:var(--ink);font-variant-numeric:tabular-nums}
+.qr-z.sc{height:calc(var(--h) + 75vh)}.qr-z.sc .qr{position:sticky;top:var(--t)}
 .qr-w img{position:absolute;left:0;bottom:-2px;width:clamp(96px,27%,250px);height:auto;margin:0;background:none;border-radius:0;box-shadow:none;will-change:transform}
 .qr-f{position:absolute;right:26px;top:0;bottom:0;width:16px;background:repeating-conic-gradient(var(--ink) 0 25%,#000 0 50%) 0 0/16px 16px;opacity:.85}
 .qr-o{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:20px clamp(18px,2.4vw,32px) 22px}
@@ -324,7 +326,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .tp-g i{grid-row:1 / 3;font-style:normal;font-size:38px;font-weight:900;letter-spacing:-.05em;line-height:.95;color:var(--olo)}
 .tp-g b{font-size:17px;letter-spacing:-.02em;line-height:1.2}.tp-g span{margin-top:4px;font-size:14.5px;line-height:1.4;color:var(--mut)}
 .tp-g a:hover,.tp-g a:focus-visible{border-color:var(--olo);background:rgb(0 255 204 / .06)}
-.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--line-olo);border-radius:22px;overflow:hidden;background:var(--card)}
+.cv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--line-olo);border-radius:22px;overflow:hidden;background:var(--card)}
 .cv-l{padding:clamp(20px,2.6vw,38px)}.cv-l button{font:inherit;cursor:pointer}
 .cv-s{display:grid;gap:10px}
 .cv-s button{padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--ink);text-align:left;transition:background .25s,border-color .25s,color .25s}
@@ -340,9 +342,12 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .cv-c span{padding:16px 20px;border-radius:20px 20px 20px 5px;background:rgb(255 255 225 / .1);font-size:clamp(17px,1.5vw,21px);line-height:1.4}
 .cv[data-side=ask] .q,.cv[data-side=give] .a{align-self:flex-end;align-items:flex-end}
 .cv[data-side=ask] .q span,.cv[data-side=give] .a span{border-radius:20px 20px 5px 20px;background:var(--olo);color:#000}
-.cv-c.go p{animation:cvIn .45s var(--ease) both}.cv-c.go .a{animation-delay:.18s}@keyframes cvIn{from{opacity:0;transform:translateY(12px)}}
+.cv.sv .cv-c p{animation:none;opacity:var(--u,0);transform:translate3d(calc((1 - var(--u,0))*-46px),calc((1 - var(--u,0))*18px),0)}
+.cv.sv[data-side=ask] .q,.cv.sv[data-side=give] .a{transform:translate3d(calc((1 - var(--u,0))*46px),calc((1 - var(--u,0))*18px),0)}
+.cv-c.go p{animation:cvIn .45s var(--ease) both}.cv-c.go p:nth-child(2){animation-delay:.08s}.cv-c.go p:nth-child(3){animation-delay:.16s}.cv-c.go p:nth-child(4){animation-delay:.24s}@keyframes cvIn{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:1000px){.qr,.cv{grid-template-columns:1fr}.tp-g{grid-template-columns:repeat(2,minmax(0,1fr))}.qr-l{display:contents}.qr-l > *{margin-inline:clamp(18px,3vw,30px)!important}.qr h3{margin-block:26px 0}.qr-t{width:auto;margin-block:18px 20px}.qr-n{order:2;margin-block:20px 16px}.qr-l .button{order:3;justify-self:start;margin-block:0 26px}}
 @media(min-width:561px) and (max-width:1000px){.qr-t{grid-template-columns:repeat(3,1fr)}.qr-t button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding-block:12px}}
+@media(min-width:1001px){.cv-t{display:grid}.cv-t button{min-height:50px;padding:0 20px;border-radius:14px;font-size:16px;font-weight:600;text-align:left}}
 @media(min-width:561px) and (max-width:1000px){.cv-s{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.tp-g{grid-template-columns:1fr;gap:0}.tp-g a,.tp-g a:nth-child(7){grid-column:auto;padding:14px 0;border-width:1px 0 0;border-radius:0;background:none}.tp-g i{width:26px;font-size:30px}.qr-s{min-height:220px}.qr-f{right:14px}.qr-w em{left:16px;top:12px}.cv-c{min-height:250px}.cv-c p{max-width:94%}}
 @media(prefers-reduced-motion:reduce){.cv-c.go p{animation:none}}
@@ -421,6 +426,15 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 @media(min-width:1001px){.sk-tabs{position:sticky;top:96px}.sk.js .sk-p{min-height:560px}}
 @media(max-width:1000px){.sk{grid-template-columns:1fr}.sk-tabs{display:flex;flex-wrap:wrap}.sk-art{min-height:210px}.sk-tabs button{min-height:46px;padding:10px 16px;border-radius:999px;font-size:14.5px}}
 @media(max-width:760px){.sk-p{grid-template-columns:1fr}.sk-r{flex-direction:column}.sk-art{min-height:140px;flex:none}.sectionhead + .sk{margin-top:26px}}
+/* every tick fixes something in the picture (--n = how many are ticked) */
+.sk-art path,.sk-art circle,.sk-art rect{transition:transform .8s var(--ease),opacity .6s,stroke .5s,fill .5s}
+.ar-s .go{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(calc(.16 + var(--n,0)*.28));vector-effect:non-scaling-stroke}
+.ar-w circle{transform:translate(calc((3 - var(--n,0))*9px),calc((3 - var(--n,0))*-6px))}.sk-art .ar-w .q{transform-box:fill-box;transform-origin:50% 50%;transform:rotate(calc((3 - var(--n,0))*3deg))}
+.ar-d .sw{opacity:calc(1 - var(--n,0)/3)}.ar-d .fl{opacity:calc(.12 + var(--n,0)*.29)}
+.ar-r .d circle{transform:translateX(calc(var(--x)*var(--n,0)*.29))}
+.sk-p[data-n="0"] .ar-w circle{stroke:var(--pink)}.sk-p[data-n="3"] .ar-r .d circle{fill:var(--olo)}
+.sk-p:not([data-n="0"]) .ar-p rect:nth-child(1),.sk-p:is([data-n="2"],[data-n="3"]) .ar-p rect:nth-child(2),.sk-p[data-n="3"] .ar-p rect:nth-child(3){stroke:var(--olo);fill:rgb(0 255 204 / .12)}
+.sk-p:not([data-n="0"]) .ar-c circle:nth-of-type(1),.sk-p:is([data-n="2"],[data-n="3"]) .ar-c circle:nth-of-type(2),.sk-p[data-n="3"] .ar-c circle:nth-of-type(3){fill:rgb(0 255 204 / .28)}
 @media(prefers-reduced-motion:reduce){.sk.js .sk-p:not([hidden]){animation:none}}
 .mentor:last-child:nth-child(odd){grid-column:1 / -1}
 /* checks you can tick off */
@@ -527,7 +541,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <p class="sk-k"><a class="textlink" href="/learn#bench">See what one change is worth →</a><a class="textlink" href="/learn#t1">Lesson: bearings &amp; friction →</a></p>
         </div>
         <div class="sk-r">
-          <div class="sk-art" aria-hidden="true"><svg viewBox="-60 -70 1700 560"><image href="/img/orbitus.webp" width="1600" height="470"/><path d="M-40 150H20M-50 225H36M-30 300H24"/><path class="q" d="M0 362H1640"/></svg></div>
+          <div class="sk-art" aria-hidden="true"><svg class="ar-s" viewBox="-420 -110 2060 620"><image href="/img/orbitus.webp" width="1600" height="470"/><path class="go" d="M-380 150H10M-410 225H20M-350 300H10"/><path class="q" d="M0 362H1640"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">Our car is slower than we expected.<br>Race time: <br>Car mass: <br>What we have already tried:</p>
           <button type="button" class="button primary" data-m="Our car is slower than we expected.|Race time: |Car mass: |What we have already tried: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
@@ -540,7 +554,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <p class="sk-k"><a class="textlink" href="/learn#t1">Lesson: bearings &amp; friction →</a></p>
         </div>
         <div class="sk-r">
-          <div class="sk-art" aria-hidden="true"><svg class="fill" viewBox="170 70 640 300" preserveAspectRatio="xMidYMid slice"><image href="/img/orbitus.webp" width="1600" height="470"/><circle cx="419" cy="263" r="112"/><path class="q" d="M419 96V368M250 263H590" stroke-dasharray="10 10"/></svg></div>
+          <div class="sk-art" aria-hidden="true"><svg class="fill ar-w" viewBox="170 70 640 300" preserveAspectRatio="xMidYMid slice"><image href="/img/orbitus.webp" width="1600" height="470"/><circle cx="419" cy="263" r="112"/><path class="q" d="M419 96V368M250 263H590" stroke-dasharray="10 10"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">Our wheels do not roll cleanly.<br>What happens: <br>How our wheels and axles are fitted: <br>What we have already tried:</p>
           <button type="button" class="button primary" data-m="Our wheels do not roll cleanly.|What happens: |How our wheels and axles are fitted: |What we have already tried: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
@@ -553,7 +567,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <p class="sk-k"><a class="textlink" href="/learn#t3">Lesson: drag maths →</a><a class="textlink" href="/learn#bench">Change the drag, watch the run →</a></p>
         </div>
         <div class="sk-r">
-          <div class="sk-art" aria-hidden="true"><svg class="fill" viewBox="900 20 700 340" preserveAspectRatio="xMaxYMid slice"><image href="/img/orbitus.webp" width="1600" height="470"/><path class="q" d="M1590 96C1440 84 1330 66 1200 60C1080 56 980 62 890 78M1590 150C1500 146 1450 150 1400 150"/><path class="p" d="M1590 262H1530M1530 262l16-13M1530 262l16 13"/></svg></div>
+          <div class="sk-art" aria-hidden="true"><svg class="fill ar-d" viewBox="900 20 700 340" preserveAspectRatio="xMaxYMid slice"><image href="/img/orbitus.webp" width="1600" height="470"/><path class="p sw" d="M1590 104C1500 60 1470 130 1400 84S1290 26 1220 74S1100 24 1040 74S950 40 890 88M1590 158C1540 126 1500 182 1460 146S1420 160 1400 146"/><path class="fl" d="M1590 96C1440 84 1330 66 1200 60C1080 56 980 62 890 78M1590 150C1500 146 1450 150 1400 150"/><path class="p" d="M1590 262H1530M1530 262l16-13M1530 262l16 13"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">We want to reduce drag on our car.<br>The part we are looking at: <br>How we have tested it so far: <br>What we want to know:</p>
           <button type="button" class="button primary" data-m="We want to reduce drag on our car.|The part we are looking at: |How we have tested it so far: |What we want to know: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
@@ -566,7 +580,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <p class="sk-k"><a class="textlink" href="/learn#t7">Lesson: race data →</a><a class="textlink" href="/learn#t6">Lesson: the CO₂ cartridge →</a></p>
         </div>
         <div class="sk-r">
-          <div class="sk-art" aria-hidden="true"><svg viewBox="0 0 700 260"><path class="q" d="M40 226H660"/><path d="M399 30V226" stroke-dasharray="8 9"/><g class="d"><circle cx="150" cy="170" r="13"/><circle cx="520" cy="96" r="13"/><circle cx="330" cy="60" r="13"/><circle cx="402" cy="188" r="13"/><circle cx="592" cy="150" r="13"/></g><text x="413" y="46">mean</text><text class="q" x="40" y="254">faster</text><text class="q" x="660" y="254" text-anchor="end">slower</text></svg></div>
+          <div class="sk-art" aria-hidden="true"><svg class="ar-r" viewBox="0 0 700 260"><path class="q" d="M40 226H660"/><path d="M399 30V226" stroke-dasharray="8 9"/><g class="d"><circle style="--x:249px" cx="150" cy="170" r="13"/><circle style="--x:-121px" cx="520" cy="96" r="13"/><circle style="--x:69px" cx="330" cy="60" r="13"/><circle style="--x:-3px" cx="402" cy="188" r="13"/><circle style="--x:-193px" cx="592" cy="150" r="13"/></g><text x="413" y="46">mean</text><text class="q" x="40" y="254">faster</text><text class="q" x="660" y="254" text-anchor="end">slower</text></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">Our run times are not consistent.<br>Our last few times: <br>What we keep the same each run: <br>What we want to know:</p>
           <button type="button" class="button primary" data-m="Our run times are not consistent.|Our last few times: |What we keep the same each run: |What we want to know: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
@@ -579,7 +593,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <p class="sk-k"><a class="textlink" href="/#identity">See the identity that won an award →</a></p>
         </div>
         <div class="sk-r">
-          <div class="sk-art" aria-hidden="true"><svg viewBox="0 0 700 260"><g class="pg"><rect x="70" y="34" width="160" height="196" rx="10"/><rect x="270" y="34" width="160" height="196" rx="10"/><rect x="470" y="34" width="160" height="196" rx="10"/></g><path d="M92 66H190M292 66H390M492 66H590"/><path class="q" d="M92 96H208M92 116H190M292 150H408M292 170H408M292 190H372M492 176H608M492 196H570"/><path class="p" d="M96 200L130 172L160 184L206 146M296 126L330 98L362 112L404 88"/><path d="M510 146V126M540 146V108M570 146V92"/></svg></div>
+          <div class="sk-art" aria-hidden="true"><svg class="ar-p" viewBox="0 0 700 260"><g class="pg"><rect x="70" y="34" width="160" height="196" rx="10"/><rect x="270" y="34" width="160" height="196" rx="10"/><rect x="470" y="34" width="160" height="196" rx="10"/></g><path d="M92 66H190M292 66H390M492 66H590"/><path class="q" d="M92 96H208M92 116H190M292 150H408M292 170H408M292 190H372M492 176H608M492 196H570"/><path class="p" d="M96 200L130 172L160 184L206 146M296 126L330 98L362 112L404 88"/><path d="M510 146V126M540 146V108M570 146V92"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">We would like feedback on our portfolio.<br>Which part: <br>What we have so far: <br>What we are unsure about:</p>
           <button type="button" class="button primary" data-m="We would like feedback on our portfolio.|Which part: |What we have so far: |What we are unsure about: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
@@ -592,7 +606,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <p class="sk-k"><a class="textlink" href="/sponsor">See how we ask →</a></p>
         </div>
         <div class="sk-r">
-          <div class="sk-art" aria-hidden="true"><svg viewBox="-60 -70 1700 560"><image href="/img/orbitus.webp" width="1600" height="470"/><circle cx="190" cy="78" r="66"/><circle cx="160" cy="280" r="84"/><circle cx="1475" cy="290" r="78"/></svg></div>
+          <div class="sk-art" aria-hidden="true"><svg class="ar-c" viewBox="-60 -70 1700 560"><image href="/img/orbitus.webp" width="1600" height="470"/><circle cx="190" cy="78" r="66"/><circle cx="160" cy="280" r="84"/><circle cx="1475" cy="290" r="78"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">We are looking for sponsors.<br>Who we want to approach: <br>What we can offer them: <br>What we want help with:</p>
           <button type="button" class="button primary" data-m="We are looking for sponsors.|Who we want to approach: |What we can offer them: |What we want help with: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
         </div>
@@ -609,7 +623,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       </div>
       <p>A race simulator and seven worked topics. Free for every team.</p>
     </div>
-    <div class="qr" id="qr">
+    <div class="qr-z" id="qrZ"><div class="qr" id="qr">
       <div class="qr-l">
         <h3>Spoil the car. See what it costs.</h3>
         <div class="qr-t" role="group" aria-label="Changes to your car">
@@ -622,13 +636,13 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       </div>
       <div class="qr-r">
         <div class="qr-s" aria-hidden="true"><i></i><i></i><i></i>
-          <div class="qr-w"><em>ORB!TUS</em><img id="qrA" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
-          <div class="qr-w"><em>Your car</em><img id="qrB" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
+          <div class="qr-w"><em>ORB!TUS <b></b></em><img id="qrA" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
+          <div class="qr-w"><em>Your car <b></b></em><img id="qrB" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
           <b class="qr-f"></b>
         </div>
         <div class="qr-o"><p role="status"><b id="qrG"></b><span id="qrX"></span></p><button type="button" class="button primary" id="qrGo">Race again</button></div>
       </div>
-    </div>
+    </div></div>
     <div class="tp"><h3>Seven topics, explained with real numbers</h3><div class="tp-g"><a href="/learn#t1"><i>1</i><b>Bearings &amp; friction</b><span>What slows the wheels</span></a><a href="/learn#t2"><i>2</i><b>Newton’s third law</b><span>Why gas out means car forward</span></a><a href="/learn#t3"><i>3</i><b>Drag maths</b><span>Why twice the speed is four times the drag</span></a><a href="/learn#t4"><i>4</i><b>Substitution</b><span>Putting numbers into a formula</span></a><a href="/learn#t5"><i>5</i><b>Launch energy</b><span>Where the push goes</span></a><a href="/learn#t6"><i>6</i><b>The CO₂ cartridge</b><span>Why it goes cold</span></a><a href="/learn#t7"><i>7</i><b>Race data</b><span>Runs, averages and odd results</span></a></div></div>
   </section>
 
@@ -651,7 +665,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       </div>
       <div class="cv-r">
         <p class="cv-e">Example chat</p>
-        <div class="cv-c" aria-live="polite"><p class="q"><small></small><span></span></p><p class="a"><small></small><span></span></p></div>
+        <div class="cv-c" aria-live="polite"><p class="q"><small></small><span></span></p><p class="a"><small></small><span></span></p><p class="q"><small></small><span></span></p><p class="a"><small></small><span></span></p></div>
         <button type="button" class="button primary" id="cvGo">Start your message <span aria-hidden="true">↓</span></button>
       </div>
     </div>
@@ -921,6 +935,7 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     w2.type="button"; w2.className="button"; w2.textContent="Send it on WhatsApp ↓"; b.after(w2);
     w2.addEventListener("click",function(){ carry(p); document.getElementById("first").scrollIntoView(); document.getElementById("fmName").focus({preventScroll:true}); });
     function upd(){ var d=list(p), n=p.querySelectorAll(".ck input:checked").length;
+      p.dataset.n=n; p.style.setProperty("--n",n);
       g.querySelectorAll("b").forEach(function(x,i){ x.classList.toggle("y",i<n); });
       g.lastChild.textContent=n===3?"All three tried. Time to ask a mentor.":n?n+" of 3 tried":"Tick each one as you try it";
       b.dataset.m=raw.replace(/already tried: $/,"already tried: "+d);
@@ -938,12 +953,12 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
 /* quick race: the model from the Learn page (F = 6e^(-t/0.25) N, 20 m), with three ways to spoil the car */
 (function(){
   var w=document.getElementById("qr"); if(!w) return;
-  var $=function(i){ return document.getElementById(i); }, bs=[].slice.call(w.querySelectorAll(".qr-t button")), A=$("qrA"), B=$("qrB"), still=matchMedia("(prefers-reduced-motion: reduce)").matches, raf=0, seen=false;
+  var $=function(i){ return document.getElementById(i); }, bs=[].slice.call(w.querySelectorAll(".qr-t button")), A=$("qrA"), B=$("qrB"), still=matchMedia("(prefers-reduced-motion: reduce)").matches, raf=0, cur=0, Z=$("qrZ"), S=w.querySelector(".qr-s"), eA=A.parentNode.querySelector("em b"), eB=B.parentNode.querySelector("em b"), near=true, top=84, ph=0, w0=0, h0=0;
   function sim(m,c,b){ var g=(m?61:51)/1000, cd=c?.9:.6, mu=b?.022:.006, t=0, x=0, v=0, d=.0005, o=[0]; while(x<20&&t<6){ v=Math.max(0,v+(6*Math.exp(-t/.25)-.6*v*v*cd*.0013-mu*g*9.81-.02)/g*d); x+=v*d; t+=d; o.push(x); } return {t:t,x:o,d:d}; }
   function at(r,t){ return Math.min(20,r.x[Math.min(r.x.length-1,Math.round(t/r.d))]); }
   var base=sim(0,0,0), you;
   bs.forEach(function(b){ var c=b.dataset.c; b.lastChild.textContent="+"+(sim(c==="m",c==="c",c==="b").t-base.t).toFixed(3)+" s"; });
-  function place(t){ var L=A.parentNode.clientWidth, end=L-A.clientWidth-(innerWidth<=560?14:26); A.style.transform="translateX("+(end*at(base,t)/20).toFixed(1)+"px)"; B.style.transform="translateX("+(end*at(you,t)/20).toFixed(1)+"px)"; }
+  function place(t){ cur=t; eA.textContent=at(base,t).toFixed(1)+" m"; eB.textContent=at(you,t).toFixed(1)+" m"; var L=A.parentNode.clientWidth, end=L-A.clientWidth-(innerWidth<=560?14:26); A.style.transform="translateX("+(end*at(base,t)/20).toFixed(1)+"px)"; B.style.transform="translateX("+(end*at(you,t)/20).toFixed(1)+"px)"; }
   function race(){
     cancelAnimationFrame(raf); var s=0; if(still){ place(base.t); return; }
     raf=requestAnimationFrame(function f(n){ s=s||n; var t=(n-s)/2200; place(Math.min(t,base.t)); if(t<base.t) raf=requestAnimationFrame(f); });
@@ -954,33 +969,52 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     $("qrX").textContent=d<.0005?"Same car, same time. Spoil something.":(20-at(you,base.t)).toFixed(1)+" m behind when ORB!TUS finishes";
   }
   bs.forEach(function(b){ b.addEventListener("click",function(){ b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true")); set(); race(); }); });
-  $("qrGo").addEventListener("click",race); addEventListener("resize",function(){ cancelAnimationFrame(raf); place(base.t); }); set(); place(still?base.t:0);
-  if(!still&&"IntersectionObserver" in window) new IntersectionObserver(function(e,o){ if(e[0].isIntersecting&&!seen){ seen=true; o.disconnect(); setTimeout(race,400); } },{threshold:.5}).observe(w.querySelector(".qr-s")); else place(base.t);
+  $("qrGo").addEventListener("click",race);
+  /* your scroll drives the race: the panel stays put where it fits, otherwise the cars run as the track crosses the screen */
+  function fit(){
+    if(still||(innerWidth===w0&&Math.abs(innerHeight-h0)<120)) return; w0=innerWidth; h0=innerHeight;
+    Z.classList.remove("sc"); ph=w.offsetHeight;
+    if(innerWidth>1000&&ph<=innerHeight-86){ top=Math.max(80,Math.round((innerHeight+72-ph)/2)); Z.style.setProperty("--h",ph+"px"); Z.style.setProperty("--t",top+"px"); Z.classList.add("sc"); }
+    follow();
+  }
+  function goal(){
+    var r, u; if(Z.classList.contains("sc")) u=(top-Z.getBoundingClientRect().top)/(Z.offsetHeight-ph)/.8;
+    else { r=S.getBoundingClientRect(); u=(innerHeight*.86-r.top)/(innerHeight*.86-Math.max(90,innerHeight*.42-r.height/2)); }
+    return base.t*Math.max(0,Math.min(1,u));
+  }
+  function follow(){ if(still||!near) return; cancelAnimationFrame(raf); raf=requestAnimationFrame(function f(){ var d=goal()-cur; if(Math.abs(d)<.002){ place(cur+d); return; } place(cur+d*.35); raf=requestAnimationFrame(f); }); }
+  set(); place(still?base.t:0); fit();
+  addEventListener("scroll",follow,{passive:true}); addEventListener("resize",function(){ fit(); place(cur); }); addEventListener("load",function(){ w0=0; fit(); });
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){ near=e[e.length-1].isIntersecting; follow(); },{rootMargin:"40% 0px"}).observe(Z);
 })();
 </script>
 <script>
 /* one conversation, seen from either side; the button starts the matching message in the form */
 (function(){
   var w=document.getElementById("cv"); if(!w) return;
-  var C=[["Our car is slower than we expected. Where do we look first?","Weigh it, then spin every wheel by hand. Did either one surprise you?"],
-    ["We want less drag. Should we change the nose or the wings?","Change one thing, test it, then change the next. What does the car look like from the front?"],
-    ["Our back wheels rub after every run. Where do we start?","Spin each one by hand first. Does it touch the body?"],
-    ["Here’s our portfolio page. Is it too much text?","Lead with the picture and one number. The rest can shrink."],
-    ["We’re writing to our first sponsor. What goes in?","Who you are, what you need, and what they get back. Keep it short."]];
-  var sb=[].slice.call(w.querySelectorAll(".cv-s button")), tb=[].slice.call(w.querySelectorAll(".cv-t button")), c=w.querySelector(".cv-c"), q=c.children[0], a=c.children[1], side=/side=give/.test(location.search)?"give":"ask", k=0;
+  var C=[["Our car is slower than we expected. Where do we look first?","Weigh it, then spin every wheel by hand. Did either one surprise you?","It’s 4 g over the minimum, and one back wheel stops early.","Fix the wheel first, it’s the quicker job. Then time five runs and see what changed."],
+    ["We want less drag. Should we change the nose or the wings?","Change one thing, test it, then change the next. What does the car look like from the front?","The nose is wide, and there’s a step where the wing joins it.","Start with that step. Smooth it, then time it against the old version."],
+    ["Our back wheels rub after every run. Where do we start?","Spin each one by hand first. Does it touch the body?","The left one does, but only for part of the turn.","Then something isn’t true. Swap the two back wheels. If the rub moves with the wheel, it’s the wheel, not the axle."],
+    ["Here’s our portfolio page. Is it too much text?","Lead with the picture and one number. The rest can shrink.","Can we cut the whole first paragraph?","Yes, if the caption still says why you chose it. Then show it to someone who’s never seen it."],
+    ["We’re writing to our first sponsor. What goes in?","Who you are, what you need, and what they get back. Keep it short.","What can we offer a small local shop?","Their logo on your car and in your pit. Then ask for one clear thing, like material."]];
+  var sb=[].slice.call(w.querySelectorAll(".cv-s button")), tb=[].slice.call(w.querySelectorAll(".cv-t button")), c=w.querySelector(".cv-c"), p=[].slice.call(c.children), side=/side=give/.test(location.search)?"give":"ask", k=0;
   function draw(){
     w.dataset.side=side; sb.forEach(function(b){ b.setAttribute("aria-pressed",String(b.dataset.side===side)); }); tb.forEach(function(b,i){ b.setAttribute("aria-pressed",String(i===k)); });
-    q.lastChild.textContent=C[k][0]; a.lastChild.textContent=C[k][1];
-    q.firstChild.textContent=side==="ask"?"You":"Another team"; a.firstChild.textContent=side==="ask"?"A mentor":"You";
+    p.forEach(function(x,i){ x.lastChild.textContent=C[k][i]; x.firstChild.textContent=i%2?(side==="ask"?"A mentor":"You"):(side==="ask"?"You":"Another team"); });
     c.classList.remove("go"); void c.offsetWidth; c.classList.add("go");
   }
-  sb.forEach(function(b){ b.addEventListener("click",function(){ side=b.dataset.side; draw(); }); });
-  tb.forEach(function(b,i){ b.addEventListener("click",function(){ k=i; draw(); }); });
+  sb.forEach(function(b){ b.addEventListener("click",function(){ side=b.dataset.side; all(); draw(); }); });
+  tb.forEach(function(b,i){ b.addEventListener("click",function(){ k=i; all(); draw(); }); });
   document.getElementById("cvGo").addEventListener("click",function(){
     document.getElementById("role").value=side==="ask"?"student":"mentor";
     if(side==="ask") document.querySelectorAll(".starts button")[k].click(); else nitroStart("I can help with: "+tb[k].textContent.toLowerCase()+"|My experience: |When I am free: ");
   });
   draw();
+  /* the conversation unfolds as it scrolls up the screen; choosing a topic shows all of it */
+  var tick=0, near=false, on=!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window;
+  function all(){ on=false; w.classList.remove("sv"); }
+  function follow(){ tick=0; if(!on) return; p.forEach(function(x){ x.style.setProperty("--u",Math.max(0,Math.min(1,(innerHeight*.94-x.offsetTop-w.getBoundingClientRect().top)/(innerHeight*.17))).toFixed(3)); }); }
+  if(on){ w.classList.add("sv"); follow(); addEventListener("scroll",function(){ if(near&&!tick) tick=requestAnimationFrame(follow); },{passive:true}); new IntersectionObserver(function(e){ near=e[e.length-1].isIntersecting; follow(); },{rootMargin:"40% 0px"}).observe(w); }
 })();
 </script>
 <script>
