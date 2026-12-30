@@ -534,6 +534,20 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .topic .dd-out{margin:12px 0 0;font-size:15px}
 .dd-out b{font-family:var(--fm);color:var(--olo)}
 
+/* bench: what is worth fixing first */
+.wf{margin-top:18px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(28px,4vw,64px)}
+.wf h3{margin:0;font-size:clamp(26px,2.4vw,36px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.wf-l > p{margin:12px 0 0;color:var(--mut);font-size:16px;line-height:1.5}.wf-l .slider{margin-top:26px}
+.wf ul{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.wf li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+.wf li b{font-size:17px;letter-spacing:-.02em}.wf li b small{margin-left:10px;font:400 13.5px var(--fm);letter-spacing:0;color:var(--mut)}
+.wf li span{font:700 16px var(--fm);color:var(--olo);text-align:right}.wf li span small{margin-left:10px;font-weight:400;font-size:13.5px;color:var(--mut)}
+.wf li i{grid-column:1/-1;height:12px;border-radius:6px;background:rgb(255 255 225 / .07);overflow:hidden}
+.wf li i::before{content:"";display:block;width:max(3px,calc(var(--w) * 100%));height:100%;border-radius:6px;background:var(--olo);transition:width .25s}
+.wf li.all{padding-top:14px;border-top:1px solid var(--line)}.wf li.all i::before{background:var(--ink)}.wf li.all span{color:var(--ink)}
+.wf-s{margin:20px 0 0;font-size:clamp(17px,1.4vw,20px);font-weight:700;letter-spacing:-.02em;line-height:1.4}
+@media(max-width:900px){.wf{grid-template-columns:1fr}}
+@media(max-width:560px){.wf li b small,.wf li span small{display:block;margin-left:0}}
 /* bench presets */
 .presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px}
 .presets span{margin-right:4px;font-size:13px;color:var(--mut)}
@@ -781,6 +795,18 @@ sub{font-size:.72em;line-height:0}
         <p class="note">Speed against distance: <span style="color:var(--olo)">your car</span> and <span style="color:var(--pink)">the car to beat</span>.</p>
       </div>
     </div>
+      <div class="panel wf" id="wf">
+        <div class="wf-l">
+          <h3>What should you fix first?</h3>
+          <p>We take the car you set above, improve one thing at a time by the same amount, and race it again.</p>
+          <div class="slider"><label for="wfP">Improve each one by <b id="wfV"></b></label><input id="wfP" type="range" min="1" max="20" step="1" value="10"></div>
+        </div>
+        <div class="wf-r">
+          <ul id="wfL"></ul>
+          <p class="wf-s" id="wfS"></p>
+          <p class="note">Bars show time saved over 20 m in our learning model.</p>
+        </div>
+      </div>
   </section>
 
   <section id="moment">
@@ -1007,20 +1033,35 @@ sub{font-size:.72em;line-height:0}
   function prog(){ if (still) return 1; var q = $("track").getBoundingClientRect(), a = innerHeight * .8, b = Math.max(110, innerHeight * .54 - q.height / 2); return Math.max(0, Math.min(1, (a - q.top) / (a - b))); }
   function park(){ cancelAnimationFrame(anim); racing = false; seenU = prog(); put(first() * seenU); }
   function follow(){ var u = prog(); if (racing || u === seenU) return; cancelAnimationFrame(anim); anim = requestAnimationFrame(park); }
-  function live(){ last = simulate(); show(last); park(); }
+  function live(){ last = simulate(); show(last); park(); rank(); }
   function say(){ $("say").textContent = $("tt").textContent + ", " + $("tw").textContent; }
-  function simulate(){
-    var mass = m.value / 1000, Cd = +cd.value, A = a.value / 10000, rho = 1.2, g = 9.81, F0 = 6, tau = 0.25, tether = 0.02;
+  function simulate(k){
+    k = k || { m: 1, d: 1, b: 1 };
+    var fr = mu * k.b, mass = m.value / 1000 * k.m, Cd = +cd.value * k.d, A = a.value / 10000, rho = 1.2, g = 9.81, F0 = 6, tau = 0.25, tether = 0.02;
     var t = 0, x = 0, v = 0, dt = 0.0005, vmax = 0, lost = 0, trace = [[0,0]], mark = 0.1;
     while (x < 20 && t < 10) {
-      var thrust = F0 * Math.exp(-t / tau), drag = 0.5 * rho * v * v * Cd * A, roll = v > 0 || thrust > 0 ? mu * mass * g + tether : 0;
+      var thrust = F0 * Math.exp(-t / tau), drag = 0.5 * rho * v * v * Cd * A, roll = v > 0 || thrust > 0 ? fr * mass * g + tether : 0;
       var acc = (thrust - drag - roll) / mass;
       v = Math.max(0, v + acc * dt); x += v * dt; t += dt; lost += drag * v * dt;
       if (v > vmax) vmax = v;
       if (x >= mark) { trace.push([Math.min(x, 20), v]); mark += 0.1; }
       if (v === 0 && thrust < 0.01) break;
     }
-    return { t: x >= 20 ? t : null, vmax: vmax, ke: 0.5 * mass * v * v, lost: lost, trace: trace };
+    return { t: x >= 20 ? t : null, vmax: vmax, ke: 0.5 * mass * v * v, lost: lost, trace: trace, end: t - (x - 20) / Math.max(v, .01), v: v };
+  }
+  /* same car, one thing better at a time: which change saves the most */
+  function rank(){
+    var p = $("wfP").value / 100, now = simulate(), n = 1 - p, g = m.value,
+      L = [["Less mass", g + " g → " + (g * n).toFixed(1) + " g", { m: n, d: 1, b: 1 }], ["Less drag", "smoother or smaller front", { m: 1, d: n, b: 1 }], ["Better bearings", "friction " + mu + " → " + (mu * n).toFixed(4), { m: 1, d: 1, b: n }]];
+    $("wfV").textContent = $("wfP").value + "%";
+    if (!now.t) { $("wfL").textContent = ""; $("wfS").textContent = "This car stops before 20 m. Take some mass or drag off first."; return; }
+    function save(k){ return Math.max(0, now.end - simulate(k).end); }
+    var full = save({ m: .8, d: .8, b: .8 }), rows = L.map(function(x){ return { n: x[0], h: x[1], s: save(x[2]) }; }).sort(function(x, y){ return y.s - x.s; });
+    var one = rows[0], drag = rows.filter(function(x){ return x.n === "Less drag"; })[0].s, bear = rows.filter(function(x){ return x.n === "Better bearings"; })[0].s;
+    function times(q){ return q < 10 ? q.toFixed(1) : Math.round(q); }
+    rows.push({ n: "All three together", h: "", s: save({ m: n, d: n, b: n }), all: 1 });
+    $("wfL").innerHTML = rows.map(function(x){ var cm = x.s * now.v * 100; return '<li' + (x.all ? ' class="all"' : '') + ' style="--w:' + (x.s / full).toFixed(4) + '"><b>' + x.n + (x.h ? '<small>' + x.h + '</small>' : '') + '</b><span>' + (x.s * 1000).toFixed(1) + ' ms<small>' + (cm < 10 ? cm.toFixed(1) + ' cm' : cm < 100 ? cm.toFixed(0) + ' cm' : (cm / 100).toFixed(1) + ' m') + ' ahead</small></span><i aria-hidden="true"></i></li>'; }).join("");
+    $("wfS").textContent = one.n + " saves the most: " + times(one.s / rows[1].s) + " times as much as " + rows[1].n.toLowerCase() + ". " + (one.n === "Less mass" ? "Already at the lightest your rulebook allows? Then work on drag. It saves " + times(drag / bear) + " times as much as the same step in bearings." : "");
   }
   function fmt(r){ return { t: r.t ? r.t.toFixed(3) + " s" : "did not finish", vmax: r.vmax.toFixed(1) + " m/s", ke: r.ke.toFixed(2) + " J", lost: r.lost.toFixed(2) + " J" }; }
   function delta(id, now, was, unit, lowerIsBetter, dp){
@@ -1070,7 +1111,8 @@ sub{font-size:.72em;line-height:0}
     var k = $("track").getBoundingClientRect(); if (k.top < 0 || k.bottom > innerHeight) $("track").scrollIntoView({ block: "center", behavior: "smooth" });
   });
   $("pin").addEventListener("click", function(){ base = last; who = "saved"; $("gl").textContent = "Car to beat"; show(last); park(); say(); $("pin").textContent = "Saved ✓"; setTimeout(function(){ $("pin").textContent = "Make this the car to beat"; }, 1600); });
-  base = simulate();
+  $("wfP").addEventListener("input", rank);
+  base = simulate(); rank();
   addEventListener("resize", function(){ plot(last); });
   last = simulate(); show(last); park();
   addEventListener("scroll", follow, { passive: true }); addEventListener("resize", park);
