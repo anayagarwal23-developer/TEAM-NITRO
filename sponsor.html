@@ -112,7 +112,7 @@ h2 span{color:var(--olo)}
 .cell img.ok{opacity:1}
 .cell:hover{background:#fff}
 .cell:hover img{transform:scale(1.05)}
-@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr);border-radius:18px}}
+@media(max-width:600px){.board{grid-template-columns:repeat(2,1fr);border-radius:18px}}
 @media(max-width:600px){.cell{aspect-ratio:5/4}}
 
 /* get in touch */
@@ -336,12 +336,6 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 ::-webkit-scrollbar-thumb:hover{background:rgb(0 255 204 / .6)}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 
-/* floating "become a sponsor" button on phones */
-.fab{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:15;display:none;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;
-  background:var(--olo);color:#000;font-family:var(--fd);font-weight:700;font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
-  box-shadow:0 14px 40px rgb(0 0 0 / .6),0 0 30px rgb(0 255 204 / .4);transform:translate(-50%,140%);transition:transform .45s var(--ease)}
-.fab.show{transform:translate(-50%,0)}
-@media(max-width:760px){.fab{display:inline-flex}}
 
 /* sponsor board: name tag on hover */
 .cell[title]::after{content:attr(title);position:absolute;left:50%;top:10px;transform:translate(-50%,-6px);padding:5px 11px;border-radius:999px;
@@ -439,7 +433,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .fs .lv-f{display:block;position:absolute;opacity:0;transform:scale(1.12);transition:opacity .35s,transform .5s var(--ease);--b:calc(2.5px / var(--k,1));
   background:linear-gradient(var(--olo) 0 0) 0 0/18% var(--b),linear-gradient(var(--olo) 0 0) 0 0/var(--b) 18%,linear-gradient(var(--olo) 0 0) 100% 0/18% var(--b),linear-gradient(var(--olo) 0 0) 100% 0/var(--b) 18%,linear-gradient(var(--olo) 0 0) 0 100%/18% var(--b),linear-gradient(var(--olo) 0 0) 0 100%/var(--b) 18%,linear-gradient(var(--olo) 0 0) 100% 100%/18% var(--b),linear-gradient(var(--olo) 0 0) 100% 100%/var(--b) 18%;background-repeat:no-repeat}
 .fs[data-i="1"] .lv-f:nth-of-type(1),.fs[data-i="2"] .lv-f:nth-of-type(2),.fs[data-i="3"] .lv-f:nth-of-type(3){opacity:1;transform:none}
-.fs .lv-s{display:block;position:absolute;inset:auto 0 0;height:calc(var(--tx) + 60px);background:linear-gradient(transparent,rgb(0 0 0 / .9) 50%);pointer-events:none}
+.fs .lv-s{display:block;position:absolute;z-index:1;inset:auto 0 0;height:calc(var(--tx) + 60px);background:linear-gradient(transparent,rgb(0 0 0 / .94) 36%);pointer-events:none}
 .fs .lv-s article{position:absolute;left:var(--gut);right:var(--gut);bottom:96px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:10px clamp(28px,5vw,90px);visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .25s,transform .45s var(--ease),visibility 0s .25s}
 .fs .lv-s article.on{visibility:visible;opacity:1;transform:none;transition-delay:.06s,.06s,0s}
 .lv-s h3{margin:0;font-size:clamp(48px,6.2vw,112px);font-weight:900;letter-spacing:-.045em;line-height:.95;color:var(--olo)}.lv-s p{margin:0;max-width:44ch;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:var(--mut)}
@@ -470,7 +464,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .gt-4 > div{display:grid;place-items:center;min-width:0;border:2px dashed rgb(255 255 225 / .25);border-radius:10px;overflow:hidden}
 #gtS{max-width:94%;padding:.35em .7em;border-radius:.4em;background:var(--pink);color:#000;font-size:calc(var(--z,.7) * var(--f,27px));font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gt-4 label{margin-top:8px;font-size:13.5px;color:var(--mut)}.gt-4 input{width:100%;height:32px;margin:0;accent-color:var(--olo)}
-.gt-n{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(36px,4vw,56px);font-size:clamp(19px,1.7vw,24px);font-weight:800;letter-spacing:-.03em}
+.gt-n{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(20px,2.4vw,32px);font-size:clamp(19px,1.7vw,24px);font-weight:800;letter-spacing:-.03em}
 .gt-n input{flex:1 1 240px;max-width:380px;min-height:52px;padding:0 18px;border:1px solid var(--line);border-radius:14px;background:#04060d;color:var(--ink);font:500 17px var(--fd)}
 .gt-n input:focus-visible{outline:2px solid var(--olo);outline-offset:2px}
 @media(max-width:1200px){.gets{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -546,7 +540,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         </p>
         <div class="actions">
           <a class="btn" href="#contact">Get in touch ↓</a>
-          <a class="btn ghost" href="#livery">What you get ↓</a>
+          <a class="btn ghost" href="#get">What you get ↓</a>
         </div>
       </div>
       <div class="hb">
@@ -614,8 +608,20 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   </div>
     </section>
 
-    <section id="livery">
+    <section id="get">
       <div class="eyebrow">What partners get</div>
+      <div class="sh"><h2>Four things,<br><span>with your name&nbsp;on.</span></h2><p>Type your brand and see each one.</p></div>
+      <label class="gt-n" for="gtName"><span>Your brand</span><input id="gtName" type="text" maxlength="28" placeholder="Type your brand" autocomplete="organization"></label>
+      <ul class="gets">
+        <li><div class="gt gt-1" aria-hidden="true"><svg viewBox="-20 -40 1040 400"><path class="hw-r" d="M-600 290H2000"/><use href="#stCar"/><g id="getArt"></g></svg></div><b>Your logo on the car</b><p>On the rear wing, side pod or nose of <span style="white-space:nowrap">G-ORB!T.</span></p></li>
+        <li><div class="gt gt-2" aria-hidden="true"><p>teamnitro.org</p><div><i><img src="/sponsors/gmr.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/safexpress.webp?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/maruti-suzuki.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/jaypee.webp?v=2" alt="" loading="lazy" decoding="async"></i><i class="you" data-brand>Your brand</i><i><img src="/sponsors/adidas.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/bomba.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/athena-education.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/claude.svg?v=1" alt="" loading="lazy" decoding="async"></i></div></div><b>Your logo on this website</b><p>On the partner wall, here and on our home page.</p></li>
+        <li><div class="gt gt-3" aria-hidden="true"><p>To: <b data-brand>your brand</b></p><p>G-ORB!T is now in testing.</p><p>Next stop: race day.</p></div><b>News from the team</b><p>Updates on G-ORB!T, from testing to race day.</p></li>
+        <li><div class="gt gt-4"><div aria-hidden="true"><span id="gtS" data-brand>your brand</span></div><label for="gtZ">Size</label><input id="gtZ" type="range" min="40" max="100" value="70"></div><b>A say in how you’re shown</b><p>Placement and size are agreed with you.</p></li>
+      </ul>
+    </section>
+
+    <section id="livery">
+      <div class="eyebrow">Where your logo goes</div>
       <div class="sh"><h2>Your brand,<br><span>on track.</span></h2><p>This is <b>ORB!TUS</b>, our former car. Logos sat on the <b>rear wing</b>, the <b>side pods</b> and the <b>nose</b>. G-ORB!T has the same spots.</p></div>
       <div class="lv-z" id="lvZ"><div class="lv-in">
       <figure class="lv">
@@ -641,13 +647,6 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <article><h3>Nose</h3><p>The front of the car. It crosses the line before anything else.</p></article>
       </div>
       </div></div>
-      <label class="gt-n" for="gtName"><span>See each one with your name on it</span><input id="gtName" type="text" maxlength="28" placeholder="Type your brand" autocomplete="organization"></label>
-      <ul class="gets">
-        <li><div class="gt gt-1" aria-hidden="true"><svg viewBox="-20 -40 1040 400"><path class="hw-r" d="M-600 290H2000"/><use href="#stCar"/><g id="getArt"></g></svg></div><b>Your logo on the car</b><p>On the rear wing, side pod or nose of <span style="white-space:nowrap">G-ORB!T.</span></p></li>
-        <li><div class="gt gt-2" aria-hidden="true"><p>teamnitro.org</p><div><i><img src="/sponsors/gmr.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/safexpress.webp?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/maruti-suzuki.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/jaypee.webp?v=2" alt="" loading="lazy" decoding="async"></i><i class="you" data-brand>Your brand</i><i><img src="/sponsors/adidas.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/bomba.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/athena-education.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/claude.svg?v=1" alt="" loading="lazy" decoding="async"></i></div></div><b>Your logo on this website</b><p>On the partner wall, here and on our home page.</p></li>
-        <li><div class="gt gt-3" aria-hidden="true"><p>To: <b data-brand>your brand</b></p><p>G-ORB!T is now in testing.</p><p>Next stop: race day.</p></div><b>News from the team</b><p>Updates on G-ORB!T, from testing to race day.</p></li>
-        <li><div class="gt gt-4"><div aria-hidden="true"><span id="gtS" data-brand>your brand</span></div><label for="gtZ">Size</label><input id="gtZ" type="range" min="40" max="100" value="70"></div><b>A say in how you’re shown</b><p>Placement and size are agreed with you.</p></li>
-      </ul>
     </section>
 
     <section id="studio">
@@ -777,7 +776,6 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     </section>
   </main>
 
-<a class="fab" id="fab" href="#contact" aria-hidden="true" tabindex="-1">Become a sponsor <span>→</span></a>
 <footer class="sf">
   <div class="sf-top">
     <div class="sf-lead">
@@ -1038,17 +1036,6 @@ document.querySelectorAll(".cell img").forEach(function(i){
 if("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
 </script>
 <script>
-(function(){
-  var fab=document.getElementById("fab"), hero=document.querySelector(".hero"), contact=document.getElementById("contact"), foot=document.querySelector("footer.sf");
-  if(!fab) return;
-  function upd(){
-    var past=hero.getBoundingClientRect().bottom<0, near=contact.getBoundingClientRect().top<innerHeight*0.9 && foot.getBoundingClientRect().top>0 || foot.getBoundingClientRect().top<innerHeight;
-    var sb=document.querySelector(".studio").getBoundingClientRect(), lz=document.getElementById("lvZ").getBoundingClientRect(), on=past && !near && !(lz.top<innerHeight*.6 && lz.bottom>innerHeight*.5) && !(sb.top<innerHeight*.8 && sb.bottom>innerHeight*.4); fab.classList.toggle("show",on); fab.setAttribute("aria-hidden",on?"false":"true"); fab.tabIndex=on?0:-1;
-  }
-  addEventListener("scroll",function(){ requestAnimationFrame(upd); },{passive:true}); upd();
-})();
-</script>
-<script>
 /* livery spots: pick a spot on ORB!TUS, then try it on G-ORB!T in the studio */
 (function(){
   var lv=document.getElementById("livery"); if(!lv) return;
@@ -1157,6 +1144,17 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   b.addEventListener("click",function(){ set(m.hidden); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!m.hidden){ set(false); b.focus(); } });
   document.addEventListener("click",function(e){ if(!m.hidden&&!b.contains(e.target)&&(!m.contains(e.target)||e.target.closest("a"))) set(false); });
+})();
+</script>
+<script>
+/* arriving by a link such as /sponsor#contact: land at once, and again after late layout above it has settled */
+(function(){
+  if(location.hash.length<2) return; var t=document.getElementById(location.hash.slice(1)); if(!t) return;
+  var de=document.documentElement, moved=false; function mark(){ moved=true; }
+  ["wheel","touchstart","keydown","mousedown"].forEach(function(e){ addEventListener(e,mark,{once:true,passive:true}); });
+  function land(){ if(moved||t.hidden||!t.offsetParent) return; de.style.scrollBehavior="auto"; t.scrollIntoView(); requestAnimationFrame(function(){ de.style.scrollBehavior=""; }); }
+  land(); addEventListener("load",land);
+  if("ResizeObserver" in window){ var ro=new ResizeObserver(land); ro.observe(document.body); setTimeout(function(){ ro.disconnect(); },6000); }
 })();
 </script>
 </body>
