@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="N!TRO Catalyst connects STEM Racing students, mentors and ideas. Join our mentorship community or get in touch with Team N!TRO.">
-<meta property="og:title" content="N!TRO Catalyst — Ideas move faster together.">
-<meta property="og:description" content="A mentorship initiative by Team N!TRO for STEM Racing students and mentors.">
+<meta property="og:title" content="N!TRO Catalyst — free help for STEM Racing teams">
+<meta property="og:description" content="Stuck on your car, portfolio or sponsors? Pick your problem, try three things, then message a mentor.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://teamnitro.org/catalyst">
 <meta property="og:image" content="https://teamnitro.org/og-catalyst.jpg?v=4">
@@ -405,6 +405,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 @media(max-width:360px){header .nav{gap:10px;padding-inline:16px}header nav{gap:12px!important}header .brand img{height:28px;width:auto}header nav a.nav-learn{padding:10px 12px;letter-spacing:.06em}}
 
 /* what are you stuck on */
+.sk-f{display:block;min-height:44px;margin:4px auto 0;padding:0 12px;border:0;background:none;color:var(--olo);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .sk{display:grid;grid-template-columns:minmax(220px,.62fr) minmax(0,2.4fr);gap:16px;align-items:start}
 .sk-tabs{display:grid;gap:8px}
 .sk-tabs button{min-height:54px;padding:12px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;letter-spacing:-.01em;cursor:pointer;transition:border-color .25s,background .25s,color .25s}
@@ -557,7 +558,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="eyebrow">Start with your problem</div>
         <h2>What are you<br><em>stuck on?</em></h2>
       </div>
-      <p>Pick one. You get three things to try now. Tick what you’ve done and it goes into your message to a mentor.</p>
+      <p>Pick one. You get three things to try now. Tick what you’ve done, and your message to a mentor writes itself below.</p>
     </div>
     <div class="sk">
       <div class="sk-tabs" role="tablist" aria-label="Common problems"><button type="button" role="tab" id="sk-b-speed" aria-controls="stuck-speed" aria-selected="true">Our car is slow</button><button type="button" role="tab" id="sk-b-wheels" aria-controls="stuck-wheels" aria-selected="false" tabindex="-1">Wheels rub or wobble</button><button type="button" role="tab" id="sk-b-drag" aria-controls="stuck-drag" aria-selected="false" tabindex="-1">Cutting drag</button><button type="button" role="tab" id="sk-b-runs" aria-controls="stuck-runs" aria-selected="false" tabindex="-1">Every run is different</button><button type="button" role="tab" id="sk-b-portfolio" aria-controls="stuck-portfolio" aria-selected="false" tabindex="-1">Our portfolio</button><button type="button" role="tab" id="sk-b-sponsors" aria-controls="stuck-sponsors" aria-selected="false" tabindex="-1">Finding sponsors</button></div>
@@ -572,7 +573,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="sk-r">
           <div class="sk-art" aria-hidden="true"><svg class="ar-s" viewBox="-420 -110 2060 620"><image href="/img/orbitus.webp" width="1600" height="470"/><path class="go" d="M-380 150H10M-410 225H20M-350 300H10"/><path class="q" d="M0 362H1640"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">Our car is slower than we expected.<br>Race time: <br>Car mass: <br>What we have already tried:</p>
-          <button type="button" class="button primary" data-m="Our car is slower than we expected.|Race time: |Car mass: |What we have already tried: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
+          <button type="button" class="sk-f" data-m="Our car is slower than we expected.|Race time: |Car mass: |What we have already tried: ">Or use the contact form ↓</button></div>
         </div>
       </div>
       <div class="sk-p" role="tabpanel" id="stuck-wheels" data-q="our wheels rub or wobble" aria-labelledby="sk-b-wheels">
@@ -585,7 +586,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="sk-r">
           <div class="sk-art" aria-hidden="true"><svg class="fill ar-w" viewBox="170 70 640 300" preserveAspectRatio="xMidYMid slice"><image href="/img/orbitus.webp" width="1600" height="470"/><circle cx="419" cy="263" r="112"/><path class="q" d="M419 96V368M250 263H590" stroke-dasharray="10 10"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">Our wheels do not roll cleanly.<br>What happens: <br>How our wheels and axles are fitted: <br>What we have already tried:</p>
-          <button type="button" class="button primary" data-m="Our wheels do not roll cleanly.|What happens: |How our wheels and axles are fitted: |What we have already tried: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
+          <button type="button" class="sk-f" data-m="Our wheels do not roll cleanly.|What happens: |How our wheels and axles are fitted: |What we have already tried: ">Or use the contact form ↓</button></div>
         </div>
       </div>
       <div class="sk-p" role="tabpanel" id="stuck-drag" data-q="we want to cut drag" aria-labelledby="sk-b-drag">
@@ -598,7 +599,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="sk-r">
           <div class="sk-art" aria-hidden="true"><svg class="fill ar-d" viewBox="900 20 700 340" preserveAspectRatio="xMaxYMid slice"><image href="/img/orbitus.webp" width="1600" height="470"/><path class="p sw" d="M1590 104C1500 60 1470 130 1400 84S1290 26 1220 74S1100 24 1040 74S950 40 890 88M1590 158C1540 126 1500 182 1460 146S1420 160 1400 146"/><path class="fl" d="M1590 96C1440 84 1330 66 1200 60C1080 56 980 62 890 78M1590 150C1500 146 1450 150 1400 150"/><path class="p" d="M1590 262H1530M1530 262l16-13M1530 262l16 13"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">We want to reduce drag on our car.<br>The part we are looking at: <br>How we have tested it so far: <br>What we want to know:</p>
-          <button type="button" class="button primary" data-m="We want to reduce drag on our car.|The part we are looking at: |How we have tested it so far: |What we want to know: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
+          <button type="button" class="sk-f" data-m="We want to reduce drag on our car.|The part we are looking at: |How we have tested it so far: |What we want to know: ">Or use the contact form ↓</button></div>
         </div>
       </div>
       <div class="sk-p" role="tabpanel" id="stuck-runs" data-q="every run is different" aria-labelledby="sk-b-runs">
@@ -611,7 +612,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="sk-r">
           <div class="sk-art" aria-hidden="true"><svg class="ar-r" viewBox="0 0 700 260"><path class="q" d="M40 226H660"/><path d="M399 30V226" stroke-dasharray="8 9"/><g class="d"><circle style="--x:249px" cx="150" cy="170" r="13"/><circle style="--x:-121px" cx="520" cy="96" r="13"/><circle style="--x:69px" cx="330" cy="60" r="13"/><circle style="--x:-3px" cx="402" cy="188" r="13"/><circle style="--x:-193px" cx="592" cy="150" r="13"/></g><text x="413" y="46">mean</text><text class="q" x="40" y="254">faster</text><text class="q" x="660" y="254" text-anchor="end">slower</text></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">Our run times are not consistent.<br>Our last few times: <br>What we keep the same each run: <br>What we want to know:</p>
-          <button type="button" class="button primary" data-m="Our run times are not consistent.|Our last few times: |What we keep the same each run: |What we want to know: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
+          <button type="button" class="sk-f" data-m="Our run times are not consistent.|Our last few times: |What we keep the same each run: |What we want to know: ">Or use the contact form ↓</button></div>
         </div>
       </div>
       <div class="sk-p" role="tabpanel" id="stuck-portfolio" data-q="our portfolio needs work" aria-labelledby="sk-b-portfolio">
@@ -624,7 +625,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="sk-r">
           <div class="sk-art" aria-hidden="true"><svg class="ar-p" viewBox="0 0 700 260"><g class="pg"><rect x="70" y="34" width="160" height="196" rx="10"/><rect x="270" y="34" width="160" height="196" rx="10"/><rect x="470" y="34" width="160" height="196" rx="10"/></g><path d="M92 66H190M292 66H390M492 66H590"/><path class="q" d="M92 96H208M92 116H190M292 150H408M292 170H408M292 190H372M492 176H608M492 196H570"/><path class="p" d="M96 200L130 172L160 184L206 146M296 126L330 98L362 112L404 88"/><path d="M510 146V126M540 146V108M570 146V92"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">We would like feedback on our portfolio.<br>Which part: <br>What we have so far: <br>What we are unsure about:</p>
-          <button type="button" class="button primary" data-m="We would like feedback on our portfolio.|Which part: |What we have so far: |What we are unsure about: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
+          <button type="button" class="sk-f" data-m="We would like feedback on our portfolio.|Which part: |What we have so far: |What we are unsure about: ">Or use the contact form ↓</button></div>
         </div>
       </div>
       <div class="sk-p" role="tabpanel" id="stuck-sponsors" data-q="we need sponsors" aria-labelledby="sk-b-sponsors">
@@ -637,9 +638,29 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="sk-r">
           <div class="sk-art" aria-hidden="true"><svg class="ar-c" viewBox="-60 -70 1700 560"><image href="/img/orbitus.webp" width="1600" height="470"/><circle cx="190" cy="78" r="66"/><circle cx="160" cy="280" r="84"/><circle cx="1475" cy="290" r="78"/></svg></div>
           <div class="sk-m"><p class="num">Still stuck? Your message is started</p><p class="sk-t">We are looking for sponsors.<br>Who we want to approach: <br>What we can offer them: <br>What we want help with:</p>
-          <button type="button" class="button primary" data-m="We are looking for sponsors.|Who we want to approach: |What we can offer them: |What we want help with: ">Finish it in the form <span aria-hidden="true">↓</span></button></div>
+          <button type="button" class="sk-f" data-m="We are looking for sponsors.|Who we want to approach: |What we can offer them: |What we want help with: ">Or use the contact form ↓</button></div>
         </div>
       </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Still stuck?</div>
+        <h2>Write your<br><em>first message.</em></h2>
+      </div>
+      <p>Mentors can help fastest when they know what’s wrong and what you’ve tried. Fill in what you can. Anything you leave empty is left out.</p>
+    </div>
+    <div class="fm">
+      <div class="fm-in"><div><label for="fmName">Your first name</label><input id="fmName" type="text" maxlength="90" placeholder="A name is enough, no surname" autocomplete="given-name"></div><div><label for="fmTeam">Your team</label><input id="fmTeam" type="text" maxlength="90" placeholder="Team name or school" autocomplete="off"></div><div><label for="fmProb">What’s going wrong</label><input id="fmProb" type="text" maxlength="90" placeholder="The rear wheels rub" autocomplete="off"></div><div><label for="fmTried">What you’ve tried</label><input id="fmTried" type="text" maxlength="180" placeholder="Sanding the axle holes" autocomplete="off"></div>
+        <p class="micro">This stays on your device. Nothing is sent until you press send in WhatsApp.</p>
+      </div>
+      <div class="fm-out">
+        <div class="fm-b"><small>Your first message</small><p id="fmMsg"></p></div>
+        <div class="fm-to" id="fmTo" hidden><p>Open it in WhatsApp, ready to send, for</p><div></div><small>Younger students: ask a parent or teacher first.</small></div>
+        <ol><li><button class="button" type="button" id="fmCopy">Copy message</button></li><li><a class="button" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Open the community <span aria-hidden="true">↗</span></a></li></ol>
       </div>
     </div>
   </section>
@@ -665,26 +686,6 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <p class="cv-e">Example chat</p>
         <div class="cv-c" aria-live="polite"><p class="q"><small></small><span></span></p><p class="a"><small></small><span></span></p><p class="q"><small></small><span></span></p><p class="a"><small></small><span></span></p></div>
         <button type="button" class="button primary" id="cvGo">Start your message <span aria-hidden="true">↓</span></button>
-      </div>
-    </div>
-  </section>
-
-  <section id="first">
-    <div class="sectionhead">
-      <div>
-        <div class="eyebrow">From hello to what’s next</div>
-        <h2>Write your<br><em>first message.</em></h2>
-      </div>
-      <p>Mentors can help fastest when they know what’s wrong and what you’ve tried. Fill in what you can.</p>
-    </div>
-    <div class="fm">
-      <div class="fm-in"><div><label for="fmName">Your first name</label><input id="fmName" type="text" maxlength="90" placeholder="A name is enough, no surname" autocomplete="given-name"></div><div><label for="fmTeam">Your team</label><input id="fmTeam" type="text" maxlength="90" placeholder="Team name or school" autocomplete="off"></div><div><label for="fmProb">What’s going wrong</label><input id="fmProb" type="text" maxlength="90" placeholder="The rear wheels rub" autocomplete="off"></div><div><label for="fmTried">What you’ve tried</label><input id="fmTried" type="text" maxlength="180" placeholder="Sanding the axle holes" autocomplete="off"></div>
-        <p class="micro">This stays on your device. Nothing is sent until you press send in WhatsApp.</p>
-      </div>
-      <div class="fm-out">
-        <div class="fm-b"><small>Your first message</small><p id="fmMsg"></p></div>
-        <div class="fm-to" id="fmTo" hidden><p>Open it in WhatsApp, ready to send, for</p><div></div><small>Younger students: ask a parent or teacher first.</small></div>
-        <ol><li><button class="button" type="button" id="fmCopy">Copy message</button></li><li><a class="button" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Open the community <span aria-hidden="true">↗</span></a></li></ol>
       </div>
     </div>
   </section>
@@ -876,10 +877,12 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   var out=document.getElementById("fmMsg"), btn=document.getElementById("fmCopy"), ids=["fmName","fmTeam","fmProb","fmTried"], blank=["your name","your team","what’s going wrong","what you’ve tried"];
   function parts(){ var v=ids.map(function(id){ return document.getElementById(id).value.trim().replace(/[.\s]+$/,""); });
     return ["Hi, I’m ",[0]," from ",[1],". Our problem: ",[2],". So far we’ve tried: ",[3],". What should we check next?"].map(function(p){ return typeof p==="string"?p:{t:v[p[0]],b:blank[p[0]]}; }); }
-  function plain(){ return parts().map(function(p){ return typeof p==="string"?p:(p.t||"["+p.b+"]"); }).join(""); }
+  /* what is sent: only what was filled in, never a gap */
+  function plain(to){ var v=parts().filter(function(p){ return typeof p!=="string"; }).map(function(p){ return p.t; }), n=v[0], t=v[1];
+    return "Hi"+(to?" "+to:"")+", "+(n&&t?"I’m "+n+" from "+t:n?"I’m "+n:t?"we’re "+t:"we’re a STEM Racing team")+"."+(v[2]?" Our problem: "+v[2]+".":"")+(v[3]?" So far we’ve tried: "+v[3]+".":"")+(v[2]||v[3]?" What should we check next?":" Can we ask you a question?"); }
   function show(){ out.textContent=""; parts().forEach(function(p){
     if(typeof p==="string") out.append(p); else if(p.t) out.append(p.t); else { var i=document.createElement("i"); i.textContent=p.b; out.append(i); } });
-    to.forEach(function(a){ a.href=a.dataset.u+"?text="+encodeURIComponent(plain().replace("Hi, I’m","Hi "+a.dataset.n+", I’m")); }); }
+    to.forEach(function(a){ a.href=a.dataset.u+"?text="+encodeURIComponent(plain(a.dataset.n)); }); }
   /* the mentors come from the list of people near the top, so there is one place to change them */
   var box=document.getElementById("fmTo"), to=[].map.call(document.querySelectorAll("#mentors .mentor"),function(m){
     var a=document.createElement("a"), n=m.querySelector("b").textContent.split(" ")[0]; a.dataset.u=m.href.split("?")[0]; a.dataset.n=n; a.target="_blank"; a.rel="noopener noreferrer"; a.append(m.querySelector(".mentor-av").cloneNode(true),n); box.querySelector("div").append(a); return a; });
@@ -928,7 +931,7 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     if(focus) tabs[i].focus();
   }
   tabs.forEach(function(t,i){
-    t.addEventListener("click",function(){ pick(i); });
+    t.addEventListener("click",function(){ pick(i); carry(pans[i]); });
     t.addEventListener("keydown",function(e){
       var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
       if(d){ e.preventDefault(); pick((i+d+tabs.length)%tabs.length,true); }
@@ -952,14 +955,14 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
     if(raw.indexOf("already tried")<0) raw+="|What we have already tried: ";
     [].forEach.call(ol.children,function(li){ var l=document.createElement("label"), c=document.createElement("input"); c.type="checkbox"; l.append(c); while(li.firstChild) l.append(li.firstChild); li.append(l); li.classList.add("ck"); });
     g.className="sk-g"; g.setAttribute("role","status"); g.innerHTML="<i aria-hidden=true><b></b><b></b><b></b></i><span></span>"; ol.after(g);
-    w2.type="button"; w2.className="button"; w2.textContent="Send it on WhatsApp ↓"; b.after(w2);
+    w2.type="button"; w2.className="button primary"; w2.textContent="Send it to a mentor ↓"; b.before(w2);
     w2.addEventListener("click",function(){ carry(p); document.getElementById("first").scrollIntoView(); document.getElementById("fmName").focus({preventScroll:true}); });
     function upd(){ var d=list(p), n=p.querySelectorAll(".ck input:checked").length;
       p.dataset.n=n; p.style.setProperty("--n",n);
       g.querySelectorAll("b").forEach(function(x,i){ x.classList.toggle("y",i<n); });
       g.lastChild.textContent=n===3?"All three tried. Time to ask a mentor.":n?n+" of 3 tried":"Tick each one as you try it";
       b.dataset.m=raw.replace(/already tried: $/,"already tried: "+d);
-      t.textContent=""; b.dataset.m.split("|").forEach(function(x,i){ if(i) t.append(document.createElement("br")); if(d&&x.indexOf("already tried")>-1){ var y=document.createElement("span"); y.className="y"; y.textContent=d; t.append(x.slice(0,x.length-d.length),y); } else t.append(x); }); }
+      t.textContent="Our problem: "+p.dataset.q+"."; if(d){ var y=document.createElement("span"); y.className="y"; y.textContent=d; t.append(" So far we’ve tried: ",y,"."); } t.append(" What should we check next?"); }
     ol.addEventListener("change",function(){ upd(); carry(p); }); upd();
   });
   var m=document.getElementById("message"), role=document.getElementById("role");
