@@ -20,7 +20,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="N!TRO">
-<link rel="preload" as="image" type="image/webp" href="/logo-team-nitro-lg.webp" imagesrcset="/logo-team-nitro.webp 480w, /logo-team-nitro-md.webp 640w, /logo-team-nitro-lg.webp 1072w" imagesizes="(max-width:462px) 240px, (max-width:1077px) 52vw, 560px" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/logo-team-nitro-lg.webp" imagesrcset="/logo-team-nitro.webp 480w, /logo-team-nitro-md.webp 640w, /logo-team-nitro-lg.webp 1072w" imagesizes="(max-width:700px) 150px, (max-width:1077px) 52vw, 560px" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/img/orbitus.webp" fetchpriority="high">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -145,9 +146,10 @@ a{color:inherit;text-decoration:none}
 .pre-lights i{width:clamp(26px,5vw,46px);height:clamp(26px,5vw,46px);border-radius:50%;
   background:rgb(255 255 225 / .07);border:1px solid rgb(255 255 225 / .14);
   transition:background .08s ease,box-shadow .12s ease,border-color .08s}
-.pre-lights i.on{background:var(--pink);border-color:var(--pink);
-  box-shadow:0 0 30px rgb(240 79 106 / .8),0 0 70px rgb(240 79 106 / .35)}
-.pre-go .pre-lights i{background:rgb(255 255 225 / .05);border-color:rgb(255 255 225 / .1);box-shadow:none}
+.pre-lights i{animation:preOn .08s linear .08s forwards}
+.pre-lights i:nth-child(2){animation-delay:.16s}.pre-lights i:nth-child(3){animation-delay:.24s}.pre-lights i:nth-child(4){animation-delay:.32s}.pre-lights i:nth-child(5){animation-delay:.4s}
+@keyframes preOn{to{background:var(--pink);border-color:var(--pink);box-shadow:0 0 30px rgb(240 79 106 / .8),0 0 70px rgb(240 79 106 / .35)}}
+.pre-go .pre-lights i{animation:none;background:rgb(255 255 225 / .05);border-color:rgb(255 255 225 / .1);box-shadow:none}
 .pre-mark{transition:filter .3s}
 .pre-go .pre-mark{filter:drop-shadow(0 0 28px rgb(0 255 204 / .45))}
 @keyframes preIn{to{opacity:1;transform:none}}
@@ -1468,7 +1470,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
 <!-- PRELOADER -->
 <div class="pre" id="pre" aria-hidden="true">
-  <img class="pre-mark" src="/logo-team-nitro-lg.webp" srcset="/logo-team-nitro.webp 480w, /logo-team-nitro-md.webp 640w, /logo-team-nitro-lg.webp 1072w" sizes="(max-width:462px) 240px, (max-width:1077px) 52vw, 560px" alt="" width="1072" height="355" decoding="sync" fetchpriority="high">
+  <img class="pre-mark" src="/logo-team-nitro-lg.webp" srcset="/logo-team-nitro.webp 480w, /logo-team-nitro-md.webp 640w, /logo-team-nitro-lg.webp 1072w" sizes="(max-width:700px) 150px, (max-width:1077px) 52vw, 560px" alt="" width="1072" height="355" decoding="sync" fetchpriority="high">
   <div class="pre-lights" id="lights"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="pre-sub" id="preSub">STEM RACING</div>
 </div>
@@ -1547,10 +1549,10 @@ document.addEventListener("DOMContentLoaded", function(){
     <a class="btn btn-ghost" href="#results" data-cur>See our results</a>
   </div>
   <div class="ticker rise" style="--d:440ms">
-    <div class="tick"><div class="tick-n"><span class="count" data-to="51">0</span><em>g</em></div><div class="tick-l">Final mass</div></div>
-    <div class="tick"><div class="tick-n"><span class="count" data-to="1.088" data-dec="3">0</span><em>s</em></div><div class="tick-l">Predicted time</div></div>
-    <div class="tick"><div class="tick-n"><span class="count" data-to="3">0</span><em>rd</em></div><div class="tick-l">Regional finals</div></div>
-    <div class="tick"><div class="tick-n"><span class="count" data-to="10">0</span><em>th</em></div><div class="tick-l">National finals</div></div>
+    <div class="tick"><div class="tick-n"><span class="count" data-to="51">51</span><em>g</em></div><div class="tick-l">Final mass</div></div>
+    <div class="tick"><div class="tick-n"><span class="count" data-to="1.088" data-dec="3">1.088</span><em>s</em></div><div class="tick-l">Predicted time</div></div>
+    <div class="tick"><div class="tick-n"><span class="count" data-to="3">3</span><em>rd</em></div><div class="tick-l">Regional finals</div></div>
+    <div class="tick"><div class="tick-n"><span class="count" data-to="10">10</span><em>th</em></div><div class="tick-l">National finals</div></div>
   </div>
   <div class="scroll-cue" aria-hidden="true">Scroll <span></span></div>
   <figure class="hero-car" aria-hidden="true">
@@ -1567,6 +1569,28 @@ document.addEventListener("DOMContentLoaded", function(){
     <span class="ha-go">All results →</span>
   </a>
 </section>
+<script>
+/* intro lights. Runs as soon as the hero is here, not when the whole page is: on a slow connection it is skipped */
+(function(){
+  var pre=document.getElementById("pre"), hero=document.querySelector(".hero"), ends=["pointerdown","keydown","wheel","touchmove"], up=false, seen=false, a=0, b=0;
+  try{ seen=!!sessionStorage.getItem("nitroSeen"); sessionStorage.setItem("nitroSeen","1"); }catch(_){}
+  function finish(){
+    if(up) return; up=window.nitroUp=true; clearTimeout(a); clearTimeout(b);
+    ends.forEach(function(k){ document.removeEventListener(k,finish); });
+    pre.classList.add("gone"); setTimeout(function(){ pre.remove(); },900);
+    document.body.classList.remove("is-locked"); hero.classList.add("in");
+    [].forEach.call(hero.querySelectorAll("h1,.rise"),function(e){ e.classList.add("in"); });
+    if(window.nitroStart) window.nitroStart();
+  }
+  var now=performance.now(), p=performance.getEntriesByName?performance.getEntriesByName("first-contentful-paint")[0]:0;
+  if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches||(!p&&now>1000)){ pre.remove(); finish(); return; }
+  var t=p?now-p.startTime:0;
+  a=setTimeout(function(){ pre.classList.add("pre-go"); document.getElementById("preSub").textContent="LIGHTS OUT"; },Math.max(0,590-t));
+  b=setTimeout(finish,Math.max(0,750-t));
+  /* anyone who starts scrolling, tapping or typing goes straight in */
+  ends.forEach(function(k){ document.addEventListener(k,finish,{passive:true}); });
+})();
+</script>
 
 <div class="band" aria-hidden="true">
   <div class="band-in"><span>3rd <em>Regional Finals</em><i></i>10th <em>National Finals</em><i></i>Team Identity <em>Award 2026</em><i></i>Best Pit Display <em>Nominee</em><i></i></span><span>3rd <em>Regional Finals</em><i></i>10th <em>National Finals</em><i></i>Team Identity <em>Award 2026</em><i></i>Best Pit Display <em>Nominee</em><i></i></span></div>
@@ -1677,7 +1701,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <svg class="bp-photo bp-pins" viewBox="0 0 1600 470" aria-hidden="true"><g data-p="body"><circle class="pr" cx="640" cy="190" r="30"/><circle cx="640" cy="190" r="10"/><path d="M640 180V0"/><text x="656" y="-6" text-anchor="start"><tspan class="t">BODY</tspan><tspan x="656" dy="25">Polyurethane foam, CNC machined</tspan></text></g><g data-p="printed"><circle class="pr" cx="232" cy="60" r="30"/><circle cx="232" cy="60" r="10"/><circle class="pr" cx="1470" cy="262" r="30"/><circle cx="1470" cy="262" r="10"/><path d="M1470 252V70"/><text x="1580" y="24" text-anchor="end"><tspan class="t">PRINTED PARTS</tspan><tspan x="1580" dy="25">MJF PA12 nylon</tspan></text></g><g data-p="wheels"><circle class="pr" cx="410" cy="175" r="30"/><circle cx="410" cy="175" r="10"/><circle class="pr" cx="1303" cy="175" r="30"/><circle cx="1303" cy="175" r="10"/><path d="M410 185V215M410 315V430"/><text x="430" y="425" text-anchor="start"><tspan class="t">WHEELS</tspan><tspan x="430" dy="25">6-spoke SLS nylon</tspan></text></g><g data-p="bearings"><circle class="pr" cx="410" cy="264" r="30"/><circle cx="410" cy="264" r="10"/><circle class="pr" cx="1303" cy="264" r="30"/><circle cx="1303" cy="264" r="10"/><path d="M1303 274V430"/><text x="1283" y="425" text-anchor="end"><tspan class="t">BEARINGS</tspan><tspan x="1283" dy="25">BOCA hybrid ceramic</tspan></text></g></svg>
   </figure>
   <div class="bpw-s">
-    <article class="on" data-part=""><h3>The whole car</h3><p>Every part is there to do one job over twenty metres.</p><dl><div><dt>Final mass</dt><dd><span class="count" data-to="51">0</span><em>g</em></dd></div><div><dt>Predicted time</dt><dd><span class="count" data-to="1.088" data-dec="3">0</span><em>s</em></dd></div></dl></article>
+    <article class="on" data-part=""><h3>The whole car</h3><p>Every part is there to do one job over twenty metres.</p><dl><div><dt>Final mass</dt><dd><span class="count" data-to="51">51</span><em>g</em></dd></div><div><dt>Predicted time</dt><dd><span class="count" data-to="1.088" data-dec="3">1.088</span><em>s</em></dd></div></dl></article>
     <article data-part="body"><h3>Body</h3><p class="k">Polyurethane foam, CNC machined</p><p>Cut on a router, then sanded and finished. Light, stiff, and quick to remake when the design moves on.</p></article>
     <article data-part="printed"><h3>Rear wing</h3><p class="k">PA12 nylon, MJF printed</p><p>Printed, not cut. Strong, precise and the same from one part to the next.</p></article>
     <article data-part="printed"><h3>Nose cone</h3><p class="k">PA12 nylon, MJF printed</p><p>The first thing the air meets, and the front end of the car. Printed in the same nylon as the wing.</p></article>
@@ -1887,9 +1911,9 @@ document.addEventListener("DOMContentLoaded", function(){
   <div class="sp-strip rise" style="--d:120ms">
     <p class="mono">What your backing built in season one</p>
     <div class="sp-nums">
-      <div><b><span class="count" data-to="8">0</span></b><span>Partners on the car</span></div>
-      <div><b><span class="count" data-to="2">0</span></b><span>Finals reached</span></div>
-      <div><b><span class="count" data-to="1">0</span></b><span>National award won</span></div>
+      <div><b><span class="count" data-to="8">8</span></b><span>Partners on the car</span></div>
+      <div><b><span class="count" data-to="2">2</span></b><span>Finals reached</span></div>
+      <div><b><span class="count" data-to="1">1</span></b><span>National award won</span></div>
     </div>
   </div>
   <div class="board rise">
@@ -2087,7 +2111,6 @@ document.querySelectorAll(".fld").forEach(function(f){
   if("ResizeObserver" in window) new ResizeObserver(function(){ if(bx.clientWidth!==W){ W=bx.clientWidth; draw(); } }).observe(bx);
 });
 </script>
-<script src="js/lenis-1.3.4.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -2099,7 +2122,8 @@ document.querySelectorAll(".fld").forEach(function(f){
 
   /* ---------- SMOOTH SCROLL (wheel/trackpad only; touch stays native) ---------- */
   var lenis = null;
-  if(!RM && window.Lenis && matchMedia("(pointer:fine)").matches){
+  if(!RM && matchMedia("(pointer:fine)").matches){ var ls = document.createElement("script"); ls.src = "js/lenis-1.3.4.min.js"; ls.onload = smooth; document.head.append(ls); }
+  function smooth(){
     lenis = new Lenis({ lerp: 0.11, smoothWheel: true, virtualScroll: function(e){ if(window.nitroSlow && lenis) window.nitroSlow(e, lenis); } });
     (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
@@ -2125,44 +2149,13 @@ document.querySelectorAll(".fld").forEach(function(f){
   /* after the line reveal (1.05s + stagger) the mask is no longer needed */
   function settle(el){ setTimeout(function(){ el.classList.add("settled"); }, 1400); }
 
-  /* ---------- PRELOADER: F1 start lights ---------- */
   function startSite(){
     document.body.classList.remove("is-locked");
-    if(lenis) lenis.start();
     var hero = $(".hero");
     if(hero){ hero.classList.add("in"); settle(hero); }
   }
-  var pre = $("#pre");
-  if(lenis && document.body.classList.contains("is-locked")) lenis.stop();
-  var seen = false;
-  try{ seen = !!sessionStorage.getItem("nitroSeen"); }catch(_){}
-  if(RM || seen){
-    if(pre) pre.remove();
-    startSite();
-  }else{
-    var bulbs = $$("#lights i"), n = 0, outT = 0, doneT = 0, finished = false, ends = ["pointerdown", "keydown", "wheel", "touchmove"];
-    var finish = function(){
-      if(finished) return;
-      finished = true;
-      clearInterval(seq); clearTimeout(outT); clearTimeout(doneT);
-      ends.forEach(function(k){ document.removeEventListener(k, finish); });
-      pre.classList.add("gone");
-      try{ sessionStorage.setItem("nitroSeen","1"); }catch(_){}
-      startSite();
-      setTimeout(function(){ if(pre) pre.remove(); }, 900);
-    };
-    var seq = setInterval(function(){
-      if(n < bulbs.length){ bulbs[n].classList.add("on"); n++; return; }
-      clearInterval(seq);
-      outT = setTimeout(function(){
-        pre.classList.add("pre-go");
-        $("#preSub").textContent = "LIGHTS OUT";
-        doneT = setTimeout(finish, 160);
-      }, 110);
-    }, 80);
-    /* anyone who starts scrolling, tapping or typing goes straight in */
-    ends.forEach(function(k){ document.addEventListener(k, finish, {passive:true}); });
-  }
+  /* the intro itself runs from the small script under the hero */
+  if(window.nitroUp) startSite(); else window.nitroStart = startSite;
 
   /* ---------- REVEALS ---------- */
   var io = new IntersectionObserver(function(en){
@@ -2198,8 +2191,9 @@ document.querySelectorAll(".fld").forEach(function(f){
     });
   },{threshold:.5});
   $$(".count").forEach(function(el){
-    if(RM){ el.textContent = parseFloat(el.dataset.to).toFixed(parseInt(el.dataset.dec||"0",10)); }
-    else cio.observe(el);
+    /* the real number is in the page; the hero never counts, so it is right from the first look */
+    if(RM || el.closest(".ticker") || el.getBoundingClientRect().top < innerHeight) return;
+    el.textContent = "0"; cio.observe(el);
   });
 
   /* ---------- SCROLL SPEED: drives hero streaks ---------- */
@@ -2649,7 +2643,7 @@ document.querySelectorAll(".fld").forEach(function(f){
   var r=document.getElementById("lp"); if(!r) return;
   var RM=matchMedia("(prefers-reduced-motion: reduce)").matches, ip=document.getElementById("lpIn"), gp=document.getElementById("lpGo"), car=document.getElementById("lpC"),
       b=r.querySelectorAll(".lp-b"), ar=r.querySelectorAll("article"), play=document.getElementById("lpPlay"), num=document.getElementById("lpN"), LI=ip.getTotalLength(), LG=gp.getTotalLength();
-  function near(x,y){ var m=1e9,f=0; for(var i=0;i<=400;i++){ var q=gp.getPointAtLength(LG*i/400), d=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y); if(d<m){ m=d; f=LG*i/400; } } return f; }
+  function near(x,y){ var m=1e9,f=0; function go(a,b,s){ for(;a<=b;a+=s){ var q=gp.getPointAtLength(a), d=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y); if(d<m){ m=d; f=a; } } } go(0,LG,LG/40); go(f-LG/40,f+LG/40,LG/400); return f; }
   /* one distance line: 0 to LI is the way in, then the loop */
   var AT=[0,LI,LI+near(575,101),LI+near(430,420)], pos=0, lap=1, cur=0, raf=0, wait=0, on=false, seen=false;
   var dots=AT.map(function(a){ var q=pt(a), c=document.createElementNS("http://www.w3.org/2000/svg","circle"); c.setAttribute("cx",q.x); c.setAttribute("cy",q.y); c.setAttribute("r",11); document.getElementById("lpD").append(c); return c; });
