@@ -1206,11 +1206,18 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .roster[data-hl] .mem .rc[data-a]{background:none;border-color:var(--line-2)}
 @media(max-width:1000px){.roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
-  .roster{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gut));padding:4px var(--gut) 14px;scroll-padding-inline:var(--gut);scrollbar-width:none}
-  .roster::-webkit-scrollbar{display:none}
-  .roster > .mem{flex:0 0 82%;scroll-snap-align:start}
-  .roster > .mem.rise{opacity:1;transform:none}
+  /* one list, nobody hidden; the role blocks stay in view and light up for the person being read */
+  .roster{display:block;margin-top:10px}
+  .roster > .mem,.roster > .mem:hover{padding:26px 0 14px;border-width:1px 0 0;border-color:var(--line-2);border-radius:0;background:none;transform:none;overflow:visible}
+  .roster > .mem:first-child{border-top:0}.mem::before{display:none}.mem-i{display:none}
+  .mem-n{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:42px;color:var(--pink);transition:color .3s}
+  .mem-s{margin:0;white-space:nowrap}.mem-r{margin-top:10px}.mem .rc{padding:11px 0}.mem .rc:first-child{border-top:0}
+  .rmix{position:sticky;top:var(--ht,72px);z-index:4;margin:18px calc(-1 * var(--gut)) 0;padding:12px var(--gut) 10px}
+  .rmix.pin{background:linear-gradient(#020508 78%,rgb(2 5 8 / .82));box-shadow:0 12px 18px -14px #000}
+  .rmix.rise{opacity:1;transform:none}.rmix-cap{margin-top:8px}
+  .rmix-bar{height:14px}.rmix-bar i{min-width:0}
 }
+@media(max-width:360px){.mem-n{font-size:31px;gap:8px}}
 
 
 /* what's next: G-ORB!T on the test stage */
@@ -1741,6 +1748,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <button type="button" data-a="br"><i></i>Brand &amp; media</button>
     <button type="button" data-a="op"><i></i>Operations</button>
   </div>
+  <div class="tm">
   <div class="rmix rise" style="--d:80ms">
     <div class="rmix-bar" id="rmix" aria-hidden="true"></div>
     <p class="rmix-cap mono" id="rmixCap"></p>
@@ -1752,6 +1760,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <article class="mem rise" style="--d:180ms"><div class="mem-i">04</div><h3 class="mem-n">Vivaan</h3><div class="mem-r"><span class="rc" data-a="en"><b>Aerodynamics Specialist</b><small>Studies how air moves around the car</small></span><span class="rc" data-a="op"><b>Non-Technical Lead</b><small>Leads the work away from the car</small></span><span class="rc" data-a="op"><b>Resource Manager</b><small>Makes sure we have what we need</small></span></div></article>
     <article class="mem rise" style="--d:240ms"><div class="mem-i">05</div><h3 class="mem-n">Aarna</h3><div class="mem-r"><span class="rc" data-a="op"><b>Project Manager</b><small>Keeps the season on schedule</small></span><span class="rc" data-a="br"><b>Graphic Designer</b><small>Creates our visuals</small></span></div></article>
     <article class="mem rise" style="--d:300ms"><div class="mem-i">06</div><h3 class="mem-n">Rudrav</h3><div class="mem-r"><span class="rc" data-a="en"><b>Technical Head</b><small>Oversees the technical side</small></span><span class="rc" data-a="en"><b>Co-Design Engineer</b><small>Helps design the car</small></span><span class="rc" data-a="br"><b>Portfolio Manager</b><small>Looks after the portfolios for the judges</small></span></div></article>
+  </div>
   </div>
 
   <aside class="advisor rise" style="--d:120ms">
@@ -2844,10 +2853,6 @@ document.addEventListener("DOMContentLoaded", function(){
   Array.prototype.forEach.call(document.querySelectorAll(".rleg button"), function(b){
     var a = b.getAttribute("data-a"), em = document.createElement("em");
     em.textContent = count[a]; b.appendChild(em);
-    b.addEventListener("click", function(){ /* swipe row on phones: bring the first match into view */
-      var f = r.querySelector('.rc[data-a="'+a+'"]');
-      if(f && r.scrollWidth > r.clientWidth + 4) r.scrollTo({left: f.closest(".mem").offsetLeft - mems[0].offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
-    });
     b.addEventListener("mouseenter", function(){ bar.setAttribute("data-hl", a); cap.innerHTML = "<b>" + count[a] + " of " + total + " roles</b> are " + names[a].replace("&","&amp;"); });
     b.addEventListener("mouseleave", function(){ var p = document.querySelector('.rleg button[aria-pressed="true"]'); if(p){ p.dispatchEvent(new Event("mouseenter")); } else { bar.removeAttribute("data-hl"); base(); } });
   });
@@ -2864,6 +2869,19 @@ document.addEventListener("DOMContentLoaded", function(){
     });
     m.addEventListener("mouseleave", function(){ bar.removeAttribute("data-m"); Array.prototype.forEach.call(bar.children, function(i){ i.classList.remove("on"); }); base(); });
   });
+  /* phones: the person crossing the upper middle of the screen lights up their blocks */
+  var ph = matchMedia("(max-width:700px)"), who = -1, tick = 0;
+  function read(){
+    tick = 0; var on = -1, y = innerHeight * .5, bx = bar.parentNode; if(ph.matches && hd) bx.classList.toggle("pin", bx.getBoundingClientRect().top < hd.getBoundingClientRect().bottom + 2);
+    if(ph.matches && !document.querySelector('.rleg button[aria-pressed="true"]')) Array.prototype.forEach.call(mems, function(m, i){ var q = m.getBoundingClientRect(); if(q.top <= y && q.bottom > y) on = i; });
+    if(on === who) return;
+    if(who > -1) mems[who].dispatchEvent(new Event("mouseleave"));
+    who = on; if(on > -1) mems[on].dispatchEvent(new Event("mouseenter"));
+  }
+  function ask(){ if(!tick) tick = requestAnimationFrame(read); }
+  addEventListener("scroll", ask, {passive:true}); addEventListener("resize", ask);
+  var hd = document.getElementById("hdr"); function top(){ if(hd) document.documentElement.style.setProperty("--ht", Math.round(hd.getBoundingClientRect().height) + "px"); } top(); addEventListener("scroll", function(){ if(ph.matches) top(); }, {passive:true});
+  Array.prototype.forEach.call(document.querySelectorAll(".rleg button"), function(b){ b.addEventListener("click", function(){ if(!ph.matches) return; if(who > -1){ mems[who].dispatchEvent(new Event("mouseleave")); who = -1; } b.dispatchEvent(new Event(b.getAttribute("aria-pressed") === "true" ? "mouseenter" : "mouseleave")); }); });
   if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ bar.parentNode.classList.add("in"); io.disconnect(); } }, {threshold:.4});
     io.observe(bar);
@@ -2914,10 +2932,6 @@ document.addEventListener("DOMContentLoaded", function(){
   build(); addEventListener("scroll", aim, {passive:true}); addEventListener("load", build);
   if("ResizeObserver" in window) new ResizeObserver(build).observe(track); else addEventListener("resize", build);
 });
-</script>
-<script>
-/* swipe rows on phones can be reached and scrolled with a keyboard */
-addEventListener("load",function(){ [["#roster","The team"]].forEach(function(x){ var r=document.querySelector(x[0]); if(r&&r.scrollWidth>r.clientWidth+4){ r.tabIndex=0; r.setAttribute("role","group"); r.setAttribute("aria-label",x[1]); } }); });
 </script>
 <script>
 /* about: the predicted run beside something familiar. Scrolling drives it; the button plays it in real time. Rivals: steady speed x time */
