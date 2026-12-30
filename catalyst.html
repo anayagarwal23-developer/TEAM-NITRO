@@ -1054,7 +1054,8 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   var de=document.documentElement, moved=false; function mark(){ moved=true; }
   ["wheel","touchstart","keydown","mousedown"].forEach(function(e){ addEventListener(e,mark,{once:true,passive:true}); });
   function land(){ if(moved||t.hidden||!t.offsetParent) return; de.style.scrollBehavior="auto"; t.scrollIntoView(); requestAnimationFrame(function(){ de.style.scrollBehavior=""; }); }
-  addEventListener("load",function(){ land(); setTimeout(land,250); setTimeout(land,900); });
+  land(); addEventListener("load",land);
+  if("ResizeObserver" in window){ var ro=new ResizeObserver(land); ro.observe(document.body); setTimeout(function(){ ro.disconnect(); },6000); }
 })();
 </script>
 </body>
