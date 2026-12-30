@@ -480,6 +480,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .mm a:last-child{border-bottom:0}
 @media(max-width:700px){.mb{display:grid}header nav a:not(.nav-learn){display:none!important}header nav{gap:12px!important}}
 @media(min-width:701px){.mm{display:none}}
+[aria-invalid=true]{border-color:var(--pink)!important}
 </style>
 </head>
 <body>
@@ -799,12 +800,15 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   /* sends directly through FormSubmit; if that fails it opens an email draft so nothing is lost */
   var btn = form.querySelector('button[type="submit"]');
   function say(text, err){ status.textContent = text; status.classList.toggle("err", !!err); }
+  /* tell screen readers which box is wrong, until it is changed */
+  ["name","email","message"].forEach(function(n){ var x = form.elements[n]; x.addEventListener("input", function(){ x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); }); });
+  function wrong(x){ x.setAttribute("aria-invalid", "true"); x.setAttribute("aria-describedby", "status"); x.focus(); }
   form.addEventListener("submit", function(event){
     event.preventDefault();
     var f = form.elements, name = f.name.value.trim(), email = f.email.value.trim(), message = f.message.value.trim();
-    if(!name){ say("Please add your name.", true); f.name.focus(); return; }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("Please add an email address we can reply to.", true); f.email.focus(); return; }
-    if(!message){ say("Please add a short introduction.", true); f.message.focus(); return; }
+    if(!name){ say("Please add your name.", true); wrong(f.name); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("Please add an email address we can reply to.", true); wrong(f.email); return; }
+    if(!message){ say("Please add a short introduction.", true); wrong(f.message); return; }
     var role = f.role.options[f.role.selectedIndex].text;
     var subject = "N!TRO Catalyst — " + role;
     var body = "Hello N!TRO,\n\nMy name is " + name + " (" + email + "). I would like to " + role.toLowerCase() + ".\n\n" + message + "\n\nBest wishes,\n" + name;
