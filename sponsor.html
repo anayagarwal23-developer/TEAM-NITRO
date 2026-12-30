@@ -511,6 +511,14 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .mm a:last-child{border-bottom:0}
 @media(max-width:700px){.mb{display:grid}header nav a:not(.nav-learn){display:none!important}header nav{gap:12px!important}}
 @media(min-width:701px){.mm{display:none}}
+/* firefox draws its own grey and white sliders: match the ones every other browser shows */
+input[type=range]{color-scheme:dark}
+@supports(-moz-appearance:none){
+  input[type=range]{-moz-appearance:none;appearance:none;background:none!important;border:0!important;padding:0!important;box-shadow:none}
+  input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgb(255 255 225 / .16)}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--olo)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--olo)}
+}
 </style>
 </head>
 <body>
@@ -1155,6 +1163,14 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   function land(){ if(moved||t.hidden||!t.offsetParent) return; de.style.scrollBehavior="auto"; t.scrollIntoView(); requestAnimationFrame(function(){ de.style.scrollBehavior=""; }); }
   land(); addEventListener("load",land);
   if("ResizeObserver" in window){ var ro=new ResizeObserver(land); ro.observe(document.body); setTimeout(function(){ ro.disconnect(); },6000); }
+})();
+</script>
+<script>
+/* keep our names on one line: browsers break after "-", and Firefox also after "!" */
+(function(){
+  var ff=!!(window.CSS && CSS.supports && CSS.supports("-moz-appearance","none") && /Gecko\//.test(navigator.userAgent)), j="\u2060", n,
+      w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(t){ return /N!T|B!T/.test(t.data) && !t.parentNode.closest("script,style,noscript,svg,textarea,option") ? 1 : 2; }});
+  while((n=w.nextNode())){ var s=n.data.replace(/G-ORB!T/g,"G-"+j+"ORB!T"); if(ff) s=s.replace(/(N|B)!T/g,"$1!"+j+"T"); if(s!==n.data) n.data=s; }
 })();
 </script>
 </body>

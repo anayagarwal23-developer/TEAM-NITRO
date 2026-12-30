@@ -453,9 +453,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .sk-p li.ck{padding:0}.sk-p li.ck::before{display:none}
 .ck label{position:relative;display:block;margin:0;padding:16px 0 16px 48px;font:inherit;letter-spacing:0;text-transform:none;color:inherit;cursor:pointer}
 .ck input{position:absolute;left:0;top:16px;width:32px;height:32px;margin:0;padding:0;appearance:none;-webkit-appearance:none;border:1.5px solid rgb(0 255 204 / .55);border-radius:10px;background:transparent;cursor:pointer;transition:background .2s,border-color .2s}
-.ck input:checked{background:var(--olo);border-color:var(--olo)}
-.ck label::after{content:"";position:absolute;left:11px;top:22px;width:10px;height:15px;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .2s;pointer-events:none}
-.ck label:has(:checked)::after{transform:rotate(45deg) scale(1)}
+.ck input:checked{background:var(--olo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 16.5l5 5L23.5 11' fill='none' stroke='%23000' stroke-width='3.4'/%3E%3C/svg%3E") center/100%;border-color:var(--olo)}
 .ck label:hover input{border-color:var(--olo)}
 .sk-g{display:flex;align-items:center;gap:14px;margin:18px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
 .sk-g i{display:flex;gap:5px}.sk-g i b{width:26px;height:6px;border-radius:3px;background:rgb(255 255 225 / .16);transition:background .3s}.sk-g i b.y{background:var(--olo)}
@@ -1059,6 +1057,14 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   function land(){ if(moved||t.hidden||!t.offsetParent) return; de.style.scrollBehavior="auto"; t.scrollIntoView(); requestAnimationFrame(function(){ de.style.scrollBehavior=""; }); }
   land(); addEventListener("load",land);
   if("ResizeObserver" in window){ var ro=new ResizeObserver(land); ro.observe(document.body); setTimeout(function(){ ro.disconnect(); },6000); }
+})();
+</script>
+<script>
+/* keep our names on one line: browsers break after "-", and Firefox also after "!" */
+(function(){
+  var ff=!!(window.CSS && CSS.supports && CSS.supports("-moz-appearance","none") && /Gecko\//.test(navigator.userAgent)), j="\u2060", n,
+      w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(t){ return /N!T|B!T/.test(t.data) && !t.parentNode.closest("script,style,noscript,svg,textarea,option") ? 1 : 2; }});
+  while((n=w.nextNode())){ var s=n.data.replace(/G-ORB!T/g,"G-"+j+"ORB!T"); if(ff) s=s.replace(/(N|B)!T/g,"$1!"+j+"T"); if(s!==n.data) n.data=s; }
 })();
 </script>
 </body>
