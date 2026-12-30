@@ -226,6 +226,17 @@ footer.sf p{margin:0}
 
 /* mentor contact cards */
 .contact > div{min-width:0}
+@media(min-width:861px){.contact > div{position:sticky;top:120px}}
+#people .mentors{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:0}
+#people .mentor{flex-direction:column;align-items:flex-start;gap:0;padding:24px 22px 20px;border-radius:20px}
+#people .mentor:last-child{grid-column:auto}
+#people .mentor-av{width:72px;height:72px;font-size:23px}
+#people .mentor-tx{margin-top:26px}#people .mentor-tx b{font-size:clamp(20px,1.7vw,24px);font-weight:800;letter-spacing:-.035em;line-height:1.1}#people .mentor-tx small{margin-top:8px;font-size:13.5px}
+#people .mentor-go{margin:22px 0 0;font-weight:700;font-size:15px}#people .micro{margin-top:18px}
+@media(max-width:1160px){#people .mentors{grid-template-columns:1fr;gap:10px}
+  #people .mentor{flex-direction:row;align-items:center;gap:16px;padding:14px 18px 14px 14px}#people .mentor-av{width:56px;height:56px;font-size:18px}#people .mentor-tx{margin:0}#people .mentor-tx small{margin-top:5px}#people .mentor-go{margin:0 0 0 auto;white-space:nowrap}}
+@media(max-width:480px){#people .mentor-tx b{font-size:18px}}
+@media(max-width:374px){#people .mentor{gap:12px;padding-right:14px}#people .mentor-go{font-size:0}#people .mentor-go span{font-size:20px}}
 .mentors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px;margin-top:20px}
 .mentor{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;
   transition:border-color .3s,transform .4s var(--ease),background .3s}
@@ -485,7 +496,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       <a class="is-here" href="/catalyst" aria-current="page">Catalyst</a>
       <a class="hide-xs" href="/sponsor">Sponsor</a>
       <a class="hide-xs" href="/learn">Learn</a>
-      <a class="nav-learn" href="/sponsor#contact">Contact us</a>
+      <a class="nav-learn" href="#contact">Contact us</a>
       <button type="button" class="mb" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><i></i></button>
     </nav>
   </div>
@@ -518,9 +529,27 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   <div class="facts">
     <a class="fact" href="#contact"><b>Free</b><span>No cost to join, ask or learn.</span></a>
     <a class="fact" href="/learn"><b>7</b><span>Worked topics with real numbers, plus a race simulator.</span></a>
-    <a class="fact" href="#contact"><b>5</b><span>People you can message directly about your car.</span></a>
+    <a class="fact" href="#people"><b>5</b><span>People you can message directly about your car.</span></a>
     <a class="fact" href="/#results"><b>10<small>th</small></b><span>At nationals in our first season. Learn from a team that raced.</span></a>
   </div>
+
+  <section id="people">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Talk to a human</div>
+        <h2>Five people.<br><em>One message away.</em></h2>
+      </div>
+      <p>Pick anyone. Say who you are, what your question is, and agree a time before calling. Younger students: ask a parent or teacher first.</p>
+    </div>
+    <div class="mentors" id="mentors">
+      <a class="mentor" href="https://wa.me/919899629300?text=Hi%20Aryeh%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">AV</span><span class="mentor-tx"><b>Aryeh Vij</b><small>+91 98996 29300</small></span><span class="mentor-go">Message <span aria-hidden="true">↗</span></span></a>
+      <a class="mentor" href="https://wa.me/917827280072?text=Hi%20Reyansh%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">RG</span><span class="mentor-tx"><b>Reyansh Gupta</b><small>+91 78272 80072</small></span><span class="mentor-go">Message <span aria-hidden="true">↗</span></span></a>
+      <a class="mentor" href="https://wa.me/917042950311?text=Hi%20Vivaan%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">VP</span><span class="mentor-tx"><b>Vivaan Puri</b><small>+91 70429 50311</small></span><span class="mentor-go">Message <span aria-hidden="true">↗</span></span></a>
+      <a class="mentor" href="https://wa.me/919711629101?text=Hi%20Rudrav%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">RK</span><span class="mentor-tx"><b>Rudrav Khaitan</b><small>+91 97116 29101</small></span><span class="mentor-go">Message <span aria-hidden="true">↗</span></span></a>
+      <a class="mentor" href="https://wa.me/919811294878?text=Hi%20Shubham%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">ST</span><span class="mentor-tx"><b>Shubham Taneja</b><small>+91 98112 94878</small></span><span class="mentor-go">Message <span aria-hidden="true">↗</span></span></a>
+    </div>
+    <p class="micro">Opens WhatsApp with a first line ready. Mentors are not always free straight away.</p>
+  </section>
 
   <section id="stuck">
     <div class="sectionhead">
@@ -615,37 +644,6 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     </div>
   </section>
 
-  <section id="learn">
-    <div class="sectionhead">
-      <div>
-        <div class="eyebrow">Learn with N!TRO</div>
-        <h2>The physics of<br><em>twenty metres.</em></h2>
-      </div>
-      <p>A race simulator and seven worked topics. Free for every team.</p>
-    </div>
-    <div class="qr-z" id="qrZ"><div class="qr" id="qr">
-      <div class="qr-l">
-        <h3>Spoil the car. See what it costs.</h3>
-        <div class="qr-t" role="group" aria-label="Changes to your car">
-          <button type="button" aria-pressed="true" data-c="m"><b>Add 10 g</b><span></span></button>
-          <button type="button" aria-pressed="false" data-c="c"><b>Blunter shape</b><span></span></button>
-          <button type="button" aria-pressed="false" data-c="b"><b>Dusty bearings</b><span></span></button>
-        </div>
-        <p class="qr-n">Worked out with the same example model as our Learn page. It is not a race prediction.</p>
-        <a class="button" href="/learn#bench">Try every setting <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="qr-r">
-        <div class="qr-s" aria-hidden="true"><i></i><i></i><i></i>
-          <div class="qr-w"><em>ORB!TUS <b></b></em><img id="qrA" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
-          <div class="qr-w"><em>Your car <b></b></em><img id="qrB" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
-          <b class="qr-f"></b>
-        </div>
-        <div class="qr-o"><p role="status"><b id="qrG"></b><span id="qrX"></span></p><button type="button" class="button primary" id="qrGo">Race again</button></div>
-      </div>
-    </div></div>
-    <div class="tp"><h3>Seven topics, explained with real numbers</h3><div class="tp-g"><a href="/learn#t1"><i>1</i><b>Bearings &amp; friction</b><span>What slows the wheels</span></a><a href="/learn#t2"><i>2</i><b>Newton’s third law</b><span>Why gas out means car forward</span></a><a href="/learn#t3"><i>3</i><b>Drag maths</b><span>Why twice the speed is four times the drag</span></a><a href="/learn#t4"><i>4</i><b>Substitution</b><span>Putting numbers into a formula</span></a><a href="/learn#t5"><i>5</i><b>Launch energy</b><span>Where the push goes</span></a><a href="/learn#t6"><i>6</i><b>The CO₂ cartridge</b><span>Why it goes cold</span></a><a href="/learn#t7"><i>7</i><b>Race data</b><span>Runs, averages and odd results</span></a></div></div>
-  </section>
-
   <section id="mentorship">
     <div class="sectionhead">
       <div>
@@ -691,6 +689,37 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     </div>
   </section>
 
+  <section id="learn">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Learn with N!TRO</div>
+        <h2>The physics of<br><em>twenty metres.</em></h2>
+      </div>
+      <p>A race simulator and seven worked topics. Free for every team.</p>
+    </div>
+    <div class="qr-z" id="qrZ"><div class="qr" id="qr">
+      <div class="qr-l">
+        <h3>Spoil the car. See what it costs.</h3>
+        <div class="qr-t" role="group" aria-label="Changes to your car">
+          <button type="button" aria-pressed="true" data-c="m"><b>Add 10 g</b><span></span></button>
+          <button type="button" aria-pressed="false" data-c="c"><b>Blunter shape</b><span></span></button>
+          <button type="button" aria-pressed="false" data-c="b"><b>Dusty bearings</b><span></span></button>
+        </div>
+        <p class="qr-n">Worked out with the same example model as our Learn page. It is not a race prediction.</p>
+        <a class="button" href="/learn#bench">Try every setting <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="qr-r">
+        <div class="qr-s" aria-hidden="true"><i></i><i></i><i></i>
+          <div class="qr-w"><em>ORB!TUS <b></b></em><img id="qrA" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
+          <div class="qr-w"><em>Your car <b></b></em><img id="qrB" src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"></div>
+          <b class="qr-f"></b>
+        </div>
+        <div class="qr-o"><p role="status"><b id="qrG"></b><span id="qrX"></span></p><button type="button" class="button primary" id="qrGo">Race again</button></div>
+      </div>
+    </div></div>
+    <div class="tp"><h3>Seven topics, explained with real numbers</h3><div class="tp-g"><a href="/learn#t1"><i>1</i><b>Bearings &amp; friction</b><span>What slows the wheels</span></a><a href="/learn#t2"><i>2</i><b>Newton’s third law</b><span>Why gas out means car forward</span></a><a href="/learn#t3"><i>3</i><b>Drag maths</b><span>Why twice the speed is four times the drag</span></a><a href="/learn#t4"><i>4</i><b>Substitution</b><span>Putting numbers into a formula</span></a><a href="/learn#t5"><i>5</i><b>Launch energy</b><span>Where the push goes</span></a><a href="/learn#t6"><i>6</i><b>The CO₂ cartridge</b><span>Why it goes cold</span></a><a href="/learn#t7"><i>7</i><b>Race data</b><span>Runs, averages and odd results</span></a></div></div>
+  </section>
+
   <section id="faq">
    <div class="faq-wrap">
     <div class="sectionhead faq-head">
@@ -698,7 +727,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
         <div class="eyebrow">Questions</div>
         <h2>Good to <em>know.</em></h2>
         <p class="faq-more">Still have a question? <a href="#contact">Ask the team →</a></p>
-        <a class="faq-ppl" href="#mentors"><span class="stk" aria-hidden="true"><i>AV</i><i>RG</i><i>VP</i><i>RK</i><i>ST</i></span><span><b>5 people</b> you can message directly</span></a>
+        <a class="faq-ppl" href="#people"><span class="stk" aria-hidden="true"><i>AV</i><i>RG</i><i>VP</i><i>RK</i><i>ST</i></span><span><b>5 people</b> you can message directly</span></a>
       </div>
     </div>
     <div class="faq"><details class="faq-i"><summary>Who is Catalyst for?<span aria-hidden="true"></span></summary><p>STEM Racing students and teams at any stage, from a first car to a national final, and anyone with experience they’d like to share.</p></details><details class="faq-i"><summary>Does it cost anything?<span aria-hidden="true"></span></summary><p>No. The mentorship community and the Learn lessons are free.</p></details><details class="faq-i"><summary>How do I get help?<span aria-hidden="true"></span></summary><p>Join the WhatsApp community and introduce yourself with your team, your interests and one specific question. You can also use the form below or email N!TRO.</p></details><details class="faq-i"><summary>Can I become a mentor?<span aria-hidden="true"></span></summary><p>Yes. Choose “Offer mentorship” in the form below, or introduce yourself in the community and say what experience you’d like to share.</p></details><details class="faq-i"><summary>Is it safe for younger students?<span aria-hidden="true"></span></summary><p>Check WhatsApp’s group privacy settings before sharing personal information, and involve a parent or teacher before arranging a call.</p></details></div>
@@ -715,15 +744,6 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
           <a class="button" href="https://chat.whatsapp.com/GtGfKBvYK9OKvBppyefecZ" target="_blank" rel="noopener noreferrer">Open WhatsApp community ↗</a>
         </div>
         <p class="micro">WhatsApp opens externally. Check its group privacy settings before sharing personal information.</p>
-        <div class="eyebrow" style="margin-top:38px">Talk to a human</div>
-        <p>Mentor contacts supplied by N!TRO. Introduce yourself, explain your question, and arrange a suitable time before calling. Availability is not guaranteed. Younger students: involve a parent or teacher.</p>
-        <div class="mentors" id="mentors">
-          <a class="mentor" href="https://wa.me/919899629300?text=Hi%20Aryeh%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">AV</span><span class="mentor-tx"><b>Aryeh Vij</b><small>+91 98996 29300</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
-          <a class="mentor" href="https://wa.me/917827280072?text=Hi%20Reyansh%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">RG</span><span class="mentor-tx"><b>Reyansh Gupta</b><small>+91 78272 80072</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
-          <a class="mentor" href="https://wa.me/917042950311?text=Hi%20Vivaan%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">VP</span><span class="mentor-tx"><b>Vivaan Puri</b><small>+91 70429 50311</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
-          <a class="mentor" href="https://wa.me/919711629101?text=Hi%20Rudrav%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">RK</span><span class="mentor-tx"><b>Rudrav Khaitan</b><small>+91 97116 29101</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
-          <a class="mentor" href="https://wa.me/919811294878?text=Hi%20Shubham%2C%20I%20found%20you%20on%20the%20N%21TRO%20Catalyst%20page.%20My%20team%20is%3A%20" target="_blank" rel="noopener noreferrer"><span class="mentor-av" aria-hidden="true">ST</span><span class="mentor-tx"><b>Shubham Taneja</b><small>+91 98112 94878</small></span><span class="mentor-go" aria-hidden="true">↗</span></a>
-        </div>
       </div>
       <!-- sent through FormSubmit to the recipient field; opens an email draft if that ever fails -->
       <form id="intro" novalidate>
@@ -761,7 +781,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     </div>
     <nav class="sf-cols" aria-label="Footer">
       <div><p class="sf-h">The team</p><a href="/#about">About</a><a href="/#engineering">The car</a><a href="/#team">Team</a><a href="/#results">Results</a><a href="/#timeline">Timeline</a></div>
-      <div><p class="sf-h">Get involved</p><a href="/sponsor">Sponsor us</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a><a href="/sponsor#contact">Contact us</a></div>
+      <div><p class="sf-h">Get involved</p><a href="/sponsor">Sponsor us</a><a href="/catalyst">Catalyst</a><a href="/learn">Learn</a><a href="#contact">Contact us</a></div>
       <div><p class="sf-h">Follow</p><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:aryeh.vij@icloud.com">Email us</a></div>
     </nav>
   </div>
@@ -860,7 +880,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
   function show(){ out.textContent=""; parts().forEach(function(p){
     if(typeof p==="string") out.append(p); else if(p.t) out.append(p.t); else { var i=document.createElement("i"); i.textContent=p.b; out.append(i); } });
     to.forEach(function(a){ a.href=a.dataset.u+"?text="+encodeURIComponent(plain().replace("Hi, I’m","Hi "+a.dataset.n+", I’m")); }); }
-  /* the mentors come from the contact list lower down, so there is one place to change them */
+  /* the mentors come from the list of people near the top, so there is one place to change them */
   var box=document.getElementById("fmTo"), to=[].map.call(document.querySelectorAll("#mentors .mentor"),function(m){
     var a=document.createElement("a"), n=m.querySelector("b").textContent.split(" ")[0]; a.dataset.u=m.href.split("?")[0]; a.dataset.n=n; a.target="_blank"; a.rel="noopener noreferrer"; a.append(m.querySelector(".mentor-av").cloneNode(true),n); box.querySelector("div").append(a); return a; });
   box.hidden=!to.length;
@@ -1025,6 +1045,16 @@ if("serviceWorker" in navigator && location.protocol === "https:") addEventListe
   b.addEventListener("click",function(){ set(m.hidden); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!m.hidden){ set(false); b.focus(); } });
   document.addEventListener("click",function(e){ if(!m.hidden&&!b.contains(e.target)&&(!m.contains(e.target)||e.target.closest("a"))) set(false); });
+})();
+</script>
+<script>
+/* arriving by a link such as /catalyst#contact: land at once, and again after late layout above it has settled */
+(function(){
+  if(location.hash.length<2) return; var t=document.getElementById(location.hash.slice(1)); if(!t) return;
+  var de=document.documentElement, moved=false; function mark(){ moved=true; }
+  ["wheel","touchstart","keydown","mousedown"].forEach(function(e){ addEventListener(e,mark,{once:true,passive:true}); });
+  function land(){ if(moved||t.hidden||!t.offsetParent) return; de.style.scrollBehavior="auto"; t.scrollIntoView(); requestAnimationFrame(function(){ de.style.scrollBehavior=""; }); }
+  addEventListener("load",function(){ land(); setTimeout(land,250); setTimeout(land,900); });
 })();
 </script>
 </body>
