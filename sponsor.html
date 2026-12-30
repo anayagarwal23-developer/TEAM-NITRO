@@ -262,7 +262,7 @@ footer.sf{padding-inline:0}
 /* sticky glass header, same feel as Catalyst and Learn */
 header.top{position:sticky;top:0;z-index:10;padding-block:12px;isolation:isolate}
 header.top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
-  background:rgb(0 0 0 / .72);border-bottom:1px solid rgb(0 255 204 / .14);
+  background:rgb(0 0 0 / .9);border-bottom:1px solid rgb(0 255 204 / .14);
   backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 html{scroll-padding-top:96px}
 /* where we finished in the whole field */
@@ -456,7 +456,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
 .gt-2 > div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:calc(100% - 26px);margin-top:8px}
 .gt-2 i{display:grid;place-items:center;min-width:0;min-height:0;padding:6px;border-radius:5px;background:#f6f4ee;font-style:normal;overflow:hidden}
 .gt-2 img{max-width:84%;max-height:30px;width:auto;height:auto}
-.gt-2 .you{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-content:center;padding:4px;background:var(--pink);color:#000;font-size:12.5px;font-weight:800;line-height:1.15;text-align:center;overflow-wrap:anywhere;box-shadow:0 0 22px rgb(240 79 106 / .55)}
+.gt-2 .you b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:100%}.gt-2 .you{padding:4px;background:var(--pink);color:#000;font-size:12.5px;font-weight:800;line-height:1.15;text-align:center;overflow-wrap:anywhere;box-shadow:0 0 22px rgb(240 79 106 / .55)}
 .gt-3{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px}
 .gt-3 p{width:fit-content;max-width:100%;padding:11px 14px;border-radius:14px 14px 14px 4px;background:rgb(255 255 225 / .1);font-size:15px;line-height:1.35}
 .gt-3 p:first-child{padding:0 2px 4px;background:none;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gt-3 b{color:var(--olo)}
@@ -614,7 +614,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
       <label class="gt-n" for="gtName"><span>Your brand</span><input id="gtName" type="text" maxlength="28" placeholder="Type your brand" autocomplete="organization"></label>
       <ul class="gets">
         <li><div class="gt gt-1" aria-hidden="true"><svg viewBox="-20 -40 1040 400"><path class="hw-r" d="M-600 290H2000"/><use href="#stCar"/><g id="getArt"></g></svg></div><b>Your logo on the car</b><p>On the rear wing, side pod or nose of <span style="white-space:nowrap">G-ORB!T.</span></p></li>
-        <li><div class="gt gt-2" aria-hidden="true"><p>teamnitro.org</p><div><i><img src="/sponsors/gmr.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/safexpress.webp?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/maruti-suzuki.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/jaypee.webp?v=2" alt="" loading="lazy" decoding="async"></i><i class="you" data-brand>Your brand</i><i><img src="/sponsors/adidas.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/bomba.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/athena-education.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/claude.svg?v=1" alt="" loading="lazy" decoding="async"></i></div></div><b>Your logo on this website</b><p>On the partner wall, here and on our home page.</p></li>
+        <li><div class="gt gt-2" aria-hidden="true"><p>teamnitro.org</p><div><i><img src="/sponsors/gmr.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/safexpress.webp?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/maruti-suzuki.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/jaypee.webp?v=2" alt="" loading="lazy" decoding="async"></i><i class="you"><b data-brand>Your brand</b></i><i><img src="/sponsors/adidas.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/bomba.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/athena-education.svg?v=2" alt="" loading="lazy" decoding="async"></i><i><img src="/sponsors/claude.svg?v=1" alt="" loading="lazy" decoding="async"></i></div></div><b>Your logo on this website</b><p>On the partner wall, here and on our home page.</p></li>
         <li><div class="gt gt-3" aria-hidden="true"><p>To: <b data-brand>your brand</b></p><p>G-ORB!T is now in testing.</p><p>Next stop: race day.</p></div><b>News from the team</b><p>Updates on G-ORB!T, from testing to race day.</p></li>
         <li><div class="gt gt-4"><div aria-hidden="true"><span id="gtS" data-brand>your brand</span></div><label for="gtZ">Size</label><input id="gtZ" type="range" min="40" max="100" value="70"></div><b>A say in how you’re shown</b><p>Placement and size are agreed with you.</p></li>
       </ul>

@@ -162,7 +162,7 @@ a{color:inherit;text-decoration:none}
   padding:18px var(--gut);
   transition:padding .4s var(--ease),background .4s,backdrop-filter .4s,border-color .4s;
   border-bottom:1px solid transparent}
-.hdr.stuck{padding:12px var(--gut);background:rgb(0 0 0 / .62);border-bottom-color:var(--line);
+.hdr.stuck{padding:12px var(--gut);background:rgb(0 0 0 / .9);border-bottom-color:var(--line);
   backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
 .brand{font-size:21px;font-weight:900;letter-spacing:-.05em;font-variation-settings:"wdth" 108;
   color:var(--pink);transition:text-shadow .35s}
@@ -1240,19 +1240,18 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .gstage > *{position:relative}
 .gstage[data-v="1"]::before{opacity:1}
 .gs-car > g{transition:opacity .6s}
-.g-car{clip-path:inset(-60px -60px -60px -60px);transition:opacity .6s,clip-path 1.4s var(--ease),filter .6s,transform 1s var(--ease)!important}
+.g-car{transition:opacity .6s,transform 1s var(--ease)!important}
 .gw path,.gw circle{fill:none;stroke:var(--olo);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
-.g-blk{clip-path:inset(-20px -20px -20px -20px);transition:opacity .6s,clip-path 1.4s var(--ease)!important}
 .gw,.g-blk,.g-cut,.g-fin,.g-ad{opacity:0}.g-ad{transition:opacity .5s}
 .g-cut{transform:translateX(980px);transition:opacity .4s,transform 1.4s var(--ease)!important}
 [data-v="1"] .gw{opacity:1}[data-v="1"] .gw *{stroke-dashoffset:0;transition:stroke-dashoffset 1.8s ease}
 [data-v="1"] .g-car,[data-v="1"] .g-air,[data-v="2"] .g-air,[data-v="4"] .g-air{opacity:0}
-[data-v="2"] .g-blk{opacity:1;clip-path:inset(-20px 44.1% -20px -20px)}
-[data-v="2"] .gw{opacity:1;clip-path:inset(-20px 43.5% -20px -20px)}[data-v="2"] .gw *{stroke:#8b8461;stroke-dashoffset:0}
-[data-v="2"] .g-car{filter:grayscale(1) brightness(2.1) sepia(.3);clip-path:inset(-60px -60px -60px 56.7%)}
+[data-v="2"] .g-blk{opacity:1;clip-path:url(#gsL)}
+[data-v="2"] .gw{opacity:1;clip-path:url(#gsL)}[data-v="2"] .gw *{stroke:#8b8461;stroke-dashoffset:0}
+[data-v="2"] .g-car{filter:url(#gsRaw);clip-path:url(#gsR)}
 [data-v="2"] .g-cut{opacity:1;transform:translateX(560px)}
 [data-v="3"] .g-ad{opacity:1}
-[data-v="4"] .g-fin{opacity:.75}[data-v="4"] .g-car{filter:brightness(.28);transform:translateX(70px)}
+[data-v="4"] .g-fin{opacity:.75}[data-v="4"] .g-car{filter:url(#gsDim);transform:translateX(70px)}
 @media(max-width:700px){.gs-car{padding:26px 10px 10px}.gs-cap{flex-direction:column;align-items:stretch}.gs-cta{text-align:center}.gs-cap > div{min-height:146px}}
 /* scroll builds the car: draw the outline, cut the block, then paint and air */
 @media screen{
@@ -1267,11 +1266,8 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .gs-z.sc .gtrack{padding-inline:calc(var(--gx) / 2)}
 /* phones: a camera stays with the pen and the cutter, then pulls back to the whole car */
 @media(max-width:700px){.gs-z.sc .gs-car{padding:0 10px;transform:translateX(var(--px,0)) scale(var(--k,1));transition:background-color .5s,transform .12s linear}.gs-z.sc [data-v="4"] .gs-car{transform:none}.gs-z.sc .gs-cap,.gs-z.sc .gtrack{z-index:1}}
-.gs-z.sc .g-car{transition:opacity .5s,filter .6s!important}.gs-z.sc .g-blk{transition:opacity .4s!important}.gs-z.sc .g-cut{transition:opacity .3s!important}
+.gs-z.sc .g-car{transition:opacity .5s!important}.gs-z.sc .g-blk{transition:opacity .4s!important}.gs-z.sc .g-cut{transition:opacity .3s!important}
 .gs-z.sc [data-v="1"] .gw *{stroke-dashoffset:var(--dr,0);transition:none}
-.gs-z.sc [data-v="2"] .g-blk{clip-path:inset(-20px var(--cb) -20px -20px)}
-.gs-z.sc [data-v="2"] .gw{clip-path:inset(-20px var(--cw) -20px -20px)}
-.gs-z.sc [data-v="2"] .g-car{clip-path:inset(-60px -60px -60px var(--cc))}
 .gs-z.sc [data-v="2"] .g-cut{transform:translateX(var(--cx))}
 }
 @media(max-height:760px) and (min-width:701px){.gs-z.sc .gs-cap{padding-bottom:14px}.gs-z.sc .gs-cap h3{font-size:44px;margin:6px 0}.gs-z.sc .gtrack-steps button{padding:16px 4px 14px;gap:8px}.gs-z.sc .gtrack-steps::before,.gs-z.sc .gtrack-steps::after{top:24px}}
@@ -1990,6 +1986,10 @@ document.addEventListener("DOMContentLoaded", function(){
   <div class="gs-z" id="gsZ">
   <div class="gstage rise" data-v="3" style="--d:120ms">
     <svg class="gs-car" viewBox="0 10 1000 300" role="img" aria-label="Stylised drawing of G-ORB!T with air flowing over it">
+      <!-- the cut line and the unpainted car are drawn with svg clips and filters: Safari ignores the css versions inside an svg -->
+      <defs><clipPath id="gsL"><rect id="gsLr" x="-200" y="-100" width="760" height="600"/></clipPath><clipPath id="gsR"><rect id="gsRr" x="560" y="-100" width="1000" height="600"/></clipPath>
+      <filter id="gsRaw" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1120" height="420" color-interpolation-filters="sRGB"><feColorMatrix values="0.478 1.609 0.162 0 0 0.461 1.552 0.157 0 0 0.415 1.395 0.141 0 0 0 0 0 1 0"/></filter>
+      <filter id="gsDim" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1120" height="420" color-interpolation-filters="sRGB"><feColorMatrix values=".28 0 0 0 0 0 .28 0 0 0 0 0 .28 0 0 0 0 0 1 0"/></filter></defs>
       <g class="g-air"><path class="gs-f f1" d="M-60 40C200 40 330 70 460 62S760 34 1060 40"/><path class="gs-f f2" d="M-60 84C160 96 300 118 400 96S640 50 780 50S960 40 1060 58"/><path class="gs-f f3" d="M-60 132C40 140 120 158 220 142S390 108 450 92S640 74 760 66S930 38 1060 30"/><path class="gs-f f4" d="M-60 296C200 300 700 300 1060 292"/></g>
       <g class="g-fin" stroke="#ffffe1" stroke-width="16" stroke-dasharray="16 16"><path d="M20 52V292"/><path d="M36 68V292"/><path d="M52 52V292"/></g>
       <g class="g-blk"><path d="M46 70L66 52H966L946 70Z" fill="#fffbe0"/><path d="M946 70L966 52V272L946 291Z" fill="#a9a48b"/><rect x="46" y="70" width="900" height="221" fill="#ddd8bb"/></g>
@@ -2176,31 +2176,6 @@ document.querySelectorAll(".fld").forEach(function(f){
     en.forEach(function(e){ e.target.classList.toggle("off", !e.isIntersecting); });
   },{rootMargin:"150px 0px"});
   $$("main section, main .band, .ftr").forEach(function(el){ rest.observe(el); });
-
-  /* ---------- COUNTERS ---------- */
-  function runCount(el){
-    var to  = parseFloat(el.dataset.to),
-        dec = parseInt(el.dataset.dec || "0",10),
-        dur = 1500, t0 = performance.now();
-    function tick(now){
-      var p = Math.min((now - t0)/dur, 1);
-      var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (to * e).toFixed(dec);
-      if(p < 1) requestAnimationFrame(tick);
-      else el.textContent = to.toFixed(dec);
-    }
-    requestAnimationFrame(tick);
-  }
-  var cio = new IntersectionObserver(function(en){
-    en.forEach(function(e){
-      if(e.isIntersecting){ runCount(e.target); cio.unobserve(e.target); }
-    });
-  },{threshold:.5});
-  $$(".count").forEach(function(el){
-    /* the real number is in the page; the hero never counts, so it is right from the first look */
-    if(RM || el.closest(".ticker") || el.getBoundingClientRect().top < innerHeight) return;
-    el.textContent = "0"; cio.observe(el);
-  });
 
   /* ---------- SCROLL SPEED: drives hero streaks ---------- */
   var vel = 0, lastY = window.scrollY, velOn = false;
@@ -2734,7 +2709,7 @@ document.querySelectorAll(".fld").forEach(function(f){
   t.querySelector(".gtrack-steps").style.setProperty("--p",(now-1)/3);
   show(now);
   /* scroll mode, where the whole panel fits on the screen */
-  var box=["g-blk","gw","g-car"].map(function(c){ return st.querySelector("."+c).getBBox(); }), line=t.querySelector(".gtrack-steps");
+  var gsLr=document.getElementById("gsLr"), gsRr=document.getElementById("gsRr"), line=t.querySelector(".gtrack-steps");
   function sc(){ return z.classList.contains("sc"); }
   function fit(){
     if(still||now!==3||(innerWidth===w0&&Math.abs(innerHeight-h0)<120)) return; w0=innerWidth; h0=innerHeight;
@@ -2750,7 +2725,7 @@ document.querySelectorAll(".fld").forEach(function(f){
     var m=Math.max(0,Math.min(1,(u-.77)/.14)), f; m=m*m*(3-2*m); f=u<.32?Math.min(1,u/.24):x/980; f+=(.5-f)*m;
     st.style.setProperty("--k",(zoom-(zoom-1.05)*m).toFixed(3)); st.style.setProperty("--px",((.5-f)*(1-m)*(zoom-1)*100).toFixed(2)+"%");
     st.style.setProperty("--cx",x.toFixed(1)+"px");
-    st.style.setProperty("--cb",(box[0].x+box[0].width-x).toFixed(1)+"px"); st.style.setProperty("--cw",(box[1].x+box[1].width-x).toFixed(1)+"px"); st.style.setProperty("--cc",(x-box[2].x).toFixed(1)+"px");
+    gsLr.setAttribute("width",(x+200).toFixed(1)); gsRr.setAttribute("x",x.toFixed(1));
     line.style.setProperty("--p",(u<.3?u/.3/3:u<.8?1/3+(u-.3)/1.5:2/3).toFixed(3));
     if(v!==last){ last=v; show(v); }
   }
