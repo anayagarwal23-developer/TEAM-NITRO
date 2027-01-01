@@ -298,8 +298,8 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .faq-wrap .faq-head{position:sticky;top:calc(var(--hdr,76px) + 40px);margin:0;display:block}
 .faq-wrap .faq{max-width:none}
 .faq-more{margin:22px 0 0;color:var(--mut);font-size:16px}
-.faq-more a{color:var(--olo);border-bottom:1px solid rgb(0 255 204 / .4);padding-bottom:2px;transition:border-color .25s}
-.faq-more a:hover{border-color:var(--olo)}
+.faq-more a{display:inline-block;padding:12px 0;color:var(--olo);text-decoration:underline;text-decoration-color:rgb(0 255 204 / .4);text-underline-offset:5px;transition:border-color .25s}
+.faq-more a:hover{text-decoration-color:var(--olo)}
 @media(max-width:900px){.faq-wrap{grid-template-columns:1fr}.faq-wrap .faq-head{position:static}}
 .faq-i{border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .3s}
 .faq-i[open]{border-color:rgb(0 255 204 / .45)}
