@@ -2,11 +2,17 @@
   "name": "Team N!TRO",
   "short_name": "N!TRO",
   "description": "Team N!TRO, STEM Racing team from The British School, New Delhi.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
+  "shortcuts": [
+    { "name": "Learn", "url": "/learn", "description": "Try the physics on a real car" },
+    { "name": "Catalyst", "url": "/catalyst", "description": "Free help from students who have raced" },
+    { "name": "Sponsor us", "url": "/sponsor", "description": "Put your brand on G-ORB!T" }
+  ],
   "icons": [
     { "src": "/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
