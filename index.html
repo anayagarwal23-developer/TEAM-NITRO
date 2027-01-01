@@ -21,7 +21,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="N!TRO">
 <link rel="preload" as="image" type="image/webp" href="/logo-team-nitro-lg.webp" imagesrcset="/logo-team-nitro.webp 480w, /logo-team-nitro-md.webp 640w, /logo-team-nitro-lg.webp 1072w" imagesizes="(max-width:700px) 150px, (max-width:1077px) 52vw, 560px" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="/img/orbitus.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/img/orbitus-sm.webp" media="(max-width:960px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/img/orbitus.webp" media="(min-width:960.1px)" fetchpriority="high">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -1592,7 +1593,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <svg viewBox="0 0 1000 300">
       <g class="hc-streak"><path d="M-160 150H40"/><path d="M-260 196H20"/><path d="M-120 236H60"/><path d="M-200 112H90"/></g>
       <path class="hc-ground" d="M0 282H1000"/>
-      <g class="hc-car"><image href="/img/orbitus.webp" x="0" y="60" width="1000" height="293" preserveAspectRatio="xMidYMid meet"/></g>
+      <g class="hc-car"><image href="/img/orbitus-sm.webp" x="0" y="60" width="1000" height="293" preserveAspectRatio="xMidYMid meet"/></g>
     </svg>
     <figcaption><span></span>ORB!TUS · our former car</figcaption>
   </figure>
@@ -1875,7 +1876,7 @@ document.addEventListener("DOMContentLoaded", function(){
       <path d="M14 34L70 18V160L14 178Z" fill="#0d1330"/><path d="M346 34L290 18V160L346 178Z" fill="#0d1330"/><rect x="70" y="18" width="220" height="142" fill="url(#ptW)"/>
       <path d="M14 34L70 18H290L346 34" fill="none" stroke="#00ffcc" stroke-width="2.5"/>
       <g class="pt-l"><path d="M130 18L96 160H164Z" fill="url(#ptL)"/><path d="M230 18L196 160H264Z" fill="url(#ptL)"/></g>
-      <image href="/logo-team-nitro-lg.webp" x="118" y="32" width="124" height="46"/>
+      <image href="/logo-team-nitro.webp" x="118" y="32" width="124" height="46"/>
       <path d="M26 66L58 58M26 82L58 75M26 98L50 93" stroke="#f04f6a" stroke-width="3" stroke-linecap="round"/><path d="M334 66L302 58M334 82L302 75M334 98L310 93" stroke="#00ffcc" stroke-width="3" stroke-linecap="round"/>
       <image href="/img/orbitus.webp" x="82" y="91" width="196" height="58"/>
       <path d="M62 148H298L316 164H44Z" fill="#3a3d4a"/><path d="M44 164H316V200H44Z" fill="#0b0d16"/><path d="M44 164H316" stroke="#f04f6a" stroke-width="2.5"/><path d="M0 200H360" stroke="#ffffe1" stroke-opacity=".18"/></svg>
