@@ -551,7 +551,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 /* bench presets */
 .presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px}
 .presets span{margin-right:4px;font-size:13px;color:var(--mut)}
-.presets button{min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13.5px;cursor:pointer;transition:border-color .2s,background .2s}
+.presets button{min-height:42px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:13.5px;cursor:pointer;transition:border-color .2s,background .2s}
 .presets button:hover{border-color:rgb(0 255 204 / .5);background:rgb(0 255 204 / .06)}
 
 .cols>*{min-width:0}
@@ -691,12 +691,18 @@ sub{font-size:.72em;line-height:0}
 @media(max-width:700px){.mb{display:grid}header nav a:not(.nav-learn){display:none!important}header nav{gap:12px!important}}
 @media(min-width:701px){.mm{display:none}}
 /* firefox draws its own grey and white sliders: match the ones every other browser shows */
-input[type=range]{color-scheme:dark}
+input[type=range]{color-scheme:dark;--t:18px}
+@media(pointer:coarse){input[type=range]{--t:26px;min-height:44px!important}.slider input[type=range]{margin-top:0}}
+/* chrome, edge and safari: same slider as firefox, filled up to the handle by the small script at the end */
+.rg input[type=range]{-webkit-appearance:none;appearance:none;min-height:var(--t);background:none!important;border:0!important;padding:0!important;box-shadow:none;cursor:pointer}
+.rg input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--olo) calc(var(--t) / 2 + (100% - var(--t)) * var(--p,.5)),rgb(255 255 225 / .16) 0)}
+.rg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:var(--t);height:var(--t);margin-top:calc((6px - var(--t)) / 2);border:0;border-radius:50%;background:var(--olo)}
+.rg input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgb(0 255 204 / .3)}
 @supports(-moz-appearance:none){
   input[type=range]{-moz-appearance:none;appearance:none;background:none!important;border:0!important;padding:0!important;box-shadow:none}
   input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgb(255 255 225 / .16)}
   input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--olo)}
-  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--olo)}
+  input[type=range]::-moz-range-thumb{width:var(--t);height:var(--t);border:0;border-radius:50%;background:var(--olo)}
 }
 /* computers: the race stays in view while the sliders move */
 @media(min-width:901px) and (min-height:540px){.bench > .track{position:sticky;top:calc(var(--hdr,76px) + 8px);z-index:5;padding-block:14px;box-shadow:0 18px 40px -10px #000}
@@ -1531,6 +1537,18 @@ input[type=range]{color-scheme:dark}
   var ff=!!(window.CSS && CSS.supports && CSS.supports("-moz-appearance","none") && /Gecko\//.test(navigator.userAgent)), j="\u2060", n,
       w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(t){ return /N!T|B!T/.test(t.data) && !t.parentNode.closest("script,style,noscript,svg,textarea,option") ? 1 : 2; }});
   while((n=w.nextNode())){ var s=n.data.replace(/G-ORB!T/g,"G-"+j+"ORB!T"); if(ff) s=s.replace(/(N|B)!T/g,"$1!"+j+"T"); if(s!==n.data) n.data=s; }
+})();
+</script>
+<script>
+/* sliders: keep the coloured part level with the handle, whoever moves it */
+(function(){
+  var d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
+  if(!d||!d.set||!window.CSS||CSS.supports("-moz-appearance","none")) return;
+  function paint(e){ var a=+e.min||0,b=e.max===""?100:+e.max; e.style.setProperty("--p",b>a?Math.max(0,Math.min(1,(+d.get.call(e)-a)/(b-a))):0); }
+  Object.defineProperty(HTMLInputElement.prototype,"value",{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){ d.set.call(this,v); if(this.type==="range") paint(this); }});
+  document.addEventListener("input",function(e){ if(e.target.type==="range") paint(e.target); },true);
+  document.querySelectorAll("input[type=range]").forEach(paint);
+  document.documentElement.classList.add("rg");
 })();
 </script>
 </body>
