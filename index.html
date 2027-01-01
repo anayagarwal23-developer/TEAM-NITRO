@@ -247,11 +247,11 @@ section[id]{scroll-margin-top:92px}
    the negative margin cancels the padding so layout is unchanged */
 .line{display:block;overflow:hidden;padding-block:.16em;margin-block:-.16em}
 .line > span{display:block;transform:translateY(140%);
-  transition:transform 1.05s var(--ease) var(--d,0ms)}
+  transition:transform .7s var(--ease) var(--d,0ms)}
 .in .line > span{transform:none}
 .settled .line{overflow:visible}
 .rise{opacity:0;transform:translateY(26px);
-  transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+  transition:opacity .6s var(--ease) var(--d,0ms),transform .6s var(--ease) var(--d,0ms)}
 .in.rise,.in .rise{opacity:1;transform:none}
 
 h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.045em;line-height:.9;
@@ -2189,8 +2189,9 @@ document.querySelectorAll(".fld").forEach(function(f){
     en.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add("in"); settle(e.target); io.unobserve(e.target); }
     });
-  },{threshold:.14, rootMargin:"0px 0px -6% 0px"});
-  $$(".sec, .rise, .hero h1").forEach(function(el){ io.observe(el); });
+  },{threshold:.14, rootMargin:"0px 0px 10% 0px"});
+  /* headlines are watched on their own: a full-screen section is so tall that its 14% arrives after the headline has gone */
+  $$(".sec, .sec h2, .rise, .hero h1").forEach(function(el){ io.observe(el); });
 
   /* ---------- REST: loops stop while their section is off screen ---------- */
   var rest = new IntersectionObserver(function(en){
