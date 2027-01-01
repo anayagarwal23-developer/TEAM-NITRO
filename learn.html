@@ -1529,6 +1529,8 @@ input[type=range]{color-scheme:dark;--t:18px}
   b.addEventListener("click",function(){ set(m.hidden); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!m.hidden){ set(false); b.focus(); } });
   document.addEventListener("click",function(e){ if(!m.hidden&&!b.contains(e.target)&&(!m.contains(e.target)||e.target.closest("a"))) set(false); });
+  /* tabbing on past the last link closes it, so nobody ends up on a link behind it */
+  [b,m].forEach(function(x){ x.addEventListener("focusout",function(e){ var t=e.relatedTarget; if(!m.hidden&&t&&t!==b&&!m.contains(t)) set(false); }); });
 })();
 </script>
 <script>
@@ -1549,6 +1551,30 @@ input[type=range]{color-scheme:dark;--t:18px}
   document.addEventListener("input",function(e){ if(e.target.type==="range") paint(e.target); },true);
   document.querySelectorAll("input[type=range]").forEach(paint);
   document.documentElement.classList.add("rg");
+})();
+</script>
+<script>
+/* screen readers: say a slider's value with its unit ("51 g", not "51") */
+(function(){
+  var own=[].filter.call(document.querySelectorAll("input[type=range]"),function(e){ return e.hasAttribute("aria-valuetext"); });
+  function tell(){ document.querySelectorAll("input[type=range]").forEach(function(e){
+    if(own.indexOf(e)>-1) return; var b=e.labels&&e.labels[0]&&e.labels[0].querySelector("b"), t=b?b.textContent.trim():e.id==="gtZ"?e.value+"%":"";
+    if(t&&e.getAttribute("aria-valuetext")!==t) e.setAttribute("aria-valuetext",t); }); }
+  tell(); ["input","click"].forEach(function(k){ document.addEventListener(k,function(){ setTimeout(tell,0); }); });
+})();
+</script>
+<script>
+/* keyboard: whatever you tab to is never left under the header or another pinned part */
+(function(){
+  var tab=false;
+  addEventListener("keydown",function(e){ tab=e.key==="Tab"; },true); addEventListener("pointerdown",function(){ tab=false; },true);
+  function hidden(e){ var r=e.getBoundingClientRect(); if(!r.width||!r.height) return false;
+    return ![.2,.5,.8].some(function(f){ var t=document.elementFromPoint(r.left+r.width*f,r.top+r.height/2); return t&&(e.contains(t)||t.contains(e)&&t!==document.body&&t!==document.documentElement&&t.tagName!=="MAIN"&&t.tagName!=="SECTION"); }); }
+  document.addEventListener("focusin",function(ev){ if(!tab) return; var e=ev.target;
+    if(e.closest("header,#menu,.mm,.skip")) return;
+    requestAnimationFrame(function(){ if(document.activeElement!==e||!hidden(e)) return;
+      var r=e.getBoundingClientRect(); if(r.left<0||r.right>innerWidth){ e.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"}); return; }
+      scrollBy({top:r.top+r.height/2-innerHeight*.62,behavior:"instant"}); }); });
 })();
 </script>
 </body>
