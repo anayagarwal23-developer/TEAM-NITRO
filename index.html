@@ -199,13 +199,18 @@ a{color:inherit;text-decoration:none}
 /* size follows both width and height so all links fit on short phones */
 .menu a{padding:min(10px,1.1vh) 0;font-size:clamp(24px,min(8.6vw,5.4vh),46px);font-weight:900;letter-spacing:-.045em;
   opacity:0;transform:translateY(18px);
-  transition:opacity .55s var(--ease) var(--d,0ms),transform .55s var(--ease) var(--d,0ms),color .3s}
+  transition:opacity .4s var(--ease) var(--d,0ms),transform .4s var(--ease) var(--d,0ms),color .3s}
 .menu a:active{color:var(--olo)}
-.menu a.menu-cta{color:var(--olo)}
 .menu-open .menu a{opacity:1;transform:none}
-.menu .menu-foot a{display:inline-block;margin-top:10px;padding:0;font-size:inherit;font-weight:400;letter-spacing:inherit;
+.menu .menu-foot a{display:inline-block;padding:14px 0;font-size:inherit;font-weight:400;letter-spacing:inherit;
   color:var(--olo);opacity:1;transform:none}
-.menu-foot{margin-top:38px;padding-top:22px;border-top:1px solid var(--line-2);
+.mn-p a{display:block;padding:min(14px,1.7vh) 0;border-bottom:1px solid var(--line-2);line-height:1.1}
+.mn-p small{display:block;margin-top:5px;font-size:15px;font-weight:400;letter-spacing:0;line-height:1.35;color:var(--mut)}
+.mn-h{margin:min(26px,3vh) 0 6px;font-family:var(--fm);font-size:12.5px;letter-spacing:.086em;text-transform:uppercase;color:var(--olo)}
+.mn-s{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.mn-s a{display:flex;align-items:center;min-height:44px;padding:0;font-size:19px;font-weight:700;letter-spacing:-.02em}
+@media(max-height:539px) and (min-aspect-ratio:3/2){.mn-p{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px}.mn-p small{font-size:13.5px}.mn-s{grid-template-columns:repeat(3,1fr)}}
+.menu-foot{margin-top:min(26px,3vh);padding-top:18px;border-top:1px solid var(--line-2);
   font-family:var(--fm);font-size:12.5px;letter-spacing:.086em;text-transform:uppercase;color:var(--mut)}
 @media(max-width:1020px){.nav{display:none}.burger{display:flex}.hdr-cta{margin-left:auto}}
 @media(min-width:1021px){.menu{display:none}}
@@ -1519,18 +1524,23 @@ document.addEventListener("DOMContentLoaded", function(){
 </header>
 
 <nav class="menu" id="menu" aria-label="Mobile" data-lenis-prevent>
-  <a href="#about"      style="--d:60ms">About</a>
-  <a href="#engineering" style="--d:105ms">Engineering</a>
-  <a href="#process"    style="--d:150ms">Process</a>
-  <a href="#team"       style="--d:195ms">Team</a>
-  <a href="#results"    style="--d:240ms">Results</a>
-  <a href="#timeline"   style="--d:285ms">Timeline</a>
-  <a href="#identity"   style="--d:330ms">Identity</a>
-  <a href="#sponsors"   style="--d:375ms">Sponsors</a>
-  <a href="#catalyst"   style="--d:420ms">Catalyst</a>
-  <a href="#next"       style="--d:465ms">What's next</a>
-  <a href="/learn"      style="--d:490ms">Learn</a>
-  <a href="/sponsor" class="menu-cta" style="--d:530ms">Sponsor us →</a>
+  <div class="mn-p">
+    <a href="/learn" style="--d:40ms">Learn<small>Try the physics on a real car</small></a>
+    <a href="/catalyst" style="--d:70ms">Catalyst<small>Free help from students who have raced</small></a>
+    <a href="/sponsor" style="--d:100ms">Sponsor us<small>Put your brand on G-ORB!T</small></a>
+  </div>
+  <p class="mn-h">On this page</p>
+  <div class="mn-s">
+    <a href="#about" style="--d:130ms">About</a>
+    <a href="#engineering" style="--d:130ms">Engineering</a>
+    <a href="#process" style="--d:150ms">Process</a>
+    <a href="#team" style="--d:150ms">Team</a>
+    <a href="#results" style="--d:170ms">Results</a>
+    <a href="#timeline" style="--d:170ms">Timeline</a>
+    <a href="#identity" style="--d:190ms">Identity</a>
+    <a href="#sponsors" style="--d:190ms">Sponsors</a>
+    <a href="#next" style="--d:210ms">What's next</a>
+  </div>
   <p class="menu-foot">aryeh.vij@icloud.com<br><a href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener">Instagram @teamnitro_tbs</a></p>
 </nav>
 

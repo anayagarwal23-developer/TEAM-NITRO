@@ -815,6 +815,7 @@ form p.st-h{margin:0 0 10px;font-family:var(--fd);font-size:13.5px;font-weight:4
     function done(){
       form.innerHTML = '<div class="sent"><p class="micro">Message sent</p><h3>Thanks, ' + name.replace(/[<>&"]/g, "") +
         ' — it\u2019s with the team.</h3><p>We\u2019ll reply to ' + email.replace(/[<>&"]/g, "") + ' as soon as we can.</p></div>';
+      var ok = form.firstChild; ok.tabIndex = -1; ok.style.outline = "none"; ok.focus({preventScroll:true}); ok.scrollIntoView({block:"center"});
     }
     if(f.botcheck.checked){ done(); return; }
     btn.disabled = true; btn.textContent = "Sending\u2026"; say("");
