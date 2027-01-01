@@ -263,6 +263,10 @@ main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 .ln-b span{color:var(--pink)}
 .ln-r img{position:absolute;bottom:0;left:0;height:auto;width:var(--cw);--cw:clamp(96px,13vw,190px);margin-bottom:calc(var(--cw) * -.055);margin-left:calc((100% - var(--cw)) * var(--x,0))}
 .ln-b img{opacity:.6}
+.lane{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.lane:active{cursor:grabbing}.lane img{-webkit-user-drag:none}
+.lane em{position:absolute;left:calc(var(--hw,190px) + 18px);bottom:32%;font-style:normal;font-size:14.5px;font-weight:600;color:var(--olo);transition:opacity .3s}.lane.used em{opacity:0}
+.tk-c{display:flex;align-items:center;gap:14px;margin:10px 4px 0}.tk-c .button{flex:none;min-height:44px;padding:0 22px;justify-content:center}.tk-c input{flex:1;min-width:0;margin:0}
+.tk-c output{flex:none;width:4.2em;text-align:right;font-family:var(--fm);font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .tk-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:12px 4px 0;color:var(--mut);font-size:15px}
 .tk-r b{font-family:var(--fm);font-size:clamp(24px,2.8vw,34px);line-height:1;color:var(--olo);font-variant-numeric:tabular-nums}
 .tk-r .good{color:var(--olo)}.tk-r .bad{color:#ff8296}
@@ -461,16 +465,15 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .mo-t i{position:absolute;left:0;bottom:-2px;width:calc(var(--x,0) * 100%);height:2px;background:var(--olo)}
 .mo-t img{position:absolute;bottom:-1px;left:calc(var(--x,0) * (100% - 92px));width:92px;height:auto;margin:0;background:none;border-radius:0;box-shadow:none}
 .mo-t span{position:absolute;top:100%;margin-top:4px;font-size:13.5px;color:var(--mut)}.mo-t span:last-child{right:0}
-.mo-t + .mo-c{margin-top:34px}.mo-hs{display:none}
+.mo-t + .mo-c{margin-top:30px}
+.mo-t,.mo-h svg{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.mo-t:active,.mo-h svg:active{cursor:grabbing}.mo-t img{-webkit-user-drag:none}
 /* scroll through it: the panel stays put while the page moves the clock */
 @media screen{
-.mo-z.sc{height:calc(var(--h) + 190vh)}.mo-z.sc .mo{position:sticky;top:78px}
-.mo-z.sc .mo-c{display:none}#moment.pin .mo-hs{display:inline}#moment.pin .mo-hp{display:none}
-.mo-z.sc .mo-s svg{height:min(clamp(140px,calc(100vh - 500px),420px),31vw)}
-.mo-z.sc .mo-b{margin-top:36px}.mo-z.sc .mo-w{margin-bottom:0}.mo-z.sc .mo{padding:clamp(14px,1.6vw,24px)}
+.mo-z.sc .mo-s svg{height:min(clamp(140px,calc(100vh - 560px),420px),31vw)}
+.mo-z.sc .mo-b{margin-top:16px}.mo-z.sc .mo-w{margin-bottom:0}.mo-z.sc .mo{padding:clamp(14px,1.6vw,24px)}
 }
 @media(min-width:1001px){.mo-z.sc .mo-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,3vw,48px)}.mo-z.sc .mo-n{margin-top:0;grid-template-columns:1fr 1fr}.mo-z.sc .mo-n div{padding:10px 16px}.mo-z.sc .mo-h{max-width:620px}}
-@media(max-height:720px) and (min-width:1001px){.mo-z.sc .mo{padding:12px 20px}.mo-z.sc .mo-s svg{height:clamp(150px,calc(100vh - 415px),300px)}.mo-z.sc .mo-t{height:32px;margin-top:4px}.mo-z.sc .mo-b{margin-top:30px}.mo-z.sc .mo-n b{font-size:21px}.mo-z.sc .mo-w{font-size:17px;margin-top:12px}.mo-z.sc .mo-kx{margin-top:4px;font-size:13.5px}}
+@media(max-height:720px) and (min-width:1001px){.mo-z.sc .mo{padding:12px 20px}.mo-z.sc .mo-s svg{height:clamp(150px,calc(100vh - 470px),300px)}.mo-z.sc .mo-t{height:32px;margin-top:4px}.mo-z.sc .mo-b{margin-top:10px}.mo-z.sc .mo-n b{font-size:21px}.mo-z.sc .mo-w{font-size:17px;margin-top:12px}.mo-z.sc .mo-kx{margin-top:4px;font-size:13.5px}}
 .mo svg{display:block;width:100%;height:auto}
 .mo-g{fill:none;stroke:rgb(0 255 204 / .5);stroke-width:4;stroke-dasharray:60 60}.mo-l{stroke:rgb(255 255 225 / .25);stroke-width:2}
 .mo-gas circle{fill:rgb(255 255 225 / .28)}
@@ -499,6 +502,7 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 /* three wheels */
 .sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 20px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
 .sw img{display:block;width:min(100%,170px);height:auto;margin:0 auto 12px}
+.sw img{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}.sw img:active{cursor:grabbing}
 .sw b{display:block;font-size:15px}.sw span{display:block;min-height:3.2em;white-space:pre-line;font-family:var(--fm);font-size:14px;color:var(--olo)}
 /* cartridge bottles */
 .ga{display:block;width:100%;height:auto;margin:22px 0 16px}
@@ -711,12 +715,13 @@ input[type=range]{color-scheme:dark;--t:18px}
 }
 /* computers: the race stays in view while the sliders move */
 @media(min-width:901px) and (min-height:540px){.bench > .track{position:sticky;top:calc(var(--hdr,76px) + 8px);z-index:5;padding-block:14px;box-shadow:0 18px 40px -10px #000}
-  .bench .panel :is(input,button){scroll-margin-top:270px}}
+  .bench .panel :is(input,button){scroll-margin-top:324px}}
 @media(min-width:901px) and (min-height:540px) and (max-height:820px){.bench > .track{padding:8px 14px}.bench .ln-r{height:54px}.bench .ln-r img{--cw:120px}.bench .tk-r{margin-top:4px}}
 /* phones held sideways: sliders on the left, the race stays in view on the right */
 @media(max-width:960px) and (max-height:539px) and (min-aspect-ratio:3/2){
   .bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px}
   .bench > .track{grid-area:1/2;align-self:start;position:sticky;top:calc(var(--hdr,72px) + 6px);z-index:5}
+  .bench > .track{padding:8px 10px}.bench .ln-r{height:38px}.bench .ln-r img{--cw:84px}.bench .ln-r span{top:2px;font-size:12px}.bench .tk-c{margin:4px 2px 0}.bench .tk-c .button{padding:0 16px}.bench .tk-r{margin:2px 2px 0;font-size:13px;line-height:1.35}.bench .tk-r b{font-size:20px}
   .bench > .panel:nth-of-type(2){grid-area:1/1/span 2/2}.bench > .panel:nth-of-type(3){grid-area:2/2}
 }
 </style>
@@ -784,14 +789,15 @@ input[type=range]{color-scheme:dark;--t:18px}
         <div class="eyebrow">Race bench</div>
         <h2>Change the car,<br><em>watch the run.</em></h2>
       </div>
-      <p>Move a slider and see what it costs or saves against ORB!TUS’s starting setup. The cars show the gap at the moment the first one finishes.</p>
+      <p>Grab a car and drag it down the track, or press Race. Then move a slider and see the gap it makes at the moment the first car finishes.</p>
     </div>
     <div class="bench">
       <div class="track" id="track">
         <div class="lane" id="lane" aria-hidden="true">
           <div class="ln-r ln-b"><span id="gl">ORB!TUS start</span><img class="ghost" id="ghost" src="/img/orbitus.webp" width="1600" height="470" alt=""></div>
-          <div class="ln-r ln-y"><span>Your car</span><img class="car" id="car" src="/img/orbitus.webp" width="1600" height="470" alt=""></div>
+          <div class="ln-r ln-y"><span>Your car</span><img class="car" id="car" src="/img/orbitus.webp" width="1600" height="470" alt=""><em id="hint">Drag me →</em></div>
         </div>
+        <div class="tk-c"><button class="button primary" type="button" id="run">Race</button><input id="rc" type="range" min="0" max="1000" step="1" value="0" aria-label="Move through the race"><output id="rcT" for="rc" aria-hidden="true"></output></div>
         <p class="tk-r"><b id="tt">—</b><span id="tw"></span></p>
         <p class="sr" id="say" aria-live="polite"></p>
       </div>
@@ -808,10 +814,9 @@ input[type=range]{color-scheme:dark;--t:18px}
         <div class="presets" role="group" aria-label="Try a change"><span>Try a change:</span>
           <button type="button" data-p="base">ORB!TUS start</button><button type="button" data-p="heavy">Heavier car</button><button type="button" data-p="blunt">Blunt shape</button><button type="button" data-p="dusty">Dusty bearings</button></div>
         <div class="run-row">
-          <button class="button primary" type="button" id="run">Watch the race →</button>
           <button class="button" type="button" id="pin">Make this the car to beat</button>
         </div>
-        <p class="note">Starts at ORB!TUS’s 51 g with hybrid ceramic bearings; the shape values are examples. A learning model, not a race prediction, so its times won’t match ORB!TUS’s predicted 1.088 s. The race plays slower than real time so you can follow it. Thrust is <span class="mono" style="letter-spacing:0;text-transform:none">F = F₀·e<sup>−t/τ</sup></span> with F₀ = 6 N and τ = 0.25 s (about 1.5 N·s in total), air density 1.20 kg/m³, rolling resistance μ·m·g at the wheels, and a small constant tether drag of 0.02 N.</p>
+        <p class="note">Starts at ORB!TUS’s 51 g with hybrid ceramic bearings; the shape values are examples. A learning model, not a race prediction, so its times won’t match ORB!TUS’s predicted 1.088 s. Race plays about four times slower than real life so you can follow it. Thrust is <span class="mono" style="letter-spacing:0;text-transform:none">F = F₀·e<sup>−t/τ</sup></span> with F₀ = 6 N and τ = 0.25 s (about 1.5 N·s in total), air density 1.20 kg/m³, rolling resistance μ·m·g at the wheels, and a small constant tether drag of 0.02 N.</p>
       </div>
       <div class="panel">
         <div class="out">
@@ -844,7 +849,7 @@ input[type=range]{color-scheme:dark;--t:18px}
         <div class="eyebrow">Inside the run</div>
         <h2>One second,<br><em>slowed right down.</em></h2>
       </div>
-      <p><span class="mo-hs">Scroll through the run.</span><span class="mo-hp">Play the run or drag through it.</span> The arrows show what pushes the car forward and what holds it back. It uses the car you set on the race bench.</p>
+      <p>Drag the small car, the graph or the slider, or press Play. The arrows show what pushes the car forward and what holds it back. It uses the car you set on the race bench.</p>
     </div>
     <div class="mo-z" id="moZ"><div class="mo" id="mo">
       <div class="mo-s">
@@ -858,7 +863,7 @@ input[type=range]{color-scheme:dark;--t:18px}
         </svg>
       </div>
       <div class="mo-t" id="moTr" aria-hidden="true"><i></i><img src="/img/orbitus.webp" width="1600" height="470" alt="" loading="lazy" decoding="async"><span>0 m</span><span>20 m</span></div>
-      <div class="mo-c"><button type="button" class="button primary" id="moP">Play</button><div><label for="moR">Move through the run</label><input id="moR" type="range" min="0" max="200" step="1" value="30"></div></div>
+      <div class="mo-c"><button type="button" class="button primary" id="moP">Play</button><div><label class="sr" for="moR">Move through the run</label><input id="moR" type="range" min="0" max="200" step="1" value="30"></div></div>
       <div class="mo-b"><div class="mo-i">
       <div class="mo-n"><div><b id="moNt"></b><span>time</span></div><div><b id="moNx"></b><span>distance</span></div><div><b id="moNv"></b><span>speed</span></div><div><b id="moNf"></b><span>overall push</span></div></div>
       <p class="mo-w" id="moW"></p>
@@ -891,7 +896,7 @@ input[type=range]{color-scheme:dark;--t:18px}
           <div class="hbars fr" id="frB"><div class="hb"><span class="hb-n">Steel · dusty <small>μ 0.022</small></span><span class="hb-t"><i data-mu="0.022" style="--c:#f04f6a"></i><b></b></span></div><div class="hb"><span class="hb-n">Steel · cleaned <small>μ 0.012</small></span><span class="hb-t"><i data-mu="0.012" style="--c:#ffffe1"></i><b></b></span></div><div class="hb"><span class="hb-n">Ceramic · cleaned <small>μ 0.006</small></span><span class="hb-t"><i data-mu="0.006" style="--c:#00ffcc"></i><b></b></span></div></div>
           <p class="dd-out" id="frO"></p>
           <div class="sw" id="sw"><div><img src="/img/orbitus-wheel-r.webp" width="210" height="196" alt="" loading="lazy" decoding="async" data-t="2"><b>Steel · dusty</b><span></span></div><div><img src="/img/orbitus-wheel-r.webp" width="210" height="196" alt="" loading="lazy" decoding="async" data-t="3.67"><b>Steel · cleaned</b><span></span></div><div><img src="/img/orbitus-wheel-r.webp" width="210" height="196" alt="" loading="lazy" decoding="async" data-t="7.33"><b>Ceramic · cleaned</b><span></span></div></div>
-          <button type="button" class="button" id="swB">Spin them in real time</button><p class="dd-n">Same wheel, same flick, and the page runs the clock as you scroll. Less friction takes the spin away more slowly, so it lasts longer. A simple model: real wheels slow down a little differently.</p></div>
+          <button type="button" class="button" id="swB">Spin all three</button><p class="dd-n">Flick any wheel sideways and let go. All three get the same flick, in real time. Less friction takes the spin away more slowly, so it lasts longer. A simple model: real wheels slow down a little differently.</p></div>
         <div class="cols">
           <div class="box"><h4>Worked example</h4><p>A 55 g car (0.055 kg), g = 9.81 m/s².</p>
             <table><tr><th>Bearings</th><th style="text-transform:none">μ</th><th>Force</th></tr>
@@ -1039,6 +1044,15 @@ input[type=range]{color-scheme:dark;--t:18px}
   <div class="sf-bot"><p>© 2026–27 Team N!TRO · Together we are N!TRO</p><a href="#main">Back to top ↑</a></div>
 </footer>
 <script>
+/* grab and drag sideways; an up-or-down swipe still scrolls the page */
+window.nitroDrag = function(el, move, end){
+  var s = null, moved = false;
+  el.addEventListener("dragstart", function(e){ e.preventDefault(); });
+  el.addEventListener("pointerdown", function(e){ if (e.button) return; s = e; moved = false; if (e.pointerType !== "touch") move(e, s); });
+  el.addEventListener("pointermove", function(e){ if (!s || e.pointerId !== s.pointerId) return; if (!moved && Math.abs(e.clientX - s.clientX) < 4) return; if (!moved) { moved = true; try { el.setPointerCapture(e.pointerId); } catch (x) {} } move(e, s); });
+  el.addEventListener("pointerup", function(e){ if (!s) return; if (!moved) move(e, s); var q = s; s = null; if (end) end(e, q, moved); });
+  el.addEventListener("pointercancel", function(e){ if (s && end && moved) end(e, s, moved); s = null; });
+};
 /* race bench: a simple 1D model of a STEM Racing run, written for this page */
 (function(){
   "use strict";
@@ -1056,13 +1070,25 @@ input[type=range]{color-scheme:dark;--t:18px}
   function table(o){ var out = [0]; for (var i = 1; i < o.trace.length; i++) { var a = o.trace[i-1], b = o.trace[i]; out.push(out[i-1] + 2 * (b[0] - a[0]) / Math.max(.01, a[1] + b[1])); } return out; }
   function at(o, T, t){ if (t >= T[T.length-1]) return o.t ? 1 : o.trace[T.length-1][0] / 20; var i = 1; while (T[i] < t) i++; var k = (t - T[i-1]) / (T[i] - T[i-1]); return (o.trace[i-1][0] + k * (o.trace[i][0] - o.trace[i-1][0])) / 20; }
   function first(){ return Math.min(last.t || 9, base.t || 9); }
-  function put(t){ $("car").style.setProperty("--x", at(last, table(last), t)); $("ghost").style.setProperty("--x", at(base, table(base), t)); }
-  /* the race follows the page: it starts as the track comes up the screen and holds at the finish */
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches, seenU = -1, racing = false;
-  function prog(){ if (still) return 1; var q = $("track").getBoundingClientRect(), a = innerHeight * .8, b = Math.max(110, innerHeight * .54 - q.height / 2); return Math.max(0, Math.min(1, (a - q.top) / (a - b))); }
-  function park(){ cancelAnimationFrame(anim); racing = false; seenU = prog(); put(first() * seenU); }
-  function follow(){ var u = prog(); if (racing || u === seenU) return; cancelAnimationFrame(anim); anim = requestAnimationFrame(park); }
-  function live(){ last = simulate(); show(last); park(); rank(); }
+  /* the cars wait on the start line until someone drags them, moves the slider or presses Race */
+  var rc = $("rc"), lane = $("lane"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, A, B;
+  function put(t){ var f = first(); t = Math.max(0, Math.min(f, t)); $("car").style.setProperty("--x", at(last, A, t)); $("ghost").style.setProperty("--x", at(base, B, t));
+    rc.value = Math.round(t / f * 1000); $("rcT").textContent = t.toFixed(2) + " s"; rc.setAttribute("aria-valuetext", t.toFixed(2) + " seconds"); }
+  function halt(){ cancelAnimationFrame(anim); anim = 0; $("run").textContent = "Race"; }
+  function park(){ halt(); A = table(last); B = table(base); put(first()); }
+  function used(){ lane.classList.add("used"); }
+  function live(){ last = simulate(); show(last); used(); park(); rank(); }
+  rc.addEventListener("input", function(){ halt(); used(); put(rc.value / 1000 * first()); });
+  /* drag either car: both move, because they share one clock */
+  var grip = 0, mine = true, from = null;
+  nitroDrag(lane, function(e, s){
+    var car, row, w, x, lo = 0, hi = first(), i, mid;
+    if (from !== s) { from = s; mine = s.clientY > $("car").parentNode.getBoundingClientRect().top; car = (mine ? $("car") : $("ghost")).getBoundingClientRect(); grip = s.clientX >= car.left && s.clientX <= car.right ? s.clientX - car.left : car.width / 2; }
+    halt(); car = mine ? $("car") : $("ghost"); row = car.parentNode.getBoundingClientRect(); w = row.width - car.offsetWidth; x = Math.max(0, Math.min(1, (e.clientX - grip - row.left) / w));
+    for (i = 0; i < 18; i++) { mid = (lo + hi) / 2; if (at(mine ? last : base, mine ? A : B, mid) < x) lo = mid; else hi = mid; }
+    if (e !== s) used(); put(x > 0 ? hi : 0);
+  });
+  function hintAt(){ lane.style.setProperty("--hw", $("car").offsetWidth + "px"); }
   function say(){ $("say").textContent = $("tt").textContent + ", " + $("tw").textContent; }
   function simulate(k){
     k = k || { m: 1, d: 1, b: 1 };
@@ -1122,29 +1148,23 @@ input[type=range]{color-scheme:dark;--t:18px}
     else { tw.textContent = Math.abs(d).toFixed(3) + " s " + (d < 0 ? "faster" : "slower") + " than " + name + ". " + gap(r, d); tw.className = d < 0 ? "good" : "bad"; }
     plot(r);
   }
-  function race(r){
-    cancelAnimationFrame(anim);
-    var car = $("car"), ghost = $("ghost"), start = null, slow = 1.6;
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, end = Math.min(first(), 3) * slow * 1000; racing = true;
-    var A = table(r), B = table(base);
-    function step(ts){
-      if (!start) start = ts;
-      var ms = reduce ? end : ts - start, t = ms / 1000 / slow;
-      car.style.setProperty("--x", at(r, A, t)); ghost.style.setProperty("--x", at(base, B, t));
-      if (ms < end) anim = requestAnimationFrame(step); else { racing = false; seenU = prog(); put(first()); }
-    }
-    anim = requestAnimationFrame(step);
+  function race(){
+    halt(); used(); var t0 = 0, f = first(), slow = 4, go = +rc.value < 1000 ? rc.value / 1000 * f : 0;
+    if (still) { put(f); return; }
+    $("run").textContent = "Pause";
+    anim = requestAnimationFrame(function step(ts){ t0 = t0 || ts; var t = go + (ts - t0) / 1000 / slow; put(t); if (t < f) anim = requestAnimationFrame(step); else halt(); });
   }
-  $("run").addEventListener("click", function(){
-    last = simulate(); show(last); race(last); say();
+  $("run").addEventListener("click", function(e){
+    if (anim && e.isTrusted) { halt(); return; }
+    if (!e.isTrusted) park();
+    race(); say();
     var k = $("track").getBoundingClientRect(); if (k.top < 0 || k.bottom > innerHeight) $("track").scrollIntoView({ block: "center", behavior: "smooth" });
   });
   $("pin").addEventListener("click", function(){ base = last; who = "saved"; $("gl").textContent = "Car to beat"; show(last); park(); say(); $("pin").textContent = "Saved ✓"; setTimeout(function(){ $("pin").textContent = "Make this the car to beat"; }, 1600); });
   $("wfP").addEventListener("input", rank);
   base = simulate(); rank();
   addEventListener("resize", function(){ plot(last); });
-  last = simulate(); show(last); park();
-  addEventListener("scroll", follow, { passive: true }); addEventListener("resize", park);
+  last = simulate(); show(last); park(); put(0); hintAt(); addEventListener("resize", hintAt);
 })();
 </script>
 <script>
@@ -1238,32 +1258,31 @@ input[type=range]{color-scheme:dark;--t:18px}
   ["m","cd","a"].forEach(function(i){ $(i).addEventListener("input",run); });
   $("brg").addEventListener("click",function(){ setTimeout(run,0); }); nar.addEventListener("change",run);
   run();
-  /* scrolling moves the clock, where the whole panel fits on the screen; otherwise Play and the slider stay */
-  var z=$("moZ"), box=$("mo"), w0=0, h0=0, raf=0;
+  /* drag the car along the strip, or the line across the graph */
+  function to(v){ stop(); r.value=200*Math.max(0,Math.min(1,v)); draw(); }
+  nitroDrag($("moTr"),function(e){ var b=$("moTr").getBoundingClientRect(), c=$("moTr").querySelector("img").offsetWidth, d=20*(e.clientX-b.left-c/2)/(b.width-c), i=0; while(i<T.length-1&&T[i][1]<d) i++; to(i/(T.length-1)); });
+  nitroDrag($("moH"),function(e){ var b=$("moH").getBoundingClientRect(); to(((e.clientX-b.left)/b.width*$("moH").viewBox.baseVal.width-70)/(GR-70)); });
+  /* a tighter layout where the whole panel then fits on the screen */
+  var z=$("moZ"), box=$("mo"), w0=0, h0=0;
   function fit(){
     if(innerWidth===w0&&Math.abs(innerHeight-h0)<120) return; w0=innerWidth; h0=innerHeight;
-    z.classList.add("sc"); var ok=box.offsetHeight<=innerHeight-84; z.classList.toggle("sc",ok); document.getElementById("moment").classList.toggle("pin",ok);
-    if(ok){ z.style.setProperty("--h",box.offsetHeight+"px"); stop(); clock(); }
+    z.classList.add("sc"); z.classList.toggle("sc",box.offsetHeight<=innerHeight-84);
   }
-  function clock(){ raf=0; if(!z.classList.contains("sc")) return; var q=z.getBoundingClientRect(), v=200*Math.max(0,Math.min(1,(78-q.top)/(q.height-box.offsetHeight))); if(Math.abs(v-r.value)>.05){ r.value=v; draw(); } }
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){ fit(); addEventListener("resize",fit); addEventListener("load",function(){ w0=0; fit(); }); addEventListener("scroll",function(){ if(!raf) raf=requestAnimationFrame(clock); },{passive:true}); }
+  fit(); addEventListener("resize",fit); addEventListener("load",function(){ w0=0; fit(); });
 })();
-/* three wheels: same flick, friction slows each one at a steady rate */
+/* three wheels to flick: same flick, friction slows each one at a steady rate */
 (function(){
   var w=document.getElementById("sw"), ims=[].slice.call(w.querySelectorAll("img")), anim=0, calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function label(im,t,d){ var T=+im.dataset.t; im.parentNode.querySelector("span").textContent = d ? t.toFixed(1)+" s"+(T>2?"\n"+(T/2).toFixed(1)+"× as long":"") : t.toFixed(1)+" s"; }
-  var end=Math.max.apply(0,ims.map(function(im){ return +im.dataset.t; })), cur=0, held=false;
+  var end=Math.max.apply(0,ims.map(function(im){ return +im.dataset.t; })), cur=0;
   function put(t){ ims.forEach(function(im){ var T=+im.dataset.t, q=Math.min(t,T); im.style.transform="rotate("+(900*(q-q*q/2/T)).toFixed(1)+"deg)"; label(im,q,t>=T); }); }
   if(calm){ put(end); document.getElementById("swB").hidden=true; return; }
-  /* the page drives the clock: the flick as the wheels come up the screen, all three stopped by the middle */
-  function goal(){ var q=w.getBoundingClientRect(), a=innerHeight*.9, b=innerHeight*.5-q.height/2; return end*Math.max(0,Math.min(1,(a-q.top)/(a-b))); }
-  function ease(){ var g=goal(); cur=Math.abs(g-cur)<.02?g:cur+(g-cur)*.42; put(cur); anim=cur===g?0:requestAnimationFrame(ease); }
-  function follow(){ if(held){ var q=w.getBoundingClientRect(); if(q.bottom>0&&q.top<innerHeight) return; cancelAnimationFrame(anim); anim=0; held=false; } if(!anim&&goal()!==cur) anim=requestAnimationFrame(ease); }
-  addEventListener("scroll",follow,{passive:true}); addEventListener("resize",follow); put(0); follow();
-  document.getElementById("swB").addEventListener("click",function(){
-    cancelAnimationFrame(anim); held=true; var t0=0;
-    anim=requestAnimationFrame(function go(ts){ if(!t0) t0=ts; cur=Math.min(end,(ts-t0)/1000); put(cur); anim=cur<end?requestAnimationFrame(go):0; });
-  });
+  /* turn any wheel and let go: all three get the same flick */
+  var turn=0, dir=1;
+  put=function(t){ cur=t; ims.forEach(function(im){ var T=+im.dataset.t, q=Math.min(t,T); im.style.transform="rotate("+(turn+dir*900*(q-q*q/2/T)).toFixed(1)+"deg)"; label(im,q,t>=T); }); };
+  function spin(){ cancelAnimationFrame(anim); var t0=0; anim=requestAnimationFrame(function go(ts){ if(!t0) t0=ts; put(Math.min(end,(ts-t0)/1000)); anim=cur<end?requestAnimationFrame(go):0; }); }
+  nitroDrag(w,function(e,s){ if(e===s||!s.target.closest("img")) return; cancelAnimationFrame(anim); var d=e.clientX-s.clientX; dir=d<0?-1:1; turn=d*.9; put(0); },function(e,s){ if(s.target.closest("img")) spin(); });
+  put(end); document.getElementById("swB").addEventListener("click",function(){ turn=0; dir=1; spin(); });
 })();
 /* cartridge size: moles, and volume at 293 K and 101 325 Pa */
 (function(){
