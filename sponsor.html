@@ -123,7 +123,10 @@ h2 span{color:var(--olo)}
 /* get in touch */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,72px);align-items:start}
 @media(max-width:860px){.contact{grid-template-columns:1fr}}
-.contact > div > p{max-width:30em;color:var(--mut);font-size:17px}
+.ct-i > p{max-width:30em;color:var(--mut);font-size:17px}
+.st-q{margin:20px 0 10px;font-size:14px;font-weight:700}.st-q small{display:block;margin-top:4px;font-size:13.5px;font-weight:400;color:var(--mut)}.starts + label{margin-top:20px}
+/* phones: the form comes straight after the heading, everything else after it */
+@media(max-width:860px){.ct-l{display:contents}.ct-x{order:3}}
 .email{display:block;margin:22px 0;overflow-wrap:anywhere;font-size:clamp(17px,1.8vw,22px);font-weight:600}
 .email:hover{color:var(--olo)}
 .email small{display:block;margin-bottom:4px;font-family:var(--fm);font-size:12.5px;font-weight:400;letter-spacing:.069em;text-transform:uppercase;color:var(--mut)}
@@ -766,35 +769,32 @@ input[type=range]{color-scheme:dark;--t:18px}
 
     <section id="contact">
       <div class="contact">
-        <div>
+        <div class="ct-l">
+          <div class="ct-i">
           <div class="eyebrow">Your next step starts here</div>
           <h2>Let’s get<br><span>something moving.</span></h2>
           <p>Sponsoring, helping in kind, or just curious? Send a message and we’ll reply.</p>
+          </div>
+          <div class="ct-x">
           <a class="email" href="mailto:aryeh.vij@icloud.com?subject=Sponsoring%20Team%20N!TRO"><small>Email Team N!TRO</small>aryeh.vij@icloud.com ↗</a>
           <a class="email" href="https://www.instagram.com/teamnitro_tbs/" target="_blank" rel="noopener"><small>Follow the build</small>@teamnitro_tbs ↗</a>
           <p class="funds-h">Your support goes into</p>
           <ul class="funds"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Race materials</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><path d="M12 11v4M9 15h6l-1 3h-4z"/><path d="M5 21h14"/></svg><span>CNC &amp; 3D-printing time</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 9h6M7 12h10"/></svg><span>Pit display &amp; portfolios</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>Travel to finals</span></li></ul>
+          </div>
         </div>
 
         <!-- sent through FormSubmit to the address in data-to; opens an email draft if that ever fails -->
         <form id="sponsorForm" data-to="aryeh.vij@icloud.com" novalidate>
           <h3>A little introduction goes a long way.</h3>
-          <p class="micro" data-direct>Tell us who you are and what you have in mind — your message comes straight to the team.</p>
+          <p class="micro" data-direct>Tell us who you are and what you have in mind. It comes straight to the team, and there’s no commitment.</p>
           <div class="row">
             <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your full name" required></div>
             <div><label for="org">Organisation <small>(optional)</small></label><input id="org" name="organisation" autocomplete="organization" maxlength="120" placeholder="Company or school"></div>
           </div>
           <label for="email">Your email</label>
           <input id="email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="So we can reply" required>
-          <label for="interest">I’m interested in…</label>
-          <select id="interest" name="interest">
-            <option>Sponsoring the team</option>
-            <option>Supporting in kind (materials, machine time)</option>
-            <option>Mentoring the team</option>
-            <option>Something else</option>
-          </select>
+          <p class="st-q" id="stH">How would you like to help? <small>Pick one and we’ll start your message.</small></p><div class="starts" role="group" aria-labelledby="stH"><button type="button" aria-pressed="false" data-t="We would like to help with funding. Our company does: |What we would like from the partnership: ">Funding</button><button type="button" aria-pressed="false" data-t="We can offer materials: |What we would like from the partnership: ">Materials</button><button type="button" aria-pressed="false" data-t="We can offer machine time. Our machines: |What we would like from the partnership: ">Machine time</button><button type="button" aria-pressed="false" data-t="We can offer expertise in: |What we would like from the partnership: ">Expertise</button><button type="button" aria-pressed="false" data-t="I would like to know more about: ">Just curious</button></div>
           <label for="message">Message</label>
-          <p class="st-h" id="stH">Not sure what to write? Start with a topic.</p><div class="starts" role="group" aria-labelledby="stH"><button type="button" aria-pressed="false" data-t="We would like to help with funding. Our company does: |What we would like from the partnership: ">Funding</button><button type="button" aria-pressed="false" data-t="We can offer materials: |What we would like from the partnership: ">Materials</button><button type="button" aria-pressed="false" data-t="We can offer machine time. Our machines: |What we would like from the partnership: ">Machine time</button><button type="button" aria-pressed="false" data-t="We can offer expertise in: |What we would like from the partnership: ">Expertise</button><button type="button" aria-pressed="false" data-t="I would like to know more about: ">Just curious</button></div>
         <textarea id="message" name="message" maxlength="3000" placeholder="What would you like to explore with N!TRO?" required></textarea>
           <label class="hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
           <button class="btn" type="submit">Send message →</button>
@@ -838,7 +838,7 @@ input[type=range]{color-scheme:dark;--t:18px}
     e.preventDefault();
     var f = form.elements,
         name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim(),
-        org = f.organisation.value.trim(), interest = f.interest.value;
+        org = f.organisation.value.trim(), pick = form.querySelector(".starts [aria-pressed=true]"), interest = pick ? pick.textContent : "General";
     if(!name){ say("Please add your name.", true); wrong(f.name); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("Please add an email address we can reply to.", true); wrong(f.email); return; }
     if(!msg){ say("Please add a short message.", true); wrong(f.message); return; }
