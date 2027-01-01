@@ -42,13 +42,13 @@ p{margin:34px 0 0;max-width:46ch;font-size:clamp(17px,1.5vw,21px);line-height:1.
 .quick a{padding:9px 15px;border:1px solid rgb(255 255 225 / .14);border-radius:999px;color:rgb(255 255 225 / .7);text-decoration:none;font-size:14px;transition:color .25s,border-color .25s}
 .quick a:hover{color:#00ffcc;border-color:#00ffcc}
 .quick a{display:inline-flex;align-items:center;line-height:1.2}
-.lights i{animation:lit .35s ease forwards;animation-delay:calc(var(--n) * .35s + .3s)}
+.lights i{animation:lit .35s ease forwards;animation-delay:calc(var(--n) * .12s + .1s)}
 @keyframes lit{to{background:var(--pink);border-color:var(--pink);box-shadow:0 0 22px rgb(240 79 106 / .7)}}
 .spin{position:fixed;right:3vw;top:50%;width:min(46vw,700px);transform:translateY(-40%);pointer-events:none;z-index:-1}
 .spin svg{width:100%;height:auto;overflow:visible}
-.sp-skid{fill:none;stroke:rgb(240 79 106 / .55);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 16;stroke-dashoffset:600;animation:skid 1.6s var(--ease) 2.2s forwards;opacity:0}
+.sp-skid{fill:none;stroke:rgb(240 79 106 / .55);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 16;stroke-dashoffset:600;animation:skid .9s var(--ease) .1s forwards;opacity:0}
 @keyframes skid{from{opacity:1;stroke-dasharray:600 600}to{opacity:1;stroke-dashoffset:0;stroke-dasharray:600 600}}
-.sp-car{transform-box:fill-box;transform-origin:center;animation:spinIn 1.6s var(--ease) 2.2s both}
+.sp-car{transform-box:fill-box;transform-origin:center;animation:spinIn .9s var(--ease) both}
 @keyframes spinIn{from{transform:translate(-260px,60px) rotate(0deg);opacity:0}to{transform:translate(0,0) rotate(-11deg);opacity:1}}
 .sp-track{stroke:rgb(255 255 225 / .14);stroke-width:2;stroke-dasharray:8 10;fill:none}
 @media(max-width:900px){.spin{position:relative;order:2;right:auto;top:auto;transform:none;width:100%;max-width:560px;margin-top:-6vw}}

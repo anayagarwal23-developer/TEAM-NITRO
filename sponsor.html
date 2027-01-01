@@ -838,6 +838,7 @@ input[type=range]{color-scheme:dark}
       form.innerHTML = '<div class="sent"><p class="mono">Message sent</p><h3>Thanks, ' +
         name.replace(/[<>&"]/g, "") + ' — it’s with the team.</h3><p>We’ll reply to ' +
         email.replace(/[<>&"]/g, "") + ' as soon as we can.</p></div>';
+      var ok = form.firstChild; ok.tabIndex = -1; ok.style.outline = "none"; ok.focus({preventScroll:true}); ok.scrollIntoView({block:"center"});
     }
     if(f.botcheck.checked){ done(); return; }
     btn.disabled = true; btn.textContent = "Sending…"; say("");
