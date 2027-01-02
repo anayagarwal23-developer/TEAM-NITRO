@@ -221,13 +221,16 @@ main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 .fb-thrust .fb-arrow{stroke:var(--olo);filter:drop-shadow(0 0 8px rgb(0 255 204 / .6));animation-delay:.2s}
 .fb-thrust text{fill:var(--olo)}
 .fb-drag .fb-arrow,.fb-fric .fb-arrow{stroke:var(--pink);filter:drop-shadow(0 0 8px rgb(240 79 106 / .55))}
-.fb-drag .fb-arrow{animation-delay:.5s}.fb-fric .fb-arrow{animation-delay:.7s}
+.fb-fric .fb-arrow{animation-delay:.7s}
 .fb-drag text,.fb-fric text{fill:var(--pink)}
 .fb-weight .fb-arrow{stroke:var(--vanilla);animation-delay:.9s}
 .fb-weight text{fill:var(--vanilla)}
 @keyframes fbDraw{to{stroke-dashoffset:0}}
 .fb-f:hover .fb-arrow,.fb-f:focus-visible .fb-arrow{stroke-width:7}
 .fb-f:hover text{text-decoration:underline}
+.fb-c{margin-top:14px}.tk-c.fb-c output{width:5em}.fb-c label{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.fb-w{margin:6px 4px 0;font-size:clamp(16px,1.25vw,18.5px);line-height:1.5;color:var(--ink);min-height:1.5em}.fb-w b{color:#ff8296;font-variant-numeric:tabular-nums}
+.fbd svg{touch-action:pan-y}#fbCar{cursor:ew-resize;-webkit-user-drag:none}.fb-drag .fb-arrow{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
 .fb-dir{font-family:var(--fm);font-size:16px;letter-spacing:.24em;fill:var(--mut)}
 @media(max-width:1000px){.fbd{margin-top:22px}}
 @media(max-width:560px){.fb-f text{font-size:26px}.fb-f .fb-eq{display:none}.fb-dir{font-size:22px}.fbd{padding:12px 10px 10px}.fbd figcaption{font-size:9.5px;letter-spacing:.14em}}
@@ -266,7 +269,7 @@ main{max-width:var(--maxw);margin:auto;padding:0 var(--gut)}
 .lane{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.lane:active{cursor:grabbing}.lane img{-webkit-user-drag:none}
 .lane em{position:absolute;left:calc(var(--hw,190px) + 18px);bottom:32%;font-style:normal;font-size:14.5px;font-weight:600;color:var(--olo);transition:opacity .3s}.lane.used em{opacity:0}
 .tk-c{display:flex;align-items:center;gap:14px;margin:10px 4px 0}.tk-c .button{flex:none;min-height:44px;padding:0 22px;justify-content:center}.tk-c input{flex:1;min-width:0;margin:0}
-.tk-c output{flex:none;width:4.2em;text-align:right;font-family:var(--fm);font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tk-c output{flex:none;width:4.6em;white-space:nowrap;text-align:right;font-family:var(--fm);font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .tk-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:12px 4px 0;color:var(--mut);font-size:15px}
 .tk-r b{font-family:var(--fm);font-size:clamp(24px,2.8vw,34px);line-height:1;color:var(--olo);font-variant-numeric:tabular-nums}
 .tk-r .good{color:var(--olo)}.tk-r .bad{color:#ff8296}
@@ -622,7 +625,7 @@ sub{font-size:.72em;line-height:0}
   .hero-l{padding:clamp(30px,5.5vh,64px) 0 48px}
   .hero-l h1{margin-top:14px;font-size:min(5.6vw,83px);white-space:nowrap}.hero-l h1 br{display:none}.hero-l h1 .nowrap::after{content:" "}
   .hero-l p.lead{margin-top:16px}
-  .fbd{margin-top:22px;padding:18px 26px 12px}.fbd svg{max-height:max(300px,calc(100vh - 430px))}
+  .fbd{margin-top:22px;padding:18px 26px 12px}.fbd svg{max-height:max(220px,calc(100vh - 500px))}
 }
 /* a box that runs the full width of its topic */
 .topic > .wide,.topic > .box{margin-top:16px}
@@ -762,22 +765,24 @@ input[type=range]{color-scheme:dark;--t:18px}
           <marker id="ahV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffffe1"/></marker>
         </defs>
         <g class="fb-grid"><path d="M0 100H1200M0 200H1200M0 300H1200M200 0V420M400 0V420M600 0V420M800 0V420M1000 0V420"/></g>
-        <path class="fb-ground" d="M20 310H1180"/>
-        <image href="/img/orbitus.webp" x="170" y="114" width="860" height="252.6"/>
+        <path class="fb-ground" id="fbG" d="M20 310H1180"/>
+        <image id="fbCar" href="/img/orbitus.webp" x="170" y="114" width="860" height="252.6"/>
         <g class="fb-gas" transform="translate(165 0) scale(-1 1)"><path d="M0 184H66M0 194H74M0 204H62"/></g>
         <a href="#t2" class="fb-f fb-thrust" aria-label="THRUST gas pushed back, car pushed forward"><path class="fb-arrow" d="M30 60H300" marker-end="url(#ahO)"/><text x="30" y="36">THRUST</text> <text class="fb-eq" x="30" y="94">gas pushed back, car pushed forward</text></a>
-        <a href="#t3" class="fb-f fb-drag" aria-label="DRAG ½ · ρ · v² · Cd · A"><path class="fb-arrow" d="M1172 262H1044" marker-end="url(#ahP)"/><text x="1172" y="180" text-anchor="end">DRAG</text> <text class="fb-eq" x="1172" y="208" text-anchor="end">½ · ρ · v² · Cd · A</text></a>
+        <a href="#t3" class="fb-f fb-drag" aria-label="DRAG ½ · ρ · v² · Cd · A"><path class="fb-arrow" id="fbD" d="M1172 180H1104" marker-end="url(#ahP)"/><text id="fbT" x="1172" y="128" text-anchor="end">DRAG</text> <text class="fb-eq" x="1172" y="154" text-anchor="end">½ · ρ · v² · Cd · A</text></a>
         <a href="#t1" class="fb-f fb-fric" aria-label="FRICTION · μ · m · g"><path class="fb-arrow" d="M462 344H322" marker-end="url(#ahP)"/><path class="fb-arrow" d="M940 344H800" marker-end="url(#ahP)"/><text x="322" y="390">FRICTION · μ · m · g</text></a>
         <a href="#t2" class="fb-f fb-weight" aria-label="WEIGHT · m · g"><path class="fb-arrow" d="M664 96V296" marker-end="url(#ahV)"/><text x="684" y="112">WEIGHT · m · g</text></a>
         <text class="fb-dir" x="1172" y="40" text-anchor="end">DIRECTION OF TRAVEL →</text>
       </svg>
+      <div class="tk-c fb-c"><label for="fbV">Speed</label><input id="fbV" type="range" min="0" max="25" step="0.5" value="12"><output id="fbO" for="fbV" aria-hidden="true">12 m/s</output></div>
+      <p class="fb-w" id="fbW"></p>
       <div class="fbd-keys">
         <a href="#t2" class="k-thrust"><i aria-hidden="true">→</i>Thrust<small>pushes it forward</small></a>
         <a href="#t3" class="k-drag"><i aria-hidden="true">←</i>Drag<small>grows with speed²</small></a>
         <a href="#t1" class="k-fric"><i aria-hidden="true">←</i>Friction<small>at the wheels</small></a>
         <a href="#t2" class="k-weight"><i aria-hidden="true">↓</i>Weight<small>Earth pulls down</small></a>
       </div>
-      <figcaption>Tap a force to jump to its topic.</figcaption>
+      <figcaption>Drag the car or the slider to change its speed. Tap a force for its topic.</figcaption>
     </figure>
     <div class="jump"><a href="#t1">Bearings &amp; friction</a><a href="#t2">Newton’s third law</a><a href="#t3">Drag maths</a><a href="#t4">Substitution</a><a href="#t5">Launch energy</a><a href="#t6">The CO₂ cartridge</a><a href="#t7">Race data</a></div>
     </div>
@@ -1053,6 +1058,27 @@ window.nitroDrag = function(el, move, end){
   el.addEventListener("pointerup", function(e){ if (!s) return; if (!moved) move(e, s); var q = s; s = null; if (end) end(e, q, moved); });
   el.addEventListener("pointercancel", function(e){ if (s && end && moved) end(e, s, moved); s = null; });
 };
+/* forces at the top: change the speed and watch drag grow with its square (same car as the race bench) */
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, v = $("fbV"), car = $("fbCar"), v0 = 0, road = null, seen = true;
+  function N(x){ return .5 * 1.2 * x * x * .6 * .0013; }
+  function roll(){ if (!road) return; road.playbackRate = Math.max(.01, v.value / 12); if (seen && +v.value) road.play(); else road.pause(); }
+  function draw(){
+    var x = +v.value, f = N(x), L = f / N(25) * 330;
+    $("fbO").textContent = x + " m/s"; v.setAttribute("aria-valuetext", x + " metres per second, drag " + f.toFixed(3) + " newtons");
+    $("fbD").style.opacity = L < 3 ? 0 : 1; $("fbD").setAttribute("d", "M1172 180H" + (1172 - Math.max(L, 12)).toFixed(1)); $("fbT").textContent = "DRAG " + f.toFixed(2) + " N";
+    $("fbW").innerHTML = x ? "At " + x + " m/s, drag is <b>" + f.toFixed(3) + " N</b>. At half that speed it would be only <b>" + N(x / 2).toFixed(3) + " N</b>, four times less." : "Standing still, there is no drag at all.";
+    roll();
+  }
+  v.addEventListener("input", draw);
+  nitroDrag(car, function(e, s){ if (e === s) { v0 = +v.value; return; } if (e.type === "pointerup") return; if (e.pointerType === "touch" && car._s !== s) { car._s = s; v0 = +v.value; }
+    v.value = Math.max(0, Math.min(25, Math.round((v0 + (e.clientX - s.clientX) / car.getBoundingClientRect().width * 25) * 2) / 2)); draw(); });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && $("fbG").animate) {
+    road = $("fbG").animate([{ strokeDashoffset: 0 }, { strokeDashoffset: 140 }], { duration: 900, iterations: Infinity });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function(q){ seen = q[q.length - 1].isIntersecting; roll(); }).observe($("fbG").ownerSVGElement);
+  }
+  draw();
+})();
 /* race bench: a simple 1D model of a STEM Racing run, written for this page */
 (function(){
   "use strict";
