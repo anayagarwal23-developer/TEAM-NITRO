@@ -634,7 +634,13 @@ svg.la{height:auto;overflow:visible}
 /* ============================================================
    COLOURS
    ============================================================ */
-.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(40px,6vw,64px)}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(18px,2.4vw,30px)}
+/* identity: each colour wipes across its own parts of the car as the section scrolls by */
+.id-c{position:relative;max-width:min(1040px,112vh);margin:clamp(30px,4vw,54px) auto 0}.id-c div{position:relative}
+.id-c img{display:block;width:100%;height:auto}.id-c .l{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,1) * 100%) 0 0)}
+.id-w{margin:0 0 clamp(4px,1vw,12px);text-align:center;font-size:clamp(25px,4.4vw,62px);font-weight:900;letter-spacing:-.045em;word-spacing:.09em;line-height:1.1;color:rgb(255 255 225 / .17)}
+.id-w span{background:linear-gradient(90deg,var(--vanilla,#ffffe1) 50%,transparent 50%) 0/200% 100%;background-position:calc(100% - var(--p,1) * 100%) 0;-webkit-background-clip:text;background-clip:text}
+.id-z .sw-c{transition:transform .8s var(--ease),opacity .45s}.id-z.go .sw:not(.lit) .sw-c{opacity:.28}
 .sw{position:relative;display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left;cursor:copy;
   background:none;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);
   transition:transform .55s var(--ease)}
@@ -1924,8 +1930,13 @@ document.addEventListener("DOMContentLoaded", function(){
       <span class="line accent" style="--d:90ms"><span>One identity.</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      The palette that won Team Identity 2026. Tap a colour to copy its code.
+      The palette that won Team Identity 2026. Scroll, and each colour paints its part of ORB!TUS. Tap one to copy its code.
     </p>
+  </div>
+  <div class="id-z" id="idZ">
+  <div class="id-c" id="idC">
+    <p class="id-w" aria-hidden="true"><span>Together we are N!TRO</span></p>
+    <div><img src="/img/id-base.webp" width="1100" height="323" alt="ORB!TUS, painted in the team colours: blue body, pink wings and wheel centres, teal halo" loading="lazy" decoding="async"><img class="l" src="/img/id-olo.webp" width="1100" height="323" alt="" loading="lazy" decoding="async"><img class="l" src="/img/id-pink.webp" width="1100" height="323" alt="" loading="lazy" decoding="async"><img class="l" src="/img/id-laser.webp" width="1100" height="323" alt="" loading="lazy" decoding="async"></div>
   </div>
   <div class="swatches">
     <button class="sw rise" type="button" data-hex="#00FFCC" title="Copy this colour" style="--d:0ms"><span class="sw-c" style="background:#00FFCC;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Headlines &amp; highlights</span></span><span class="sw-m"><b>Olo</b><code>#00FFCC</code></span></button>
@@ -1933,6 +1944,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <button class="sw rise" type="button" data-hex="#223474" title="Copy this colour" style="--d:140ms"><span class="sw-c" style="background:#223474;--fg:#00FFCC"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Backgrounds &amp; depth</span></span><span class="sw-m"><b>Laser Beam</b><code>#223474</code></span></button>
     <button class="sw rise" type="button" data-hex="#FFFFE1" title="Copy this colour" style="--d:210ms"><span class="sw-c" style="background:#FFFFE1;--fg:#000"><span class="sw-aa" aria-hidden="true">Aa</span><span class="sw-use">Body text</span></span><span class="sw-m"><b>Vanilla</b><code>#FFFFE1</code></span></button>
   </div>
+</div>
 </section>
 
 <!-- ============ SPONSORS ============ -->
@@ -3007,6 +3019,20 @@ document.addEventListener("DOMContentLoaded", function(){
     requestAnimationFrame(function(){ if(document.activeElement!==e||!hidden(e)) return;
       var r=e.getBoundingClientRect(); if(r.left<0||r.right>innerWidth){ e.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"}); return; }
       scrollBy({top:r.top+r.height/2-innerHeight*.62,behavior:"instant"}); }); });
+})();
+</script>
+<script>
+/* identity: paint follows the scroll, and everything is done by the time the section sits in the middle */
+(function(){
+  var z=document.getElementById("idZ"), c=document.getElementById("idC"); if(!z||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var l=[].slice.call(c.querySelectorAll(".l")), sw=[].slice.call(z.querySelectorAll(".sw")), raf=0; l.push(c.querySelector(".id-w")); z.classList.add("go");
+  function go(){
+    raf=0; var q=z.getBoundingClientRect(), v=innerHeight; if(q.top>v||q.bottom<0) return;
+    var a=v*.72, b=Math.max(84,Math.min(v*.17,v-q.height-16)), p=Math.max(0,Math.min(1,(a-q.top)/(a-b)))*4;
+    l.forEach(function(x,i){ var k=Math.max(0,Math.min(1,p-i)); x.style.setProperty("--p",k.toFixed(3)); sw[i].classList.toggle("lit",k>.35); });
+  }
+  function ask(){ if(!raf) raf=requestAnimationFrame(go); }
+  addEventListener("scroll",ask,{passive:true}); addEventListener("resize",ask); addEventListener("load",ask); go();
 })();
 </script>
 </body>
