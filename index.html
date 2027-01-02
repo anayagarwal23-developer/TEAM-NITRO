@@ -1165,6 +1165,14 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 .rmix-bar[data-m] i.on{opacity:1;transform:scaleY(1.5);box-shadow:0 0 14px var(--c)}
 .rmix.in .rmix-bar i{animation:rmIn .7s var(--ease) both;animation-delay:calc(var(--k) * 40ms)}
 @keyframes rmIn{from{transform:scaleX(0);opacity:0}}
+/* the bar fills as each person scrolls by; on computers it stays in view and the cards light in turn */
+.tm.go .rmix .rmix-bar i{animation:none}.tm.go .rmix-bar:not([data-hl]):not([data-m]) i:not(.had){opacity:.14}.tm.go .rmix-bar[data-m] i.had:not(.on){opacity:.5}
+.tm.go .rmix-bar i.had{transform:none}.tm.go .rmix-bar i{transition:opacity .45s,transform .45s var(--ease),box-shadow .45s}
+@media(min-width:701px){
+  .tm.go .rmix{position:sticky;top:var(--ht,72px);z-index:4;margin-inline:calc(-1 * var(--gut));padding:12px var(--gut) 10px;opacity:1;transform:none}.tm.go .rmix.pin{background:linear-gradient(#020508 80%,rgb(2 5 8 / .82));box-shadow:0 14px 20px -14px #000}
+  .tm.go .mem{transition:border-color .5s,background .5s,transform .5s var(--ease),opacity .6s}.tm.go .mem:not(.had) .mem-n{color:rgb(255 255 225 / .34)}.tm.go .mem:not(.had) .rc::before,.tm.go .mem:not(.had) .mem-s i{opacity:.2;transform:scale(.6)}.tm.go .mem:not(.had) .mem-r{opacity:.62}
+  .tm.go .mem-r{transition:opacity .5s}.tm.go .rc::before,.tm.go .mem-s i{transition:opacity .4s,transform .5s var(--ease)}.tm.go .mem.had{border-color:rgb(240 79 106 / .32);background:linear-gradient(160deg,rgb(240 79 106 / .07),rgb(255 255 225 / .025) 55%)}
+}
 .rmix-cap{margin-top:10px;color:var(--mut);min-height:1.4em;transition:color .3s}
 .rmix-cap b{color:var(--ink);font-weight:400}
 .rleg button em{font-style:normal;font-family:var(--fm);font-size:12.5px;color:var(--mut);margin-left:2px}
@@ -1228,10 +1236,10 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 @media(max-width:700px){
   /* one list, nobody hidden; the role blocks stay in view and light up for the person being read */
   .roster{display:block;margin-top:10px}
-  .roster > .mem,.roster > .mem:hover{padding:26px 0 14px;border-width:1px 0 0;border-color:var(--line-2);border-radius:0;background:none;transform:none;overflow:visible}
+  .roster > .mem,.roster > .mem:hover{padding:20px 0 8px;border-width:1px 0 0;border-color:var(--line-2);border-radius:0;background:none;transform:none;overflow:visible}
   .roster > .mem:first-child{border-top:0}.mem::before{display:none}.mem-i{display:none}
-  .mem-n{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:42px;color:var(--pink);transition:color .3s}
-  .mem-s{margin:0;white-space:nowrap}.mem-r{margin-top:10px}.mem .rc{padding:11px 0}.mem .rc:first-child{border-top:0}
+  .mem-n{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:37px;color:var(--pink);transition:color .3s}
+  .mem-s{margin:0;white-space:nowrap}.mem-r{margin-top:6px}.mem .rc{padding:7px 0;border-top:0;gap:0 14px}.mem .rc:first-child{border-top:0}
   .rmix{position:sticky;top:var(--ht,72px);z-index:4;margin:18px calc(-1 * var(--gut)) 0;padding:12px var(--gut) 10px}
   .rmix.pin{background:linear-gradient(#020508 78%,rgb(2 5 8 / .82));box-shadow:0 12px 18px -14px #000}
   .rmix.rise{opacity:1;transform:none}.rmix-cap{margin-top:8px}
@@ -2874,7 +2882,8 @@ document.addEventListener("DOMContentLoaded", function(){
       });
     });
   });
-  function base(){ cap.innerHTML = "<b>" + total + " roles</b> across " + mems.length + " people"; }
+  var got = total, tm = bar.closest(".tm"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches; if(!calm) tm.classList.add("go");
+  function base(){ cap.innerHTML = got < total ? "<b>" + got + " of " + total + " roles</b> covered" : "<b>" + total + " roles</b> across " + mems.length + " people"; }
   base();
   Array.prototype.forEach.call(document.querySelectorAll(".rleg button"), function(b){
     var a = b.getAttribute("data-a"), em = document.createElement("em");
@@ -2898,15 +2907,16 @@ document.addEventListener("DOMContentLoaded", function(){
   /* phones: the person crossing the upper middle of the screen lights up their blocks */
   var ph = matchMedia("(max-width:700px)"), who = -1, tick = 0;
   function read(){
-    tick = 0; var on = -1, y = innerHeight * .5, bx = bar.parentNode; if(ph.matches && hd) bx.classList.toggle("pin", bx.getBoundingClientRect().top < hd.getBoundingClientRect().bottom + 2);
+    tick = 0; var on = -1, y = innerHeight * .5, bx = bar.parentNode; if(!calm){ var n = 0, v = innerHeight, l0 = r.getBoundingClientRect().left, rw = r.clientWidth; Array.prototype.forEach.call(mems, function(m, i){ var q = m.getBoundingClientRect(), h = ph.matches ? q.top <= y : q.top + q.height * (.2 + .6 * (q.left - l0) / rw) < v * .8; m.classList.toggle("had", h); Array.prototype.forEach.call(bar.children, function(x){ if(x.getAttribute("data-m") === String(i)){ x.classList.toggle("had", h); if(h) n++; } }); }); if(n !== got){ got = n; if(!bar.hasAttribute("data-m") && !bar.hasAttribute("data-hl")) base(); } }
+    if((ph.matches || !calm) && hd) bx.classList.toggle("pin", bx.getBoundingClientRect().top < hd.getBoundingClientRect().bottom + 2);
     if(ph.matches && !document.querySelector('.rleg button[aria-pressed="true"]')) Array.prototype.forEach.call(mems, function(m, i){ var q = m.getBoundingClientRect(); if(q.top <= y && q.bottom > y) on = i; });
     if(on === who) return;
     if(who > -1) mems[who].dispatchEvent(new Event("mouseleave"));
     who = on; if(on > -1) mems[on].dispatchEvent(new Event("mouseenter"));
   }
   function ask(){ if(!tick) tick = requestAnimationFrame(read); }
-  addEventListener("scroll", ask, {passive:true}); addEventListener("resize", ask);
-  var hd = document.getElementById("hdr"); function top(){ if(hd) document.documentElement.style.setProperty("--ht", Math.round(hd.getBoundingClientRect().height) + "px"); } top(); addEventListener("scroll", function(){ if(ph.matches) top(); }, {passive:true});
+  addEventListener("scroll", ask, {passive:true}); addEventListener("resize", ask); ask();
+  var hd = document.getElementById("hdr"); function top(){ if(hd) document.documentElement.style.setProperty("--ht", Math.round(hd.getBoundingClientRect().height) + "px"); } top(); addEventListener("scroll", function(){ if(ph.matches || !calm) top(); }, {passive:true});
   Array.prototype.forEach.call(document.querySelectorAll(".rleg button"), function(b){ b.addEventListener("click", function(){ if(!ph.matches) return; if(who > -1){ mems[who].dispatchEvent(new Event("mouseleave")); who = -1; } b.dispatchEvent(new Event(b.getAttribute("aria-pressed") === "true" ? "mouseenter" : "mouseleave")); }); });
   if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ bar.parentNode.classList.add("in"); io.disconnect(); } }, {threshold:.4});
