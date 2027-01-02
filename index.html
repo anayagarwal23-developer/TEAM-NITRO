@@ -356,6 +356,14 @@ p{margin:0}
   .hh-tag span{width:8px;height:8px;border-radius:50%;background:var(--olo);box-shadow:0 0 12px var(--olo)}
   .hh-tag b{font-weight:400;color:var(--ink)}
 }
+/* laptops: the heading, buttons, numbers and car all fit on the first screen */
+@media(min-width:961px) and (max-height:840px){
+  .hero{padding-block:82px 22px}.hero-tag{margin-bottom:14px}.hero h1{font-size:clamp(70px,min(9.4vw,calc(20vh - 42px)),146px);margin-bottom:14px}
+  .hero-lead{font-size:clamp(17px,1.4vw,20px);max-width:44ch}.hero-cta{margin-top:18px}.ticker{margin-top:24px;padding-top:16px}.tick-n{font-size:clamp(26px,2.7vw,38px)}.scroll-cue{display:none}
+  .hh-car{left:auto;right:0;width:min(53vw,calc(100vh + 90px));bottom:-120px}.hh-tag{top:calc(100% + 12px)}
+  .sec{padding-block:68px}.sec .split + *{margin-top:36px}
+  .rx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}.rx-pad{grid-row:1/3;align-content:center;padding-block:32px;min-height:300px}.rx .rx-scale,.rx .rx-stats{margin-top:0}.rx > :nth-child(n+4){grid-column:1/-1;justify-self:start}.rx-team{justify-self:stretch!important}
+}
 @media(prefers-reduced-motion:reduce){.hh-car,.hh-car .hc-streak path{animation:none!important}.hh-car svg{transform:none;transition:none}}
 @keyframes hcIn{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
 @keyframes hcStreak{from{stroke-dashoffset:460}to{stroke-dashoffset:0}}
@@ -375,6 +383,7 @@ p{margin:0}
   .ha-n{display:block;padding-top:14px;border-top:1px solid rgb(255 255 225 / .14);color:var(--ink);font-size:17px;letter-spacing:-.02em}
   .ha-n small{display:block;margin-bottom:2px;font-size:14px;letter-spacing:0;color:var(--pink)}
 }
+@media(min-width:961px) and (max-height:740px){.hero .hero-award{top:84px;padding:18px 22px;gap:8px}.hero .ha-s{display:none}.hero .ha-t{font-size:28px}.hero .ha-n{padding-top:10px}}
 @media(max-width:760px){
   .hero-tag .ht-x{display:none}
   .ticker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
@@ -1940,7 +1949,7 @@ document.addEventListener("DOMContentLoaded", function(){
       <span class="line accent" style="--d:90ms"><span>One identity.</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      The palette that won Team Identity 2026. Scroll, and each colour paints its part of ORB!TUS. Tap one to copy its code.
+      The palette that won Team Identity 2026. Scroll, and each colour paints its part of ORB!TUS. Pick one to copy its code.
     </p>
   </div>
   <div class="id-z" id="idZ">
@@ -2126,7 +2135,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <div class="rx-stats">
       <div><b id="rxLast">—</b><span class="tick-l">Last</span></div>
       <div><b id="rxBest">—</b><span class="tick-l">Personal best</span></div>
-      <div><b id="rxAvg">—</b><span class="tick-l">Average · <span id="rxN">0</span> tries</span></div>
+      <div><b id="rxAvg">—</b><span class="tick-l">Average · <span id="rxN">0 tries</span></span></div>
     </div>
     <button class="btn btn-ghost rx-share" id="rxShare" type="button" hidden data-cur>Challenge a friend ↗</button>
     <ul class="rx-team" id="rxTeam" hidden></ul>
@@ -2583,6 +2592,7 @@ document.querySelectorAll(".fld").forEach(function(f){
       if(announce) live.textContent = text;
     };
     var clear = function(){ timers.forEach(clearTimeout); timers = []; };
+    var TAP = matchMedia("(hover:hover)").matches ? "Click" : "Tap"; if(state === "idle") document.getElementById("rxMsg").textContent = TAP + " to start";
     var setLights = function(n){ lights.forEach(function(l,i){ l.classList.toggle("on", i < n); }); };
     var rate = function(ms){
       return ms < 200 ? "F1-driver fast" : ms < 250 ? "Race ready" : ms < 350 ? "Solid start" : "Keep practising";
@@ -2618,7 +2628,7 @@ document.querySelectorAll(".fld").forEach(function(f){
         state = "done"; pad.dataset.s = state;
         setLights(0);
         pad.classList.add("jump");
-        say("Jump start! Tap to try again", true);
+        say("Jump start! " + TAP + " to try again", true);
         return;
       }
       if(state === "go"){
@@ -2626,7 +2636,7 @@ document.querySelectorAll(".fld").forEach(function(f){
         state = "done"; pad.dataset.s = state;
         pad.classList.remove("go");
         lastEl.innerHTML = fmt(ms);
-        runs.push(ms); nEl.textContent = runs.length;
+        runs.push(ms); nEl.textContent = runs.length + (runs.length === 1 ? " try" : " tries");
         avgEl.innerHTML = fmt(Math.round(runs.reduce(function(a,b){ return a + b; }, 0) / runs.length));
         mkLast.hidden = false; mkLast.style.left = pos(ms);
         $("#rxShare").hidden = false;
@@ -2640,7 +2650,7 @@ document.querySelectorAll(".fld").forEach(function(f){
         var beaten = TEAM_TIMES.filter(function(m){ return ms < m.ms; })
                                .sort(function(a,b){ return a.ms - b.ms; })[0];
         say(ms + " ms \u2014 " + (beaten ? "you beat " + beaten.name : rate(ms)) +
-            (pb ? " \u00b7 new best" : "") + ". Tap to go again", true);
+            (pb ? " \u00b7 new best" : "") + ". " + TAP + " to go again", true);
         renderTeam();
       }
     }
