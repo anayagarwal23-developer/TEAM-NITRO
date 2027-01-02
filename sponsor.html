@@ -238,9 +238,16 @@ footer.sf{padding-inline:0}
   .hero h1{font-size:clamp(84px,8.4vw,116px);margin-bottom:0}
   .hero .hb{margin-top:clamp(30px,3.6vw,48px)}
 }
+/* the car drives in, and every letter typed gives it a push; scrolling on sends it down the road */
+.hb{position:relative;overflow:hidden}.hb > svg{position:relative;overflow:visible}.hb-row{position:relative}
+.hb-big{display:grid;place-items:center;height:clamp(56px,9vw,112px);margin:0 0 -1%;overflow:hidden;white-space:nowrap;font-size:100px;font-weight:900;line-height:1;letter-spacing:-.05em;font-variation-settings:"wdth" 108;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgb(0 255 204 / .55)}
+.hb-big.hit{-webkit-text-stroke-color:var(--olo);color:rgb(0 255 204 / .1)}.hb-big{word-spacing:.1em;transition:color .5s}.hb-big span{display:block}.hb-big.sm{-webkit-text-stroke-width:0;color:rgb(0 255 204 / .6);letter-spacing:-.03em}
+.hb-road{fill:none;stroke:rgb(255 255 225 / .28);stroke-width:2;stroke-dasharray:26 20}.hb-air path{fill:none;stroke:var(--olo);stroke-width:3;stroke-linecap:round}.hb-air{opacity:0}
+.hb-row label{flex:1 1 calc(100% - 210px);line-height:1.3}.hb-row input{flex-basis:55%}.hb-sw{display:flex;margin:-8px -10px -8px 0}.hb-sw button{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:none;cursor:pointer}.hb-sw i{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px rgb(255 255 225 / .3);transition:box-shadow .25s,transform .25s}.hb-sw button:hover i{transform:scale(1.12)}.hb-sw [aria-pressed=true] i{box-shadow:0 0 0 3px #050608,0 0 0 5px var(--ink)}
+@media(max-width:560px){.hb-row label{font-size:14px}.hb-sw button{width:40px}}
 /* laptops: the whole car and the name box fit on the first screen */
 @media(min-width:1000px) and (max-height:840px){.hero{grid-template:auto auto 1fr/minmax(0,1fr) minmax(0,1.5fr);column-gap:clamp(28px,3.4vw,52px);align-items:start;padding-block:28px 56px}.hero > .eyebrow,.hero > h1,.hero > div:not(.hb){grid-column:1}.hero h1{font-size:clamp(66px,6.9vw,106px);margin:12px 0 20px}.hero .lede{font-size:clamp(16px,1.3vw,19px)}
-  .hero .hb{grid-column:2;grid-row:1/4;align-self:stretch;margin:0;display:flex;flex-direction:column}.hero .hb > svg{flex:1;min-height:0}.hb-row label{flex-basis:100%}}
+  .hero .hb{grid-column:2;grid-row:1/4;align-self:stretch;margin:0;display:flex;flex-direction:column}.hero .hb > svg{flex:1;min-height:0;max-height:none}.hb-big{height:clamp(64px,13vh,116px);margin:0}}
 @media(max-width:999px){.hero .hb{margin-top:36px}}
 @media(max-width:560px){.hero .actions{gap:8px}.hero .actions .btn{flex:1;justify-content:center;text-align:center;padding-inline:8px;letter-spacing:-.01em;white-space:nowrap}.hb-row input{flex-basis:100%}}
 
@@ -585,9 +592,13 @@ input[type=range]{color-scheme:dark;--t:18px}
         </div>
       </div>
       <div class="hb">
-        <svg viewBox="30 44 940 256" aria-hidden="true"><use href="#stCar"/><g id="hbArt"></g></svg>
+        <p class="hb-big" id="hbBig" aria-hidden="true"><span>Your brand</span></p>
+        <svg viewBox="30 44 940 256" aria-hidden="true"><defs><clipPath id="hbW1"><circle cx="403" cy="228" r="63"/></clipPath><clipPath id="hbW2"><circle cx="835" cy="228" r="63"/></clipPath></defs>
+          <path class="hb-road" d="M-400 291H1400"/><g class="hb-air"><path d="M980 70H1240M1010 132H1180M960 168H1320M1000 210H1160M940 104H1060"/></g>
+          <g id="hbCar"><use href="#stCar"/><g clip-path="url(#hbW1)"><g class="hb-w" style="transform-origin:403px 228px"><use href="#stCar"/></g></g><g clip-path="url(#hbW2)"><g class="hb-w" style="transform-origin:835px 228px"><use href="#stCar"/></g></g><g id="hbArt"></g></g></svg>
         <div class="hb-row">
           <label for="hbName">See your brand on G-ORB!T</label>
+          <div class="hb-sw" id="hbSw" role="group" aria-label="Decal colour"></div>
           <input id="hbName" type="text" maxlength="28" placeholder="Type your brand" autocomplete="organization">
           <a href="#studio">Add your logo ↓</a>
         </div>
@@ -933,6 +944,8 @@ document.querySelectorAll(".fld").forEach(function(f){
   var big = document.getElementById("stBig"), stage = big.parentNode;
   function fit(){ big.style.fontSize = "100px"; var r = document.createRange(); r.selectNodeContents(big); var w = r.getBoundingClientRect().width; if(w) big.style.fontSize = Math.min(150, big.clientHeight, (stage.clientWidth - 60) / w * 100).toFixed(1) + "px"; }
   addEventListener("resize", fit);
+  function hbFit(n){ var g = document.getElementById("hbBig"), s = g.firstElementChild; if(n) s.textContent = n; s.style.fontSize = "100px"; var w = s.getBoundingClientRect().width; if(w) s.style.fontSize = (w = Math.min(g.clientHeight * 1.16, g.clientWidth * .96 / w * 100)).toFixed(1) + "px"; g.classList.toggle("sm", w < 44); }
+  addEventListener("resize", function(){ hbFit(); });
   /* the saved picture carries its own font, so it matches the page */
   var face = ""; function font(){ return face ? Promise.resolve() : fetch("/fonts/archivo-latin.woff2").then(function(r){ return r.blob(); }).then(function(b){ return new Promise(function(ok){ var f = new FileReader(); f.onload = function(){ face = '@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(' + f.result + ')}'; ok(); }; f.readAsDataURL(b); }); }).catch(function(){}); }
   function render(){
@@ -970,6 +983,7 @@ document.querySelectorAll(".fld").forEach(function(f){
     /* the first screen shows the same car */
     ["hbArt", "howArt", "getArt"].forEach(function(id){ var a = document.getElementById(id); if(a) a.replaceChildren.apply(a, [].map.call(svg.querySelectorAll(".st-spot.on"), function(g){ return g.cloneNode(true); })); });
     big.textContent = name || "Your brand"; fit();
+    hbFit(name || "Your brand"); [].forEach.call(document.querySelectorAll("#hbSw button"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.v === st.plate)); });
     document.getElementById("stSay").textContent = (name || "Your brand") + " on " + where() + ".";
     document.querySelectorAll("[data-brand]").forEach(function(e){ e.textContent = name || "your brand"; });
     document.getElementById("gtS").style.setProperty("--f", Math.min(29, 290 / Math.max(8, name.length)) + "px");
@@ -1031,7 +1045,21 @@ document.querySelectorAll(".fld").forEach(function(f){
   getZ.addEventListener("input", function(){ document.getElementById("gtS").style.setProperty("--z", getZ.value / 100); });
   var heroIn = document.getElementById("hbName");
   nameIn.addEventListener("input", function(){ heroIn.value = nameIn.value; render(); });
-  heroIn.addEventListener("input", function(){ nameIn.value = heroIn.value; render(); });
+  heroIn.addEventListener("input", function(){ nameIn.value = heroIn.value; render(); push(5); });
+  /* decal colours on the first screen are the studio's own */
+  [].forEach.call(document.querySelectorAll("#stPlate button"), function(b){ var i = b.querySelector("i"), v = b.getAttribute("data-v"); if(!/^#/.test(v)) return;
+    var n = document.createElement("button"); n.type = "button"; n.dataset.v = v; n.setAttribute("aria-label", b.getAttribute("aria-label") || b.title || v); n.appendChild(document.createElement("i")).style.background = v; n.addEventListener("click", function(){ b.click(); push(7); }); document.getElementById("hbSw").appendChild(n); });
+  /* one small motion loop: x is where the car is, v its push; it sleeps as soon as everything is still */
+  var hc = document.getElementById("hbCar"), hp = hc.ownerSVGElement, hw = hp.querySelectorAll(".hb-w"), air = hp.querySelector(".hb-air"), road = hp.querySelector(".hb-road"), hx = RM ? 0 : 1150, vel = 0, out = 0, roll = 0, run = 0, lastT = 0, live = RM;
+  function push(n){ if(RM) return; vel = Math.min(26, vel + n); var g = document.getElementById("hbBig"); g.classList.add("hit"); clearTimeout(push.t); push.t = setTimeout(function(){ g.classList.remove("hit"); }, 260); wake(); }
+  function wake(){ if(!run && live && !RM){ lastT = performance.now(); run = requestAnimationFrame(loop); } }
+  function loop(t){ var k = Math.min(3, Math.max(.2, (t - lastT) / 16.7)); lastT = t; var ox = hx; hx += (out - hx) * (1 - Math.pow(.9, k)); if(Math.abs(out - hx) < .4) hx = out; vel *= Math.pow(.95, k); if(vel < .12) vel = 0;
+    var d = (ox - hx) + vel * k; roll += d; hc.setAttribute("transform", "translate(" + (hx - vel * .9).toFixed(1) + " " + (vel ? Math.sin(t / 34) * vel * .06 : 0).toFixed(2) + ")");
+    hw.forEach(function(w){ w.style.transform = "rotate(" + (-roll / 62 * 57.3).toFixed(1) + "deg)"; }); road.style.strokeDashoffset = (-roll).toFixed(1); var sp = Math.min(1, Math.abs(d) / k / 16); air.style.opacity = (sp * .7).toFixed(2); air.setAttribute("transform", "translate(" + ((roll * 2.4) % 1500 - 1250).toFixed(0) + " 0)");
+    run = d || hx !== out ? requestAnimationFrame(loop) : 0; }
+  if(!RM){ hc.setAttribute("transform", "translate(1150 0)");
+    var see = function(){ var q = hp.getBoundingClientRect(), v = innerHeight; if(!live && q.top < v * .92) live = true; if(!live) return; var p = Math.max(0, Math.min(1, (v * .3 - (q.top + q.height * .5)) / (v * .3))); out = -1150 * p * p; if(out !== hx) wake(); };
+    addEventListener("scroll", see, { passive: true }); addEventListener("resize", see); see(); }
   fileIn.addEventListener("change", function(){
     var f = fileIn.files && fileIn.files[0]; if(!f) return;
     if(!/^image\/(png|jpeg|svg\+xml|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024){
