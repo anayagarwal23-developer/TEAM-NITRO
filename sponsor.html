@@ -546,6 +546,13 @@ input[type=range]{color-scheme:dark;--t:18px}
   .fs .lv-bar{flex-direction:column;align-items:stretch;gap:8px;right:auto;width:37%;bottom:16px}.fs .lv-keys{flex-wrap:nowrap;gap:6px}.fs .lv-keys button{flex:1;min-height:44px;padding-inline:4px;font-size:14px;white-space:nowrap}.fs .lv-go{min-height:44px;padding:9px 12px;text-align:center}
 }
 [aria-invalid=true]{border-color:var(--pink)!important}
+/* the count: scrolling lights the cars behind us, last place first, until it reaches ours */
+.fld.ct .fc{transition:none}.fld.ct .fc path{transition:fill .35s}.fld.ct .fc.b path{fill:rgb(0 255 204 / .62)}.fld.ct .fc.now path{fill:#fff}.fld.ct:not(.won) .fc.us path{fill:rgb(240 79 106 / .38)}.fld.ct:not(.won) .fc.us{filter:none}
+.fld.ct .fld-n{font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .3s,text-shadow .4s}.fld.ct:not(.won) .fld-n{color:rgb(255 255 225 / .5)}.fld.won .fld-n{text-shadow:0 0 44px rgb(240 79 106 / .55)}.fld{transition:border-color .5s}.fld.won{border-color:rgb(240 79 106 / .5)}
+@media(min-width:1000px) and (max-height:840px){
+  #achievements{--rh:calc(100vh - 96px)}#achievements .flds{scroll-margin-top:84px;margin-top:28px;gap:14px}#achievements .fld{min-height:calc(var(--rh) * .56);border-radius:22px}#achievements .fld-r{min-height:120px}#achievements .fld-l{padding:18px 26px 0}#achievements .fld-n b{font-size:clamp(62px,10.5vh,92px)}#achievements .fld-n span{font-size:30px}#achievements .fld-c{padding:10px 26px 12px}#achievements .fld-c p{display:flex;align-items:baseline;gap:8px}#achievements .fld-c b{font-size:22px}#achievements .fld-c span{margin:0}
+  #achievements .award{padding:16px 30px}#achievements .aw-l{gap:9px}#achievements .award-t{font-size:clamp(32px,6vh,54px)}#achievements .medal{width:clamp(140px,23vh,186px)}#achievements .medal-core b{font-size:36px}#achievements .medal-core span{margin-top:3px;font-size:11px}#achievements .pit{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:18px;padding:14px 20px}#achievements .pit h3{font-size:clamp(22px,2vw,30px)}#achievements .rs-row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}#achievements .aw-sw a{padding:4px 0}
+}
 </style>
 </head>
 <body>
@@ -891,6 +898,15 @@ document.querySelectorAll(".fld").forEach(function(f){
     for(var i=0;i<N;i++) c[i].style.transform="translate("+(m+cw*(i%cols+.5)).toFixed(1)+"px,"+(m+ch*(Math.floor(i/cols)+.5)).toFixed(1)+"px) scale("+(best*(i+1===R?1.18:.9)).toFixed(3)+")";
   }
   draw();
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var nb=f.querySelector(".fld-n b"), ns=nb.nextElementSibling, bh=f.querySelector(".fld-c p:last-child b"), was=-1, tk=0;
+    nb.parentNode.setAttribute("role","img"); nb.parentNode.setAttribute("aria-label",R+ns.textContent+" place"); bh.parentNode.setAttribute("role","img"); bh.parentNode.setAttribute("aria-label",(N-R)+" behind us"); f.classList.add("ct");
+    var go=function(){ tk=0; var q=f.getBoundingClientRect(), v=innerHeight; if(q.top>v*1.1&&was===N||q.bottom<-50&&was===R) return;
+      var a=v*.86, b=Math.max(84,Math.min(v*.34,v-q.height*.9)), p=Math.max(0,Math.min(1,(a-q.top)/(a-b))), at=Math.round(N-(N-R)*(1-Math.pow(1-p,1.7))); if(p>=1) at=R; if(at===was) return; was=at;
+      for(var i=0;i<N;i++){ c[i].classList.toggle("b",i+1>at&&i+1>R); c[i].classList.toggle("now",i+1===at&&at!==R); }
+      var s=at%100>10&&at%100<14?"th":["th","st","nd","rd"][at%10]||"th"; nb.textContent=at; ns.textContent=s; bh.textContent=N-at; f.classList.toggle("won",at===R); };
+    var ak=function(){ if(!tk) tk=requestAnimationFrame(go); }; addEventListener("scroll",ak,{passive:true}); addEventListener("resize",ak); go();
+  }
   if("ResizeObserver" in window) new ResizeObserver(function(){ if(bx.clientWidth!==W){ W=bx.clientWidth; draw(); } }).observe(bx);
 });
 (function(){
