@@ -362,6 +362,8 @@ p{margin:0}
   .hero-lead{font-size:clamp(17px,1.4vw,20px);max-width:44ch}.hero-cta{margin-top:18px}.ticker{margin-top:24px;padding-top:16px}.tick-n{font-size:clamp(26px,2.7vw,38px)}.scroll-cue{display:none}
   .hh-car{left:auto;right:0;width:min(53vw,calc(100vh + 90px));bottom:-120px}.hh-tag{top:calc(100% + 12px)}
   .sec{padding-block:68px}.sec .split + *{margin-top:36px}
+  #results{--rh:calc(100vh - 96px)}#results .flds{scroll-margin-top:84px;margin-top:28px;gap:14px}#results .fld{min-height:calc(var(--rh) * .56);border-radius:22px}#results .fld-r{min-height:120px}#results .fld-l{padding:18px 26px 0}#results .fld-n b{font-size:clamp(62px,10.5vh,92px)}#results .fld-n span{font-size:30px}#results .fld-c{padding:10px 26px 12px}#results .fld-c p{display:flex;align-items:baseline;gap:8px}#results .fld-c b{font-size:22px}#results .fld-c span{margin:0}
+  #results .award{padding:16px 30px}#results .aw-l{gap:9px}#results .award-t{font-size:clamp(32px,6vh,54px)}#results .medal{width:clamp(140px,23vh,186px)}#results .medal-core b{font-size:36px}#results .medal-core span{margin-top:3px;font-size:11px}#results .pit{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:18px;padding:14px 20px}#results .pit h3{font-size:clamp(22px,2vw,30px)}#results .rs-row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}#results .aw-sw a{padding:4px 0}
   .rx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}.rx-pad{grid-row:1/3;align-content:center;padding-block:32px;min-height:300px}.rx .rx-scale,.rx .rx-stats{margin-top:0}.rx > :nth-child(n+4){grid-column:1/-1;justify-self:start}.rx-team{justify-self:stretch!important}
 }
 @media(prefers-reduced-motion:reduce){.hh-car,.hh-car .hc-streak path{animation:none!important}.hh-car svg{transform:none;transition:none}}
@@ -555,6 +557,9 @@ p{margin:0}
 .fc{transition:transform .9s var(--ease) calc(var(--k) * 5ms),opacity .5s calc(var(--k) * 5ms)}
 .fc path{fill:rgb(255 255 225 / .17)}.fc.a path{fill:rgb(255 255 225 / .62)}
 .fc.off{opacity:0}
+/* the count: scrolling lights the cars behind us, last place first, until it reaches ours */
+.fld.ct .fc{transition:none}.fld.ct .fc path{transition:fill .35s}.fld.ct .fc.b path{fill:rgb(0 255 204 / .62)}.fld.ct .fc.now path{fill:#fff}.fld.ct:not(.won) .fc.us path{fill:rgb(240 79 106 / .38)}.fld.ct:not(.won) .fc.us{filter:none}
+.fld.ct .fld-n{font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .3s,text-shadow .4s}.fld.ct:not(.won) .fld-n{color:rgb(255 255 225 / .5)}.fld.won .fld-n{text-shadow:0 0 44px rgb(240 79 106 / .55)}.fld{transition:border-color .5s}.fld.won{border-color:rgb(240 79 106 / .5)}
 .fc.us path{fill:var(--pink)}.fc.us{filter:drop-shadow(0 0 10px rgb(240 79 106 / .8))}
 .fc text{font:800 13px var(--fd);letter-spacing:-.02em;fill:var(--ink);text-anchor:middle}
 @media(prefers-reduced-motion:reduce){.fc{transition:none}}
@@ -1068,18 +1073,20 @@ html{scrollbar-color:rgb(0 255 204 / .45) #000;scrollbar-width:thin}
 /* about: three teams merge into one */
 .merge{align-self:center;padding-right:clamp(0px,3vw,40px)}
 .merge svg{display:block;width:100%;max-width:520px;height:auto;overflow:visible}
-.mg-l{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 10;animation:mgFlow 1.6s linear infinite}
+.mg-l{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 9;opacity:.45}
+/* scrolling drives three cars into one: each leaves a solid line, they meet, and one team comes out */
+.mg-d{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:var(--l,0) 2000;opacity:.95}.merge:not(.go) .mg-d,.merge:not(.go) .mg-c{display:none}
+.merge.go .mg-out{stroke-dasharray:var(--o,0) 2;stroke-width:8}.merge.go:not(.met) .mg-out{opacity:0}.merge.go.met .c2 path{fill:#fff}.merge.go .mg-d,.merge.go .mg-c{transition:opacity .3s}.merge.go.met .c1,.merge.go.met .c3{opacity:0}
+.merge.go .mg-big,.merge.go .mg-six{transition:opacity .5s,transform .6s var(--ease)}.merge.go:not(.one) .mg-big{opacity:.16}.merge.go:not(.one) .mg-six{opacity:0;transform:translateY(8px)}.merge.go .mg-node{transition:fill .3s,stroke-width .3s}.merge.go.met .mg-node{fill:var(--olo);stroke-width:8}
 .mg-1{stroke:var(--olo)}.mg-2{stroke:var(--pink)}.mg-3{stroke:var(--vanilla);opacity:.75}
 .mg-out{fill:none;stroke:var(--olo);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 10px rgb(0 255 204 / .7))}
 .mg-node{fill:#000;stroke:var(--olo);stroke-width:3}
-.mg-c path{fill:var(--olo)}.mg-c.c2 path{fill:var(--pink)}.mg-c.c3 path{fill:var(--vanilla)}
+.mg-c path{fill:#fff}.mg-c.c2 path{fill:var(--pink)}.mg-c.c3 path{fill:var(--vanilla)}
 .mg-t{font-family:var(--fm);font-size:12px;letter-spacing:.16em;text-transform:uppercase;fill:var(--mut)}
 .mg-t1{fill:var(--olo)}.mg-t2{fill:var(--pink)}.mg-t3{fill:var(--vanilla)}
 .mg-big{font-family:var(--fd,inherit);font-size:30px;font-weight:900;letter-spacing:-.04em;fill:var(--ink)}
-@keyframes mgFlow{to{stroke-dashoffset:-32}}
 @media(max-width:999px){.merge{order:2;margin-top:28px;padding:20px;border:1px solid var(--line-2);border-radius:22px;background:var(--glass)}.merge svg{max-width:640px;margin:auto}}
 @media(max-width:560px){.mg-t{font-size:17px;letter-spacing:.06em}.mg-big{font-size:34px}}
-@media(prefers-reduced-motion:reduce){.mg-l{animation:none}}
 /* engineering: real car view */
 .bp-photo{position:absolute;left:clamp(18px,3vw,36px);right:clamp(18px,3vw,36px);top:50%;width:calc(100% - 2 * clamp(18px,3vw,36px));height:auto;
   transform:translateY(-44%) scale(.96);opacity:0;pointer-events:none;transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 22px 26px rgb(0 0 0 / .6))}
@@ -1675,17 +1682,17 @@ document.addEventListener("DOMContentLoaded", function(){
   <div class="split">
     <div class="merge rise" style="--d:200ms" aria-hidden="true">
       <svg viewBox="0 0 520 230">
-        <path class="mg-l mg-1" d="M10 40C150 40 190 115 330 115"/>
-        <path class="mg-l mg-2" d="M10 115H330"/>
-        <path class="mg-l mg-3" d="M10 190C150 190 190 115 330 115"/>
-        <path class="mg-out" d="M330 115H500"/>
+        <path class="mg-l mg-1" d="M10 40C150 40 190 115 330 115"/><path class="mg-d mg-1" d="M10 40C150 40 190 115 330 115H500"/>
+        <path class="mg-l mg-2" d="M10 115H330"/><path class="mg-d mg-2" d="M10 115H330H500"/>
+        <path class="mg-l mg-3" d="M10 190C150 190 190 115 330 115"/><path class="mg-d mg-3" d="M10 190C150 190 190 115 330 115H500"/>
+        <path class="mg-out" pathLength="1" d="M330 115H500"/>
         <circle class="mg-node" cx="330" cy="115" r="7"/>
-        <g class="mg-c c1"><path transform="rotate(90) scale(.5)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/><animateMotion dur="4.5s" begin="0s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .6 1" path="M10 40C150 40 190 115 330 115H500"/></g><g class="mg-c c2"><path transform="rotate(90) scale(.5)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/><animateMotion dur="4.5s" begin="0.35s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .6 1" path="M10 115H500"/></g><g class="mg-c c3"><path transform="rotate(90) scale(.5)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/><animateMotion dur="4.5s" begin="0.7s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".45 .05 .6 1" path="M10 190C150 190 190 115 330 115H500"/></g>
+        <g class="mg-c c1"><path transform="rotate(90) scale(.62)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/></g><g class="mg-c c2"><path transform="rotate(90) scale(.62)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/></g><g class="mg-c c3"><path transform="rotate(90) scale(.62)" d="M-13 -31H13V-26H3L5 -12L8 0V14L5 24H13V30H-13V24H-5L-8 14V0L-5 -12L-3 -26H-13ZM-15 -21H-9V-8H-15ZM9 -21H15V-8H9ZM-17 3H-11V20H-17ZM11 3H17V20H11Z"/></g>
         <text x="10" y="28" class="mg-t mg-t1">N!TRO</text>
         <text x="10" y="103" class="mg-t mg-t2">Energise</text>
         <text x="10" y="178" class="mg-t mg-t3">Radeon</text>
         <text x="500" y="98" text-anchor="end" class="mg-big">Team N!TRO</text>
-        <text x="500" y="142" text-anchor="end" class="mg-t">6 people · Aug 2026</text>
+        <text x="500" y="150" text-anchor="end" class="mg-t mg-six">6 people · Aug 2026</text>
       </svg>
     </div>
     <div>
@@ -1872,7 +1879,7 @@ document.addEventListener("DOMContentLoaded", function(){
       <span class="line accent" style="--d:90ms"><span>Four results.</span></span>
     </h2>
     <p class="body rise" style="--d:160ms">
-      Two events, two whole fields. Every car is a team, and the pink one is us.
+      Two events, two whole fields. Every car is a team. Scroll to count up from last place to us, in pink.
     </p>
   </div>
   <div class="flds">
@@ -2182,6 +2189,15 @@ document.querySelectorAll(".fld").forEach(function(f){
     for(var i=0;i<N;i++) c[i].style.transform="translate("+(m+cw*(i%cols+.5)).toFixed(1)+"px,"+(m+ch*(Math.floor(i/cols)+.5)).toFixed(1)+"px) scale("+(best*(i+1===R?1.18:.9)).toFixed(3)+")";
   }
   draw();
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var nb=f.querySelector(".fld-n b"), ns=nb.nextElementSibling, bh=f.querySelector(".fld-c p:last-child b"), was=-1, tk=0;
+    nb.parentNode.setAttribute("role","img"); nb.parentNode.setAttribute("aria-label",R+ns.textContent+" place"); bh.parentNode.setAttribute("role","img"); bh.parentNode.setAttribute("aria-label",(N-R)+" behind us"); f.classList.add("ct");
+    var go=function(){ tk=0; var q=f.getBoundingClientRect(), v=innerHeight; if(q.top>v*1.1&&was===N||q.bottom<-50&&was===R) return;
+      var a=v*.86, b=Math.max(84,Math.min(v*.34,v-q.height*.9)), p=Math.max(0,Math.min(1,(a-q.top)/(a-b))), at=Math.round(N-(N-R)*(1-Math.pow(1-p,1.7))); if(p>=1) at=R; if(at===was) return; was=at;
+      for(var i=0;i<N;i++){ c[i].classList.toggle("b",i+1>at&&i+1>R); c[i].classList.toggle("now",i+1===at&&at!==R); }
+      var s=at%100>10&&at%100<14?"th":["th","st","nd","rd"][at%10]||"th"; nb.textContent=at; ns.textContent=s; bh.textContent=N-at; f.classList.toggle("won",at===R); };
+    var ak=function(){ if(!tk) tk=requestAnimationFrame(go); }; addEventListener("scroll",ak,{passive:true}); addEventListener("resize",ak); go();
+  }
   if("ResizeObserver" in window) new ResizeObserver(function(){ if(bx.clientWidth!==W){ W=bx.clientWidth; draw(); } }).observe(bx);
 });
 </script>
@@ -3044,6 +3060,19 @@ document.addEventListener("DOMContentLoaded", function(){
 })();
 </script>
 <script>
+/* about: three cars, one team */
+(function(){
+  var m=document.querySelector(".merge"), raf=0; if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches) return; m.classList.add("go");
+  var d=[].slice.call(m.querySelectorAll(".mg-d")), c=[].slice.call(m.querySelectorAll(".mg-c")), L=d.map(function(p){ return p.getTotalLength(); });
+  function go(){ raf=0; var q=m.getBoundingClientRect(), v=innerHeight; if(q.top>v*1.2||q.bottom<-60) return;
+    var a=v*.9, b=Math.max(80,Math.min(v*.3,v-q.height-20)), p=Math.max(0,Math.min(1,(a-q.top)/(a-b)));
+    d.forEach(function(e,i){ /* everyone reaches the junction together, then shares the last stretch */
+      var j=L[i]-170, s=p<.68?j*p/.68:j+(p-.68)/.32*140, z=e.getPointAtLength(s), y=e.getPointAtLength(Math.min(L[i],s+2)), x=e.getPointAtLength(Math.max(0,s-2));
+      e.style.setProperty("--l",Math.min(s,L[i]-170).toFixed(1)); c[i].setAttribute("transform","translate("+z.x.toFixed(1)+" "+z.y.toFixed(1)+") rotate("+(Math.atan2(y.y-x.y,y.x-x.x)*57.2958).toFixed(1)+")"); });
+    m.style.setProperty("--o",Math.max(0,(p-.68)/.32*.82).toFixed(3)); m.classList.toggle("met",p>.68); m.classList.toggle("one",p>.86); }
+  function ask(){ if(!raf) raf=requestAnimationFrame(go); }
+  addEventListener("scroll",ask,{passive:true}); addEventListener("resize",ask); go();
+})();
 /* sponsor card: the sticker lands on G-ORB!T by the time the card is well in view */
 (function(){
   var c=document.querySelector(".cta-car"), raf=0; if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches) return; c.classList.add("go");
